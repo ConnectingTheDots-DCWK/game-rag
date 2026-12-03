@@ -16,6 +16,7 @@ they decide.
 | `crates/game-rag-eval` | Accuracy metrics and the `Suite`/`Run` formats. Knows nothing about how retrieval works — it compares ids. Published, so users can evaluate on their own game data. Must build for wasm too. |
 | `crates/game-rag-testbed` | The harness binary over `testbed/`. `publish = false`. The only crate allowed to print. |
 | `testbed/` | Corpora, suites (judged queries), reference runs. Its README defines the grades. |
+| `docs/research/` | Investigations behind decisions: a script per question plus its findings. Scripts download their data into a git-ignored `.cache/`; downloaded data is never committed. |
 | `tool/` | `check.sh` (everything CI runs), `hook.sh` (PATH for git hooks), `labels.sh` (applies `.github/labels.json`), `mise_pin.sh`, the secret scan. |
 
 ## Working here
