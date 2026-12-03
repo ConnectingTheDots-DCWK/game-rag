@@ -1,0 +1,9 @@
+# Pinned to the toolchain Ripple Effect builds with, so a crate here and a
+# crate there are compiled by the same compiler when the engine links this.
+# wasm32-unknown-unknown keeps the core honest about a browser build
+# (tool/check.sh runs `cargo check` for it): a game shipped to the web must be
+# able to link the retrieval it ships with.
+[toolchain]
+channel = "1.98.0"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]

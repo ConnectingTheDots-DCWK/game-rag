@@ -1,0 +1,19 @@
+name: Feature request
+description: Something game-rag should be able to do.
+labels: ["Type: Feature"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What your game needs
+      description: The situation in the game, not the solution. "An NPC should only recall what they witnessed" says more than "add a filter parameter".
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would propose
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do today instead

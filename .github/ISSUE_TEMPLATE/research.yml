@@ -1,0 +1,19 @@
+name: Research / design question
+description: An experiment or decision whose outcome is an ADR, not code.
+labels: ["Type: Research"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+    validations:
+      required: true
+  - type: textarea
+    id: measure
+    attributes:
+      label: How we will know
+      description: Which suite, which metric, which benchmark settles it.
+  - type: textarea
+    id: options
+    attributes:
+      label: Options considered

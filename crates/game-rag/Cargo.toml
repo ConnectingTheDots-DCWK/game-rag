@@ -1,0 +1,26 @@
+[package]
+name = "game-rag"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Retrieval-augmented generation tailored for games: lore, quests, dialogue and world state as retrievable context."
+readme = "../../README.md"
+
+[dependencies]
+
+[dev-dependencies]
+criterion = { workspace = true }
+
+# Performance benchmarks: `cargo bench -p game-rag`. One file per concern as
+# they arrive (indexing, query latency, memory), each with harness = false
+# because criterion supplies its own main.
+[[bench]]
+name = "retrieval"
+harness = false
+
+[lints]
+workspace = true

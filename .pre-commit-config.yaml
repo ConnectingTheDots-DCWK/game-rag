@@ -1,0 +1,73 @@
+# Hooks, in Ripple Effect's shape.
+#
+#   pre-commit install --hook-type pre-commit --hook-type pre-push   once, per clone
+#   pre-commit run --all-files                                       to sweep the tree
+#
+# Two stages, split by what each costs. A commit pays for what can be known in
+# seconds: whitespace, the secret scan, rustfmt, and — when Rust moved — clippy
+# and the tests. A push pays for everything CI runs (tool/check.sh): docs, the
+# wasm build, the benches compiling, cargo-deny. A hook that takes minutes on
+# every commit is a hook that gets `--no-verify`, and then it guards nothing.
+#
+# Every local entry goes through tool/hook.sh, which puts cargo and mise's
+# shims on PATH when git was started from a desktop editor.
+
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # Markdown is out of the whitespace one: two trailing spaces are a hard
+      # break. The testbed corpora are content, kept as their authors wrote
+      # them.
+      - id: trailing-whitespace
+        exclude: (\.md$|^testbed/corpora/)
+      - id: end-of-file-fixer
+        exclude: ^testbed/corpora/
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+      - id: check-added-large-files
+        # A corpus or a model bigger than this wants a decision (LFS, or a
+        # download step) rather than a commit.
+        args: ['--maxkb=1024']
+
+  - repo: local
+    hooks:
+      # Secrets, first, on every commit whatever it touches.
+      - id: trufflehog
+        name: secret scan
+        entry: bash tool/hook.sh bash tool/trufflehog/scan.sh
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      # Checked, never applied: a hook that rewrites a file under you turns
+      # one failed commit into two. `cargo fmt --all` fixes it.
+      - id: rustfmt
+        name: rustfmt
+        entry: bash tool/hook.sh cargo fmt --all --check
+        language: system
+        types: [rust]
+        pass_filenames: false
+
+      - id: rust-quick
+        name: clippy + tests
+        entry: bash tool/hook.sh bash tool/check.sh quick
+        language: system
+        files: ^(crates/|testbed/|Cargo\.(toml|lock)$|rust-toolchain\.toml$)
+        pass_filenames: false
+
+      # Everything CI would run, before anything leaves the machine.
+      - id: check
+        name: tool/check.sh · full
+        entry: bash tool/hook.sh bash tool/check.sh
+        language: system
+        stages: [pre-push]
+        always_run: true
+        pass_filenames: false
