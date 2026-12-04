@@ -254,10 +254,6 @@ pub struct Pack {
 /// A document's body as loaded into the pool.
 #[derive(Debug)]
 pub(crate) struct Body {
-    // Read by the index of unreached documents (ADR
-    // *a-scope-knows-what-it-has-not-loaded*), which lands with scoring.
-    #[allow(dead_code)]
-    pub(crate) summary: Vec<f32>,
     pub(crate) texts: Vec<String>,
     pub(crate) scales: Vec<f32>,
     pub(crate) codes: Vec<i8>,
@@ -314,6 +310,12 @@ impl Pack {
             if end > bytes.len() {
                 return Err(Error::Truncated);
             }
+            // Every body starts with its chunk count and summary vector,
+            // which the unreached-document search reads in place without
+            // loading the document: so they are checked here, at open.
+            if end - at < 4 + model.dim as usize * 4 {
+                return Err(Error::Truncated);
+            }
             docs.push(DocEntry {
                 meta: DocumentMeta {
                     id,
@@ -362,7 +364,8 @@ impl Pack {
         if n == 0 {
             return Err(Error::EmptyDocument(self.docs[doc].meta.id));
         }
-        let summary = r.f32s(dim)?;
+        // The summary is read in place by `summary_dot`, never copied.
+        r.take(dim * 4)?;
         let texts = (0..n)
             .map(|_| r.str().map(str::to_owned))
             .collect::<Result<_, _>>()?;
@@ -374,7 +377,6 @@ impl Pack {
             return Err(Error::Corrupt("a document body has trailing bytes"));
         }
         Ok(Body {
-            summary,
             texts,
             scales,
             codes,
@@ -384,6 +386,24 @@ impl Pack {
 
     /// The dot product of `query` with the f32 vector of `chunk` in the body
     /// whose vectors start at `vectors_at`, read in place.
+    /// A document's summary vector, decoded.
+    pub(crate) fn summary(&self, doc: usize) -> Vec<f32> {
+        let at = self.docs[doc].body.start + 4;
+        let dim = self.model.dim as usize;
+        self.bytes[at..at + dim * 4]
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|b| f32::from_le_bytes(*b))
+            .collect()
+    }
+
+    /// Cosine of a document's summary with a unit-length `query`, read in
+    /// place: what the scope knows about a document it has not loaded.
+    pub(crate) fn summary_dot(&self, doc: usize, query: &[f32]) -> f32 {
+        self.dot(self.docs[doc].body.start + 4, 0, query)
+    }
+
     pub(crate) fn dot(&self, vectors_at: usize, chunk: usize, query: &[f32]) -> f32 {
         let dim = query.len();
         let start = vectors_at + chunk * dim * 4;

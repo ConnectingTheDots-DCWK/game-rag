@@ -13,6 +13,7 @@
 use std::collections::HashMap;
 use std::ops::Range;
 
+use crate::lexical::Lexicon;
 use crate::pack::Body;
 use crate::{DocId, Error};
 
@@ -25,6 +26,7 @@ pub(crate) struct Resident {
     pub(crate) vectors_at: usize,
     pub(crate) slots: Range<u32>,
     pub(crate) texts: Vec<String>,
+    pub(crate) lexicon: Lexicon,
     pub(crate) bytes: usize,
     pub(crate) holders: u32,
     released_at: u64,
@@ -113,7 +115,8 @@ impl Pool {
             return Ok(r.slots.clone());
         }
         let body = body()?;
-        let bytes = cost(&body);
+        let lexicon = Lexicon::build(&body.texts);
+        let bytes = cost(&body) + lexicon.bytes();
         let held = self.used - self.evictable();
         if held + bytes > self.budget {
             return Err(Error::OverBudget {
@@ -143,6 +146,7 @@ impl Pool {
             vectors_at: body.vectors_at,
             slots: slots.clone(),
             texts: body.texts,
+            lexicon,
             bytes,
             holders: 1,
             released_at: 0,

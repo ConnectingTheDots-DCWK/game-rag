@@ -135,10 +135,18 @@ fn over_budget_evicts_the_least_recently_released_and_never_a_held_one() {
     let mut rag = rag(4, 2);
     let s = rag.create_scope();
     rag.grant(s, &ids(1..=4)).unwrap();
-    rag.load(s, &[id(1)]).unwrap();
-    let one = rag.resident_bytes(id(1)).unwrap();
-    rag.set_budget(2 * one);
+    // Costs differ a little between documents (their texts do): measure.
+    rag.load(s, &ids(1..=4)).unwrap();
+    let cost: Vec<usize> = ids(1..=4)
+        .iter()
+        .map(|&d| rag.resident_bytes(d).unwrap())
+        .collect();
+    rag.unload(s, &ids(1..=4)).unwrap();
+    rag.set_budget(0); // evicts every cached document
+    let budget = cost[0] + cost[1].max(cost[2]);
+    rag.set_budget(budget);
 
+    rag.load(s, &[id(1)]).unwrap();
     rag.load(s, &[id(2)]).unwrap();
     rag.unload(s, &[id(2)]).unwrap(); // cached
     rag.load(s, &[id(3)]).unwrap(); // evicts 2, not 1 (held)
@@ -149,8 +157,8 @@ fn over_budget_evicts_the_least_recently_released_and_never_a_held_one() {
     assert_eq!(
         rag.load(s, &[id(4)]),
         Err(Error::OverBudget {
-            needed: one,
-            available: 0
+            needed: cost[3],
+            available: budget - cost[0] - cost[2]
         })
     );
     assert!(rag.memory().used <= rag.memory().budget);

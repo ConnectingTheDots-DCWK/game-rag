@@ -38,6 +38,16 @@ scorer outright.
   bounded, resettable, and counted in the budget.
 - Each term needs a suite that shows it helps; a term that does not move
   the numbers is removed.
+- *As first built (2026-12-04), still to be judged on the suites:*
+  candidates are the dense top `4k` (at least 32) and the BM25 top `4k`,
+  both within the scope's loaded set, with BM25's statistics taken from
+  that set too, so an invisible document cannot shift a score. Dense and
+  BM25 are min-max normalised over the candidates, which stretches small
+  differences when there are few: whether raw cosines or another fusion
+  (reciprocal rank) rank better is the suites' question. Importance goes
+  through `tanh`; story time halves every `story_half_life` units into the
+  past and is 0 for the future. The scorer is the `Scorer` trait, with
+  `Weights` as the weighted-sum default.
 
 ## Options considered
 
