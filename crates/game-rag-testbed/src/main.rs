@@ -175,9 +175,10 @@ fn print(report: &Report, json: bool, latency: Option<&[f64]>) {
         return;
     }
     println!(
-        "suite {} · {} queries · game-rag {}",
+        "suite {} · {} queries, {} answerable · game-rag {}",
         report.suite,
         report.per_query.len(),
+        report.answerable,
         game_rag::VERSION
     );
     print_scores("mean", &report.mean);

@@ -1,0 +1,10 @@
+# Trasporto vegetale
+
+*Evocazione di 6° livello*
+
+**Tempo di lancio:** 1 azione
+**Gittata:** 3 metri
+**Componenti:** V, S
+**Durata:** 1 round
+
+Questo incantesimo crea un legame magico tra un vegetale inanimato di taglia Grande o superiore situato entro gittata e un altro vegetale, situato a qualsiasi distanza sullo stesso piano di esistenza. L'incantatore deve aver visto o toccato il vegetale di destinazione almeno una volta in precedenza. Per la durata dell'incantesimo, qualsiasi creatura può entrare nel vegetale bersaglio e uscire da quello di destinazione usando 1,5 metri di movimento.

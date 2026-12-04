@@ -1,0 +1,1602 @@
+[
+  {
+    "scp": "SCP-002",
+    "url": "https://scp-wiki.wikidot.com/scp-002",
+    "author": "Unknown Author",
+    "class": "euclid",
+    "sha256": "0432b4a61402a3c20b71ebbff746e6017f640da87d62d887ac4fd089c38782cd",
+    "revised": "2026-11-14T01:26:00"
+  },
+  {
+    "scp": "SCP-003",
+    "url": "https://scp-wiki.wikidot.com/scp-003",
+    "author": "Xian, rewritten by thedeadlymoose",
+    "class": "euclid",
+    "sha256": "ba0d5c8e61be938c8e3f79b2aa8f9760cd78cc01abe0cd179e36c88c8cb27ba4",
+    "revised": "2026-04-28T23:52:00"
+  },
+  {
+    "scp": "SCP-004",
+    "url": "https://scp-wiki.wikidot.com/scp-004",
+    "author": "deusprogrammer",
+    "class": "euclid",
+    "sha256": "1f50e7b228a0e33a580cdccf9d9d434b30d28c724c555ded673af5819b8ddb6f",
+    "revised": "2023-09-08T14:19:00"
+  },
+  {
+    "scp": "SCP-005",
+    "url": "https://scp-wiki.wikidot.com/scp-005",
+    "author": "Unknown Author",
+    "class": "safe",
+    "sha256": "6d6a3248a5e4e17cdbdfdf9c34773a34e140cfee04fdae9b9478dcb6de4e4474",
+    "revised": "2026-07-05T02:18:00"
+  },
+  {
+    "scp": "SCP-006",
+    "url": "https://scp-wiki.wikidot.com/scp-006",
+    "author": "Unknown Author, rewritten by Epic Phail Spy, then rewritten by Proxtown",
+    "class": "safe",
+    "sha256": "78aea5a37d385284269d654481f139926369c78edee5618b85ccbf82bdd69885",
+    "revised": "2026-11-14T01:29:00"
+  },
+  {
+    "scp": "SCP-007",
+    "url": "https://scp-wiki.wikidot.com/scp-007",
+    "author": "Unknown Author",
+    "class": "euclid",
+    "sha256": "85f4b45a07fe28515e8f35d71d82f52227fdef646407acf907984d914626b89e",
+    "revised": "2021-07-26T01:47:00"
+  },
+  {
+    "scp": "SCP-008",
+    "url": "https://scp-wiki.wikidot.com/scp-008",
+    "author": "Unknown Author",
+    "class": "euclid",
+    "sha256": "5df15f27cb4ba3e1b939398f1e51dd5a310e3bf23be028e1a743692dc4c20e21",
+    "revised": "2024-10-04T09:46:00"
+  },
+  {
+    "scp": "SCP-009",
+    "url": "https://scp-wiki.wikidot.com/scp-009",
+    "author": "Chameleon X",
+    "class": "euclid",
+    "sha256": "8edd6bea9f005d6604b18ece286ef38bf219f68e19b87c2553d5679cf3444f66",
+    "revised": "2026-11-14T01:38:00"
+  },
+  {
+    "scp": "SCP-011",
+    "url": "https://scp-wiki.wikidot.com/scp-011",
+    "author": "Proxtown",
+    "class": "safe",
+    "sha256": "22d2da5eb74ffe8a3218c5715d60479bb2bcde98c42c0b36dfa974efb9b11b15",
+    "revised": "2022-10-01T06:54:00"
+  },
+  {
+    "scp": "SCP-012",
+    "url": "https://scp-wiki.wikidot.com/scp-012",
+    "author": "ITIFAMCO",
+    "class": "euclid",
+    "sha256": "333321f374892c2ec7118ca9beeffe29e23fff46652b2da1d27fc1b355d59ebc",
+    "revised": "2024-03-20T17:38:00"
+  },
+  {
+    "scp": "SCP-013",
+    "url": "https://scp-wiki.wikidot.com/scp-013",
+    "author": "Dexanote",
+    "class": "safe",
+    "sha256": "3f98c85a3df368e75f2a8e81464875ebedf23f4fd44cb5d80a922e3f95d831c5",
+    "revised": "2026-11-14T01:33:00"
+  },
+  {
+    "scp": "SCP-014",
+    "url": "https://scp-wiki.wikidot.com/scp-014",
+    "author": "Whitewings",
+    "class": "safe",
+    "sha256": "424d2181ff1ca39a55c0f108773156e4e1a6e44357b129982d756be985aafe09",
+    "revised": "2022-10-01T07:55:00"
+  },
+  {
+    "scp": "SCP-015",
+    "url": "https://scp-wiki.wikidot.com/scp-015",
+    "author": "Dr Gears",
+    "class": "euclid",
+    "sha256": "36e0cf0834fdf25f2e29d47e5c483fe48be54c75bc7702dc23ec1c56010b46f1",
+    "revised": "2024-10-04T09:44:00"
+  },
+  {
+    "scp": "SCP-016",
+    "url": "https://scp-wiki.wikidot.com/scp-016",
+    "author": "DrClef",
+    "class": "keter",
+    "sha256": "453a8a295bed4b8570650938bfd80c97d37b587ef713a346967ddd35de9da0fe",
+    "revised": "2023-06-30T11:22:00"
+  },
+  {
+    "scp": "SCP-017",
+    "url": "https://scp-wiki.wikidot.com/scp-017",
+    "author": "Sam Swicegood (CityToast)",
+    "class": "keter",
+    "sha256": "8f487d32997620070414d0384818f1e293838ab380c4c43b32a25d47bffe9d80",
+    "revised": "2024-10-04T09:51:00"
+  },
+  {
+    "scp": "SCP-018",
+    "url": "https://scp-wiki.wikidot.com/scp-018",
+    "author": "Epic Phail Spy",
+    "class": "euclid",
+    "sha256": "a9edf3c200b78d3702f60dc16987911f99892fffa2160bcf92f09bb178079d95",
+    "revised": "2025-05-24T03:00:00"
+  },
+  {
+    "scp": "SCP-019",
+    "url": "https://scp-wiki.wikidot.com/scp-019",
+    "author": "Sophia Light",
+    "class": "keter",
+    "sha256": "f8b2fd5d2ec1afcc933aa4b4053a4317b2a69e0663d6fb8a91c0f04bdaa3e92b",
+    "revised": "2026-10-25T18:13:00"
+  },
+  {
+    "scp": "SCP-020",
+    "url": "https://scp-wiki.wikidot.com/scp-020",
+    "author": "Aelanna",
+    "class": "keter",
+    "sha256": "4669f130bc3c4c52a142e6ed4b090d6c77f484d75013af8ce5c58cddeb3a8b54",
+    "revised": "2023-11-02T10:24:00"
+  },
+  {
+    "scp": "SCP-021",
+    "url": "https://scp-wiki.wikidot.com/scp-021",
+    "author": "HK-016",
+    "class": "safe",
+    "sha256": "8fdde627fd973bbd4fe3d3c1b7da997c27a83aa911c704b86169146b547a3a2c",
+    "revised": "2025-03-06T21:00:00"
+  },
+  {
+    "scp": "SCP-022",
+    "url": "https://scp-wiki.wikidot.com/scp-022",
+    "author": "DrSevere",
+    "class": "euclid",
+    "sha256": "8ed1313a43915926a5799a03920dc5fc263b2683366ea994b6e561bc6bcf6926",
+    "revised": "2023-05-03T13:40:00"
+  },
+  {
+    "scp": "SCP-023",
+    "url": "https://scp-wiki.wikidot.com/scp-023",
+    "author": "Pig_catapult",
+    "class": "euclid",
+    "sha256": "dec28473fc68eb5f3d9ddc6aa952eec155fd97f3e60853a5f6085f65ece986a6",
+    "revised": "2026-11-14T01:35:00"
+  },
+  {
+    "scp": "SCP-024",
+    "url": "https://scp-wiki.wikidot.com/scp-024",
+    "author": "SpoonOfEvil",
+    "class": "euclid",
+    "sha256": "34a8753b6459cb85ef5d9d6a3f21a0fbe674e26fe5832c7f790ef032a389fe63",
+    "revised": "2026-10-03T07:44:00"
+  },
+  {
+    "scp": "SCP-025",
+    "url": "https://scp-wiki.wikidot.com/scp-025",
+    "author": "thattallfellow",
+    "class": "safe",
+    "sha256": "34fcefb3526aca58895970f1089e3fa064641878300c2cb579f71f6c7bf97f1d",
+    "revised": "2023-05-03T11:23:00"
+  },
+  {
+    "scp": "SCP-026",
+    "url": "https://scp-wiki.wikidot.com/scp-026",
+    "author": "DrEverettMann",
+    "class": "euclid",
+    "sha256": "669e81e307146b59cc979386c66e0a76c048d98950a4a085f61c823a18b13361",
+    "revised": "2026-06-17T22:47:00"
+  },
+  {
+    "scp": "SCP-027",
+    "url": "https://scp-wiki.wikidot.com/scp-027",
+    "author": "Quikngruvn",
+    "class": "euclid",
+    "sha256": "a2d6491373c06c089e21f1c683e455471a357a2da03f593c38e245850bdbd66d",
+    "revised": "2024-04-17T21:57:00"
+  },
+  {
+    "scp": "SCP-028",
+    "url": "https://scp-wiki.wikidot.com/scp-028",
+    "author": "Dr Gears",
+    "class": "safe",
+    "sha256": "aa1d0d50eb5633cff243a6e42d55a2521dc40566cafe22485b77d7203a97ca86",
+    "revised": "2026-11-14T01:35:00"
+  },
+  {
+    "scp": "SCP-030",
+    "url": "https://scp-wiki.wikidot.com/scp-030",
+    "author": "Mulciber",
+    "class": "safe",
+    "sha256": "94ba26f8e244bef860a9c4e76a1f2ee5b7b2758b3cfc6d534246da43f9dc0bc7",
+    "revised": "2023-09-08T14:40:00"
+  },
+  {
+    "scp": "SCP-032",
+    "url": "https://scp-wiki.wikidot.com/scp-032",
+    "author": "Dmatix",
+    "class": "euclid",
+    "sha256": "7fd2a94f25d3f578308e665d33c2a15094084a9de8eb0dc70c9596cd829a5ed8",
+    "revised": "2022-10-01T07:54:00"
+  },
+  {
+    "scp": "SCP-033",
+    "url": "https://scp-wiki.wikidot.com/scp-033",
+    "author": "Mulciber",
+    "class": "euclid",
+    "sha256": "0af7348c69ba985c837df76b4e8d9cdb0c9280cfa0efe320afbaf674b49c9dd1",
+    "revised": "2026-09-03T06:54:00"
+  },
+  {
+    "scp": "SCP-034",
+    "url": "https://scp-wiki.wikidot.com/scp-034",
+    "author": "SpoonOfEvil",
+    "class": "safe",
+    "sha256": "6ade25a334108a1dbd1eb1b3f6b9430721e5379a72d92e870df951be7dd52c11",
+    "revised": "2026-11-14T01:36:00"
+  },
+  {
+    "scp": "SCP-035",
+    "url": "https://scp-wiki.wikidot.com/scp-035",
+    "author": "Kain Pathos Crow",
+    "class": "keter",
+    "sha256": "0e68b9989462d5aeeb1d570256c269599d75e9b17482167b430a20d871b6108d",
+    "revised": "2025-08-02T10:50:00"
+  },
+  {
+    "scp": "SCP-038",
+    "url": "https://scp-wiki.wikidot.com/scp-038",
+    "author": "Unknown Author",
+    "class": "safe",
+    "sha256": "c3876216ef21dffab55fdab93f12bcad4ea7fc6022c659ea0a77ea228b39b7ad",
+    "revised": "2022-10-01T06:43:00"
+  },
+  {
+    "scp": "SCP-052",
+    "url": "https://scp-wiki.wikidot.com/scp-052",
+    "author": "eric_h",
+    "class": "euclid",
+    "sha256": "4d145a98e3fb79c9fc958e1ae3cb3a376593db69236607bfe736c9a858646522",
+    "revised": "2026-02-20T02:59:00"
+  },
+  {
+    "scp": "SCP-053",
+    "url": "https://scp-wiki.wikidot.com/scp-053",
+    "author": "Dr Gears",
+    "class": "euclid",
+    "sha256": "5d50bcb34801c52014a596854fcf2f0364c68e33ed4a456224a39e35fc4734f0",
+    "revised": "2026-09-30T10:06:00"
+  },
+  {
+    "scp": "SCP-054",
+    "url": "https://scp-wiki.wikidot.com/scp-054",
+    "author": "Unknown Author, rewritten by SimpleCadence",
+    "class": "safe",
+    "sha256": "65e4c9818180f22ff4e358aa9fa2ff83d43a75e1c77189d9610701830c4cfe4f",
+    "revised": "2022-10-01T18:59:00"
+  },
+  {
+    "scp": "SCP-055",
+    "url": "https://scp-wiki.wikidot.com/scp-055",
+    "author": "qntm and CptBellman",
+    "class": "keter",
+    "sha256": "9952cdb3ff6029a2ee38d4029783ddfb9426ce3667edd47c3afb30e1b9f05886",
+    "revised": "2026-09-03T06:45:00"
+  },
+  {
+    "scp": "SCP-058",
+    "url": "https://scp-wiki.wikidot.com/scp-058",
+    "author": "Unknown author",
+    "class": "keter",
+    "sha256": "fee5064caead1afbd1e7643b2a29bcc65b59c8a7fd9ae2fb6066c63d4ea558af",
+    "revised": "2026-09-19T17:11:00"
+  },
+  {
+    "scp": "SCP-060",
+    "url": "https://scp-wiki.wikidot.com/scp-060",
+    "author": "Dexanote",
+    "class": "keter",
+    "sha256": "b39da99a7696ce85c3c8fd6da80aceabfa9550dab50c56667f0b9ee24cbc58ff",
+    "revised": "2026-11-14T01:49:00"
+  },
+  {
+    "scp": "SCP-063",
+    "url": "https://scp-wiki.wikidot.com/scp-063",
+    "author": "Kain Pathos Crow",
+    "class": "safe",
+    "sha256": "5dc18fe2a10d3ad8c73cb3e969117de87d649caed204de62ac7bd3d84d6172e9",
+    "revised": "2022-07-06T10:38:00"
+  },
+  {
+    "scp": "SCP-066",
+    "url": "https://scp-wiki.wikidot.com/scp-066",
+    "author": "Unknown Author, rewritten by Akumeoy",
+    "class": "euclid",
+    "sha256": "9805d7dc985363ff6cce0c5707c216be838fa8719ee2d3e3a02e7280ebebaaf8",
+    "revised": "2026-08-28T18:05:00"
+  },
+  {
+    "scp": "SCP-067",
+    "url": "https://scp-wiki.wikidot.com/scp-067",
+    "author": "FritzWillie",
+    "class": "safe",
+    "sha256": "59a4134b0a98ec6ef778219a6b46685e26fd8d4348948f5695d4cc6414c22015",
+    "revised": "2025-08-20T08:46:00"
+  },
+  {
+    "scp": "SCP-069",
+    "url": "https://scp-wiki.wikidot.com/scp-069",
+    "author": "Aelanna",
+    "class": "safe",
+    "sha256": "4a6b2b0f3bfa090c627d703cc3f9eea56f5ac4caf679684584dab3ae8bcf7388",
+    "revised": "2022-10-01T19:28:00"
+  },
+  {
+    "scp": "SCP-072",
+    "url": "https://scp-wiki.wikidot.com/scp-072",
+    "author": "Kate McTiriss",
+    "class": "safe",
+    "sha256": "04ae56886103b92516bf67c9f7cfdb4d79de2401fa9c31d9de7184ef7d9ca473",
+    "revised": "2023-05-03T11:06:00"
+  },
+  {
+    "scp": "SCP-073",
+    "url": "https://scp-wiki.wikidot.com/scp-073",
+    "author": "Kain Pathos Crow",
+    "class": "euclid",
+    "sha256": "f21ded7bcf16235da9294fa7dfcb97221d369c2f6f29d7c59fc62230a3869463",
+    "revised": "2025-08-03T18:21:00"
+  },
+  {
+    "scp": "SCP-076",
+    "url": "https://scp-wiki.wikidot.com/scp-076",
+    "author": "Kain Pathos Crow, rewritten by DrClef",
+    "class": "keter",
+    "sha256": "8a2e1c5f936655b13ad8725bb5b1007c05d3b5edb957d0beda1e38a4d9336150",
+    "revised": "2026-03-08T07:02:00"
+  },
+  {
+    "scp": "SCP-078",
+    "url": "https://scp-wiki.wikidot.com/scp-078",
+    "author": "Gnosis",
+    "class": "euclid",
+    "sha256": "0c0f1c5871cb32097384763bd5a038b28d2ab0629606d02253f4d0c762c38c7e",
+    "revised": "2023-05-03T08:25:00"
+  },
+  {
+    "scp": "SCP-079",
+    "url": "https://scp-wiki.wikidot.com/scp-079",
+    "author": "Unknown author",
+    "class": "euclid",
+    "sha256": "3c31ae8ab26ed9fde724914be56f0eb52cf859f58af65d279375990e5305eeba",
+    "revised": "2024-05-14T14:04:00"
+  },
+  {
+    "scp": "SCP-081",
+    "url": "https://scp-wiki.wikidot.com/scp-081",
+    "author": "Gilded Orchid",
+    "class": "euclid",
+    "sha256": "108ee8f54e9f3fef1b74c28a841443b1abd3623c9702fa2082d1b6216a744631",
+    "revised": "2026-04-28T23:20:00"
+  },
+  {
+    "scp": "SCP-082",
+    "url": "https://scp-wiki.wikidot.com/scp-082",
+    "author": "FritzWillie",
+    "class": "euclid",
+    "sha256": "703022761955b38ba6bf7c152cda05921b736a9cbb51db8b0b57c7e6fb946e1b",
+    "revised": "2026-06-23T21:01:00"
+  },
+  {
+    "scp": "SCP-084",
+    "url": "https://scp-wiki.wikidot.com/scp-084",
+    "author": "Dr Gears",
+    "class": "euclid",
+    "sha256": "5b9ff554929c17ad3ae64246c4dede8fea3bd8c90786ed54347fdff992bc3870",
+    "revised": "2023-12-08T09:50:00"
+  },
+  {
+    "scp": "SCP-085",
+    "url": "https://scp-wiki.wikidot.com/scp-085",
+    "author": "FritzWillie",
+    "class": "safe",
+    "sha256": "757bbd9c1fe54a3f29270575b2bb85c024cc23bee295a37629e321129236f339",
+    "revised": "2026-08-26T08:21:00"
+  },
+  {
+    "scp": "SCP-086",
+    "url": "https://scp-wiki.wikidot.com/scp-086",
+    "author": "Agent Angus Smith and Voct",
+    "class": "safe",
+    "sha256": "65a0ba1b672bba6167ee67af2146b49e2f2550b766760ef3059baa297422280e",
+    "revised": "2026-03-08T07:38:00"
+  },
+  {
+    "scp": "SCP-087",
+    "url": "https://scp-wiki.wikidot.com/scp-087",
+    "author": "Zaeyde",
+    "class": "euclid",
+    "sha256": "df7d2571909af3c1d38559250235d87c39f500a751598d5ecfbee01e05fc66bd",
+    "revised": "2026-08-26T08:35:00"
+  },
+  {
+    "scp": "SCP-089",
+    "url": "https://scp-wiki.wikidot.com/scp-089",
+    "author": "spikebrennan",
+    "class": "euclid",
+    "sha256": "71b6204b7fe58e4c4e607d297ce72c8d243b7596294894504250526e40cd4f1e",
+    "revised": "2026-11-14T01:43:00"
+  },
+  {
+    "scp": "SCP-092",
+    "url": "https://scp-wiki.wikidot.com/scp-092",
+    "author": "Unknown Author, rewritten by Quikngruvn, then rewritten by Drewbear, then rewritten by Voct",
+    "class": "safe",
+    "sha256": "64b20f95043dfb5bcad376e45f222ddb0ae15014d7434c269d17a32767a2a544",
+    "revised": "2026-11-14T01:55:00"
+  },
+  {
+    "scp": "SCP-093",
+    "url": "https://scp-wiki.wikidot.com/scp-093",
+    "author": "Unknown author, rewritten by NekoChris",
+    "class": "euclid",
+    "sha256": "e8fb392d5a2d1f8aab4e4f06432b7dc9edeea708eaf150d26e8ce01c0f3e67c5",
+    "revised": "2025-08-02T10:39:00"
+  },
+  {
+    "scp": "SCP-096",
+    "url": "https://scp-wiki.wikidot.com/scp-096",
+    "author": "Dr Dan",
+    "class": "euclid",
+    "sha256": "955479161b19db9fdc1e8b69cae41ecde3b39626e4820fb5894f100abd2e6e88",
+    "revised": "2025-09-06T16:53:00"
+  },
+  {
+    "scp": "SCP-097",
+    "url": "https://scp-wiki.wikidot.com/scp-097",
+    "author": "Dexanote",
+    "class": "euclid",
+    "sha256": "8a119a0b5ce1ba5c58efabb4027db899ed2ede0adef8281ea0290d2dec45f399",
+    "revised": "2026-04-01T17:42:00"
+  },
+  {
+    "scp": "SCP-098",
+    "url": "https://scp-wiki.wikidot.com/scp-098",
+    "author": "DrEverettMann",
+    "class": "safe",
+    "sha256": "5be434d06db390ebbb27029ab71b5e9b1ebc913494f6b666d1b6434a529e8aa1",
+    "revised": "2026-11-14T01:49:00"
+  },
+  {
+    "scp": "SCP-100",
+    "url": "https://scp-wiki.wikidot.com/scp-100",
+    "author": "Wilt",
+    "class": "euclid",
+    "sha256": "52ad31bb980af32d70264d993e88c0ab02647bc02d9142bc4f78ba6df7fde37c",
+    "revised": "2022-10-01T10:14:00"
+  },
+  {
+    "scp": "SCP-105",
+    "url": "https://scp-wiki.wikidot.com/scp-105",
+    "author": "thedeadlymoose, Dantensen, and DrClef",
+    "class": "safe",
+    "sha256": "0d4813d37a3147ffe3dfcac312b4df4e05e4f17860092c4705591549b357f16e",
+    "revised": "2024-04-27T14:01:00"
+  },
+  {
+    "scp": "SCP-106",
+    "url": "https://scp-wiki.wikidot.com/scp-106",
+    "author": "Dr Gears",
+    "class": "keter",
+    "sha256": "f2e929c8482a04ac363e70628d8a4e3c3c6595d66f8327d21b68a56302640966",
+    "revised": "2025-09-06T17:23:00"
+  },
+  {
+    "scp": "SCP-107",
+    "url": "https://scp-wiki.wikidot.com/scp-107",
+    "author": "RichardJ28",
+    "class": "safe",
+    "sha256": "83ac9c8a85e7f31b3c6c1c083696dbbd70b0b629aa4bf7b723b35be61e7d4b4e",
+    "revised": "2022-09-14T19:43:00"
+  },
+  {
+    "scp": "SCP-108",
+    "url": "https://scp-wiki.wikidot.com/scp-108",
+    "author": "thekit",
+    "class": "safe",
+    "sha256": "e60579c19da34b1cf581dd4b7fde8c8b8a3392c64f25ec68b6bec20ad7704f7c",
+    "revised": "2026-10-03T07:49:00"
+  },
+  {
+    "scp": "SCP-111",
+    "url": "https://scp-wiki.wikidot.com/scp-111",
+    "author": "Adam Henderson",
+    "class": "safe",
+    "sha256": "2127c2397a95e579539fdecd6a8a91ffb35ee2b9450b0df7b2d79199c3c033be",
+    "revised": "2025-03-06T21:00:00"
+  },
+  {
+    "scp": "SCP-112",
+    "url": "https://scp-wiki.wikidot.com/scp-112",
+    "author": "MisterBibs",
+    "class": "euclid",
+    "sha256": "37d3e84a5bd0c5a5bf4f1583e5c7dcd1b65327ad9e5625378a17d1e012260f0d",
+    "revised": "2023-12-06T20:41:00"
+  },
+  {
+    "scp": "SCP-113",
+    "url": "https://scp-wiki.wikidot.com/scp-113",
+    "author": "kabu, rewritten by Robin Sure and thedeadlymoose",
+    "class": "safe",
+    "sha256": "fd536b86b802ac7e0cdff4ad921dca2db6be2da8077bacb47603a9cb7699a7c8",
+    "revised": "2024-12-01T20:06:00"
+  },
+  {
+    "scp": "SCP-119",
+    "url": "https://scp-wiki.wikidot.com/scp-119",
+    "author": "elrosth",
+    "class": "euclid",
+    "sha256": "b4f0015c8ac71c49e2e0492e6ecdba64650dbba525cc44df721d3b5ade8a76a6",
+    "revised": "2024-12-01T20:12:00"
+  },
+  {
+    "scp": "SCP-120",
+    "url": "https://scp-wiki.wikidot.com/scp-120",
+    "author": "Unknown author",
+    "class": "safe",
+    "sha256": "8e19ecb4e6f8dda0adeaebce79ef8dcf593f61e09d15a52078b8f8516cde0248",
+    "revised": "2026-05-01T14:56:00"
+  },
+  {
+    "scp": "SCP-127",
+    "url": "https://scp-wiki.wikidot.com/scp-127",
+    "author": "Arcibi",
+    "class": "safe",
+    "sha256": "7d8ca0ff9bd15e71e4cb3bfc24e91dec921483f494d56580d0ae3facd8e2f27a",
+    "revised": "2026-08-29T20:14:00"
+  },
+  {
+    "scp": "SCP-131",
+    "url": "https://scp-wiki.wikidot.com/scp-131",
+    "author": "Unknown Author",
+    "class": "safe",
+    "sha256": "d7099400ed4a5bf4f7a74e549cd506dc8bcb5106ecc31532ff57325643874c7c",
+    "revised": "2026-09-19T17:30:00"
+  },
+  {
+    "scp": "SCP-134",
+    "url": "https://scp-wiki.wikidot.com/scp-134",
+    "author": "an Unknown Author, rewritten by Skali Sharpnose, rewritten again by Voct",
+    "class": "safe",
+    "sha256": "57579b4df6ba7a8894e44bc2b4a9627daecc5b7a554a208b251370451552208e",
+    "revised": "2025-10-10T20:14:00"
+  },
+  {
+    "scp": "SCP-140",
+    "url": "https://scp-wiki.wikidot.com/scp-140",
+    "author": "AssertiveRoland",
+    "class": "keter",
+    "sha256": "56c4a19cc503fee33eccd24afa7d5e2fd2b09d778dfb7849ed9a706396b45f53",
+    "revised": "2024-10-10T21:20:00"
+  },
+  {
+    "scp": "SCP-143",
+    "url": "https://scp-wiki.wikidot.com/scp-143",
+    "author": "Kain Pathos Crow",
+    "class": "euclid",
+    "sha256": "4d390df975f43f9f0a0787ee1c02d2a6020d9966f6dabaa171c36fb5c5c9e4f3",
+    "revised": "2023-07-31T18:00:00"
+  },
+  {
+    "scp": "SCP-144",
+    "url": "https://scp-wiki.wikidot.com/scp-144",
+    "author": "FritzWillie",
+    "class": "safe",
+    "sha256": "f7c31b2e4b1dbe4a749adc036e7bfa3d86a25404ef84b3798d8471d0b9469422",
+    "revised": "2025-03-23T14:52:00"
+  },
+  {
+    "scp": "SCP-145",
+    "url": "https://scp-wiki.wikidot.com/scp-145",
+    "author": "Cinder",
+    "class": "euclid",
+    "sha256": "20b34b4ab0c54a8184185b2c9c622d48aaa6ce062aa3e4c4211281cde0dc688a",
+    "revised": "2024-12-01T20:23:00"
+  },
+  {
+    "scp": "SCP-148",
+    "url": "https://scp-wiki.wikidot.com/scp-148",
+    "author": "Lt Masipag, rewritten by Akumeoy",
+    "class": "euclid",
+    "sha256": "08ae2636860820297682b97e93758f9228080c170a02438af325594306fc02ea",
+    "revised": "2026-08-28T18:04:00"
+  },
+  {
+    "scp": "SCP-152",
+    "url": "https://scp-wiki.wikidot.com/scp-152",
+    "author": "MalcolmMacLean",
+    "class": "safe",
+    "sha256": "fc0f8396176677153b4f82f70b9d10b24a81594d1d6728d5d34fdcf8cf2d8726",
+    "revised": "2024-12-01T20:27:00"
+  },
+  {
+    "scp": "SCP-158",
+    "url": "https://scp-wiki.wikidot.com/scp-158",
+    "author": "Kain Pathos Crow",
+    "class": "euclid",
+    "sha256": "16ebbf13e6f2fa313ad8789e596a491d2437cf99ae2701527a03e6c0dbb48291",
+    "revised": "2025-08-03T17:12:00"
+  },
+  {
+    "scp": "SCP-162",
+    "url": "https://scp-wiki.wikidot.com/scp-162",
+    "author": "Dr Gears",
+    "class": "euclid",
+    "sha256": "c6c552310044eb8bf5da8931e8029bc91c4c7d332c0a45085a524d714f40b0d7",
+    "revised": "2020-08-23T02:17:00"
+  },
+  {
+    "scp": "SCP-163",
+    "url": "https://scp-wiki.wikidot.com/scp-163",
+    "author": "Flah",
+    "class": "safe",
+    "sha256": "bb292cd752e82b6e122a187528f978b3921449b1205b492e9fab70eb35c9df39",
+    "revised": "2022-10-01T19:40:00"
+  },
+  {
+    "scp": "SCP-165",
+    "url": "https://scp-wiki.wikidot.com/scp-165",
+    "author": "FritzWillie",
+    "class": "keter",
+    "sha256": "f33adefcbce79f0397585af3c472ab1d99093f6d9b2b27d4789bf9888470746f",
+    "revised": "2024-10-14T05:00:00"
+  },
+  {
+    "scp": "SCP-166",
+    "url": "https://scp-wiki.wikidot.com/scp-166",
+    "author": "Ross Fisher-Davis, rewritten by DrClef and Cerastes",
+    "class": "euclid",
+    "sha256": "11df8bdf55d5b328ae2f31bc10d2eedfa2619580f666328228c3abb05b19e168",
+    "revised": "2024-03-26T19:53:00"
+  },
+  {
+    "scp": "SCP-168",
+    "url": "https://scp-wiki.wikidot.com/scp-168",
+    "author": "A Fat Ghost",
+    "class": "safe",
+    "sha256": "9b435436aafb7d0d8394eaa9a67afcbbb9999a5dd39f2a149ea236ec2f2661c5",
+    "revised": "2025-03-23T15:41:00"
+  },
+  {
+    "scp": "SCP-169",
+    "url": "https://scp-wiki.wikidot.com/scp-169",
+    "author": "Unknown Author",
+    "class": "keter",
+    "sha256": "619bd0f7cc0f443b4687ed0e9ea1998c6f984c66a3b7df96e828ea67e0f2de42",
+    "revised": "2026-11-06T14:45:00"
+  },
+  {
+    "scp": "SCP-176",
+    "url": "https://scp-wiki.wikidot.com/scp-176",
+    "author": "Aelanna",
+    "class": "euclid",
+    "sha256": "5616b0e6de79885791ff6ec5903a5e8647a0212e650d0bf09397df54721e795e",
+    "revised": "2024-10-14T05:31:00"
+  },
+  {
+    "scp": "SCP-178",
+    "url": "https://scp-wiki.wikidot.com/scp-178",
+    "author": "91stCataclysm",
+    "class": "euclid",
+    "sha256": "0023a3a9052d657a6e7f71619cd3f218190342acf2190b322236fd13ad874e69",
+    "revised": "2025-03-23T15:56:00"
+  },
+  {
+    "scp": "SCP-184",
+    "url": "https://scp-wiki.wikidot.com/scp-184",
+    "author": "Dr Gears",
+    "class": "euclid",
+    "sha256": "59fb11d106559b9cd598863418978c4c565f2f5509b480a040ae9fa7895f269c",
+    "revised": "2026-09-19T17:29:00"
+  },
+  {
+    "scp": "SCP-187",
+    "url": "https://scp-wiki.wikidot.com/scp-187",
+    "author": "far2",
+    "class": "safe",
+    "sha256": "80f8306b36055771c97dd11bfaa5b5587e08016c3942cf9e257cee1f638101f9",
+    "revised": "2024-10-26T07:25:00"
+  },
+  {
+    "scp": "SCP-191",
+    "url": "https://scp-wiki.wikidot.com/scp-191",
+    "author": "DrClef and Sylocat",
+    "class": "safe",
+    "sha256": "515ea02cb026688ab13dee5cf71d3e8a056fc39245cec862321484ad880366e5",
+    "revised": "2025-10-10T20:14:00"
+  },
+  {
+    "scp": "SCP-198",
+    "url": "https://scp-wiki.wikidot.com/scp-198",
+    "author": "Soulbane",
+    "class": "euclid",
+    "sha256": "9a9ad4b0d0adeddbbf9d1c851295b5adb59b40b7279f5deae3be15f4dbd196bb",
+    "revised": "2022-10-01T11:08:00"
+  },
+  {
+    "scp": "SCP-205",
+    "url": "https://scp-wiki.wikidot.com/scp-205",
+    "author": "Sorts",
+    "class": "euclid",
+    "sha256": "40c4b0e93e50df1f39937b4d88b977777884cf22cf7b2b15f2d4807edb4d839a",
+    "revised": "2022-10-01T08:50:00"
+  },
+  {
+    "scp": "SCP-208",
+    "url": "https://scp-wiki.wikidot.com/scp-208",
+    "author": "Dr Kondraki",
+    "class": "safe",
+    "sha256": "5912808e32bf920963c24a79d9e53aa94cdd35ed8d0a29457ceaed7e214f40b8",
+    "revised": "2026-03-08T07:39:00"
+  },
+  {
+    "scp": "SCP-209",
+    "url": "https://scp-wiki.wikidot.com/scp-209",
+    "author": "Unknown author, rewritten by Mulciber",
+    "class": "euclid",
+    "sha256": "ad1f7e0fbc0ec3c590b6306335a06cc82910e19691571a4a5e676f0a90019606",
+    "revised": "2025-08-07T13:21:00"
+  },
+  {
+    "scp": "SCP-212",
+    "url": "https://scp-wiki.wikidot.com/scp-212",
+    "author": "Dr Gears",
+    "class": "safe",
+    "sha256": "f2c37001fc485a79939da4e281c2b79602512d829b09959ddcaeba5af160fe9d",
+    "revised": "2026-03-23T20:16:00"
+  },
+  {
+    "scp": "SCP-216",
+    "url": "https://scp-wiki.wikidot.com/scp-216",
+    "author": "psh",
+    "class": "safe",
+    "sha256": "36b9c49d76727ea047c6b3c40c73f1d3d7ba86fcb25b03271e3d48c9a3d0149d",
+    "revised": "2026-11-10T05:20:00"
+  },
+  {
+    "scp": "SCP-217",
+    "url": "https://scp-wiki.wikidot.com/scp-217",
+    "author": "Dr Gears",
+    "class": "keter",
+    "sha256": "6ff2e1ffe8c27face80427d28153ad18886b8d44f060ada5112a1c97c70ac7c2",
+    "revised": "2026-04-28T23:20:00"
+  },
+  {
+    "scp": "SCP-231",
+    "url": "https://scp-wiki.wikidot.com/scp-231",
+    "author": "DrClef",
+    "class": "keter",
+    "sha256": "d95bf15ec8125371850bffc652b3d4a65dd9357efe4415e11223289b3e74c7ee",
+    "revised": "2025-10-10T20:15:00"
+  },
+  {
+    "scp": "SCP-239",
+    "url": "https://scp-wiki.wikidot.com/scp-239",
+    "author": "Dantensen",
+    "class": "keter",
+    "sha256": "5d5cf7611eea10eb240a23abc1b46bd147198798adf954038c82c23bd6729e2f",
+    "revised": "2026-08-26T09:29:00"
+  },
+  {
+    "scp": "SCP-247",
+    "url": "https://scp-wiki.wikidot.com/scp-247",
+    "author": "Alias Pseudonym",
+    "class": "euclid",
+    "sha256": "4b3695d35a777df0da51bd2c1a2da6c0b7afba75caabda8948dfeb4897a3cdfa",
+    "revised": "2022-10-02T14:55:00"
+  },
+  {
+    "scp": "SCP-261",
+    "url": "https://scp-wiki.wikidot.com/scp-261",
+    "author": "Dr Gears",
+    "class": "safe",
+    "sha256": "dd66fd599d07e24f89ee910fc25bb8306b1c92208e09e9163c71b62e9abef7b9",
+    "revised": "2022-07-09T15:09:00"
+  },
+  {
+    "scp": "SCP-262",
+    "url": "https://scp-wiki.wikidot.com/scp-262",
+    "author": "The Administrator",
+    "class": "euclid",
+    "sha256": "b142fb781a3dc431af8a3528c31178884953f83fe1a293deb3911f1a46562103",
+    "revised": "2022-07-09T15:30:00"
+  },
+  {
+    "scp": "SCP-268",
+    "url": "https://scp-wiki.wikidot.com/scp-268",
+    "author": "Pair Of Ducks",
+    "class": "euclid",
+    "sha256": "ababbdfd735617d4d6fabdc3f538fd5f9f16ab490b5072cd1e938f195cbc48c5",
+    "revised": "2021-09-22T21:11:00"
+  },
+  {
+    "scp": "SCP-272",
+    "url": "https://scp-wiki.wikidot.com/scp-272",
+    "author": "DragonBoots",
+    "class": "safe",
+    "sha256": "d01d5fcd5276c9ef8bbe26f8a684506ecb6d45ad59cec34a2aa01d56719e1fa3",
+    "revised": "2026-03-23T20:03:00"
+  },
+  {
+    "scp": "SCP-294",
+    "url": "https://scp-wiki.wikidot.com/scp-294",
+    "author": "Arcibi",
+    "class": "euclid",
+    "sha256": "ccc12cad2455b59be8f6f97de10470e240cb0347ccd5c5e85b89e0ed051d6000",
+    "revised": "2026-05-18T04:51:00"
+  },
+  {
+    "scp": "SCP-303",
+    "url": "https://scp-wiki.wikidot.com/scp-303",
+    "author": "AJAlkaline",
+    "class": "euclid",
+    "sha256": "b825549269ae78dfbf1d538daa36c4baaa6d2fc404e9754cbd2c9cd4b2f4878a",
+    "revised": "2024-10-14T05:33:00"
+  },
+  {
+    "scp": "SCP-315",
+    "url": "https://scp-wiki.wikidot.com/scp-315",
+    "author": "KenLeo",
+    "class": "safe",
+    "sha256": "be831c985d9727a484655e11929991c37fbd84c673f261992a5352db42a15226",
+    "revised": "2022-10-01T09:20:00"
+  },
+  {
+    "scp": "SCP-319",
+    "url": "https://scp-wiki.wikidot.com/scp-319",
+    "author": "sandrewswann",
+    "class": "keter",
+    "sha256": "acf1ede7815f62fca21c3364b65b528646e276a626623dd604508bb46da01fae",
+    "revised": "2023-01-03T15:47:00"
+  },
+  {
+    "scp": "SCP-330",
+    "url": "https://scp-wiki.wikidot.com/scp-330",
+    "author": "Dr Kondraki",
+    "class": "safe",
+    "sha256": "2c1ed47d66ce982704ad933c7992748c8143bef99480dd96c0f2852e651b3e8b",
+    "revised": "2024-10-19T08:04:00"
+  },
+  {
+    "scp": "SCP-343",
+    "url": "https://scp-wiki.wikidot.com/scp-343",
+    "author": "Unknown Author",
+    "class": "safe",
+    "sha256": "db794818100fcd06e398cf2ff00a807162c9adf9c9668b0cfe443e7f1e0ec864",
+    "revised": "2022-10-01T17:41:00"
+  },
+  {
+    "scp": "SCP-348",
+    "url": "https://scp-wiki.wikidot.com/scp-348",
+    "author": "Zyn",
+    "class": "safe",
+    "sha256": "519962dca447529c1666379bbce5947760f81cda443fac5a4091b13403ef563a",
+    "revised": "2025-10-10T20:15:00"
+  },
+  {
+    "scp": "SCP-354",
+    "url": "https://scp-wiki.wikidot.com/scp-354",
+    "author": "Dave Rapp",
+    "class": "keter",
+    "sha256": "f76b297666c6fa4d0397f2363fab3929c447d253be1d1a84e1a2eadec8ff5c5e",
+    "revised": "2024-08-04T09:15:00"
+  },
+  {
+    "scp": "SCP-361",
+    "url": "https://scp-wiki.wikidot.com/scp-361",
+    "author": "Dmatix",
+    "class": "safe",
+    "sha256": "cc71ac3fca27ac58da3233307cd6b0ff82db76b8e296ad6bbcba7b3dea6e7a21",
+    "revised": "2026-01-03T16:00:00"
+  },
+  {
+    "scp": "SCP-370",
+    "url": "https://scp-wiki.wikidot.com/scp-370",
+    "author": "GwenWinterheart",
+    "class": "keter",
+    "sha256": "6f99acba697e37251433f32474b6c32b43a29b2f53bfe23b01c8d1b12eb4b666",
+    "revised": "2024-10-10T21:08:00"
+  },
+  {
+    "scp": "SCP-372",
+    "url": "https://scp-wiki.wikidot.com/scp-372",
+    "author": "Sylocat",
+    "class": "euclid",
+    "sha256": "8b70fa25d3561378c4123f8c45337a7212304fd9463ba0c44f8e42c8ce700e1e",
+    "revised": "2021-10-31T14:02:00"
+  },
+  {
+    "scp": "SCP-387",
+    "url": "https://scp-wiki.wikidot.com/scp-387",
+    "author": "Archfeared",
+    "class": "safe",
+    "sha256": "d28dbe39802772354bad393646a4dbbe99376187f91604b79941d24fca5db08c",
+    "revised": "2022-10-01T09:39:00"
+  },
+  {
+    "scp": "SCP-400",
+    "url": "https://scp-wiki.wikidot.com/scp-400",
+    "author": "HammerMaiden",
+    "class": "euclid",
+    "sha256": "a440ba1d082d1742b256e69c5e0adf6bcd570e54a7623bf7b7bd4c8d428180c7",
+    "revised": "2025-10-10T20:16:00"
+  },
+  {
+    "scp": "SCP-407",
+    "url": "https://scp-wiki.wikidot.com/scp-407",
+    "author": "Pair Of Ducks",
+    "class": "euclid",
+    "sha256": "7bf55ddc55c97300311ca5a1a85d48f8550d8d8bdbf8e3430aa65192ac02933f",
+    "revised": "2021-07-24T06:39:00"
+  },
+  {
+    "scp": "SCP-408",
+    "url": "https://scp-wiki.wikidot.com/scp-408",
+    "author": "Dr Kondraki",
+    "class": "safe",
+    "sha256": "1800bcbec08cd2c93d09563d92c0d2f25ce00106ea926f3c26b6a24dffcd2d76",
+    "revised": "2026-09-19T17:25:00"
+  },
+  {
+    "scp": "SCP-409",
+    "url": "https://scp-wiki.wikidot.com/scp-409",
+    "author": "Dr Gears",
+    "class": "keter",
+    "sha256": "923c058e5ae13cc285861d532f153542568a4ea4b524687d809d027c4fefdb4a",
+    "revised": "2023-12-06T21:50:00"
+  },
+  {
+    "scp": "SCP-413",
+    "url": "https://scp-wiki.wikidot.com/scp-413",
+    "author": "SpoonOfEvil",
+    "class": "safe",
+    "sha256": "18ba502a0301d8dc9d7ca3232a8950b29d3f9d1fe7ec73e7ebf93d194531bc0f",
+    "revised": "2023-01-03T15:53:00"
+  },
+  {
+    "scp": "SCP-423",
+    "url": "https://scp-wiki.wikidot.com/scp-423",
+    "author": "DrEverettMann",
+    "class": "safe",
+    "sha256": "b66a84ad876685ead89c5b09a218af37c9b836fa17d7ea9784544f7654e95924",
+    "revised": "2022-10-20T20:46:00"
+  },
+  {
+    "scp": "SCP-426",
+    "url": "https://scp-wiki.wikidot.com/scp-426",
+    "author": "Flah",
+    "class": "euclid",
+    "sha256": "9b9a231e00f3e327212d33eac66581273de90297c2b612c4692e7f471f245d08",
+    "revised": "2026-10-09T14:56:00"
+  },
+  {
+    "scp": "SCP-427",
+    "url": "https://scp-wiki.wikidot.com/scp-427",
+    "author": "Dr Ouros",
+    "class": "safe",
+    "sha256": "991906baa789fdb791bca563e4e550df168c9537adae73d660196456239cf7d7",
+    "revised": "2026-08-26T08:21:00"
+  },
+  {
+    "scp": "SCP-432",
+    "url": "https://scp-wiki.wikidot.com/scp-432",
+    "author": "evilscary",
+    "class": "safe",
+    "sha256": "f12cf49a3e5437913711a16c3d3950bf20152c719e18f349ed015617dc0fad34",
+    "revised": "2022-10-01T09:30:00"
+  },
+  {
+    "scp": "SCP-435",
+    "url": "https://scp-wiki.wikidot.com/scp-435",
+    "author": "sandrewswann",
+    "class": "keter",
+    "sha256": "c1814895edac57ad963e3b3a9693cbefa77a32a117e9960e62735232cca7e8af",
+    "revised": "2025-08-16T06:57:00"
+  },
+  {
+    "scp": "SCP-437",
+    "url": "https://scp-wiki.wikidot.com/scp-437",
+    "author": "The Great Hippo",
+    "class": "euclid",
+    "sha256": "d193553f54c38cfb69ecfd491c1929a364527607658dc56f03852218224edb85",
+    "revised": "2026-11-28T07:55:00"
+  },
+  {
+    "scp": "SCP-439",
+    "url": "https://scp-wiki.wikidot.com/scp-439",
+    "author": "Multimoog",
+    "class": "euclid",
+    "sha256": "767051e961e355e4158f5be2d912a3b9a35c8fb099e101800cda5219c41500a4",
+    "revised": "2025-07-30T19:26:00"
+  },
+  {
+    "scp": "SCP-445",
+    "url": "https://scp-wiki.wikidot.com/scp-445",
+    "author": "CryogenChaos",
+    "class": "safe",
+    "sha256": "94c26cd0417788657d6ea93152a6c36e6f90dce4e15b32ac3ad00d73c2ecbfa6",
+    "revised": "2026-02-24T08:28:00"
+  },
+  {
+    "scp": "SCP-447",
+    "url": "https://scp-wiki.wikidot.com/scp-447",
+    "author": "DrClef",
+    "class": "safe",
+    "sha256": "a5426ac7b2381ce2cc2c171607b27cef6c1ec1a0ae21558b40d14e88604467d8",
+    "revised": "2026-03-19T18:42:00"
+  },
+  {
+    "scp": "SCP-450",
+    "url": "https://scp-wiki.wikidot.com/scp-450",
+    "author": "DrClef",
+    "class": "euclid",
+    "sha256": "55de90b37137f1d9b4358b96c79223fccc640fce4ad30c8e8f29d521fc67ac18",
+    "revised": "2026-03-23T20:01:00"
+  },
+  {
+    "scp": "SCP-451",
+    "url": "https://scp-wiki.wikidot.com/scp-451",
+    "author": "Flah",
+    "class": "euclid",
+    "sha256": "0109de3d399e26123075187fa954e6fe13d8e74077099c6e68a8dd05c3f37c20",
+    "revised": "2022-10-20T20:56:00"
+  },
+  {
+    "scp": "SCP-455",
+    "url": "https://scp-wiki.wikidot.com/scp-455",
+    "author": "Dr Gears",
+    "class": "euclid",
+    "sha256": "163a29315b660bb57c07b707142e743a1c29252f1c8c6577e3c57bc7177f3702",
+    "revised": "2023-01-03T15:56:00"
+  },
+  {
+    "scp": "SCP-457",
+    "url": "https://scp-wiki.wikidot.com/scp-457",
+    "author": "agatharights",
+    "class": "euclid",
+    "sha256": "4411810121b5909a690b0ce8b0e9c9f1378e90abcef3a4002c07e39ead0d0f15",
+    "revised": "2023-10-10T16:10:00"
+  },
+  {
+    "scp": "SCP-458",
+    "url": "https://scp-wiki.wikidot.com/scp-458",
+    "author": "Palhinuk",
+    "class": "safe",
+    "sha256": "caf238825feb0224a9575a151250e619bd28bef37dcf7533f24c72156a4a3553",
+    "revised": "2026-11-17T12:57:00"
+  },
+  {
+    "scp": "SCP-469",
+    "url": "https://scp-wiki.wikidot.com/scp-469",
+    "author": "ProfSnider",
+    "class": "keter",
+    "sha256": "cc334e1f49fb9fd3af9718b5f7fdb296cf4fb38f5eeb3e71555d4cc2a5c422aa",
+    "revised": "2021-06-23T20:53:00"
+  },
+  {
+    "scp": "SCP-500",
+    "url": "https://scp-wiki.wikidot.com/scp-500",
+    "author": "snorlison",
+    "class": "safe",
+    "sha256": "383024144f77704cd62fd2cac1935dcb8b832c8d826264d016d662563a499727",
+    "revised": "2026-08-29T20:17:00"
+  },
+  {
+    "scp": "SCP-504",
+    "url": "https://scp-wiki.wikidot.com/scp-504",
+    "author": "BlastYoBoots",
+    "class": "safe",
+    "sha256": "e6d52bf0e88c6af43cf6209340a09d839ffba54a157318f877532cc617eb49bc",
+    "revised": "2021-02-27T22:46:00"
+  },
+  {
+    "scp": "SCP-507",
+    "url": "https://scp-wiki.wikidot.com/scp-507",
+    "author": "PennywiseTheClown",
+    "class": "safe",
+    "sha256": "6ced57991eda6be312a7d87632182a4b5bc22ddefb7e140b27231b368b9b91b8",
+    "revised": "2025-08-02T10:56:00"
+  },
+  {
+    "scp": "SCP-513",
+    "url": "https://scp-wiki.wikidot.com/scp-513",
+    "author": "beefwit",
+    "class": "euclid",
+    "sha256": "25fd4102ce0ecfe28e0d247d7c16ed133c4ab28c924e4e902e5b3180a33038fc",
+    "revised": "2022-10-01T11:39:00"
+  },
+  {
+    "scp": "SCP-514",
+    "url": "https://scp-wiki.wikidot.com/scp-514",
+    "author": "SpoonOfEvil",
+    "class": "euclid",
+    "sha256": "34666fcb12e253df9cae1ee410544d38b8e4185081cd328db2bd2141e60cba32",
+    "revised": "2022-10-20T19:18:00"
+  },
+  {
+    "scp": "SCP-517",
+    "url": "https://scp-wiki.wikidot.com/scp-517",
+    "author": "Dexanote",
+    "class": "safe",
+    "sha256": "850f58cc9bb0f68e35571f6a7153836a561d6fa0390296cb43ebd339d10c7799",
+    "revised": "2024-10-13T16:53:00"
+  },
+  {
+    "scp": "SCP-524",
+    "url": "https://scp-wiki.wikidot.com/scp-524",
+    "author": "Dr Gerald",
+    "class": "safe",
+    "sha256": "f2d22b27becfb9f0d53a7914847053ebb8f1864e14bc44e9f77db5d9aa631187",
+    "revised": "2024-12-01T22:02:00"
+  },
+  {
+    "scp": "SCP-527",
+    "url": "https://scp-wiki.wikidot.com/scp-527",
+    "author": "djkaktus",
+    "class": "euclid",
+    "sha256": "7ea18360e1c0602c7e0a88218855db4b0e9ae63caef396ac2d2ee30b138b5285",
+    "revised": "2023-12-07T20:01:00"
+  },
+  {
+    "scp": "SCP-536",
+    "url": "https://scp-wiki.wikidot.com/scp-536",
+    "author": "Lancashire McGee",
+    "class": "safe",
+    "sha256": "09dec1488f5d0237f0b5395a751a315af3aaee619a48f7adf9826d5046f042d9",
+    "revised": "2022-10-01T09:35:00"
+  },
+  {
+    "scp": "SCP-557",
+    "url": "https://scp-wiki.wikidot.com/scp-557",
+    "author": "Leicontis, rewritten by eric_h",
+    "class": "euclid",
+    "sha256": "cbb1283f095ac00a4c38bf691203a2875865b468838eb8a0abc64129bdb69add",
+    "revised": "2026-01-03T16:00:00"
+  },
+  {
+    "scp": "SCP-572",
+    "url": "https://scp-wiki.wikidot.com/scp-572",
+    "author": "DrClef",
+    "class": "euclid",
+    "sha256": "abadab43ec8e75a7f4856ab7fdec1c758aecedc2a90f7a45575a95717109eea5",
+    "revised": "2022-10-20T19:14:00"
+  },
+  {
+    "scp": "SCP-579",
+    "url": "https://scp-wiki.wikidot.com/scp-579",
+    "author": "scroton, rewritten by Sophia Light",
+    "class": "keter",
+    "sha256": "c7215501d786cbbb101f4397590242981a383427f091debc5dde61ed95fa6ed5",
+    "revised": "2023-12-08T17:50:00"
+  },
+  {
+    "scp": "SCP-582",
+    "url": "https://scp-wiki.wikidot.com/scp-582",
+    "author": "Djoric",
+    "class": "keter",
+    "sha256": "2220cd6db127cdb87001f7ad7b4c7573157fd899cb270ef31ee166c222b5dc1c",
+    "revised": "2026-08-29T20:19:00"
+  },
+  {
+    "scp": "SCP-583",
+    "url": "https://scp-wiki.wikidot.com/scp-583",
+    "author": "Captain A",
+    "class": "euclid",
+    "sha256": "219e5ca3484e0b6929011c93b2a4326e1dec1dc560b68a10c060b584c895a8d0",
+    "revised": "2022-10-20T19:19:00"
+  },
+  {
+    "scp": "SCP-586",
+    "url": "https://scp-wiki.wikidot.com/scp-586",
+    "author": "Rolaran",
+    "class": "safe",
+    "sha256": "819b62f75d62a91c28cc741ad75cc790ed8e212898e588b897aa904bb6499608",
+    "revised": "2025-10-16T22:24:00"
+  },
+  {
+    "scp": "SCP-592",
+    "url": "https://scp-wiki.wikidot.com/scp-592",
+    "author": "ashleypoet",
+    "class": "euclid",
+    "sha256": "713eabc8717371d776d7bfa6f080b5d5dc5c8068713ef7e78a7b3bc948fdbb5c",
+    "revised": "2024-10-12T17:28:00"
+  },
+  {
+    "scp": "SCP-604",
+    "url": "https://scp-wiki.wikidot.com/scp-604",
+    "author": "name",
+    "class": "safe",
+    "sha256": "f667d485ede09f38936a048f7c67c915a8b12db022ac55f1da5c6d7a2622a173",
+    "revised": "2022-10-20T19:16:00"
+  },
+  {
+    "scp": "SCP-609",
+    "url": "https://scp-wiki.wikidot.com/scp-609",
+    "author": "Silberescher",
+    "class": "keter",
+    "sha256": "3ee91b96b4f8d8e41090799a89e2b50a20331ce2364340d3c8801f3e89a6f606",
+    "revised": "2026-03-19T18:38:00"
+  },
+  {
+    "scp": "SCP-610",
+    "url": "https://scp-wiki.wikidot.com/scp-610",
+    "author": "NekoChris",
+    "class": "keter",
+    "sha256": "34179330411cf70a04eab043b4d70288c1581e2010bfa2ab0ab24823cc32c532",
+    "revised": "2025-08-02T10:50:00"
+  },
+  {
+    "scp": "SCP-645",
+    "url": "https://scp-wiki.wikidot.com/scp-645",
+    "author": "Mezzo, rewritten by Voct",
+    "class": "euclid",
+    "sha256": "1423477cd7a64ebe2d1c40042bfe9c7eb9ef778971405849cd5f4b9427458333",
+    "revised": "2026-09-18T21:15:00"
+  },
+  {
+    "scp": "SCP-650",
+    "url": "https://scp-wiki.wikidot.com/scp-650",
+    "author": "Dr Talson",
+    "class": "euclid",
+    "sha256": "abb4de077dfcc54d5a4f2840e236c7e2f238446a08269831352b1c7d1d5d106a",
+    "revised": "2022-10-20T20:46:00"
+  },
+  {
+    "scp": "SCP-662",
+    "url": "https://scp-wiki.wikidot.com/scp-662",
+    "author": "Rick Revelry",
+    "class": "safe",
+    "sha256": "8ac36201a80176949b5d97578df6b7c15ec1669aba65e27615e150984ae9e5d5",
+    "revised": "2022-10-01T09:22:00"
+  },
+  {
+    "scp": "SCP-668",
+    "url": "https://scp-wiki.wikidot.com/scp-668",
+    "author": "DrClef",
+    "class": "euclid",
+    "sha256": "7311880fadc9edc4d961775b1d2356176747c249e37efe12d0c0caaf7e189d9f",
+    "revised": "2022-10-20T18:02:00"
+  },
+  {
+    "scp": "SCP-674",
+    "url": "https://scp-wiki.wikidot.com/scp-674",
+    "author": "Sorts",
+    "class": "safe",
+    "sha256": "100a4d3a8bffb4dcd1b838bef13a7e4da6b25622bc3d629345503cd94cd3c4b6",
+    "revised": "2026-03-23T20:00:00"
+  },
+  {
+    "scp": "SCP-682",
+    "url": "https://scp-wiki.wikidot.com/scp-682",
+    "author": "Dr Gears and Epic Phail Spy",
+    "class": "keter",
+    "sha256": "529984974cecabaf5f0b90b6d78f34d65cf0f6ec0919d8b5ceead26db13f8c6d",
+    "revised": "2025-04-02T12:17:00"
+  },
+  {
+    "scp": "SCP-689",
+    "url": "https://scp-wiki.wikidot.com/scp-689",
+    "author": "Unknown Author",
+    "class": "keter",
+    "sha256": "014fa82d045a41155c392c8eed5c139cfaab22dbeacf062fb85690c653169589",
+    "revised": "2025-09-06T16:07:00"
+  },
+  {
+    "scp": "SCP-699",
+    "url": "https://scp-wiki.wikidot.com/scp-699",
+    "author": "eric_h",
+    "class": "euclid",
+    "sha256": "fcb7cb8166cdac01617d76cce62e94af2e4fd0e4cc9e57247c3371eedb1e4588",
+    "revised": "2022-10-20T21:02:00"
+  },
+  {
+    "scp": "SCP-701",
+    "url": "https://scp-wiki.wikidot.com/scp-701",
+    "author": "tinwatchman",
+    "class": "euclid",
+    "sha256": "89aa91f63a470b29c4475d0a918c204a9127b165ce8cb6bcda021d08721f67ac",
+    "revised": "2025-08-02T10:51:00"
+  },
+  {
+    "scp": "SCP-705",
+    "url": "https://scp-wiki.wikidot.com/scp-705",
+    "author": "Dr Kondraki",
+    "class": "safe",
+    "sha256": "869b4dd08efdc00e7123cfa02240535be97e93e531377a5cb55f9a160a1398d8",
+    "revised": "2026-05-01T14:58:00"
+  },
+  {
+    "scp": "SCP-711",
+    "url": "https://scp-wiki.wikidot.com/scp-711",
+    "author": "Photosynthetic",
+    "class": "safe",
+    "sha256": "968317f3c46f44a153f1fff5adb9e30b151b191c0d279b3152b202cb570bff87",
+    "revised": "2023-02-24T21:13:00"
+  },
+  {
+    "scp": "SCP-738",
+    "url": "https://scp-wiki.wikidot.com/scp-738",
+    "author": "Le Blue Dude",
+    "class": "keter",
+    "sha256": "87423f6672ff31631a3fd9801690708f738b6178d8d310a8008e5f8ab6100e43",
+    "revised": "2025-09-06T16:10:00"
+  },
+  {
+    "scp": "SCP-745",
+    "url": "https://scp-wiki.wikidot.com/scp-745",
+    "author": "Sorts",
+    "class": "euclid",
+    "sha256": "bd66972ab17cd8ab0c2b82076766b8c7aa16a8e07f13a698116a9089d58fb8df",
+    "revised": "2026-08-26T05:49:00"
+  },
+  {
+    "scp": "SCP-752",
+    "url": "https://scp-wiki.wikidot.com/scp-752",
+    "author": "GwenWinterheart",
+    "class": "keter",
+    "sha256": "f14d93652b51227ef6bec573066008ad459af43fd288050ec87bf6d6999fc78e",
+    "revised": "2023-12-14T21:52:00"
+  },
+  {
+    "scp": "SCP-765",
+    "url": "https://scp-wiki.wikidot.com/scp-765",
+    "author": "TroyL",
+    "class": "safe",
+    "sha256": "65871332100d5e2015dadc114494652b613ce8b13aca0d80047b05403c16fc07",
+    "revised": "2026-11-22T00:19:00"
+  },
+  {
+    "scp": "SCP-783",
+    "url": "https://scp-wiki.wikidot.com/scp-783",
+    "author": "Shaggydredlocks",
+    "class": "keter",
+    "sha256": "ec23ee24d2b62f02b6f9f200b4ced33ce1adcffe71ea912367de8dec46d5365c",
+    "revised": "2023-08-24T23:40:00"
+  },
+  {
+    "scp": "SCP-804",
+    "url": "https://scp-wiki.wikidot.com/scp-804",
+    "author": "Sorts",
+    "class": "keter",
+    "sha256": "5248f53837db5f40a4441b2a2c65e692bfbdabaca52030ed6c264b3a48a1285e",
+    "revised": "2023-03-13T18:10:00"
+  },
+  {
+    "scp": "SCP-811",
+    "url": "https://scp-wiki.wikidot.com/scp-811",
+    "author": "Pig_catapult",
+    "class": "euclid",
+    "sha256": "a08f52131b2396199fbcd6581ec1aafa14191b815c500aea927f23e084c8d501",
+    "revised": "2022-10-20T19:17:00"
+  },
+  {
+    "scp": "SCP-823",
+    "url": "https://scp-wiki.wikidot.com/scp-823",
+    "author": "DrClef",
+    "class": "euclid",
+    "sha256": "be1a03137d7ba75071baa3f9137f92958cbc9a9ef452ca4ba6a0b2d259aa4b24",
+    "revised": "2025-11-01T18:56:00"
+  },
+  {
+    "scp": "SCP-826",
+    "url": "https://scp-wiki.wikidot.com/scp-826",
+    "author": "Clopine",
+    "class": "safe",
+    "sha256": "4f7c72104cbd060e10f74b71aade290bfa4b999ce1149bcef999ccc698c17b9e",
+    "revised": "2025-03-06T21:00:00"
+  },
+  {
+    "scp": "SCP-835",
+    "url": "https://scp-wiki.wikidot.com/scp-835",
+    "author": "Dr Gears and DrClef",
+    "class": "keter",
+    "sha256": "219732e498a3d2388601589b44560ef433d3606425b7e280add97dbf82b8bfcf",
+    "revised": "2023-04-15T12:46:00"
+  },
+  {
+    "scp": "SCP-846",
+    "url": "https://scp-wiki.wikidot.com/scp-846",
+    "author": "Tanhony",
+    "class": "safe",
+    "sha256": "eb9b90bbd2dbcb076204899724a5654e1aed65bae843a7870c27116083b89057",
+    "revised": "2023-01-03T15:50:00"
+  },
+  {
+    "scp": "SCP-847",
+    "url": "https://scp-wiki.wikidot.com/scp-847",
+    "author": "WrongJohnSilver",
+    "class": "euclid",
+    "sha256": "db6e68c04d3e6335c61f16f94f75a7b6bc93a88f4a590b3dfc0a25739a97d89e",
+    "revised": "2022-10-02T15:01:00"
+  },
+  {
+    "scp": "SCP-860",
+    "url": "https://scp-wiki.wikidot.com/scp-860",
+    "author": "Enma Ai",
+    "class": "safe",
+    "sha256": "6dc428d007dcca2ff2983d82e3a5597d2fe5d2880904c86d5c150949710656ca",
+    "revised": "2024-10-10T21:09:00"
+  },
+  {
+    "scp": "SCP-870",
+    "url": "https://scp-wiki.wikidot.com/scp-870",
+    "author": "Tanhony",
+    "class": "keter",
+    "sha256": "a2fd04d3771bb29bfcf981979900f5b9c9cfa8e01287a53dbd6eedf475449cb4",
+    "revised": "2022-10-01T07:58:00"
+  },
+  {
+    "scp": "SCP-871",
+    "url": "https://scp-wiki.wikidot.com/scp-871",
+    "author": "Seibai",
+    "class": "keter",
+    "sha256": "77ac73ab0b1c03bf061836641063a8dc5a444a2db8ba3a70f5f4a99b8db620b7",
+    "revised": "2023-02-27T19:39:00"
+  },
+  {
+    "scp": "SCP-882",
+    "url": "https://scp-wiki.wikidot.com/scp-882",
+    "author": "Dr Gears",
+    "class": "euclid",
+    "sha256": "c160ab51ca17294cde230175b5dfcc01e1d66229462acc03d3294d6e71a14eaf",
+    "revised": "2023-09-08T14:35:00"
+  },
+  {
+    "scp": "SCP-884",
+    "url": "https://scp-wiki.wikidot.com/scp-884",
+    "author": "TroyL",
+    "class": "euclid",
+    "sha256": "0ade192b92202daae4c863e04a99e4674909a1ada3435c6865eda7271ea483ef",
+    "revised": "2025-10-31T13:09:00"
+  },
+  {
+    "scp": "SCP-890",
+    "url": "https://scp-wiki.wikidot.com/scp-890",
+    "author": "Dereleased",
+    "class": "euclid",
+    "sha256": "e1be3da599ab0698bd42becd210ca50d6fab3f61f1ec668cb9a0b433e581e944",
+    "revised": "2024-10-14T05:39:00"
+  },
+  {
+    "scp": "SCP-895",
+    "url": "https://scp-wiki.wikidot.com/scp-895",
+    "author": "Aelanna",
+    "class": "euclid",
+    "sha256": "ee52539837d36d5b9783838d22814db572ccc5f6d6bdbb030e77449681866dd4",
+    "revised": "2025-08-02T10:50:00"
+  },
+  {
+    "scp": "SCP-914",
+    "url": "https://scp-wiki.wikidot.com/scp-914",
+    "author": "Dr Gears",
+    "class": "safe",
+    "sha256": "f71f2cd7d9520fcfa42d2ced2e1a2d0ffdb897eb240c5aae916edbea4dd06673",
+    "revised": "2026-08-26T08:20:00"
+  },
+  {
+    "scp": "SCP-920",
+    "url": "https://scp-wiki.wikidot.com/scp-920",
+    "author": "Salman Corbette",
+    "class": "euclid",
+    "sha256": "1c6af79246a54f7666dfa77422b6fe002d3f55970e2bc9c37898c6f89f425954",
+    "revised": "2026-01-06T01:01:00"
+  },
+  {
+    "scp": "SCP-931",
+    "url": "https://scp-wiki.wikidot.com/scp-931",
+    "author": "Quikngruvn",
+    "class": "safe",
+    "sha256": "98d8a40daae00b1960e427aebe9f53a4f3deb0a6f19a8a95a6d64170214386cb",
+    "revised": "2023-10-19T03:17:00"
+  },
+  {
+    "scp": "SCP-939",
+    "url": "https://scp-wiki.wikidot.com/scp-939",
+    "author": "Adam Smascher and EchoFourDelta",
+    "class": "keter",
+    "sha256": "7eea5b33f037989ef56723ce818d991782aff24cfb28e0d074f32b8d469a594d",
+    "revised": "2026-09-27T06:06:00"
+  },
+  {
+    "scp": "SCP-946",
+    "url": "https://scp-wiki.wikidot.com/scp-946",
+    "author": "PureQuestion",
+    "class": "euclid",
+    "sha256": "7a6a1dddaabf614ea28fc9277decf8019676e3889d84c94ee09b3516a3e39352",
+    "revised": "2026-03-28T18:05:00"
+  },
+  {
+    "scp": "SCP-953",
+    "url": "https://scp-wiki.wikidot.com/scp-953",
+    "author": "DrClef",
+    "class": "keter",
+    "sha256": "f9e7e5a59a5855fd0d724b3cd628eaab9c551d814ec86c8d6fa4dbd2ac1fc68d",
+    "revised": "2025-08-07T12:51:00"
+  },
+  {
+    "scp": "SCP-956",
+    "url": "https://scp-wiki.wikidot.com/scp-956",
+    "author": "Trasknari",
+    "class": "euclid",
+    "sha256": "287e8822595d9ad11f0d3d6119129f1fc2b3e10413e7d2385069769e7f6653e6",
+    "revised": "2025-10-10T20:20:00"
+  },
+  {
+    "scp": "SCP-962",
+    "url": "https://scp-wiki.wikidot.com/scp-962",
+    "author": "Anaxagoras",
+    "class": "euclid",
+    "sha256": "c053b5c94cd9db83ace25b241fa1a11636c856e4bdb09f7365712b5858657b80",
+    "revised": "2022-10-01T19:12:00"
+  },
+  {
+    "scp": "SCP-966",
+    "url": "https://scp-wiki.wikidot.com/scp-966",
+    "author": "Enma Ai",
+    "class": "euclid",
+    "sha256": "f8a7cf77294b2e2e7a97638a4fbe64037f008f15b14dfcc8272386008c8a8599",
+    "revised": "2025-09-06T16:04:00"
+  },
+  {
+    "scp": "SCP-970",
+    "url": "https://scp-wiki.wikidot.com/scp-970",
+    "author": "Freudian",
+    "class": "euclid",
+    "sha256": "dc8a44e43076f8ee35e43ffbc553c6318d33a33e13faa48c825273162f3ffed1",
+    "revised": "2023-01-03T15:49:00"
+  },
+  {
+    "scp": "SCP-973",
+    "url": "https://scp-wiki.wikidot.com/scp-973",
+    "author": "Djoric",
+    "class": "euclid",
+    "sha256": "1625d22fa520e923e159e3f7ea742aaade79d77147f59eb20bb59d18d7a4e58e",
+    "revised": "2026-08-29T20:54:00"
+  },
+  {
+    "scp": "SCP-978",
+    "url": "https://scp-wiki.wikidot.com/scp-978",
+    "author": "agatharights",
+    "class": "safe",
+    "sha256": "b077d851c5987ab4a35b30ce5aadcaf478b3cc003a72dc6ed514ca36d4cee664",
+    "revised": "2026-10-20T00:09:00"
+  },
+  {
+    "scp": "SCP-990",
+    "url": "https://scp-wiki.wikidot.com/scp-990",
+    "author": "Dave Rapp",
+    "class": "keter",
+    "sha256": "650ec63383c36ea9deeead9812794f5a151a7e0019b316725a6df0d4b0988a02",
+    "revised": "2026-04-01T17:44:00"
+  },
+  {
+    "scp": "SCP-993",
+    "url": "https://scp-wiki.wikidot.com/scp-993",
+    "author": "Tanhony",
+    "class": "safe",
+    "sha256": "2baa42465c48e8dd15878ae3655b99ee32e84a8560c65058b178cadd29615d6e",
+    "revised": "2025-10-10T20:21:00"
+  },
+  {
+    "scp": "SCP-999",
+    "url": "https://scp-wiki.wikidot.com/scp-999",
+    "author": "ProfSnider",
+    "class": "safe",
+    "sha256": "af4995d7fdd0fa9292fb1ebcd38635db8f8d8ce5193729005f575bd219aa7167",
+    "revised": "2025-08-02T10:37:00"
+  }
+]

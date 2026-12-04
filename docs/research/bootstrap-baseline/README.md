@@ -104,3 +104,70 @@ What each model costs:
    - Nothing relevant in the top 5: `kill-captain`, `inside-unnoticed`, `watched`.
    - Relevant, but not first: `climb`, `how-many-guards`, `why-come`, `uphill`, `word-spreads`, `roof`, `rest`, `watch-rounds`.
    - These are questions about intent and consequence over second-person prose, where every passage mentions the captain or the queue. A larger corpus with more varied documents will say whether the problem is the model or this corpus.
+
+## Larger suites: SRD and SCP (2026-12-04)
+
+```sh
+bash tool/fetch_model.sh && bash tool/fetch_model.sh int8
+python3 -I testbed/corpora/scp/fetch.py
+bash docs/research/bootstrap-baseline/sweep.sh srd.en srd.it srd.it-en scp.en   # ~15 minutes
+```
+
+**Corpora.**
+- **SRD:** 318 D&D SRD 5.1 spells, in English and Italian.
+- **SCP:** 200 SCP Foundation articles, in English.
+
+**Suites** (see `testbed/README.md`):
+- **Generation:** a small local model (qwen3:4b) wrote one question per document. It was told not to name the document, and questions that did were dropped.
+- **SRD:** the questions were also translated into Italian.
+- **SCP:** 46 questions span two linked articles (multi-hop).
+- **Scoped copies:**
+  - SRD: asked as a class that does or doesn't have the spell.
+  - SCP: asked at clearance level 1 (Safe only) or 2 (Safe and Euclid).
+
+The suites have 409, 392, 392 and 281 queries, of which 356, 343, 343 and 251 are answerable.
+
+**Caveats.** These are different from Elsenmar's:
+- **Undercounted relevance:** each question is judged against its source document only. A generic need such as *"how can I protect my party from a spellcaster?"* has several right spells, and all but one count as misses.
+- **Uneven question quality:** a 4B model wrote the questions. Some copy phrases from the text, which flatters BM25. Some Italian translations are clumsy, which penalises the Italian suites.
+- **SCP is easy:** to keep the designation out of the questions, each object is described in a few words ("the plastic toothbrush with radiation effects"). Those words are distinctive, and BM25 alone reaches an MRR of 0.93.
+
+Read the absolute numbers as a floor. The comparisons between configurations are what these suites are for.
+
+### MRR by weighting (f32 | int8)
+
+| Weights | srd.en | srd.it | srd.it-en | scp.en |
+| --- | --- | --- | --- | --- |
+| default (0.7 / 0.3) | 0.408 \| 0.409 | 0.261 \| 0.238 | 0.169 \| 0.159 | 0.930 \| 0.924 |
+| dense only | 0.303 \| 0.279 | 0.197 \| 0.185 | 0.174 \| 0.159 | 0.785 \| 0.786 |
+| BM25 only | 0.306 \| 0.306 | 0.187 \| 0.187 | 0.048 \| 0.048 | 0.933 \| 0.933 |
+| 0.5 / 0.5 | **0.410** \| 0.407 | **0.264** \| 0.255 | 0.114 \| 0.102 | **0.948** \| 0.947 |
+| 0.85 / 0.15 | 0.371 \| 0.366 | 0.231 \| 0.223 | **0.185** \| 0.169 | 0.874 \| 0.855 |
+| 0.3 / 0.7 | 0.373 \| 0.374 | 0.231 \| 0.227 | 0.091 \| 0.084 | 0.940 \| 0.943 |
+
+Leak: 0 in all 48 runs. Latency per query, covering embedding plus retrieval over all loaded documents: about 5.2 ms with f32 and 3.9 ms with int8.
+
+### By kind of query (default weights, f32)
+
+| | Queries | MRR | R@10 |
+| --- | --- | --- | --- |
+| SRD, single | 303 | 0.396 | 0.611 |
+| SRD, scoped to a class | 53 | 0.472 | 0.698 |
+| SCP, single | 164 | 0.931 | 0.970 |
+| SCP, multi-hop (both articles in the top 10) | 46 | 0.931 | 0.783 |
+| SCP, scoped to a clearance | 41 | 0.923 | 0.976 |
+
+Unanswerable scoped queries (49 SRD, 30 SCP) are judged on leaks alone. Their leak rate is 0.
+
+### What we read in it
+
+1. **The hybrid beats either half, and the defaults hold.** On SRD in English, the default 0.7 / 0.3 scores 0.41. Dense alone and BM25 alone both score about 0.30. Moving toward dense (0.85 / 0.15) costs 0.04. Elsenmar had hinted the other way, by less than one query; with 356 queries the default is within 0.01 of the best mix on both English suites. The defaults stay.
+2. **Lexical fusion hurts across languages.** Over the English pack, Italian questions score 0.169 with the default, against 0.185 with less lexical weight and 0.048 with BM25 alone. That is the same pattern Elsenmar showed. The fix worth building is a lexical term that drops out when the query's terms barely occur in the loaded set, not a different global weight.
+3. **int8 matches f32 on the larger suites:** within 0.01 MRR on srd.en and scp.en, and 0.01–0.02 lower on the Italian ones. It is a quarter of the size, 25% faster per query, and 0.66 GB at peak against 1.63 GB. That settles the model, pending a CPU without AVX-512 VNNI: **int8 should be the default.**
+4. **Italian trails English on SRD** (0.26 against 0.41), which it didn't on Elsenmar. These suites can't separate the two causes:
+   - **Translations:** the generated Italian questions are noticeably weaker.
+   - **Morphology:** Italian inflects more than English, and BM25 has no stemming, so related word forms don't match.
+
+   A hand-checked sample of Italian questions would settle which.
+5. **Multi-hop is where retrieval is weakest:** both linked articles appear in the top 10 for 78% of those questions, against 97% for single-article ones. Link expansion is on by default: a hit pulls in the best chunk of each loaded document it links to, at half its score. These questions are where to tune it.
+6. **Scoping does what it should.** Scoped questions score higher than unscoped ones, because a smaller loaded set means fewer distractors. No scoped or unanswerable question has ever returned a document outside its scope.

@@ -1,0 +1,1913 @@
+{
+  "documents": [
+    {
+      "id": "c629c63b-bd62-5e4c-9a21-f41d2e4699ee",
+      "key": "acid-arrow",
+      "path": "it-IT/acid-arrow.md",
+      "title": "Freccia acida"
+    },
+    {
+      "id": "07d52008-f7d0-5cf7-a9bc-8a8166e4a334",
+      "key": "acid-splash",
+      "path": "it-IT/acid-splash.md",
+      "title": "Fiotto acido"
+    },
+    {
+      "id": "b6e3aad7-72fa-5294-a083-a2d880ddabde",
+      "key": "aid",
+      "path": "it-IT/aid.md",
+      "title": "Aiuto"
+    },
+    {
+      "id": "53cafdd7-2231-5e23-a5e0-ab8a4d512ac3",
+      "key": "alarm",
+      "path": "it-IT/alarm.md",
+      "title": "Allarme"
+    },
+    {
+      "id": "c7052b10-182a-52bd-83d1-c83369966194",
+      "key": "alter-self",
+      "path": "it-IT/alter-self.md",
+      "title": "Alterare se stesso"
+    },
+    {
+      "id": "a6fe49e9-ff4e-5cd4-a3de-6d60ac9fd014",
+      "key": "animal-friendship",
+      "path": "it-IT/animal-friendship.md",
+      "title": "Amicizia con gli animali"
+    },
+    {
+      "id": "00e7f97e-26c6-5131-a1f9-63b49e700e93",
+      "key": "animal-messenger",
+      "path": "it-IT/animal-messenger.md",
+      "title": "Animale messaggero"
+    },
+    {
+      "id": "0a4984c2-b79d-5535-a569-e3620f2c581a",
+      "key": "animal-shapes",
+      "path": "it-IT/animal-shapes.md",
+      "title": "Forme animali"
+    },
+    {
+      "id": "425f2630-abd6-5549-886b-5de3eeb21466",
+      "key": "animate-dead",
+      "path": "it-IT/animate-dead.md",
+      "title": "Animare morti"
+    },
+    {
+      "id": "367ff300-cae5-51ef-a908-7ab77b22067a",
+      "key": "animate-objects",
+      "path": "it-IT/animate-objects.md",
+      "title": "Animare oggetti"
+    },
+    {
+      "id": "35f15e29-6660-58d1-bfe5-4d53009d1460",
+      "key": "antilife-shell",
+      "path": "it-IT/antilife-shell.md",
+      "title": "Guscio anti-vita"
+    },
+    {
+      "id": "779749d8-e392-52fa-b8ff-aabf26e5b390",
+      "key": "antimagic-field",
+      "path": "it-IT/antimagic-field.md",
+      "title": "Campo anti-magia"
+    },
+    {
+      "id": "aec0e51f-4383-5963-a2c6-b6ce5e3580f0",
+      "key": "antipathy-sympathy",
+      "path": "it-IT/antipathy-sympathy.md",
+      "title": "Antipatia/Simpatia"
+    },
+    {
+      "id": "1542ab31-2e66-5431-8372-7b73da76198a",
+      "key": "arcane-eye",
+      "path": "it-IT/arcane-eye.md",
+      "title": "Occhio arcano"
+    },
+    {
+      "id": "0f084de8-a8df-5e70-b750-4f14dbb37fac",
+      "key": "arcane-hand",
+      "path": "it-IT/arcane-hand.md",
+      "title": "Mano arcana"
+    },
+    {
+      "id": "c2adf067-4403-5128-8c2d-2a1f46f06360",
+      "key": "arcane-lock",
+      "path": "it-IT/arcane-lock.md",
+      "title": "Serratura arcana"
+    },
+    {
+      "id": "2e81e53c-40a7-5354-986b-9396ffdb4c1e",
+      "key": "arcane-sword",
+      "path": "it-IT/arcane-sword.md",
+      "title": "Spada arcana"
+    },
+    {
+      "id": "ed30282e-dd9a-5951-9aa0-10d55f6a1235",
+      "key": "arcanists-magic-aura",
+      "path": "it-IT/arcanists-magic-aura.md",
+      "title": "Aura magica dell'arcanista"
+    },
+    {
+      "id": "bfc90b36-2da3-5f3e-95f8-d170a23da4e6",
+      "key": "astral-projection",
+      "path": "it-IT/astral-projection.md",
+      "title": "Proiezione astrale"
+    },
+    {
+      "id": "a6cb35fa-cd27-5282-a395-dc830350d354",
+      "key": "augury",
+      "path": "it-IT/augury.md",
+      "title": "Presagio"
+    },
+    {
+      "id": "a9268bbb-30cc-5c98-9f4c-4336db6f2b16",
+      "key": "awaken",
+      "path": "it-IT/awaken.md",
+      "title": "Risveglio"
+    },
+    {
+      "id": "bd45089a-b218-50d4-9a90-4f5df3d2e9cb",
+      "key": "bane",
+      "path": "it-IT/bane.md",
+      "title": "Anatema"
+    },
+    {
+      "id": "21ac9b8e-2488-53e8-9715-3c1a8f8702e5",
+      "key": "banishment",
+      "path": "it-IT/banishment.md",
+      "title": "Esilio"
+    },
+    {
+      "id": "dad18fd2-dd3b-5fe0-818e-f740bc79ef93",
+      "key": "barkskin",
+      "path": "it-IT/barkskin.md",
+      "title": "Pelle coriacea"
+    },
+    {
+      "id": "793643ea-91d3-51ba-aa31-362e00765894",
+      "key": "beacon-of-hope",
+      "path": "it-IT/beacon-of-hope.md",
+      "title": "Faro di speranza"
+    },
+    {
+      "id": "4cae99ac-fbd8-5136-951c-b65a8fbf33b0",
+      "key": "bestow-curse",
+      "path": "it-IT/bestow-curse.md",
+      "title": "Scagliare maledizione"
+    },
+    {
+      "id": "989c6b74-385f-5b7f-9db1-6c1e74c66266",
+      "key": "black-tentacles",
+      "path": "it-IT/black-tentacles.md",
+      "title": "Tentacoli neri"
+    },
+    {
+      "id": "6219c74e-1baa-559e-85fd-b60ae8b60e41",
+      "key": "blade-barrier",
+      "path": "it-IT/blade-barrier.md",
+      "title": "Barriera di lame"
+    },
+    {
+      "id": "2d01803c-1bdc-5bee-9841-668598759bef",
+      "key": "bless",
+      "path": "it-IT/bless.md",
+      "title": "Benedizione"
+    },
+    {
+      "id": "8fb682e2-ad11-5ea6-90c8-0b855b1add7a",
+      "key": "blight",
+      "path": "it-IT/blight.md",
+      "title": "Inaridire"
+    },
+    {
+      "id": "334bf49b-ab81-530e-9193-e8a5e16bbd86",
+      "key": "blindness-deafness",
+      "path": "it-IT/blindness-deafness.md",
+      "title": "Cecità/Sordità"
+    },
+    {
+      "id": "bb3c1036-151f-5949-bb07-4b952fdef7c4",
+      "key": "blink",
+      "path": "it-IT/blink.md",
+      "title": "Intermittenza"
+    },
+    {
+      "id": "7f26dc60-77a2-5200-a28b-7a84f0042e99",
+      "key": "blur",
+      "path": "it-IT/blur.md",
+      "title": "Sfocatura"
+    },
+    {
+      "id": "33aeef27-bf1e-5592-9442-3fcf7ddcebd1",
+      "key": "branding-smite",
+      "path": "it-IT/branding-smite.md",
+      "title": "Punizione marchiante"
+    },
+    {
+      "id": "97b72cc8-bcf0-57c1-afd8-d6c85a2db095",
+      "key": "burning-hands",
+      "path": "it-IT/burning-hands.md",
+      "title": "Mani brucianti"
+    },
+    {
+      "id": "f5f8be80-b34f-5dc6-98cb-7dc1715c09c3",
+      "key": "call-lightning",
+      "path": "it-IT/call-lightning.md",
+      "title": "Invocare il fulmine"
+    },
+    {
+      "id": "06ebcc48-6df5-59ec-8892-6d85f19febe2",
+      "key": "calm-emotions",
+      "path": "it-IT/calm-emotions.md",
+      "title": "Calmare emozioni"
+    },
+    {
+      "id": "9f5759cf-5fec-536e-b290-263a2fe7a549",
+      "key": "chain-lightning",
+      "path": "it-IT/chain-lightning.md",
+      "title": "Catena di fulmini"
+    },
+    {
+      "id": "f5cce99c-bbeb-51ab-87fe-79e3766e017c",
+      "key": "charm-person",
+      "path": "it-IT/charm-person.md",
+      "title": "Charme su persone"
+    },
+    {
+      "id": "dcfd362a-9776-5874-ae90-a0c6827682b3",
+      "key": "chill-touch",
+      "path": "it-IT/chill-touch.md",
+      "title": "Tocco gelido"
+    },
+    {
+      "id": "2a8667da-fdf3-529a-858f-64b22b79d906",
+      "key": "circle-of-death",
+      "path": "it-IT/circle-of-death.md",
+      "title": "Cerchio di morte"
+    },
+    {
+      "id": "f93b0821-6d29-548b-abab-e138782eb639",
+      "key": "clairvoyance",
+      "path": "it-IT/clairvoyance.md",
+      "title": "Chiaroveggenza"
+    },
+    {
+      "id": "8a43f0cc-3402-597e-9568-0b409b36b3f3",
+      "key": "clone",
+      "path": "it-IT/clone.md",
+      "title": "Clone"
+    },
+    {
+      "id": "cd590c70-e517-55ae-b47c-c132d997929f",
+      "key": "cloudkill",
+      "path": "it-IT/cloudkill.md",
+      "title": "Nube mortale"
+    },
+    {
+      "id": "7cc7acc7-fd47-52cb-9460-83f0cd71450e",
+      "key": "color-spray",
+      "path": "it-IT/color-spray.md",
+      "title": "Spruzzo colorato"
+    },
+    {
+      "id": "027fe16a-7150-51f2-be22-abe97e822403",
+      "key": "command",
+      "path": "it-IT/command.md",
+      "title": "Comando"
+    },
+    {
+      "id": "fd5f5972-5638-5e6c-8da9-1b9e3fbe8993",
+      "key": "commune-with-nature",
+      "path": "it-IT/commune-with-nature.md",
+      "title": "Comunione con la natura"
+    },
+    {
+      "id": "d245c407-4867-58b8-9f8d-79acb06296b7",
+      "key": "commune",
+      "path": "it-IT/commune.md",
+      "title": "Comunione"
+    },
+    {
+      "id": "5fce5b04-0100-570d-9e76-61aa3443e112",
+      "key": "comprehend-languages",
+      "path": "it-IT/comprehend-languages.md",
+      "title": "Comprensione dei linguaggi"
+    },
+    {
+      "id": "efa7114a-c248-5961-b1ad-f6125b6aae85",
+      "key": "compulsion",
+      "path": "it-IT/compulsion.md",
+      "title": "Compulsione"
+    },
+    {
+      "id": "33413fb0-2489-5183-ad4e-d21c2cc38c07",
+      "key": "cone-of-cold",
+      "path": "it-IT/cone-of-cold.md",
+      "title": "Cono di freddo"
+    },
+    {
+      "id": "36536592-3d79-5046-9112-7ba837cec0d9",
+      "key": "confusion",
+      "path": "it-IT/confusion.md",
+      "title": "Confusione"
+    },
+    {
+      "id": "cc15e475-85ac-51f7-bd95-3385f80a17d0",
+      "key": "conjure-animals",
+      "path": "it-IT/conjure-animals.md",
+      "title": "Evoca animali"
+    },
+    {
+      "id": "1c11311f-034b-5832-829f-f835353c19d2",
+      "key": "conjure-celestial",
+      "path": "it-IT/conjure-celestial.md",
+      "title": "Evoca celestiale"
+    },
+    {
+      "id": "1815a69b-9a00-5e68-a780-6b257303346f",
+      "key": "conjure-elemental",
+      "path": "it-IT/conjure-elemental.md",
+      "title": "Evoca elementale"
+    },
+    {
+      "id": "0af90c30-b7d6-52ff-a9b4-4bf95b088e1e",
+      "key": "conjure-fey",
+      "path": "it-IT/conjure-fey.md",
+      "title": "Evoca folletto"
+    },
+    {
+      "id": "f59224b2-1104-5152-b8ea-91e8dfbfda58",
+      "key": "conjure-minor-elementals",
+      "path": "it-IT/conjure-minor-elementals.md",
+      "title": "Evoca elementali minori"
+    },
+    {
+      "id": "4ba5e6a2-c832-578c-bee5-033b8d345d1f",
+      "key": "conjure-woodland-beings",
+      "path": "it-IT/conjure-woodland-beings.md",
+      "title": "Evoca creature boschive"
+    },
+    {
+      "id": "6fd6f853-213f-54a5-ad0d-5f75d161e901",
+      "key": "contact-other-plane",
+      "path": "it-IT/contact-other-plane.md",
+      "title": "Contattare altri piani"
+    },
+    {
+      "id": "569635ef-1e62-5f1c-9686-4ce005c4cf48",
+      "key": "contagion",
+      "path": "it-IT/contagion.md",
+      "title": "Contagio"
+    },
+    {
+      "id": "8dfa874a-d069-55f0-8ab8-7d195378f7e2",
+      "key": "contingency",
+      "path": "it-IT/contingency.md",
+      "title": "Contingenza"
+    },
+    {
+      "id": "77f2fb93-6286-5707-b488-67287f8aee9f",
+      "key": "continual-flame",
+      "path": "it-IT/continual-flame.md",
+      "title": "Fiamma perenne"
+    },
+    {
+      "id": "fd2dc082-f11b-57c9-83da-18f4ac0e6c3e",
+      "key": "control-water",
+      "path": "it-IT/control-water.md",
+      "title": "Controllare acqua"
+    },
+    {
+      "id": "87785897-e12a-5d6d-8f79-d55a00f967f3",
+      "key": "control-weather",
+      "path": "it-IT/control-weather.md",
+      "title": "Controllare tempo atmosferico"
+    },
+    {
+      "id": "cc4376db-1ba8-59e7-a264-e1b659bc571f",
+      "key": "counterspell",
+      "path": "it-IT/counterspell.md",
+      "title": "Controincantesimo"
+    },
+    {
+      "id": "57abaa28-2d2f-55e8-a5e6-5137e7a0c2d8",
+      "key": "create-food-and-water",
+      "path": "it-IT/create-food-and-water.md",
+      "title": "Creare cibo e acqua"
+    },
+    {
+      "id": "6e3b2a55-0d8c-5ad7-9e64-a60234c27614",
+      "key": "create-or-destroy-water",
+      "path": "it-IT/create-or-destroy-water.md",
+      "title": "Creare o distruggere acqua"
+    },
+    {
+      "id": "913918c6-50de-5bda-88f6-9df5bb9de438",
+      "key": "create-undead",
+      "path": "it-IT/create-undead.md",
+      "title": "Creare non morti"
+    },
+    {
+      "id": "f3b9bbf0-ea9a-5ff3-9c9f-8f9661e85e55",
+      "key": "creation",
+      "path": "it-IT/creation.md",
+      "title": "Creazione"
+    },
+    {
+      "id": "4f1a87b4-544a-573b-9c92-6c9b14bd314b",
+      "key": "cure-wounds",
+      "path": "it-IT/cure-wounds.md",
+      "title": "Cura ferite"
+    },
+    {
+      "id": "7c5341d9-6872-58aa-8f1d-46118c1a3b71",
+      "key": "dancing-lights",
+      "path": "it-IT/dancing-lights.md",
+      "title": "Luci danzanti"
+    },
+    {
+      "id": "8ee6fde4-9db0-51e6-9773-eb495e653cef",
+      "key": "darkness",
+      "path": "it-IT/darkness.md",
+      "title": "Oscurità"
+    },
+    {
+      "id": "4e7294e1-0f7f-5c31-8381-97eac01e9063",
+      "key": "darkvision",
+      "path": "it-IT/darkvision.md",
+      "title": "Scurovisione"
+    },
+    {
+      "id": "6d21e748-5d0f-5634-a43c-43d0f3a51bbf",
+      "key": "daylight",
+      "path": "it-IT/daylight.md",
+      "title": "Luce diurna"
+    },
+    {
+      "id": "3cb4abc3-cab8-53ab-bde6-3f0daed76b84",
+      "key": "death-ward",
+      "path": "it-IT/death-ward.md",
+      "title": "Interdizione alla morte"
+    },
+    {
+      "id": "11d6d432-0855-56e8-958e-ba0473895a29",
+      "key": "delayed-blast-fireball",
+      "path": "it-IT/delayed-blast-fireball.md",
+      "title": "Palla di fuoco ritardata"
+    },
+    {
+      "id": "9ac79270-6114-59e6-8706-029db2239ee6",
+      "key": "demiplane",
+      "path": "it-IT/demiplane.md",
+      "title": "Semipiano"
+    },
+    {
+      "id": "e1a68497-4a3d-570c-8e0b-c091b72a1d4b",
+      "key": "detect-evil-and-good",
+      "path": "it-IT/detect-evil-and-good.md",
+      "title": "Individuazione del bene e del male"
+    },
+    {
+      "id": "67b549ac-eddd-5c66-b22d-d0b38d84fd85",
+      "key": "detect-magic",
+      "path": "it-IT/detect-magic.md",
+      "title": "Individuazione del magico"
+    },
+    {
+      "id": "b4b91bf9-4333-5bfb-856f-1be767b4cd9d",
+      "key": "detect-poison-and-disease",
+      "path": "it-IT/detect-poison-and-disease.md",
+      "title": "Individuazione delle malattie e dei veleni"
+    },
+    {
+      "id": "53b7afd9-0be9-5906-a70c-703a746d673c",
+      "key": "detect-thoughts",
+      "path": "it-IT/detect-thoughts.md",
+      "title": "Individuazione dei pensieri"
+    },
+    {
+      "id": "0cafe640-3aa0-512c-bb67-13fc489975c0",
+      "key": "dimension-door",
+      "path": "it-IT/dimension-door.md",
+      "title": "Porta dimensionale"
+    },
+    {
+      "id": "f2e6e298-97f9-52d1-b3e7-0ba428b19788",
+      "key": "disguise-self",
+      "path": "it-IT/disguise-self.md",
+      "title": "Camuffare se stesso"
+    },
+    {
+      "id": "08150dfe-46f2-586f-80c4-952749b6bdbf",
+      "key": "disintegrate",
+      "path": "it-IT/disintegrate.md",
+      "title": "Disintegrazione"
+    },
+    {
+      "id": "d4d3138f-613d-55e2-b9bb-60a1bc1eb39b",
+      "key": "dispel-evil-and-good",
+      "path": "it-IT/dispel-evil-and-good.md",
+      "title": "Dissolvi il bene e il male"
+    },
+    {
+      "id": "63d75f82-825f-5a95-a693-3d984420535c",
+      "key": "dispel-magic",
+      "path": "it-IT/dispel-magic.md",
+      "title": "Dissolvi magie"
+    },
+    {
+      "id": "9533efbc-b7da-565a-b88f-03f9c2a71d0a",
+      "key": "divination",
+      "path": "it-IT/divination.md",
+      "title": "Divinazione"
+    },
+    {
+      "id": "5c09bf1e-d19a-5936-a7a1-192aaa967908",
+      "key": "divine-favor",
+      "path": "it-IT/divine-favor.md",
+      "title": "Favore divino"
+    },
+    {
+      "id": "c3404be4-6cbc-5149-9f45-c2a53fd7ca57",
+      "key": "divine-word",
+      "path": "it-IT/divine-word.md",
+      "title": "Parola divina"
+    },
+    {
+      "id": "171065cb-4293-530e-b5a4-19f2e89b28b6",
+      "key": "dominate-beast",
+      "path": "it-IT/dominate-beast.md",
+      "title": "Dominare bestie"
+    },
+    {
+      "id": "ab727ad9-d17f-51c2-beb4-9617c5f42d1d",
+      "key": "dominate-monster",
+      "path": "it-IT/dominate-monster.md",
+      "title": "Dominare mostri"
+    },
+    {
+      "id": "e1200ca5-a1d1-5703-ac3f-3ce35c22e338",
+      "key": "dream",
+      "path": "it-IT/dream.md",
+      "title": "Sogno"
+    },
+    {
+      "id": "d7474d87-f40e-5527-aadc-e2b3b3f9bb8d",
+      "key": "druidcraft",
+      "path": "it-IT/druidcraft.md",
+      "title": "Artificio druidico"
+    },
+    {
+      "id": "32c19aa6-402b-55d9-8466-7cb3b2f311aa",
+      "key": "earthquake",
+      "path": "it-IT/earthquake.md",
+      "title": "Terremoto"
+    },
+    {
+      "id": "b88604a6-0df6-5423-aa07-c0f736b99c37",
+      "key": "eldritch-blast",
+      "path": "it-IT/eldritch-blast.md",
+      "title": "Deflagrazione occulta"
+    },
+    {
+      "id": "7fc7904a-271e-56f4-b99d-2f5b83df0208",
+      "key": "enhance-ability",
+      "path": "it-IT/enhance-ability.md",
+      "title": "Caratteristica potenziata"
+    },
+    {
+      "id": "798f6ae7-4c65-56c4-afea-7a8f42a842d4",
+      "key": "enlarge-reduce",
+      "path": "it-IT/enlarge-reduce.md",
+      "title": "Ingrandire/Ridurre"
+    },
+    {
+      "id": "5a4fe0af-0d44-5143-bcd8-a9ee95811aa1",
+      "key": "entangle",
+      "path": "it-IT/entangle.md",
+      "title": "Intralciare"
+    },
+    {
+      "id": "65de1963-219b-529b-a66b-f093ac17b868",
+      "key": "enthrall",
+      "path": "it-IT/enthrall.md",
+      "title": "Estasiare"
+    },
+    {
+      "id": "1617fabf-d568-5192-8d07-8fc4a0ef554c",
+      "key": "etherealness",
+      "path": "it-IT/etherealness.md",
+      "title": "Forma eterea"
+    },
+    {
+      "id": "f7fec003-fe88-5e68-8ecc-3ccc0924aecf",
+      "key": "expeditious-retreat",
+      "path": "it-IT/expeditious-retreat.md",
+      "title": "Ritirata rapida"
+    },
+    {
+      "id": "acf32737-148a-5ef9-8f13-84fa6cc6387c",
+      "key": "eyebite",
+      "path": "it-IT/eyebite.md",
+      "title": "Sguardo penetrante"
+    },
+    {
+      "id": "d0ba6171-1c7e-51b5-83bc-c9a6f69f26cc",
+      "key": "fabricate",
+      "path": "it-IT/fabricate.md",
+      "title": "Fabbricare"
+    },
+    {
+      "id": "8e73dc0a-2a48-5c09-b7a3-dcd86402ab8c",
+      "key": "faerie-fire",
+      "path": "it-IT/faerie-fire.md",
+      "title": "Luminescenza"
+    },
+    {
+      "id": "d972ee6d-98f5-512b-9e51-faa2a6122ecd",
+      "key": "faithful-hound",
+      "path": "it-IT/faithful-hound.md",
+      "title": "Segugio fedele"
+    },
+    {
+      "id": "7032055e-36ab-5b37-a681-c9b07d69d292",
+      "key": "false-life",
+      "path": "it-IT/false-life.md",
+      "title": "Vita falsata"
+    },
+    {
+      "id": "7dbda145-d68c-5fbb-b2f9-1d9189f8c42a",
+      "key": "fear",
+      "path": "it-IT/fear.md",
+      "title": "Paura"
+    },
+    {
+      "id": "c7118ee2-848e-5c91-9ad7-ffb5ea513cc6",
+      "key": "feather-fall",
+      "path": "it-IT/feather-fall.md",
+      "title": "Caduta morbida"
+    },
+    {
+      "id": "f50dc256-0094-5964-863f-4ad2bcfd1e74",
+      "key": "feeblemind",
+      "path": "it-IT/feeblemind.md",
+      "title": "Regressione mentale"
+    },
+    {
+      "id": "7c00a2b2-c48c-51a1-b321-1eb52a8507c8",
+      "key": "find-familiar",
+      "path": "it-IT/find-familiar.md",
+      "title": "Trova famiglio"
+    },
+    {
+      "id": "d2966842-6441-53fa-9891-4761ffe984a2",
+      "key": "find-steed",
+      "path": "it-IT/find-steed.md",
+      "title": "Trova cavalcatura"
+    },
+    {
+      "id": "d1d4c388-25d8-5d9f-8b8f-a0884c3a693c",
+      "key": "find-the-path",
+      "path": "it-IT/find-the-path.md",
+      "title": "Scopri il percorso"
+    },
+    {
+      "id": "39b0ba59-4c52-511e-a385-96818ec8b650",
+      "key": "find-traps",
+      "path": "it-IT/find-traps.md",
+      "title": "Scopri trappole"
+    },
+    {
+      "id": "0443a0a6-2f22-5232-9bc5-53beb77876cd",
+      "key": "finger-of-death",
+      "path": "it-IT/finger-of-death.md",
+      "title": "Dito della morte"
+    },
+    {
+      "id": "bf19dc56-a817-5722-a21e-0863996063e7",
+      "key": "fire-bolt",
+      "path": "it-IT/fire-bolt.md",
+      "title": "Dardo di fuoco"
+    },
+    {
+      "id": "d7b18c46-e6d1-592d-a572-c6b838f955a0",
+      "key": "fire-shield",
+      "path": "it-IT/fire-shield.md",
+      "title": "Scudo di fuoco"
+    },
+    {
+      "id": "cba9af15-2630-5ad0-9b63-abfce4a9396c",
+      "key": "fire-storm",
+      "path": "it-IT/fire-storm.md",
+      "title": "Tempesta di fuoco"
+    },
+    {
+      "id": "b214d3a5-178a-5782-9962-d89927af8344",
+      "key": "fireball",
+      "path": "it-IT/fireball.md",
+      "title": "Palla di fuoco"
+    },
+    {
+      "id": "da3c79c5-06b3-5baa-bc75-e171ec89ff4e",
+      "key": "flame-blade",
+      "path": "it-IT/flame-blade.md",
+      "title": "Lama infuocata"
+    },
+    {
+      "id": "6c0ac2c4-a81b-5e71-9f57-b73f619e58b2",
+      "key": "flame-strike",
+      "path": "it-IT/flame-strike.md",
+      "title": "Colpo infuocato"
+    },
+    {
+      "id": "2af9864a-620d-5c7b-810b-f4becce7f061",
+      "key": "flaming-sphere",
+      "path": "it-IT/flaming-sphere.md",
+      "title": "Sfera infuocata"
+    },
+    {
+      "id": "1b719811-555a-5518-bd10-bc8274b4bf6d",
+      "key": "flesh-to-stone",
+      "path": "it-IT/flesh-to-stone.md",
+      "title": "Carne in pietra"
+    },
+    {
+      "id": "075bed91-6cef-5946-9c8a-00595d46e3f6",
+      "key": "floating-disk",
+      "path": "it-IT/floating-disk.md",
+      "title": "Disco fluttuante"
+    },
+    {
+      "id": "b28bd93d-34ee-5ed9-923d-df5c6cbb771c",
+      "key": "fly",
+      "path": "it-IT/fly.md",
+      "title": "Volare"
+    },
+    {
+      "id": "a274a7b6-8888-56b6-a0ba-252b80ee5739",
+      "key": "fog-cloud",
+      "path": "it-IT/fog-cloud.md",
+      "title": "Nube di nebbia"
+    },
+    {
+      "id": "12dc60db-dfd8-5d5a-8f7f-7487d608df19",
+      "key": "forbiddance",
+      "path": "it-IT/forbiddance.md",
+      "title": "Proibizione"
+    },
+    {
+      "id": "b537ef74-09d3-53ee-82c3-6e4f6855dea7",
+      "key": "forcecage",
+      "path": "it-IT/forcecage.md",
+      "title": "Gabbia di forza"
+    },
+    {
+      "id": "55693717-535d-5f8b-9033-02be85c12544",
+      "key": "foresight",
+      "path": "it-IT/foresight.md",
+      "title": "Previsione"
+    },
+    {
+      "id": "1ad3110a-814f-554a-94f0-dfaf78588d54",
+      "key": "freedom-of-movement",
+      "path": "it-IT/freedom-of-movement.md",
+      "title": "Libertà di movimento"
+    },
+    {
+      "id": "32ac02d0-244a-5139-b2a6-b969ddfdcf3d",
+      "key": "freezing-sphere",
+      "path": "it-IT/freezing-sphere.md",
+      "title": "Sfera congelante"
+    },
+    {
+      "id": "85063819-512e-501a-ab86-f9f4adacbb1c",
+      "key": "gaseous-form",
+      "path": "it-IT/gaseous-form.md",
+      "title": "Forma gassosa"
+    },
+    {
+      "id": "e79487a9-765b-5597-9f82-8666a3c32447",
+      "key": "gate",
+      "path": "it-IT/gate.md",
+      "title": "Portale"
+    },
+    {
+      "id": "4d53b489-81a0-5ab8-b427-cd8b2583c672",
+      "key": "geas",
+      "path": "it-IT/geas.md",
+      "title": "Costrizione"
+    },
+    {
+      "id": "4a9c5531-0622-5856-9d3a-a0e4867cedee",
+      "key": "gentle-repose",
+      "path": "it-IT/gentle-repose.md",
+      "title": "Riposo inviolato"
+    },
+    {
+      "id": "bf99cd2b-1f76-53ff-a1e7-a6047d7bb366",
+      "key": "giant-insect",
+      "path": "it-IT/giant-insect.md",
+      "title": "Insetto gigante"
+    },
+    {
+      "id": "07ce45aa-9044-5622-ba7c-326843dadc5a",
+      "key": "glibness",
+      "path": "it-IT/glibness.md",
+      "title": "Loquacità"
+    },
+    {
+      "id": "53f406f3-ad5b-574c-bd89-cfc4378e448c",
+      "key": "globe-of-invulnerability",
+      "path": "it-IT/globe-of-invulnerability.md",
+      "title": "Globo di invulnerabilità"
+    },
+    {
+      "id": "9eb99f71-167c-5741-819d-5a733adb41ab",
+      "key": "glyph-of-warding",
+      "path": "it-IT/glyph-of-warding.md",
+      "title": "Glifo di interdizione"
+    },
+    {
+      "id": "e3f48e29-7bf4-572f-be2d-80d5d564553d",
+      "key": "goodberry",
+      "path": "it-IT/goodberry.md",
+      "title": "Bacche benefiche"
+    },
+    {
+      "id": "97c53689-96d0-55e0-bf91-a88001bf6b22",
+      "key": "grease",
+      "path": "it-IT/grease.md",
+      "title": "Unto"
+    },
+    {
+      "id": "4544d388-7ddb-5ebe-9778-4633e05269d2",
+      "key": "greater-invisibility",
+      "path": "it-IT/greater-invisibility.md",
+      "title": "Invisibilità superiore"
+    },
+    {
+      "id": "07598472-5630-5311-a230-546d8fe8e217",
+      "key": "greater-restoration",
+      "path": "it-IT/greater-restoration.md",
+      "title": "Ristorare superiore"
+    },
+    {
+      "id": "3ca0e5ec-51fb-583b-9d7c-ebcb0157c333",
+      "key": "guardian-of-faith",
+      "path": "it-IT/guardian-of-faith.md",
+      "title": "Guardiano della fede"
+    },
+    {
+      "id": "7927de43-2675-580e-a950-4a86fd3055fa",
+      "key": "guards-and-wards",
+      "path": "it-IT/guards-and-wards.md",
+      "title": "Vigilanza e interdizione"
+    },
+    {
+      "id": "7f0512d5-62cd-5a5d-8556-4bc8d54df6e2",
+      "key": "guidance",
+      "path": "it-IT/guidance.md",
+      "title": "Guida"
+    },
+    {
+      "id": "1c9e298b-2e4f-58ff-b0d4-dbb2bc6ac6a7",
+      "key": "guiding-bolt",
+      "path": "it-IT/guiding-bolt.md",
+      "title": "Dardo tracciante"
+    },
+    {
+      "id": "f5211d52-d5f6-512e-80e3-f17d75732e53",
+      "key": "gust-of-wind",
+      "path": "it-IT/gust-of-wind.md",
+      "title": "Folata di vento"
+    },
+    {
+      "id": "6a60881a-3ecc-579e-b998-f27572da2ec3",
+      "key": "hallow",
+      "path": "it-IT/hallow.md",
+      "title": "Santificare"
+    },
+    {
+      "id": "63f85c8a-47c6-5bf4-ae4f-376193fc1bb0",
+      "key": "hallucinatory-terrain",
+      "path": "it-IT/hallucinatory-terrain.md",
+      "title": "Terreno illusorio"
+    },
+    {
+      "id": "4c42652f-7d21-55b7-95b2-440d95571473",
+      "key": "harm",
+      "path": "it-IT/harm.md",
+      "title": "Ferire"
+    },
+    {
+      "id": "8440ad3e-9b12-520c-a57c-0d57e1e99380",
+      "key": "haste",
+      "path": "it-IT/haste.md",
+      "title": "Velocità"
+    },
+    {
+      "id": "764030af-e36d-53b1-87c2-94726ccbc10d",
+      "key": "heal",
+      "path": "it-IT/heal.md",
+      "title": "Guarigione"
+    },
+    {
+      "id": "d5a3556b-5dfe-51f0-b34a-3f2f82e57800",
+      "key": "healing-word",
+      "path": "it-IT/healing-word.md",
+      "title": "Parola guaritrice"
+    },
+    {
+      "id": "b10e91d5-3538-59e1-a2cc-0344fe5095fd",
+      "key": "heat-metal",
+      "path": "it-IT/heat-metal.md",
+      "title": "Riscaldare il metallo"
+    },
+    {
+      "id": "6dfde8db-2b46-585f-ae41-8773e117a218",
+      "key": "hellish-rebuke",
+      "path": "it-IT/hellish-rebuke.md",
+      "title": "Intimorire infernale"
+    },
+    {
+      "id": "80c86876-d1d8-5e73-8f92-375153a401e4",
+      "key": "heroes-feast",
+      "path": "it-IT/heroes-feast.md",
+      "title": "Banchetto degli eroi"
+    },
+    {
+      "id": "b73e44c2-510b-5803-8c2d-1d0e6c1e1116",
+      "key": "heroism",
+      "path": "it-IT/heroism.md",
+      "title": "Eroismo"
+    },
+    {
+      "id": "6aed2451-b539-5ddd-b46d-f1a10cf6a834",
+      "key": "hideous-laughter",
+      "path": "it-IT/hideous-laughter.md",
+      "title": "Risata incontenibile"
+    },
+    {
+      "id": "d580b965-ed4c-53c7-a818-80aaf2c14d62",
+      "key": "hold-monster",
+      "path": "it-IT/hold-monster.md",
+      "title": "Blocca mostri"
+    },
+    {
+      "id": "a888ff2e-a556-54a2-94e3-68da1fffb8e4",
+      "key": "hold-person",
+      "path": "it-IT/hold-person.md",
+      "title": "Blocca persone"
+    },
+    {
+      "id": "b948a2c7-3ee6-50c9-9a53-0706e7281fa3",
+      "key": "holy-aura",
+      "path": "it-IT/holy-aura.md",
+      "title": "Aura sacra"
+    },
+    {
+      "id": "738931ec-0cf0-5368-a208-9badcf1278ad",
+      "key": "hunters-mark",
+      "path": "it-IT/hunters-mark.md",
+      "title": "Marchio del cacciatore"
+    },
+    {
+      "id": "662001e7-b399-595f-abbc-f1ef2667fe49",
+      "key": "hypnotic-pattern",
+      "path": "it-IT/hypnotic-pattern.md",
+      "title": "Trama ipnotica"
+    },
+    {
+      "id": "b10495f4-2b25-5604-a880-44bf8cd89258",
+      "key": "ice-storm",
+      "path": "it-IT/ice-storm.md",
+      "title": "Tempesta di ghiaccio"
+    },
+    {
+      "id": "3fe833a8-3e92-53a5-8f95-81327f13549e",
+      "key": "identify",
+      "path": "it-IT/identify.md",
+      "title": "Identificare"
+    },
+    {
+      "id": "1f6837ac-b4a3-5b85-9535-82d42301ebf2",
+      "key": "illusory-script",
+      "path": "it-IT/illusory-script.md",
+      "title": "Scritto illusorio"
+    },
+    {
+      "id": "d74f95c8-c183-57a0-8021-ad406a1fb635",
+      "key": "imprisonment",
+      "path": "it-IT/imprisonment.md",
+      "title": "Imprigionare"
+    },
+    {
+      "id": "41c62f4f-4318-5da3-b521-e94c42bdb677",
+      "key": "incendiary-cloud",
+      "path": "it-IT/incendiary-cloud.md",
+      "title": "Nube incendiaria"
+    },
+    {
+      "id": "e62ad541-55f1-5f8c-ab9e-eafcd0fafe7c",
+      "key": "inflict-wounds",
+      "path": "it-IT/inflict-wounds.md",
+      "title": "Infliggi ferite"
+    },
+    {
+      "id": "880a4cd0-5968-5e10-b083-cd88a5d3e8bb",
+      "key": "insect-plague",
+      "path": "it-IT/insect-plague.md",
+      "title": "Piaga degli insetti"
+    },
+    {
+      "id": "cf2f7644-7519-5744-8372-b840fee3ba16",
+      "key": "instant-summons",
+      "path": "it-IT/instant-summons.md",
+      "title": "Evocazioni istantanee"
+    },
+    {
+      "id": "39b9eb4d-f530-5883-b9d5-47e989c7da11",
+      "key": "invisibility",
+      "path": "it-IT/invisibility.md",
+      "title": "Invisibilità"
+    },
+    {
+      "id": "d01b40c6-70fe-58a0-850c-4c763c329137",
+      "key": "irresistible-dance",
+      "path": "it-IT/irresistible-dance.md",
+      "title": "Danza irresistibile"
+    },
+    {
+      "id": "b01307fa-ccd9-503f-878a-f3f9a9535a07",
+      "key": "jump",
+      "path": "it-IT/jump.md",
+      "title": "Saltare"
+    },
+    {
+      "id": "5545104c-70c1-52e1-b69e-b63def1eb5d1",
+      "key": "knock",
+      "path": "it-IT/knock.md",
+      "title": "Scassinare"
+    },
+    {
+      "id": "fcc01ef0-8fc1-5981-aca2-dfd67410a1f1",
+      "key": "legend-lore",
+      "path": "it-IT/legend-lore.md",
+      "title": "Conoscenza delle legende"
+    },
+    {
+      "id": "cbe8d796-048b-54f8-8a0c-533b9c9c4889",
+      "key": "lesser-restoration",
+      "path": "it-IT/lesser-restoration.md",
+      "title": "Ristorare inferiore"
+    },
+    {
+      "id": "7b9698a6-8586-5eec-b21c-65fbd99a84d5",
+      "key": "levitate",
+      "path": "it-IT/levitate.md",
+      "title": "Levitazione"
+    },
+    {
+      "id": "bb48684c-73b1-5cee-b91b-c3f1ef699886",
+      "key": "light",
+      "path": "it-IT/light.md",
+      "title": "Luce"
+    },
+    {
+      "id": "1275bb98-c654-5ddd-8678-a268defad24b",
+      "key": "lightning-bolt",
+      "path": "it-IT/lightning-bolt.md",
+      "title": "Fulmine"
+    },
+    {
+      "id": "fc6a7bcf-89f9-5954-96e5-04b95975e3c2",
+      "key": "locate-animals-or-plants",
+      "path": "it-IT/locate-animals-or-plants.md",
+      "title": "Localizza animali o vegetali"
+    },
+    {
+      "id": "c9778d8f-328d-56fc-af89-f6134c2ab60c",
+      "key": "locate-creature",
+      "path": "it-IT/locate-creature.md",
+      "title": "Localizza creatura"
+    },
+    {
+      "id": "7c437109-3249-51e0-9925-2225fa06225a",
+      "key": "locate-object",
+      "path": "it-IT/locate-object.md",
+      "title": "Localizza oggetto"
+    },
+    {
+      "id": "acdfd6b2-58e0-5d9e-ba23-96818780bb4f",
+      "key": "longstrider",
+      "path": "it-IT/longstrider.md",
+      "title": "Passo veloce"
+    },
+    {
+      "id": "1f0d9744-d9f8-533b-a247-52d8231273cd",
+      "key": "mage-armor",
+      "path": "it-IT/mage-armor.md",
+      "title": "Armatura magica"
+    },
+    {
+      "id": "2f24e75a-6aa4-50d9-b254-0a9bb88d171b",
+      "key": "mage-hand",
+      "path": "it-IT/mage-hand.md",
+      "title": "Mano magica"
+    },
+    {
+      "id": "7becab46-5bef-5034-a15b-ddcf61ce8457",
+      "key": "magic-circle",
+      "path": "it-IT/magic-circle.md",
+      "title": "Cerchio magico"
+    },
+    {
+      "id": "19d11b09-9e47-5ec4-a493-f541b66b7203",
+      "key": "magic-jar",
+      "path": "it-IT/magic-jar.md",
+      "title": "Giara magica"
+    },
+    {
+      "id": "c50988eb-2740-506e-98f1-6bfae823aac6",
+      "key": "magic-missile",
+      "path": "it-IT/magic-missile.md",
+      "title": "Dardo incantato"
+    },
+    {
+      "id": "cc85d0d0-c40d-5a26-8160-b1d2b66ab7d7",
+      "key": "magic-mouth",
+      "path": "it-IT/magic-mouth.md",
+      "title": "Bocca magica"
+    },
+    {
+      "id": "cf7f68af-1faf-5c99-8674-564fbd299981",
+      "key": "magic-weapon",
+      "path": "it-IT/magic-weapon.md",
+      "title": "Arma magica"
+    },
+    {
+      "id": "b81d012b-2008-5b55-af17-c15c210a8684",
+      "key": "magnificent-mansion",
+      "path": "it-IT/magnificent-mansion.md",
+      "title": "Reggia meravigliosa"
+    },
+    {
+      "id": "26661dd6-6126-5859-8500-ea397b4a8405",
+      "key": "major-image",
+      "path": "it-IT/major-image.md",
+      "title": "Immagine maggiore"
+    },
+    {
+      "id": "7e15ba62-1c5a-5d57-b5ad-bd89b856028d",
+      "key": "mass-cure-wounds",
+      "path": "it-IT/mass-cure-wounds.md",
+      "title": "Cura ferite di massa"
+    },
+    {
+      "id": "a940209a-bac4-512a-b692-30a0109269d9",
+      "key": "mass-heal",
+      "path": "it-IT/mass-heal.md",
+      "title": "Guarigione di massa"
+    },
+    {
+      "id": "52b9a267-7955-56fd-9e47-d5d17d644281",
+      "key": "mass-healing-word",
+      "path": "it-IT/mass-healing-word.md",
+      "title": "Parola guaritrice di massa"
+    },
+    {
+      "id": "a1cc8961-738c-58f7-95e1-987a9926cfc6",
+      "key": "mass-suggestion",
+      "path": "it-IT/mass-suggestion.md",
+      "title": "Suggestione di massa"
+    },
+    {
+      "id": "80acc02f-4fdc-572f-beaa-79120103583e",
+      "key": "maze",
+      "path": "it-IT/maze.md",
+      "title": "Labirinto"
+    },
+    {
+      "id": "d7f2610c-7f45-5639-8c03-333a4a2df3ba",
+      "key": "meld-into-stone",
+      "path": "it-IT/meld-into-stone.md",
+      "title": "Fondersi nella pietra"
+    },
+    {
+      "id": "8291b7cf-da69-5aa7-8643-e4b2465c9bc8",
+      "key": "mending",
+      "path": "it-IT/mending.md",
+      "title": "Riparare"
+    },
+    {
+      "id": "fccf37d9-573d-5efd-a4b4-a4850e034c45",
+      "key": "message",
+      "path": "it-IT/message.md",
+      "title": "Messaggio"
+    },
+    {
+      "id": "a55b2636-d762-59c5-b47a-3ba8b3cbb25d",
+      "key": "meteor-swarm",
+      "path": "it-IT/meteor-swarm.md",
+      "title": "Sciame di meteore"
+    },
+    {
+      "id": "5f2fb0e4-fae5-5637-b9d8-5e3574236ade",
+      "key": "mind-blank",
+      "path": "it-IT/mind-blank.md",
+      "title": "Vuoto mentale"
+    },
+    {
+      "id": "bb593620-e090-59a9-ad16-69256e1fe150",
+      "key": "minor-illusion",
+      "path": "it-IT/minor-illusion.md",
+      "title": "Illusione minore"
+    },
+    {
+      "id": "24c2e59a-1a71-5ea3-8434-efdb33606405",
+      "key": "mirage-arcane",
+      "path": "it-IT/mirage-arcane.md",
+      "title": "Miraggio arcano"
+    },
+    {
+      "id": "01646c1b-70ff-576f-a654-b0c33a1bd94e",
+      "key": "mirror-image",
+      "path": "it-IT/mirror-image.md",
+      "title": "Immagine speculare"
+    },
+    {
+      "id": "3d6e1e09-ce30-5184-acd7-cd7cfb45feda",
+      "key": "mislead",
+      "path": "it-IT/mislead.md",
+      "title": "Fuorviare"
+    },
+    {
+      "id": "9a164eda-4167-515c-ad72-9508c482ccca",
+      "key": "misty-step",
+      "path": "it-IT/misty-step.md",
+      "title": "Passo velato"
+    },
+    {
+      "id": "80046a54-a403-5571-9bcb-1d07eb503a24",
+      "key": "modify-memory",
+      "path": "it-IT/modify-memory.md",
+      "title": "Modificare memoria"
+    },
+    {
+      "id": "fe85adb6-f2c7-5e87-ba2f-96b2f8a7e047",
+      "key": "moonbeam",
+      "path": "it-IT/moonbeam.md",
+      "title": "Bagliore lunare"
+    },
+    {
+      "id": "f2fca23a-de75-5880-b4e2-7475f1a981fd",
+      "key": "move-earth",
+      "path": "it-IT/move-earth.md",
+      "title": "Muovere il terreno"
+    },
+    {
+      "id": "8493158c-a061-53a8-a457-dd318b266b27",
+      "key": "nondetection",
+      "path": "it-IT/nondetection.md",
+      "title": "Anti-individuazione"
+    },
+    {
+      "id": "81ec993e-8984-5a3a-a446-4677eec4bf81",
+      "key": "pass-without-trace",
+      "path": "it-IT/pass-without-trace.md",
+      "title": "Passare senza tracce"
+    },
+    {
+      "id": "6bb124c9-ea1a-5050-900c-fd1020a2ed0c",
+      "key": "passwall",
+      "path": "it-IT/passwall.md",
+      "title": "Passapareti"
+    },
+    {
+      "id": "e2f5078b-4e8c-5c27-970f-7914bf897939",
+      "key": "phantasmal-killer",
+      "path": "it-IT/phantasmal-killer.md",
+      "title": "Allucinazione mortale"
+    },
+    {
+      "id": "75b5ef15-fc44-5a9a-9af6-39bf9e204b97",
+      "key": "phantom-steed",
+      "path": "it-IT/phantom-steed.md",
+      "title": "Destriero fantomatico"
+    },
+    {
+      "id": "f4967b5d-7ae2-5edc-81f1-7dffe4121129",
+      "key": "planar-ally",
+      "path": "it-IT/planar-ally.md",
+      "title": "Alleato planare"
+    },
+    {
+      "id": "dbed0a67-535a-59d0-9f77-ff7f8fd5af81",
+      "key": "planar-binding",
+      "path": "it-IT/planar-binding.md",
+      "title": "Legame planare"
+    },
+    {
+      "id": "86cba0b6-b214-5abb-945c-370c3634faff",
+      "key": "plane-shift",
+      "path": "it-IT/plane-shift.md",
+      "title": "Spostamento planare"
+    },
+    {
+      "id": "a2621c2c-f30e-580d-9be5-9c5328a40b2a",
+      "key": "plant-growth",
+      "path": "it-IT/plant-growth.md",
+      "title": "Crescita vegetale"
+    },
+    {
+      "id": "093df1b2-4b4d-5e15-b7e1-90d7671273dd",
+      "key": "poison-spray",
+      "path": "it-IT/poison-spray.md",
+      "title": "Spruzzo velenoso"
+    },
+    {
+      "id": "a346d06b-b15c-56f5-9d06-329281654513",
+      "key": "polymorph",
+      "path": "it-IT/polymorph.md",
+      "title": "Metamorfosi"
+    },
+    {
+      "id": "649b995b-0027-5aa7-9ca0-65f5b7a6b4f2",
+      "key": "power-word-kill",
+      "path": "it-IT/power-word-kill.md",
+      "title": "Parola del potere uccidere"
+    },
+    {
+      "id": "c9f10cb9-8dc5-5828-9fa7-80dbce177a56",
+      "key": "power-word-stun",
+      "path": "it-IT/power-word-stun.md",
+      "title": "Parola del potere stordire"
+    },
+    {
+      "id": "9785b257-a2ac-5224-b251-bbeafeb29580",
+      "key": "prayer-of-healing",
+      "path": "it-IT/prayer-of-healing.md",
+      "title": "Preghiera di guarigione"
+    },
+    {
+      "id": "19d5fd44-c761-5815-820b-f6bc939d5e46",
+      "key": "prestidigitation",
+      "path": "it-IT/prestidigitation.md",
+      "title": "Prestidigitazione"
+    },
+    {
+      "id": "dee1c57a-a9c8-5d81-856b-a6f0879cb8ca",
+      "key": "prismatic-spray",
+      "path": "it-IT/prismatic-spray.md",
+      "title": "Spruzzo prismatico"
+    },
+    {
+      "id": "f310a213-d803-5e84-a801-d3010469ebd5",
+      "key": "prismatic-wall",
+      "path": "it-IT/prismatic-wall.md",
+      "title": "Muro prismatico"
+    },
+    {
+      "id": "2e4f3a2e-fbce-5237-9e8a-43b005c5a721",
+      "key": "private-sanctum",
+      "path": "it-IT/private-sanctum.md",
+      "title": "Santuario privato"
+    },
+    {
+      "id": "122be247-5382-571c-9b10-36bb9e90f348",
+      "key": "produce-flame",
+      "path": "it-IT/produce-flame.md",
+      "title": "Produrre fiamma"
+    },
+    {
+      "id": "66492149-db44-59f2-bb62-6533dca27fdd",
+      "key": "programmed-illusion",
+      "path": "it-IT/programmed-illusion.md",
+      "title": "Illusione programmata"
+    },
+    {
+      "id": "482a8248-530d-543e-a735-99d9a3a60ccb",
+      "key": "project-image",
+      "path": "it-IT/project-image.md",
+      "title": "Immagine proiettata"
+    },
+    {
+      "id": "cfad97d8-e6fd-5e9f-805c-837815aa8e0e",
+      "key": "protection-from-energy",
+      "path": "it-IT/protection-from-energy.md",
+      "title": "Protezione dall'energia"
+    },
+    {
+      "id": "ead9651f-df6c-5f08-9063-6a83ec4bddc3",
+      "key": "protection-from-evil-and-good",
+      "path": "it-IT/protection-from-evil-and-good.md",
+      "title": "Protezione dal bene e dal male"
+    },
+    {
+      "id": "93eee9d3-2a74-51dd-b029-9d9deb5eade4",
+      "key": "protection-from-poison",
+      "path": "it-IT/protection-from-poison.md",
+      "title": "Protezione dai veleni"
+    },
+    {
+      "id": "4e446484-bbe8-5f66-9253-baba38fc5945",
+      "key": "purify-food-and-drink",
+      "path": "it-IT/purify-food-and-drink.md",
+      "title": "Purificare cibo e bevande"
+    },
+    {
+      "id": "43c18d8f-71ac-546f-9d2d-f8a2a4b32aac",
+      "key": "raise-dead",
+      "path": "it-IT/raise-dead.md",
+      "title": "Rianimare morti"
+    },
+    {
+      "id": "c865f39d-7a1d-5740-8ab6-cc34a45c7abf",
+      "key": "ray-of-enfeeblement",
+      "path": "it-IT/ray-of-enfeeblement.md",
+      "title": "Raggio di affaticamento"
+    },
+    {
+      "id": "8c69a10e-8068-5258-8446-169a5d9df6fa",
+      "key": "ray-of-frost",
+      "path": "it-IT/ray-of-frost.md",
+      "title": "Raggio di gelo"
+    },
+    {
+      "id": "ae6b7591-f1f2-5b36-ba06-93e81bf8bb63",
+      "key": "regenerate",
+      "path": "it-IT/regenerate.md",
+      "title": "Rigenerazione"
+    },
+    {
+      "id": "93d90433-af93-55b8-b308-da45be7ff339",
+      "key": "reincarnate",
+      "path": "it-IT/reincarnate.md",
+      "title": "Reincarnazione"
+    },
+    {
+      "id": "fd10c1f6-2f0e-58ad-8f82-72416271f6c4",
+      "key": "remove-curse",
+      "path": "it-IT/remove-curse.md",
+      "title": "Rimuovi maledizione"
+    },
+    {
+      "id": "364c18e1-88fe-5ce2-bfee-634c44f38cf6",
+      "key": "resilient-sphere",
+      "path": "it-IT/resilient-sphere.md",
+      "title": "Sfera elastica"
+    },
+    {
+      "id": "a4c9f483-c1a5-5d42-9702-229bfa3f9e4c",
+      "key": "resistance",
+      "path": "it-IT/resistance.md",
+      "title": "Resistenza"
+    },
+    {
+      "id": "1f503ffa-9470-5d80-a5aa-e0e4b2dcb15a",
+      "key": "resurrection",
+      "path": "it-IT/resurrection.md",
+      "title": "Resurrezione"
+    },
+    {
+      "id": "81b7672f-cb7f-591b-8c88-ab1fc3a2d826",
+      "key": "reverse-gravity",
+      "path": "it-IT/reverse-gravity.md",
+      "title": "Inversione della gravità"
+    },
+    {
+      "id": "0b965ce5-6728-54bf-9eef-23b62537d266",
+      "key": "revivify",
+      "path": "it-IT/revivify.md",
+      "title": "Rinascita"
+    },
+    {
+      "id": "77d304e0-188f-5012-aa30-0de4d59f4ff2",
+      "key": "rope-trick",
+      "path": "it-IT/rope-trick.md",
+      "title": "Trucco della corda"
+    },
+    {
+      "id": "e706df5f-3955-579f-8f7b-18bad0482071",
+      "key": "sacred-flame",
+      "path": "it-IT/sacred-flame.md",
+      "title": "Fiamma sacra"
+    },
+    {
+      "id": "f7a29665-4240-5b3e-94f6-e19ce19e0a87",
+      "key": "sanctuary",
+      "path": "it-IT/sanctuary.md",
+      "title": "Santuario"
+    },
+    {
+      "id": "2c56962c-e25b-5d0d-968f-47be0d25476c",
+      "key": "scorching-ray",
+      "path": "it-IT/scorching-ray.md",
+      "title": "Raggio rovente"
+    },
+    {
+      "id": "6aeca4c3-f5f4-562b-a744-45f00a5cbe1b",
+      "key": "scrying",
+      "path": "it-IT/scrying.md",
+      "title": "Scrutare"
+    },
+    {
+      "id": "3f81b194-8f63-5ac0-a774-5a4bbf4a640b",
+      "key": "secret-chest",
+      "path": "it-IT/secret-chest.md",
+      "title": "Scrigno segreto"
+    },
+    {
+      "id": "74a4dbf1-7538-5957-912d-17e7d2225207",
+      "key": "see-invisibility",
+      "path": "it-IT/see-invisibility.md",
+      "title": "Vedere invisibilità"
+    },
+    {
+      "id": "175ba6d0-c978-5bac-8947-1a962162bf9c",
+      "key": "seeming",
+      "path": "it-IT/seeming.md",
+      "title": "Sembrare"
+    },
+    {
+      "id": "86eadb0c-a955-5018-927f-596bcc7b0336",
+      "key": "sending",
+      "path": "it-IT/sending.md",
+      "title": "Inviare"
+    },
+    {
+      "id": "ce403624-21c1-573f-9c99-2c6c195418ba",
+      "key": "sequester",
+      "path": "it-IT/sequester.md",
+      "title": "Celare"
+    },
+    {
+      "id": "a13e733d-8ac5-5dd3-80e5-b221661aa50d",
+      "key": "shapechange",
+      "path": "it-IT/shapechange.md",
+      "title": "Trasformazione"
+    },
+    {
+      "id": "7c2b47c8-8d81-578e-a63b-d126627737d2",
+      "key": "shatter",
+      "path": "it-IT/shatter.md",
+      "title": "Frantumare"
+    },
+    {
+      "id": "bc324b86-19c7-5ccb-b32c-b39573e9d702",
+      "key": "shield-of-faith",
+      "path": "it-IT/shield-of-faith.md",
+      "title": "Scudo della fede"
+    },
+    {
+      "id": "a7f13295-ebb6-5541-98f9-427cea43e32b",
+      "key": "shield",
+      "path": "it-IT/shield.md",
+      "title": "Scudo"
+    },
+    {
+      "id": "9c8cf55e-4a86-5c92-a637-089a5d4f8d10",
+      "key": "shillelagh",
+      "path": "it-IT/shillelagh.md",
+      "title": "Randello incantato"
+    },
+    {
+      "id": "2e5b9b53-9b22-57e1-af60-2c1cbaeaa645",
+      "key": "shocking-grasp",
+      "path": "it-IT/shocking-grasp.md",
+      "title": "Stretta folgorante"
+    },
+    {
+      "id": "c1e1fb03-af30-54c6-9692-d0e7fb785022",
+      "key": "silence",
+      "path": "it-IT/silence.md",
+      "title": "Silenzio"
+    },
+    {
+      "id": "6fc49230-dc0f-56c8-bed3-f3eab6690367",
+      "key": "silent-image",
+      "path": "it-IT/silent-image.md",
+      "title": "Immagine silenziosa"
+    },
+    {
+      "id": "9eca1c60-7afd-50dd-ab9b-db526a1d8bcf",
+      "key": "simulacrum",
+      "path": "it-IT/simulacrum.md",
+      "title": "Simulacro"
+    },
+    {
+      "id": "8b94aa59-ab8f-59aa-8a73-c705d0f4f3c2",
+      "key": "sleep",
+      "path": "it-IT/sleep.md",
+      "title": "Sonno"
+    },
+    {
+      "id": "092b72b0-57be-5742-820c-eb7460ca5219",
+      "key": "sleet-storm",
+      "path": "it-IT/sleet-storm.md",
+      "title": "Tempesta di nevischio"
+    },
+    {
+      "id": "de5f2369-ed9b-5b03-b5c2-79ebde3a2208",
+      "key": "slow",
+      "path": "it-IT/slow.md",
+      "title": "Lentezza"
+    },
+    {
+      "id": "0d30eca2-ae70-53d1-865d-312b804742d0",
+      "key": "spare-the-dying",
+      "path": "it-IT/spare-the-dying.md",
+      "title": "Salvare i morenti"
+    },
+    {
+      "id": "67b535d4-3c7b-55dc-8f2f-7c50650b029e",
+      "key": "speak-with-animals",
+      "path": "it-IT/speak-with-animals.md",
+      "title": "Parlare con gli animali"
+    },
+    {
+      "id": "99c1653b-4cdd-5805-8a80-914131aa94cd",
+      "key": "speak-with-dead",
+      "path": "it-IT/speak-with-dead.md",
+      "title": "Parlare con i morti"
+    },
+    {
+      "id": "01661bc5-5ca7-54c1-9ebe-3ab4143c49a7",
+      "key": "speak-with-plants",
+      "path": "it-IT/speak-with-plants.md",
+      "title": "Parlare con i vegetali"
+    },
+    {
+      "id": "f23b85aa-510a-55cd-a101-172443d4beeb",
+      "key": "spider-climb",
+      "path": "it-IT/spider-climb.md",
+      "title": "Movimenti del ragno"
+    },
+    {
+      "id": "92d417bf-3230-5d31-aa45-c581e5d35416",
+      "key": "spike-growth",
+      "path": "it-IT/spike-growth.md",
+      "title": "Crescita di spine"
+    },
+    {
+      "id": "d77317fb-57c1-528d-83e2-beb2da4cc4c1",
+      "key": "spirit-guardians",
+      "path": "it-IT/spirit-guardians.md",
+      "title": "Guardiani spirituali"
+    },
+    {
+      "id": "c499b4e4-aedb-555a-9e86-344d44d327ee",
+      "key": "spiritual-weapon",
+      "path": "it-IT/spiritual-weapon.md",
+      "title": "Arma spirituale"
+    },
+    {
+      "id": "a4ba3027-3f60-5c76-9835-ad644d0c2738",
+      "key": "stinking-cloud",
+      "path": "it-IT/stinking-cloud.md",
+      "title": "Nube maleodorante"
+    },
+    {
+      "id": "51c05982-2d5e-56d5-8e12-f08ae4c711f4",
+      "key": "stone-shape",
+      "path": "it-IT/stone-shape.md",
+      "title": "Scolpire pietra"
+    },
+    {
+      "id": "ab5ca89b-855b-5583-b94f-19e954531853",
+      "key": "stoneskin",
+      "path": "it-IT/stoneskin.md",
+      "title": "Pelle di pietra"
+    },
+    {
+      "id": "9870baab-e121-5122-ba79-02dc59c7086e",
+      "key": "storm-of-vengeance",
+      "path": "it-IT/storm-of-vengeance.md",
+      "title": "Tempesta di vendetta"
+    },
+    {
+      "id": "da617b2e-b31c-5239-9842-1b85feea7793",
+      "key": "suggestion",
+      "path": "it-IT/suggestion.md",
+      "title": "Suggestione"
+    },
+    {
+      "id": "5e00d62d-be4e-5f9a-a347-07a36d010ad0",
+      "key": "sunbeam",
+      "path": "it-IT/sunbeam.md",
+      "title": "Bagliore solare"
+    },
+    {
+      "id": "7d4a0b77-b7ce-5daf-a020-7ffbda8858cb",
+      "key": "sunburst",
+      "path": "it-IT/sunburst.md",
+      "title": "Esplosione solare"
+    },
+    {
+      "id": "5a9dd2e5-385c-5439-8fc6-9d796f074173",
+      "key": "symbol",
+      "path": "it-IT/symbol.md",
+      "title": "Simbolo"
+    },
+    {
+      "id": "ca84a30f-7c3d-5e37-90c4-be659b157452",
+      "key": "telekinesis",
+      "path": "it-IT/telekinesis.md",
+      "title": "Telecinesi"
+    },
+    {
+      "id": "f8bc81c5-c160-5e56-88fd-c7f812a627f6",
+      "key": "telepathic-bond",
+      "path": "it-IT/telepathic-bond.md",
+      "title": "Legame telepatico"
+    },
+    {
+      "id": "9959e5e2-13ed-5a3c-9dbd-95f0985c574f",
+      "key": "teleport",
+      "path": "it-IT/teleport.md",
+      "title": "Teletrasporto"
+    },
+    {
+      "id": "e6831f84-47f7-502b-a6ad-d961356ac51a",
+      "key": "teleportation-circle",
+      "path": "it-IT/teleportation-circle.md",
+      "title": "Cerchio di teletrasporto"
+    },
+    {
+      "id": "a020abaf-4cb2-5f7f-8800-ab1ce1b2855e",
+      "key": "thaumaturgy",
+      "path": "it-IT/thaumaturgy.md",
+      "title": "Taumaturgia"
+    },
+    {
+      "id": "4250634c-f9f9-54b1-b343-0d38dc4da570",
+      "key": "thunderwave",
+      "path": "it-IT/thunderwave.md",
+      "title": "Onda tonante"
+    },
+    {
+      "id": "bd462f3b-a2e0-5817-afe7-1ffa979409db",
+      "key": "time-stop",
+      "path": "it-IT/time-stop.md",
+      "title": "Fermare il tempo"
+    },
+    {
+      "id": "f32a6eae-9012-5ebf-8c73-86436b543e33",
+      "key": "tiny-hut",
+      "path": "it-IT/tiny-hut.md",
+      "title": "Capanna"
+    },
+    {
+      "id": "d341413f-b3f4-59fa-ae77-a371dd85e4df",
+      "key": "tongues",
+      "path": "it-IT/tongues.md",
+      "title": "Linguaggi"
+    },
+    {
+      "id": "ef30d228-ddef-5449-9b58-9c2b9720648e",
+      "key": "transport-via-plants",
+      "path": "it-IT/transport-via-plants.md",
+      "title": "Trasporto vegetale"
+    },
+    {
+      "id": "7300e084-a85b-5e07-91a1-97cb0b6f47aa",
+      "key": "tree-stride",
+      "path": "it-IT/tree-stride.md",
+      "title": "Traslazione arborea"
+    },
+    {
+      "id": "61400f25-fd91-5448-a7e7-76cb585b0355",
+      "key": "true-polymorph",
+      "path": "it-IT/true-polymorph.md",
+      "title": "Metamorfosi pura"
+    },
+    {
+      "id": "c591217d-dff9-5999-8a09-db33163068cf",
+      "key": "true-resurrection",
+      "path": "it-IT/true-resurrection.md",
+      "title": "Resurrezione pura"
+    },
+    {
+      "id": "15fb22c2-0525-53c6-b081-25fd8d4a51fa",
+      "key": "true-seeing",
+      "path": "it-IT/true-seeing.md",
+      "title": "Visione del vero"
+    },
+    {
+      "id": "ab67210c-1408-561d-801f-eb1aa4b7cf95",
+      "key": "true-strike",
+      "path": "it-IT/true-strike.md",
+      "title": "Colpo accurato"
+    },
+    {
+      "id": "585c8083-ce10-511f-8a59-a6a495e1768c",
+      "key": "unseen-servant",
+      "path": "it-IT/unseen-servant.md",
+      "title": "Servitore inosservato"
+    },
+    {
+      "id": "6caf2836-0410-59be-888b-ea5b51cf50f0",
+      "key": "vampiric-touch",
+      "path": "it-IT/vampiric-touch.md",
+      "title": "Tocco del vampiro"
+    },
+    {
+      "id": "9ad3ade6-661e-5a2b-b784-767732ea5eb8",
+      "key": "vicious-mockery",
+      "path": "it-IT/vicious-mockery.md",
+      "title": "Beffa crudele"
+    },
+    {
+      "id": "ee9d4883-66c0-526f-be3c-db2d970aab78",
+      "key": "wall-of-fire",
+      "path": "it-IT/wall-of-fire.md",
+      "title": "Muro di fuoco"
+    },
+    {
+      "id": "2cb220bc-ac7d-54f6-ac1d-3de3ca2654b8",
+      "key": "wall-of-force",
+      "path": "it-IT/wall-of-force.md",
+      "title": "Muro di forza"
+    },
+    {
+      "id": "652f583b-9946-59ce-bd07-a8211d75627a",
+      "key": "wall-of-ice",
+      "path": "it-IT/wall-of-ice.md",
+      "title": "Muro di ghiaccio"
+    },
+    {
+      "id": "a74fc99b-1928-5d10-b47f-2c5539226bf8",
+      "key": "wall-of-stone",
+      "path": "it-IT/wall-of-stone.md",
+      "title": "Muro di pietra"
+    },
+    {
+      "id": "fd1bfc47-8ad4-5740-9099-f4372b6e9498",
+      "key": "wall-of-thorns",
+      "path": "it-IT/wall-of-thorns.md",
+      "title": "Muro di spine"
+    },
+    {
+      "id": "7e8166bd-c8b8-5645-9078-d4d9d3f3a57a",
+      "key": "warding-bond",
+      "path": "it-IT/warding-bond.md",
+      "title": "Vincolo di interdizione"
+    },
+    {
+      "id": "147dca88-aba6-5517-8c1c-3572fb5b3928",
+      "key": "water-breathing",
+      "path": "it-IT/water-breathing.md",
+      "title": "Respirare sott'acqua"
+    },
+    {
+      "id": "1aff5e78-82ed-57d1-a56b-b284ad8d6c65",
+      "key": "water-walk",
+      "path": "it-IT/water-walk.md",
+      "title": "Camminare sull'acqua"
+    },
+    {
+      "id": "863f9248-8c09-5165-8fc1-e6b13c4122bb",
+      "key": "web",
+      "path": "it-IT/web.md",
+      "title": "Ragnatela"
+    },
+    {
+      "id": "356b3c58-08cd-5bf7-a7d2-8c76209e8f99",
+      "key": "weird",
+      "path": "it-IT/weird.md",
+      "title": "Fatale"
+    },
+    {
+      "id": "10443127-fba9-567f-bf9e-e91c83f2a84f",
+      "key": "wind-walk",
+      "path": "it-IT/wind-walk.md",
+      "title": "Camminare nel vento"
+    },
+    {
+      "id": "a7234cf1-c9a6-52c1-b1c0-e7886339c208",
+      "key": "wind-wall",
+      "path": "it-IT/wind-wall.md",
+      "title": "Muro di vento"
+    },
+    {
+      "id": "9c75411f-933c-5349-a3cd-b37116632ed6",
+      "key": "wish",
+      "path": "it-IT/wish.md",
+      "title": "Desiderio"
+    },
+    {
+      "id": "447c8eed-ffd5-5062-8249-c6a20d5fe4c2",
+      "key": "word-of-recall",
+      "path": "it-IT/word-of-recall.md",
+      "title": "Parola del ritiro"
+    },
+    {
+      "id": "2b4ae835-6749-5287-812c-f33345f56afb",
+      "key": "zone-of-truth",
+      "path": "it-IT/zone-of-truth.md",
+      "title": "Zona di verità"
+    }
+  ],
+  "locale": "it-IT"
+}

@@ -17,6 +17,7 @@ pub(crate) fn write_all(corpora: &Path) -> Result<Vec<String>, String> {
     for (file, manifest) in sample(&corpora.join("sample"))?
         .into_iter()
         .chain(elsenmar(&corpora.join("elsenmar"))?)
+        .chain(srd(&corpora.join("srd"))?)
     {
         let text = serde_json::to_string_pretty(&manifest).expect("a manifest serialises") + "\n";
         std::fs::write(&file, text).map_err(|e| format!("cannot write {file}: {e}"))?;
@@ -38,6 +39,32 @@ fn sorted_dir(dir: &Path) -> Result<Vec<std::path::PathBuf>, String> {
 /// stem, so it is stable without being stored anywhere; the title is the
 /// first heading.
 fn sample(dir: &Path) -> Result<Vec<(String, Value)>, String> {
+    let documents = markdown_dir(dir, "", "sample")?;
+    Ok(vec![(
+        dir.join("manifest.json").display().to_string(),
+        json!({ "locale": "en-US", "documents": documents }),
+    )])
+}
+
+/// The SRD's spells, written by `srd/extract.py`: a folder per locale, the
+/// same file stems in each, so the same ids; titles are each language's own.
+fn srd(dir: &Path) -> Result<Vec<(String, Value)>, String> {
+    let mut out = Vec::new();
+    for locale in ["en-US", "it-IT"] {
+        let documents = markdown_dir(&dir.join(locale), &format!("{locale}/"), "srd")?;
+        out.push((
+            dir.join(format!("manifest.{locale}.json"))
+                .display()
+                .to_string(),
+            json!({ "locale": locale, "documents": documents }),
+        ));
+    }
+    Ok(out)
+}
+
+/// The `*.md` files of `dir`, sorted, as manifest documents with paths
+/// prefixed by `prefix` and ids derived from `corpus` and the file stem.
+fn markdown_dir(dir: &Path, prefix: &str, corpus: &str) -> Result<Vec<Value>, String> {
     let mut documents = Vec::new();
     for path in sorted_dir(dir)? {
         if path.extension().is_none_or(|e| e != "md") {
@@ -55,15 +82,13 @@ fn sample(dir: &Path) -> Result<Vec<(String, Value)>, String> {
             .ok_or_else(|| format!("{} has no `# ` title", path.display()))?;
         let id = Uuid::new_v5(
             &Uuid::NAMESPACE_URL,
-            format!("game-rag:testbed/sample/{key}").as_bytes(),
+            format!("game-rag:testbed/{corpus}/{key}").as_bytes(),
         );
-        documents
-            .push(json!({ "id": id, "key": key, "title": title, "path": format!("{key}.md") }));
+        documents.push(
+            json!({ "id": id, "key": key, "title": title, "path": format!("{prefix}{key}.md") }),
+        );
     }
-    Ok(vec![(
-        dir.join("manifest.json").display().to_string(),
-        json!({ "locale": "en-US", "documents": documents }),
-    )])
+    Ok(documents)
 }
 
 /// A Ripple Effect project: each narration bundle is a document with one

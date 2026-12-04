@@ -1,0 +1,10 @@
+# Contagio
+
+*Necromanzia di 5° livello*
+
+**Tempo di lancio:** 1 azione
+**Gittata:** Contatto
+**Componenti:** V, S
+**Durata:** 7 giorni
+
+Il tocco dell'incantatore trasmette una malattia. L'incantatore effettua un attacco in mischia con incantesimo contro una creatura entro gittata. Se il colpo va a segno, trasmette alla creatura una malattia a sua scelta tra quelle descritte in seguito. Alla fine di ogni suo turno, il bersaglio deve effettuare un tiro salvezza su Costituzione. Dopo aver fallito tre tiri salvezza, gli effetti della malattia permangono per tutta la durata dell'incantesimo e la creatura non effettua più tiri salvezza. Dopo aver superato tre tiri salvezza, la creatura guarisce dalla malattia e l'incantesimo termina. Poiché questo incantesimo induce una malattia naturale al bersaglio, qualsiasi effetto che rimuove una malattia o ne migliora gli effetti è efficace. Carne putrefatta. La carne della creatura si decompone. La creatura subisce svantaggio alle prove di Carisma e ha vulnerabilità a tutti i danni. Devastazione vischiosa. La creatura inizia a sanguinare in modo incontrollabile. La creatura subisce svantaggio alle prove di Costituzione e ai tiri salvezza su Costituzione. Inoltre, ogni volta che subisce danni, è stordita fino al termine del proprio turno successivo. Febbre lurida. Il corpo della creatura brucia di febbre. La creatura subisce svantaggio alle prove di Forza, ai tiri salvezza su Forza e ai tiri per colpire che utilizzano la Forza. Fuoco mentale. La mente della creatura è febbricitante. La creatura subisce svantaggio alle prove di Intelligenza e ai tiri salvezza su Intelligenza; inoltre, durante il combattimento si comporta come se fosse sotto l'effetto dell'incantesimo confusione. Infermità accecante. La mente della creatura è attanagliata dal dolore e i suoi occhi diventano lattiginosi. La creatura è accecata e subisce svantaggio alle prove di Saggezza e ai tiri salvezza su Saggezza. Tremori. Il corpo della creatura è scosso da tremori. La creatura subisce svantaggio alle prove di Destrezza, ai tiri salvezza su Destrezza e ai tiri per colpire che utilizzano la Destrezza.
