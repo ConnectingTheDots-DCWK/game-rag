@@ -11,5 +11,6 @@ our conclusions.
 | | |
 | --- | --- |
 | [`bootstrap-baseline/`](bootstrap-baseline/) | The first end-to-end numbers: Elsenmar, then the SRD (English, Italian, across) and SCP suites; f32 against int8; a dense/lexical weight sweep; multi-hop; scopes and leaks. |
+| [`int8-without-vnni/`](int8-without-vnni/) | Whether the VNNI-quantised int8 model ranks as well on an AVX2-only CPU, under QEMU: it does. |
 | [`steam-hardware-survey/`](steam-hardware-survey/) | How much of Steam meets the hardware floor (16 GB RAM, 8 GB VRAM). |
 | [`vector-search/`](vector-search/) | Exact scan against USearch, sqlite-vec and LanceDB for masked search over the loaded set. A Rust crate with its own workspace. |
