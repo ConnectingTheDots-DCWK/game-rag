@@ -1,0 +1,23 @@
+[package]
+name = "game-rag-bake"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Bakes a game's documents into game-rag packs: chunked with docling, embedded with ONNX on the CPU."
+readme = "../../README.md"
+
+[dependencies]
+game-rag = { workspace = true, features = ["onnx"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true, features = ["serde"] }
+# Markdown → DoclingDocument (no PDF, OCR, ASR or network: the bake reads
+# Markdown the game's tools wrote) and docling's HybridChunker.
+docling = { version = "=2.94.2", default-features = false, features = ["chunking"] }
+
+[lints]
+workspace = true

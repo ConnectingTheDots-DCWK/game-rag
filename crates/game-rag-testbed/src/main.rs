@@ -3,7 +3,11 @@
 //! ```sh
 //! cargo run -p game-rag-testbed -- score testbed/suites/sample.json testbed/runs/sample-oracle.json
 //! cargo run -p game-rag-testbed -- score <suite> <run> --json
+//! cargo run -p game-rag-testbed -- manifests
 //! ```
+//!
+//! `manifests` regenerates the bake manifests of the committed corpora
+//! (`testbed/corpora/*/manifest*.json`).
 //!
 //! `score` judges a run file someone else produced, so a baseline written in
 //! any language can be compared on the same suite. A `run` command that
@@ -16,7 +20,10 @@ use std::process::ExitCode;
 
 use game_rag_eval::{Report, Run, Scores, Suite};
 
-const USAGE: &str = "usage: game-rag-testbed score <suite.json> <run.json> [--json]";
+mod manifests;
+
+const USAGE: &str = "usage: game-rag-testbed score <suite.json> <run.json> [--json]
+       game-rag-testbed manifests";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -26,6 +33,22 @@ fn main() -> ExitCode {
         .filter(|a| !a.starts_with("--"))
         .map(String::as_str)
         .collect();
+    if positional == ["manifests"] {
+        let corpora = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../testbed/corpora");
+        let corpora = corpora.canonicalize().unwrap_or(corpora);
+        return match manifests::write_all(&corpora) {
+            Ok(files) => {
+                for f in &files {
+                    println!("wrote {f}");
+                }
+                ExitCode::SUCCESS
+            }
+            Err(e) => {
+                eprintln!("error: {e}");
+                ExitCode::FAILURE
+            }
+        };
+    }
     let ["score", suite, run] = positional.as_slice() else {
         eprintln!("{USAGE}");
         return ExitCode::from(2);

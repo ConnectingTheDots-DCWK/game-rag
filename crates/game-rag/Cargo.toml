@@ -10,8 +10,17 @@ categories.workspace = true
 description = "Retrieval-augmented generation tailored for games: lore, quests, dialogue and world state as retrievable context."
 readme = "../../README.md"
 
+[features]
+# The ONNX query embedder, the same one the bake uses. Opt-in rather than
+# default, because Cargo defaults cannot depend on the target and the core
+# must build for wasm32-unknown-unknown with no flags.
+onnx = ["dep:ort", "dep:tokenizers", "dep:sha2"]
+
 [dependencies]
 uuid = { workspace = true }
+ort = { workspace = true, optional = true }
+tokenizers = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
 
 [dev-dependencies]
 criterion = { workspace = true }

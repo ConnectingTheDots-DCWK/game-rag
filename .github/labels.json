@@ -40,6 +40,7 @@
   {"name": "Department: Dependencies", "color": "0075CA", "description": "Dependency updates"},
 
   {"name": "Package: game-rag", "color": "D8D1FB", "description": "The game-rag crate"},
+  {"name": "Package: game-rag-bake", "color": "D8D1FB", "description": "The game-rag-bake crate and CLI"},
   {"name": "Package: game-rag-eval", "color": "D8D1FB", "description": "The game-rag-eval crate"},
   {"name": "Package: game-rag-testbed", "color": "D8D1FB", "description": "The testbed harness and testbed/ data"},
 

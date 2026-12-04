@@ -48,6 +48,9 @@ pub enum Error {
     UnknownScope,
     /// A scope tried to load a document it has not been granted.
     NotAccessible(DocId),
+    /// The embedding model failed: it could not be loaded, or could not
+    /// embed a text. The message is the model runtime's.
+    Embedding(String),
     /// Loading would exceed the memory budget even after evicting every
     /// document no scope holds.
     OverBudget {
@@ -88,6 +91,7 @@ impl fmt::Display for Error {
             Self::UnknownDocument(id) => write!(f, "no open pack has document {id}"),
             Self::UnknownScope => write!(f, "the scope does not exist"),
             Self::NotAccessible(id) => write!(f, "document {id} is not accessible to the scope"),
+            Self::Embedding(message) => write!(f, "embedding failed: {message}"),
             Self::OverBudget { needed, available } => write!(
                 f,
                 "loading needs {needed} bytes but only {available} can be freed within the budget"

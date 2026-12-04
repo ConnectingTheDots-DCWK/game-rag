@@ -1,0 +1,107 @@
+{
+  "documents": [
+    {
+      "id": "ab6f70e7-a3fa-bb75-c6bf-b67e36d47d4a",
+      "key": "at-elsenmars-gates-closing-an-eye-maybe-two",
+      "path": "chapters/text/at-elsenmars-gates-closing-an-eye-maybe-two.loc.narr.bdl/en-US.md",
+      "title": "At elsenmars gates closing an eye maybe two"
+    },
+    {
+      "id": "63dab35a-6bb8-c656-de87-730fb02b5e5b",
+      "key": "at-elsenmars-gates-cut-down-at-the-gate",
+      "path": "chapters/text/at-elsenmars-gates-cut-down-at-the-gate.loc.narr.bdl/en-US.md",
+      "title": "At elsenmars gates cut down at the gate"
+    },
+    {
+      "id": "8afd0278-3f8d-d01d-2b53-4f022daa82ef",
+      "key": "at-elsenmars-gates-drop-the-gate",
+      "path": "chapters/text/at-elsenmars-gates-drop-the-gate.loc.narr.bdl/en-US.md",
+      "title": "At elsenmars gates drop the gate"
+    },
+    {
+      "id": "0338422c-0fc2-1c13-0016-8f6096234896",
+      "key": "at-elsenmars-gates-inside-the-walls",
+      "path": "chapters/text/at-elsenmars-gates-inside-the-walls.loc.narr.bdl/en-US.md",
+      "title": "At elsenmars gates inside the walls"
+    },
+    {
+      "id": "3cbce08d-d29b-3549-a81b-ce1ffe5f7b1e",
+      "key": "at-elsenmars-gates-path-of-least-resistance",
+      "path": "chapters/text/at-elsenmars-gates-path-of-least-resistance.loc.narr.bdl/en-US.md",
+      "title": "At elsenmars gates path of least resistance"
+    },
+    {
+      "id": "6148777e-6d7a-6fd3-b724-480a963e5720",
+      "key": "at-elsenmars-gates-reaching-elsenmar-s-gates",
+      "path": "chapters/text/at-elsenmars-gates-reaching-elsenmar-s-gates.loc.narr.bdl/en-US.md",
+      "title": "At elsenmars gates reaching elsenmar s gates"
+    },
+    {
+      "id": "933ed071-4d36-29f8-ce7a-4a8b6aee0c30",
+      "key": "at-elsenmars-gates-the-captain-first",
+      "path": "chapters/text/at-elsenmars-gates-the-captain-first.loc.narr.bdl/en-US.md",
+      "title": "At elsenmars gates the captain first"
+    },
+    {
+      "id": "7912c291-b868-a502-39b7-4e42d6d73eaa",
+      "key": "at-elsenmars-gates-there-will-be-blood",
+      "path": "chapters/text/at-elsenmars-gates-there-will-be-blood.loc.narr.bdl/en-US.md",
+      "title": "At elsenmars gates there will be blood"
+    },
+    {
+      "id": "c71ad890-6065-05dd-a4dd-3df1bd4c4c92",
+      "key": "at-elsenmars-gates-up-for-some-parkour",
+      "path": "chapters/text/at-elsenmars-gates-up-for-some-parkour.loc.narr.bdl/en-US.md",
+      "title": "At elsenmars gates up for some parkour"
+    },
+    {
+      "id": "9c8fbb94-983a-be32-3df3-c069d6f75fcd",
+      "key": "at-elsenmars-gates-victorious-but-at-a-price",
+      "path": "chapters/text/at-elsenmars-gates-victorious-but-at-a-price.loc.narr.bdl/en-US.md",
+      "title": "At elsenmars gates victorious but at a price"
+    },
+    {
+      "id": "ee968da5-b159-fa95-637c-d599d9529d34",
+      "key": "seeking-shelter-a-bed-of-a-kind",
+      "path": "chapters/text/seeking-shelter-a-bed-of-a-kind.loc.narr.bdl/en-US.md",
+      "title": "Seeking shelter a bed of a kind"
+    },
+    {
+      "id": "f179c630-f567-a351-9f74-0f2b13dd9405",
+      "key": "seeking-shelter-rain-on-the-ninth-bell",
+      "path": "chapters/text/seeking-shelter-rain-on-the-ninth-bell.loc.narr.bdl/en-US.md",
+      "title": "Seeking shelter rain on the ninth bell"
+    },
+    {
+      "id": "513e7dbe-5581-3a51-5679-4995d5a4a92c",
+      "key": "seeking-shelter-sermon-and-straw",
+      "path": "chapters/text/seeking-shelter-sermon-and-straw.loc.narr.bdl/en-US.md",
+      "title": "Seeking shelter sermon and straw"
+    },
+    {
+      "id": "5ce16d40-dd7d-e99f-e26f-03fbb63bcda5",
+      "key": "seeking-shelter-the-salt-cask",
+      "path": "chapters/text/seeking-shelter-the-salt-cask.loc.narr.bdl/en-US.md",
+      "title": "Seeking shelter the salt cask"
+    },
+    {
+      "id": "1d0a36e3-8de4-bf9d-8c78-423c2261bc5a",
+      "key": "wanted-in-elsenmar-a-handful-of-paper",
+      "path": "chapters/text/wanted-in-elsenmar-a-handful-of-paper.loc.narr.bdl/en-US.md",
+      "title": "Wanted in elsenmar a handful of paper"
+    },
+    {
+      "id": "885186ee-47b7-ea83-53c9-f0830d6719c2",
+      "key": "wanted-in-elsenmar-let-it-stand",
+      "path": "chapters/text/wanted-in-elsenmar-let-it-stand.loc.narr.bdl/en-US.md",
+      "title": "Wanted in elsenmar let it stand"
+    },
+    {
+      "id": "0aea2ee4-a7a6-4312-c7a3-3f9d789d3567",
+      "key": "wanted-in-elsenmar-the-face-on-the-notice",
+      "path": "chapters/text/wanted-in-elsenmar-the-face-on-the-notice.loc.narr.bdl/en-US.md",
+      "title": "Wanted in elsenmar the face on the notice"
+    }
+  ],
+  "locale": "en-US"
+}

@@ -19,6 +19,7 @@ narrative tool, and is published standalone so any engine can use it.
 | | |
 | --- | --- |
 | `crates/game-rag` | The library. |
+| `crates/game-rag-bake` | Bakes a game's documents into packs before it ships: Markdown chunked with docling, embedded with ONNX on the CPU. |
 | `crates/game-rag-eval` | Retrieval accuracy: suites of judged queries, and recall, precision, MRR and nDCG over a retriever's runs. Usable on your own game's data. |
 | `crates/game-rag-testbed` | The harness that runs the two over `testbed/`. Not published. |
 | `testbed/` | Corpora, judged query suites and reference runs. See its README. |
