@@ -258,7 +258,8 @@ qemu-x86_64-static -cpu Haswell target/release/game-rag-testbed run \
 ```
 
 MRR 0.401 against 0.409 natively (±0.04 at 95% on this suite); recall@10
-0.607 in both; leak 0. The emulated latency, about 200 ms, is QEMU's and
+0.607 in both; leak 0. The script and the record are in
+[int8-without-vnni](../int8-without-vnni/). The emulated latency, about 200 ms, is QEMU's and
 says nothing about a real CPU.
 
 Switching to int8 exposed one difference from f32. A dynamically quantised

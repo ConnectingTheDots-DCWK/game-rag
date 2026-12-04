@@ -60,7 +60,8 @@ well on a CPU. ONNX Runtime does not build for `wasm32-unknown-unknown`.
   Italian, 25% faster per query: only the CPU question remains.
   *Settled 2026-12-04:* run under QEMU as a Haswell (AVX2, no AVX-512),
   int8 queries against a pack baked on a VNNI CPU score srd.en MRR 0.401
-  against 0.409 natively, within the suite's ±0.04. **int8 is the
+  against 0.409 natively, within the suite's ±0.04
+  ([int8-without-vnni](../research/int8-without-vnni/)). **int8 is the
   default**; `fetch_model.sh f32` still fetches the original.
 
 ## Options considered
