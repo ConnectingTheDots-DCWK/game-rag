@@ -137,6 +137,9 @@ pub struct Rag {
     summary_scales: Vec<f32>,
     /// Catalogue order → (pack, index in pack).
     entries: Vec<(usize, usize)>,
+    /// For each document, the open documents that link to it, so link
+    /// expansion can follow a link backwards from where it points.
+    backlinks: HashMap<DocId, Vec<DocId>>,
     pool: Pool,
     scopes: Vec<ScopeSlot>,
     free_scopes: Vec<u32>,
@@ -159,6 +162,7 @@ impl Rag {
             summary_codes: Vec::new(),
             summary_scales: Vec::new(),
             entries: Vec::new(),
+            backlinks: HashMap::new(),
             pool: Pool::new(DEFAULT_BUDGET),
             scopes: Vec::new(),
             free_scopes: Vec::new(),
@@ -191,6 +195,9 @@ impl Rag {
             let (codes, scale) = kernels::quantise(&pack.summary(i));
             self.summary_codes.extend(codes);
             self.summary_scales.push(scale);
+            for to in &d.links {
+                self.backlinks.entry(*to).or_default().push(d.id);
+            }
         }
         if self.model.is_none() {
             self.pool.dim = pack.model().dim as usize;
@@ -506,7 +513,9 @@ impl Rag {
     /// it has not loaded that look relevant.
     ///
     /// Candidates are the best by dense similarity and the best by BM25,
-    /// both found within the scope's loaded set; each is scored; then each
+    /// both found within the scope's loaded set — BM25 only if enough of the
+    /// query's words occur there ([`Weights::lexical_coverage`]); each is
+    /// scored; then each
     /// of the top `k` may pull in the best chunk of a document it links to,
     /// if the scope has that loaded too. Nothing outside the scope's loaded
     /// set is ever a hit, and nothing outside its accessible set is ever
@@ -569,13 +578,25 @@ impl Rag {
                     .expect("a loaded document is resident");
                 (&r.lexicon, r.slots.start)
             });
-            let (bm25, touched) = lexical::bm25(docs, &words, self.pool.slot_count());
-            let mut lexical: Vec<(u32, f32)> = touched
-                .iter()
-                .map(|&slot| (slot, bm25[slot as usize]))
-                .collect();
-            lexical.sort_unstable_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
-            slots.extend(lexical.iter().take(n).map(|&(slot, _)| slot));
+            let (bm25, touched, matched) = lexical::bm25(docs, &words, self.pool.slot_count());
+            let coverage = if words.is_empty() {
+                0.0
+            } else {
+                matched as f32 / words.len() as f32
+            };
+            let gate = score::lexical_gate(coverage, weights.lexical_coverage);
+            // BM25's own candidates join only when BM25 counts: otherwise
+            // they would be ranked by their vectors alone, which already
+            // chose the dense candidates, and would only widen the min-max
+            // range the dense term is normalised over.
+            if gate > 0.0 {
+                let mut lexical: Vec<(u32, f32)> = touched
+                    .iter()
+                    .map(|&slot| (slot, bm25[slot as usize]))
+                    .collect();
+                lexical.sort_unstable_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
+                slots.extend(lexical.iter().take(n).map(|&(slot, _)| slot));
+            }
             slots.sort_unstable();
             slots.dedup();
 
@@ -584,6 +605,7 @@ impl Rag {
                 .map(|&slot| {
                     let mut e = terms(slot);
                     e.lexical = bm25[slot as usize];
+                    e.coverage = coverage;
                     (slot, e)
                 })
                 .collect();
@@ -593,7 +615,7 @@ impl Rag {
             score::normalise(&mut lex);
             for ((_, e), (d, l)) in candidates.iter_mut().zip(dense.into_iter().zip(lex)) {
                 e.dense_norm = d;
-                e.lexical_norm = l;
+                e.lexical_norm = l * gate;
             }
             let rank = |v: &mut Vec<(u32, Explanation, f32)>| {
                 v.sort_unstable_by(|a, b| b.2.total_cmp(&a.2).then(a.0.cmp(&b.0)));
@@ -605,7 +627,7 @@ impl Rag {
             rank(&mut scored);
             scored.truncate(ask.k);
 
-            if weights.link > 0.0 {
+            if weights.link > 0.0 || weights.backlink > 0.0 {
                 let mut present: HashSet<DocId> = scored
                     .iter()
                     .map(|&(slot, ..)| self.pool.locate(slot).0.id)
@@ -613,9 +635,20 @@ impl Rag {
                 let mut linked = Vec::new();
                 for &(slot, _, parent) in &scored {
                     let from = self.pool.locate(slot).0.id;
-                    let links = &self.document(from).expect("catalogued").links;
-                    for link in links {
-                        if !s.loaded.contains(link) || !present.insert(*link) {
+                    let forward = self
+                        .document(from)
+                        .expect("catalogued")
+                        .links
+                        .iter()
+                        .map(|l| (l, weights.link));
+                    let backward = self
+                        .backlinks
+                        .get(&from)
+                        .into_iter()
+                        .flatten()
+                        .map(|l| (l, weights.backlink));
+                    for (link, fraction) in forward.chain(backward) {
+                        if fraction <= 0.0 || !s.loaded.contains(link) || !present.insert(*link) {
                             continue;
                         }
                         let r = self
@@ -630,8 +663,9 @@ impl Rag {
                             .expect("a document has a chunk")
                             .0;
                         let mut e = terms(best);
+                        e.coverage = coverage;
                         e.linked_from = Some(from);
-                        linked.push((best, e, parent * weights.link));
+                        linked.push((best, e, parent * fraction));
                     }
                 }
                 scored.extend(linked);

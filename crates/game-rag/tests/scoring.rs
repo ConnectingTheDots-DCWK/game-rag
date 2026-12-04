@@ -261,6 +261,92 @@ fn a_hit_pulls_in_what_it_links_to_but_only_if_loaded() {
 }
 
 #[test]
+fn a_hit_pulls_in_what_links_to_it_when_backlinks_are_on() {
+    let mut docs = vec![
+        doc(1, "x", axis(1)),
+        doc(2, "x", axis(0)),
+        doc(3, "x", mix(&axis(0), &axis(1), 0.5)),
+        doc(4, "x", axis(1)),
+    ];
+    // 1 and 4 link to 2; 4 is accessible but not loaded.
+    docs[0].meta.links = vec![id(2)];
+    docs[3].meta.links = vec![id(2)];
+    let (rag, s) = setup(docs, &[1, 2, 3, 4], &[1, 2, 3]);
+    let q = axis(0);
+    let back = only(|w| {
+        w.dense = 1.0;
+        w.backlink = 0.9;
+    });
+    let ask = Query {
+        embedding: &q,
+        k: 2,
+        weights: Some(&back),
+        ..Query::default()
+    };
+    let hits = rag.retrieve(s, &ask).unwrap().hits;
+    assert_eq!(
+        hits.iter().map(|h| h.doc).collect::<Vec<_>>(),
+        vec![id(2), id(1)]
+    );
+    assert_eq!(hits[1].explanation.linked_from, Some(id(2)));
+    // Forward links alone do not follow 1's link backwards.
+    let forward = Weights {
+        backlink: 0.0,
+        link: 0.9,
+        ..back
+    };
+    let ask = Query {
+        weights: Some(&forward),
+        ..ask
+    };
+    assert_eq!(docs_of(&rag, s, &ask), vec![id(2), id(3)]);
+}
+
+#[test]
+fn bm25_is_left_out_when_the_loaded_text_has_few_of_the_querys_words() {
+    // An Italian question over English text: of its eight words, only the
+    // borrowed "road" occurs, in a document the vectors do not favour.
+    let docs = vec![doc(1, "x", axis(0)), doc(2, "the road", axis(1))];
+    let (rag, s) = setup(docs, &[1, 2], &[1, 2]);
+    let q = axis(0);
+    let w = only(|w| {
+        w.dense = 0.3;
+        w.lexical = 0.7;
+        w.lexical_coverage = 0.15;
+    });
+    let ask = Query {
+        text: "dove porta la vecchia strada del mulino road",
+        embedding: &q,
+        k: 2,
+        weights: Some(&w),
+        ..Query::default()
+    };
+    let hits = rag.retrieve(s, &ask).unwrap().hits;
+    assert_eq!(hits[0].doc, id(1));
+    let road = hits.iter().find(|h| h.doc == id(2)).unwrap();
+    assert_eq!(road.explanation.coverage, 0.125);
+    assert!(road.explanation.lexical > 0.0);
+    assert_eq!(road.explanation.lexical_norm, 0.0);
+    // Ungated, the one shared word outweighs the vectors.
+    let ungated = Weights {
+        lexical_coverage: 0.0,
+        ..w
+    };
+    let ask = Query {
+        weights: Some(&ungated),
+        ..ask
+    };
+    assert_eq!(docs_of(&rag, s, &ask)[0], id(2));
+    // Half its words in the text: BM25 counts in full.
+    let ask = Query {
+        text: "the road",
+        weights: Some(&w),
+        ..ask
+    };
+    assert_eq!(docs_of(&rag, s, &ask)[0], id(2));
+}
+
+#[test]
 fn unreached_documents_are_accessible_relevant_and_not_loaded() {
     let docs = vec![
         doc(1, "x", axis(0)),

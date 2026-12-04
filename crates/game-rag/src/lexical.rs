@@ -110,18 +110,19 @@ type Found<'a> = (usize, &'a Lexicon, u32, &'a [(u32, u32)]);
 
 /// BM25 over `docs` — the scope's loaded documents, each as its lexicon and
 /// first pool slot — in a pool of `slots`: a score per slot (0 where no
-/// term matched), and the slots that matched. Dense rather than a map,
+/// term matched), the slots that matched, and how many of the query's terms
+/// occur in `docs` at all. Dense rather than a map,
 /// because a common query word touches a large share of the loaded chunks
 /// and a map pays a hash per touch; the dense array costs 4 bytes a slot.
 pub(crate) fn bm25<'a>(
     docs: impl Iterator<Item = (&'a Lexicon, u32)>,
     query: &[String],
     slots: usize,
-) -> (Vec<f32>, Vec<u32>) {
+) -> (Vec<f32>, Vec<u32>, usize) {
     let mut scores = vec![0f32; slots];
     let mut touched = Vec::new();
     if query.is_empty() {
-        return (scores, touched);
+        return (scores, touched, 0);
     }
     // One pass looks every term up once per document and keeps what it
     // found; the statistics come from the same pass.
@@ -138,8 +139,9 @@ pub(crate) fn bm25<'a>(
             }
         }
     }
+    let matched = df.iter().filter(|&&d| d > 0).count();
     if chunks == 0 {
-        return (scores, touched);
+        return (scores, touched, matched);
     }
     let n = chunks as f32;
     let avg = (length as f32 / n).max(1.0);
@@ -161,5 +163,5 @@ pub(crate) fn bm25<'a>(
             scores[slot as usize] += s;
         }
     }
-    (scores, touched)
+    (scores, touched, matched)
 }

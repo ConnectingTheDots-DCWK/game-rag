@@ -7,6 +7,16 @@ version may break the API.
 
 ## Unreleased
 
+### Changed
+
+- `game-rag`: BM25 is left out of a query when few of its words occur in
+  the scope's loaded set (`Weights::lexical_coverage`, default 0.15, fading
+  in up to twice that), so a question in another language than the text is
+  ranked by its vectors; `Explanation::coverage` reports the share, and
+  `lexical_norm` is the gated value. Link expansion also follows links
+  backwards (`Weights::backlink`), and both directions now join at 0.75 of
+  the hit's score instead of 0.5.
+
 ### Added
 
 - `game-rag`: packs (format 0) written by `PackWriter` and opened from bytes
