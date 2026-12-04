@@ -16,6 +16,14 @@ version may break the API.
   `lexical_norm` is the gated value. Link expansion also follows links
   backwards (`Weights::backlink`), and both directions now join at 0.75 of
   the hit's score instead of 0.5.
+- The default embedding model is multilingual-e5-small's int8 export:
+  `tool/fetch_model.sh` fetches it unless given `f32`, and the testbed,
+  the bake CLI's example and the quickstart use it. A quarter the size of
+  f32, 0.66 GB at peak against 1.6 GB, and as accurate on the suites,
+  including on a CPU without AVX-512 VNNI.
+- `game-rag-bake`: `Options::batch` defaults to 1, so each chunk is embedded
+  alone, as a query is: under a quantised model a chunk's vector otherwise
+  depends on the chunks batched with it.
 
 ### Added
 

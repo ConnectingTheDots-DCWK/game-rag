@@ -17,7 +17,7 @@
 None of this is final until a larger suite exists (D&D SRD 5.1 and SCP, next). The weights stay *Proposed* in [*scoring-is-game-aware*](../../adrs/scoring-is-game-aware.md).
 
 ```sh
-bash tool/fetch_model.sh && bash tool/fetch_model.sh int8
+bash tool/fetch_model.sh && bash tool/fetch_model.sh f32
 bash docs/research/bootstrap-baseline/sweep.sh     # ~1 minute
 ```
 
@@ -108,7 +108,7 @@ What each model costs:
 ## Larger suites: SRD and SCP (2026-12-04)
 
 ```sh
-bash tool/fetch_model.sh && bash tool/fetch_model.sh int8
+bash tool/fetch_model.sh && bash tool/fetch_model.sh f32
 python3 -I testbed/corpora/scp/fetch.py
 bash docs/research/bootstrap-baseline/sweep.sh srd.en srd.it srd.it-en scp.en   # ~15 minutes
 ```
@@ -248,6 +248,42 @@ The gains are small because the cross-lingual loss is mostly the model, not
 the fusion: the gate brings the hybrid back to where dense alone is, and a
 little above it. No same-language number moved.
 
-**int8 is not yet the default.** The non-VNNI check, int8 queries run on an
-AVX2-only CPU against a pack baked on a VNNI one, still has to be run; see
-the PR.
+**int8 is now the default.** The check that remained: int8 queries run on
+an AVX2-only CPU, against a pack baked on a VNNI one, which is what a player
+with an older CPU would get. Run under QEMU user mode as a Haswell:
+
+```sh
+qemu-x86_64-static -cpu Haswell target/release/game-rag-testbed run \
+  testbed/suites/srd.en.json --model .cache/models/multilingual-e5-small-int8
+```
+
+MRR 0.401 against 0.409 natively (±0.04 at 95% on this suite); recall@10
+0.607 in both; leak 0. The emulated latency, about 200 ms, is QEMU's and
+says nothing about a real CPU.
+
+Switching to int8 exposed one difference from f32. A dynamically quantised
+model scales activations over the whole batch, so a chunk embedded beside
+its document's other chunks got a slightly different vector than alone
+(cosine about 0.996). A question is always embedded alone, and before this
+change editing one chunk moved its neighbours. The bake now embeds each
+chunk alone by default (`Options::batch` = 1). That changes no number
+beyond noise, and a whole SRD run, bake included, takes 8 s.
+
+### The new defaults (int8, chunks embedded alone, the tuned weights)
+
+| Suite | MRR | R@10 | leak | ms per query |
+| --- | --- | --- | --- | --- |
+| srd.en | 0.403 | 0.604 | 0 | 3.9 |
+| srd.it | 0.246 | 0.431 | 0 | 3.9 |
+| srd.it-en | 0.169 | 0.335 | 0 | 3.8 |
+| scp.en | 0.929 | 0.944 | 0 | 4.1 |
+| elsenmar.en | 0.651 | 0.704 | 0 | 2.9 |
+| elsenmar.it | 0.704 | 0.667 | 0 | 2.7 |
+| elsenmar.it-en | 0.488 | 0.580 | 0 | 2.8 |
+
+SCP multi-hop, both articles in the top 10: 0.63.
+
+How much each figure can be trusted: by bootstrap, the 95% interval on MRR
+is about ±0.04 on the SRD suites, ±0.03 on SCP and ±0.14 on Elsenmar. A
+difference between configurations smaller than about 0.02 on SRD is not
+evidence either way.

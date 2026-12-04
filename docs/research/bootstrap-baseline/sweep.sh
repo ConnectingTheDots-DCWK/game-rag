@@ -3,7 +3,7 @@
 # int8 model, under a handful of dense/lexical weightings. Prints one row
 # per combination; README.md has the results and what we read in them.
 #
-#   bash tool/fetch_model.sh && bash tool/fetch_model.sh int8
+#   bash tool/fetch_model.sh && bash tool/fetch_model.sh f32
 #   bash docs/research/bootstrap-baseline/sweep.sh                   the Elsenmar suites
 #   bash docs/research/bootstrap-baseline/sweep.sh srd.en scp.en     any suites
 #

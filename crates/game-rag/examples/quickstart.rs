@@ -63,7 +63,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let dir = std::env::args().nth(1).map_or_else(
         || {
             PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-                .join("../../.cache/models/multilingual-e5-small")
+                .join("../../.cache/models/multilingual-e5-small-int8")
         },
         PathBuf::from,
     );
@@ -79,7 +79,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         &read("model.onnx")?,
         &read("tokenizer.json")?,
         ModelSpec {
-            id: "intfloat/multilingual-e5-small".into(),
+            id: "intfloat/multilingual-e5-small/int8".into(),
             dim: 384,
             max_tokens: 512,
             query_prefix: "query: ".into(),

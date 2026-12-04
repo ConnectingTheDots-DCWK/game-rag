@@ -12,7 +12,7 @@ fn root() -> PathBuf {
 }
 
 fn model() -> OnnxModel {
-    load_model(&root().join(".cache/models/multilingual-e5-small"), 0).unwrap_or_else(|e| {
+    load_model(&root().join(".cache/models/multilingual-e5-small-int8"), 0).unwrap_or_else(|e| {
         panic!("cannot load the model ({e}); fetched? bash tool/fetch_model.sh")
     })
 }
@@ -119,9 +119,15 @@ fn embedding_is_deterministic_and_prefixes_matter() {
         .embed(Kind::Passage, &[text, "something else entirely"])
         .unwrap();
     let b = m.embed(Kind::Passage, &[text]).unwrap();
-    // Batched with a longer text (so padded) or alone: the same vector.
+    let again = m.embed(Kind::Passage, &[text]).unwrap();
     let close = |x: &[f32], y: &[f32]| x.iter().zip(y).all(|(p, q)| (p - q).abs() < 1e-4);
-    assert!(close(&a[0], &b[0]));
+    assert!(close(&again[0], &b[0]));
+    // Batched with a longer text, so padded and quantised over both, it is
+    // not the same vector, which is why the bake embeds chunks alone; but
+    // only quantisation noise apart. A broken mask or pooling would let the
+    // padding in and fall far below this (2026-12-04: 0.997).
+    let cos: f32 = a[0].iter().zip(&b[0]).map(|(x, y)| x * y).sum();
+    assert!(cos > 0.99, "batched against alone: cosine {cos}");
     let q = m.embed(Kind::Query, &[text]).unwrap();
     assert!(!close(&q[0], &b[0]), "the query prefix changed nothing");
     assert_eq!(m.model().digest.len(), 64);
@@ -192,7 +198,8 @@ fn what_a_scope_has_not_loaded_is_reported_unreached() {
 #[ignore = "needs the model: bash tool/fetch_model.sh"]
 fn a_tokenizer_counts_text_without_special_tokens() {
     let json =
-        std::fs::read(root().join(".cache/models/multilingual-e5-small/tokenizer.json")).unwrap();
+        std::fs::read(root().join(".cache/models/multilingual-e5-small-int8/tokenizer.json"))
+            .unwrap();
     let counter = TokenizerCounter::from_bytes(&json).unwrap();
     assert_eq!(counter.count("").unwrap(), 0);
     assert!(

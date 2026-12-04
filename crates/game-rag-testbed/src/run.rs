@@ -23,7 +23,7 @@ pub(crate) fn root() -> PathBuf {
 
 /// The default model directory, as `tool/fetch_model.sh` fills it.
 pub(crate) fn default_model() -> PathBuf {
-    root().join(".cache/models/multilingual-e5-small")
+    root().join(".cache/models/multilingual-e5-small-int8")
 }
 
 /// A baked corpus: the pack's bytes, its manifest, and where it is cached.

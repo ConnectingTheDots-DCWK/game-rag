@@ -3,7 +3,7 @@
 //! ```sh
 //! bash tool/fetch_model.sh
 //! cargo run --release -p game-rag-bake -- testbed/corpora/sample/manifest.json \
-//!     --model .cache/models/multilingual-e5-small -o sample.pack
+//!     --model .cache/models/multilingual-e5-small-int8 -o sample.pack
 //! ```
 // A command-line tool reports to its terminal and sets its exit status.
 #![allow(clippy::print_stdout, clippy::print_stderr)]

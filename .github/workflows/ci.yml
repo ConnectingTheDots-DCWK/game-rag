@@ -58,7 +58,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
       # The script pins the files by digest, so its hash is the cache key: a
-      # new pin fetches, anything else reuses the 470 MB already downloaded.
+      # new pin fetches, anything else reuses the model already downloaded.
       - uses: actions/cache@v4
         with:
           path: .cache/models

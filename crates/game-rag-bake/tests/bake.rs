@@ -1,5 +1,5 @@
 //! The bake pipeline: manifest in, pack out. A fake model stands in for the
-//! real one, so these run without the 470 MB download and test the bake, not
+//! real one, so these run without the model download and test the bake, not
 //! the model: its tokens are words and its vectors hashed bags of words.
 
 use std::path::Path;
@@ -14,6 +14,8 @@ struct Words {
     info: ModelInfo,
     /// Every text embedded, as passed: what the model actually saw.
     seen: Vec<String>,
+    /// How many texts each call embedded.
+    calls: Vec<usize>,
 }
 
 impl Words {
@@ -27,6 +29,7 @@ impl Words {
                 passage_prefix: "passage: ".into(),
             },
             seen: Vec::new(),
+            calls: Vec::new(),
         }
     }
 }
@@ -42,6 +45,7 @@ impl Embedder for Words {
         &self.info
     }
     fn embed(&mut self, _: Kind, texts: &[&str]) -> Result<Vec<Vec<f32>>, Error> {
+        self.calls.push(texts.len());
         Ok(texts
             .iter()
             .map(|t| {
@@ -81,6 +85,22 @@ fn doc(id: u128, markdown: &str) -> serde_json::Value {
 
 fn manifest(docs: &[serde_json::Value]) -> Manifest {
     serde_json::from_value(serde_json::json!({ "locale": "en-US", "documents": docs })).unwrap()
+}
+
+/// A quantised model's vector for a chunk depends on what it is batched
+/// with; by default each chunk is embedded alone, as a query is, so its
+/// vector depends on its own text only.
+#[test]
+fn by_default_every_chunk_is_embedded_alone() {
+    let text = "# A\n\nThe first part.\n\n# B\n\nThe second part.\n\n# C\n\nThe third.";
+    let opts = Options {
+        chunk_tokens: 4,
+        ..Options::default()
+    };
+    let mut model = Words::new();
+    let baked = bake(&manifest(&[doc(1, text)]), Path::new("."), &mut model, opts).unwrap();
+    assert!(baked.chunks > 1, "the document must have several chunks");
+    assert!(model.calls.iter().all(|&n| n == 1), "{:?}", model.calls);
 }
 
 #[test]

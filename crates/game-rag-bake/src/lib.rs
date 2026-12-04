@@ -170,17 +170,24 @@ pub struct Options {
     /// chunks retrieve more precisely and cost less prompt; larger ones
     /// carry more context. Capped by the model's window.
     pub chunk_tokens: usize,
-    /// Chunks embedded per model call.
+    /// Chunks of one document embedded per model call. 1 by default: a
+    /// dynamically quantised model (the int8 default) scales activations
+    /// over the whole batch, so a chunk embedded beside others gets a
+    /// slightly different vector (cosine about 0.996) than alone, the way
+    /// queries are embedded, and editing one chunk would move its
+    /// neighbours. Alone, a chunk's vector depends on its text only; on the
+    /// suites it costs no accuracy and, at a few hundred documents, seconds.
+    /// An f32 model is batch-independent and may batch for speed.
     pub batch: usize,
 }
 
 impl Default for Options {
     /// 256 tokens: docling's default for small sentence-embedding models,
-    /// and half of e5's window.
+    /// and half of e5's window; one chunk per model call.
     fn default() -> Self {
         Self {
             chunk_tokens: 256,
-            batch: 32,
+            batch: 1,
         }
     }
 }
