@@ -51,6 +51,21 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --workspace --locked
 
+  model:
+    name: test · real embedding model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@v2
+      # The script pins the files by digest, so its hash is the cache key: a
+      # new pin fetches, anything else reuses the 470 MB already downloaded.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/models
+          key: model-${{ hashFiles('tool/fetch_model.sh') }}
+      - run: bash tool/fetch_model.sh
+      - run: cargo test --locked -p game-rag-bake --test model -- --ignored
+
   wasm:
     name: wasm32 build
     runs-on: ubuntu-latest

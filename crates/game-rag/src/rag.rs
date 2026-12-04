@@ -10,6 +10,7 @@
 
 use std::collections::{HashMap, HashSet};
 
+use crate::embed::{Embedder, Kind};
 use crate::kernels::{self, ScanInput, TopK};
 use crate::pack::{DocumentMeta, ModelInfo, Pack};
 use crate::pool::Pool;
@@ -130,7 +131,7 @@ impl Rag {
             && model != pack.model()
         {
             return Err(Error::ModelMismatch {
-                expected: format!("{} ({})", model.id, model.digest),
+                expected: model.label(),
                 found: pack.model_label(),
             });
         }
@@ -332,6 +333,29 @@ impl Rag {
     #[must_use]
     pub fn resident_bytes(&self, doc: DocId) -> Option<usize> {
         self.pool.resident(&doc).map(|r| r.bytes)
+    }
+
+    /// [`search`](Self::search) for a query in words, embedded with
+    /// `embedder`. Refused if the embedder's model is not the packs': its
+    /// vectors would not be comparable with theirs.
+    pub fn search_text(
+        &self,
+        embedder: &mut dyn Embedder,
+        scope: ScopeId,
+        text: &str,
+        k: usize,
+    ) -> Result<Vec<Hit<'_>>, Error> {
+        self.scope(scope)?;
+        if let Some(model) = &self.model
+            && model != embedder.model()
+        {
+            return Err(Error::ModelMismatch {
+                expected: model.label(),
+                found: embedder.model().label(),
+            });
+        }
+        let query = embedder.embed(Kind::Query, &[text])?;
+        self.search(scope, &query[0], k)
     }
 
     /// The `k` chunks most similar to `query` among those the scope has

@@ -28,6 +28,20 @@ allow = [
 confidence-threshold = 0.9
 # The list is the policy, not an inventory of today's tree.
 unused-allowed-license = "allow"
+# Narrow exceptions, per crate, for code no game links:
+# - MPL-2.0 (file-level copyleft): docling's HTML backend, a hard dependency
+#   of game-rag-bake, the tool that runs before a game ships. The runtime
+#   crate never depends on them; `cargo tree -i <crate>` shows the path.
+# - CDLA-Permissive-2.0 (permissive, for data): Mozilla's CA roots, used by
+#   ort-sys's build script to download ONNX Runtime. A build dependency,
+#   absent from the built library.
+exceptions = [
+  { crate = "cssparser", allow = ["MPL-2.0"] },
+  { crate = "cssparser-macros", allow = ["MPL-2.0"] },
+  { crate = "dtoa-short", allow = ["MPL-2.0"] },
+  { crate = "selectors", allow = ["MPL-2.0"] },
+  { crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] },
+]
 
 [bans]
 multiple-versions = "warn"

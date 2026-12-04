@@ -65,7 +65,7 @@ pub struct ModelInfo {
 }
 
 impl ModelInfo {
-    fn label(&self) -> String {
+    pub(crate) fn label(&self) -> String {
         format!("{} ({})", self.id, self.digest)
     }
 }

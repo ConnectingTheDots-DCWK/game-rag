@@ -29,6 +29,14 @@ serde_json = "1"
 # did).
 uuid = "1"
 proptest = "1"
+# ONNX Runtime has no stable 2.0 yet: pinned exactly, so an rc bump is a
+# reviewed change. No default features: we pick the TLS for the binary
+# download (pure Rust) and need neither ndarray nor tracing.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "copy-dylibs", "tls-rustls"] }
+# The pure-Rust regex engine instead of Oniguruma: a game linking us should
+# not need a C toolchain for a tokenizer.
+tokenizers = { version = "0.23.2", default-features = false, features = ["fancy-regex"] }
+sha2 = "0.10"
 criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support", "plotters"] }
 
 [workspace.lints.rust]

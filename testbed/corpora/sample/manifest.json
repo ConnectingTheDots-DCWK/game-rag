@@ -1,0 +1,29 @@
+{
+  "documents": [
+    {
+      "id": "3d106301-4411-5c8f-b118-7cf74aad347d",
+      "key": "blacksmith-orsa",
+      "path": "blacksmith-orsa.md",
+      "title": "Orsa, the blacksmith of Fenmoor"
+    },
+    {
+      "id": "1bfe4923-974a-5ed6-a59a-ad4557516979",
+      "key": "faction-lantern-guild",
+      "path": "faction-lantern-guild.md",
+      "title": "The Lantern Guild"
+    },
+    {
+      "id": "a8a9611e-9bf5-5b24-9cf4-6c0601c9745e",
+      "key": "location-fenmoor",
+      "path": "location-fenmoor.md",
+      "title": "Fenmoor"
+    },
+    {
+      "id": "4ac5c53c-13cd-5b07-a91b-31e343e062c3",
+      "key": "quest-starsilver",
+      "path": "quest-starsilver.md",
+      "title": "Quest: Starsilver for the Forge"
+    }
+  ],
+  "locale": "en-US"
+}

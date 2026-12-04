@@ -24,5 +24,7 @@
 # Downloaded research data: fetched by the script that reads it, never
 # committed (docs/research/steam-hardware-survey/README.md says why).
 docs/research/**/.cache/
+# The default embedding model, fetched by tool/fetch_model.sh.
+/.cache/
 # Research crates have their own workspaces and build here.
 docs/research/**/target/

@@ -25,8 +25,11 @@ well on a CPU. ONNX Runtime does not build for `wasm32-unknown-unknown`.
    retrieval.
 3. **Behind a feature.** The core (packs, the pool, scopes, scoring,
    formatting) does not depend on ONNX Runtime and keeps building for
-   `wasm32-unknown-unknown`. The ONNX embedder is a default feature for
-   native targets.
+   `wasm32-unknown-unknown`. The ONNX embedder is the opt-in `onnx`
+   feature. *(Amended 2026-12-04: this said "a default feature for native
+   targets", which Cargo cannot express — a crate's default features do
+   not depend on the target — and a default would break the wasm build for
+   anyone who did not know to turn it off.)*
 4. **One ONNX Runtime version per game.** If anything else a game links uses
    ONNX Runtime — for Ripple Effect, a speech runtime for games, if one is
    ever built — its version is kept in step with game-rag's, so a game never
@@ -42,8 +45,11 @@ well on a CPU. ONNX Runtime does not build for `wasm32-unknown-unknown`.
 - The embedding model is a choice to make on the testbed: latency on a
   floor CPU against accuracy on the suites. Candidates are small (around
   20–150 M parameters, 384–768 dimensions).
-- fastembed-rs is a candidate for the bake side (batch embedding, model
-  zoo); the runtime may use `ort` directly to keep its dependencies small.
+- The bake and the runtime embed through one type, `OnnxEmbedder`, over
+  `ort` directly: one implementation of tokenising, prefixing and pooling,
+  so queries and chunks cannot drift apart. fastembed-rs was not needed.
+- The default model is `intfloat/multilingual-e5-small` (MIT, 384
+  dimensions), fetched by `tool/fetch_model.sh` against pinned digests.
 
 ## Options considered
 

@@ -41,12 +41,16 @@
 //! ```
 
 mod codec;
+mod embed;
 mod error;
 mod kernels;
 mod pack;
 mod pool;
 mod rag;
 
+pub use embed::{Embedder, Kind};
+#[cfg(feature = "onnx")]
+pub use embed::{ModelSpec, OnnxEmbedder};
 pub use error::Error;
 pub use pack::{ChunkInput, DocumentMeta, FORMAT_VERSION, ModelInfo, Pack, PackWriter};
 pub use rag::{DEFAULT_BUDGET, Hit, Memory, Rag, ScopeId};
