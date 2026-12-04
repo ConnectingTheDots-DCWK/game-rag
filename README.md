@@ -34,8 +34,9 @@ cargo run -p game-rag-testbed -- score testbed/suites/sample.json testbed/runs/s
 # performance: criterion benchmarks, reports in target/criterion/
 cargo bench -p game-rag
 
-# the examples
-cargo run -p game-rag --example quickstart
+# the end-to-end example: two characters, one question (needs the model)
+bash tool/fetch_model.sh
+cargo run -p game-rag --example quickstart --features onnx,templates
 ```
 
 ## Contributing

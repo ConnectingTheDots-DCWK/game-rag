@@ -4,7 +4,7 @@
 
 use std::path::{Path, PathBuf};
 
-use game_rag::{DocId, Embedder, Kind, Pack, Rag};
+use game_rag::{DocId, Embedder, Kind, Pack, Rag, TokenCounter, TokenizerCounter};
 use game_rag_bake::{OnnxModel, Options, Source, bake, load_model, read_manifest};
 
 fn root() -> PathBuf {
@@ -183,5 +183,22 @@ fn what_a_scope_has_not_loaded_is_reported_unreached() {
         r.hits
             .iter()
             .all(|h| h.doc == key("blacksmith-orsa") || h.doc == key("location-fenmoor"))
+    );
+}
+
+/// A prompt budget counts the context alone: no special tokens, which the
+/// whole prompt has once, not each part.
+#[test]
+#[ignore = "needs the model: bash tool/fetch_model.sh"]
+fn a_tokenizer_counts_text_without_special_tokens() {
+    let json =
+        std::fs::read(root().join(".cache/models/multilingual-e5-small/tokenizer.json")).unwrap();
+    let counter = TokenizerCounter::from_bytes(&json).unwrap();
+    assert_eq!(counter.count("").unwrap(), 0);
+    assert!(
+        counter
+            .count("The mill grinds grain by the western channel.")
+            .unwrap()
+            >= 8
     );
 }
