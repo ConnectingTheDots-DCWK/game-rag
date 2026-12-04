@@ -1,16 +1,94 @@
-//! Query-time performance. `cargo bench -p game-rag --bench retrieval`;
-//! reports land in `target/criterion/`.
+//! Search latency over the pool: `cargo bench -p game-rag --bench retrieval`.
 //!
-//! A placeholder until there is a retriever to measure. When there is, each
-//! group here should run against a corpus from `testbed/corpora/` at more
-//! than one size, so a regression shows up as a slope and not just a point.
+//! The cases the vector-search spike measured
+//! (`docs/research/vector-search/results/`): pools of 10k and 100k chunks of
+//! 384 dimensions, 8 chunks per document, searched by a scope that loaded
+//! all of them and by one that loaded 5%. A regression shows as a departure
+//! from the spike's exact-i8 numbers on the same machine; re-scoring in f32
+//! adds a little on top of them.
 
-use criterion::{Criterion, criterion_group, criterion_main};
 use std::hint::black_box;
 
-fn placeholder(c: &mut Criterion) {
-    c.bench_function("version", |b| b.iter(|| black_box(game_rag::VERSION).len()));
+use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
+use game_rag::{ChunkInput, DocId, DocumentMeta, ModelInfo, Pack, PackWriter, Rag, ScopeId};
+
+const DIM: usize = 384;
+const DIM_U32: u32 = 384;
+const CHUNKS_PER_DOC: usize = 8;
+
+fn vector(seed: u64) -> Vec<f32> {
+    let mut x = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15).wrapping_add(1);
+    (0..DIM)
+        .map(|_| {
+            x = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
+            let mut z = x;
+            z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+            ((z ^ (z >> 31)) >> 40) as f32 / (1u64 << 24) as f32 - 0.5
+        })
+        .collect()
 }
 
-criterion_group!(benches, placeholder);
+/// A runtime holding `chunks` chunks, with one scope that loaded all of them
+/// and one that loaded every twentieth document.
+fn setup(chunks: usize) -> (Rag, ScopeId, ScopeId) {
+    let model = ModelInfo {
+        id: "bench".into(),
+        digest: "0".into(),
+        dim: DIM_U32,
+        query_prefix: String::new(),
+        passage_prefix: String::new(),
+    };
+    let docs = chunks / CHUNKS_PER_DOC;
+    let mut w = PackWriter::new(model, "en-US");
+    let ids: Vec<DocId> = (0..docs as u128).map(DocId::from_u128).collect();
+    for (d, &id) in ids.iter().enumerate() {
+        let meta = DocumentMeta {
+            id,
+            title: String::new(),
+            importance: 0.0,
+            story_time: None,
+            links: vec![],
+        };
+        let cs = (0..CHUNKS_PER_DOC)
+            .map(|c| ChunkInput {
+                text: String::new(),
+                vector: vector((d * CHUNKS_PER_DOC + c) as u64),
+            })
+            .collect();
+        w.add(meta, cs).unwrap();
+    }
+    let mut rag = Rag::new();
+    rag.set_budget(usize::MAX);
+    rag.open_pack(Pack::from_bytes(w.finish()).unwrap())
+        .unwrap();
+    let all = rag.create_scope();
+    rag.grant(all, &ids).unwrap();
+    rag.load(all, &ids).unwrap();
+    let few = rag.create_scope();
+    let some: Vec<DocId> = ids.iter().step_by(20).copied().collect();
+    rag.grant(few, &some).unwrap();
+    rag.load(few, &some).unwrap();
+    (rag, all, few)
+}
+
+fn search(c: &mut Criterion) {
+    let mut group = c.benchmark_group("search k=10");
+    let queries: Vec<Vec<f32>> = (0..64).map(|i| vector(1_000_000 + i)).collect();
+    for chunks in [10_000, 100_000] {
+        let (rag, all, few) = setup(chunks);
+        for (label, scope) in [("100%", all), ("5%", few)] {
+            group.bench_with_input(BenchmarkId::new(label, chunks), &scope, |b, &scope| {
+                let mut i = 0;
+                b.iter(|| {
+                    i = (i + 1) % queries.len();
+                    black_box(rag.search(scope, &queries[i], 10).unwrap().len())
+                });
+            });
+        }
+    }
+    group.finish();
+}
+
+criterion_group!(benches, search);
 criterion_main!(benches);
