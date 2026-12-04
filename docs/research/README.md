@@ -1,0 +1,13 @@
+# Research
+
+Investigations whose result informs a decision: the data, the script that
+reads it, and what we concluded. A decision taken on the strength of one is
+recorded as an ADR in `../adrs/` and links back here.
+
+Downloaded data is never committed: each script fetches what it reads into
+its own `.cache/` (git-ignored), so the repository holds only our code and
+our conclusions.
+
+| | |
+| --- | --- |
+| [`steam-hardware-survey/`](steam-hardware-survey/) | How much of Steam meets the hardware floor (16 GB RAM, 8 GB VRAM). |

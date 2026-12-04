@@ -20,3 +20,7 @@
 .env
 .env.*
 !.env.example
+
+# Downloaded research data: fetched by the script that reads it, never
+# committed (docs/research/steam-hardware-survey/README.md says why).
+docs/research/**/.cache/
