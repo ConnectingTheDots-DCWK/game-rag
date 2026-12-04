@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "roots": [
+    "28cfc98736b002ca109e9581b29985df"
+  ],
+  "links": [
+    {
+      "from": "28cfc98736b002ca109e9581b29985df",
+      "to": "2286d746ff09b7d0158036ae99448153",
+      "node": null
+    },
+    {
+      "from": "28cfc98736b002ca109e9581b29985df",
+      "to": "82fbc03e21e0c79f31f279a636350c57",
+      "node": null
+    }
+  ],
+  "entries": [
+    {
+      "id": "bb4000d1627722ff58dd1cd86c0f5989",
+      "kind": "component",
+      "name": "adventurer",
+      "path": "characters/adventurer.component.json"
+    },
+    {
+      "id": "84b8563a7ea7f2e13ea532d6c68ebfa2",
+      "kind": "asset",
+      "name": "adventurer.jpg",
+      "path": "images/adventurer.jpg"
+    },
+    {
+      "id": "ab6f70e7a3fabb75c6bfb67e36d47d4a",
+      "kind": "narrationBundle",
+      "name": "at-elsenmars-gates-closing-an-eye-maybe-two",
+      "path": "chapters/text/at-elsenmars-gates-closing-an-eye-maybe-two.loc.narr.bdl"
+    },
+    {
+      "id": "63dab35a6bb8c656de87730fb02b5e5b",
+      "kind": "narrationBundle",
+      "name": "at-elsenmars-gates-cut-down-at-the-gate",
+      "path": "chapters/text/at-elsenmars-gates-cut-down-at-the-gate.loc.narr.bdl"
+    },
+    {
+      "id": "8afd02783f8dd01d2b534f022daa82ef",
+      "kind": "narrationBundle",
+      "name": "at-elsenmars-gates-drop-the-gate",
+      "path": "chapters/text/at-elsenmars-gates-drop-the-gate.loc.narr.bdl"
+    },
+    {
+      "id": "0338422c0fc21c1300168f6096234896",
+      "kind": "narrationBundle",
+      "name": "at-elsenmars-gates-inside-the-walls",
+      "path": "chapters/text/at-elsenmars-gates-inside-the-walls.loc.narr.bdl"
+    },
+    {
+      "id": "3cbce08dd29b3549a81bce1ffe5f7b1e",
+      "kind": "narrationBundle",
+      "name": "at-elsenmars-gates-path-of-least-resistance",
+      "path": "chapters/text/at-elsenmars-gates-path-of-least-resistance.loc.narr.bdl"
+    },
+    {
+      "id": "6148777e6d7a6fd3b724480a963e5720",
+      "kind": "narrationBundle",
+      "name": "at-elsenmars-gates-reaching-elsenmar-s-gates",
+      "path": "chapters/text/at-elsenmars-gates-reaching-elsenmar-s-gates.loc.narr.bdl"
+    },
+    {
+      "id": "933ed0714d3629f8ce7a4a8b6aee0c30",
+      "kind": "narrationBundle",
+      "name": "at-elsenmars-gates-the-captain-first",
+      "path": "chapters/text/at-elsenmars-gates-the-captain-first.loc.narr.bdl"
+    },
+    {
+      "id": "7912c291b868a50239b74e42d6d73eaa",
+      "kind": "narrationBundle",
+      "name": "at-elsenmars-gates-there-will-be-blood",
+      "path": "chapters/text/at-elsenmars-gates-there-will-be-blood.loc.narr.bdl"
+    },
+    {
+      "id": "c71ad890606505dda4dd3df1bd4c4c92",
+      "kind": "narrationBundle",
+      "name": "at-elsenmars-gates-up-for-some-parkour",
+      "path": "chapters/text/at-elsenmars-gates-up-for-some-parkour.loc.narr.bdl"
+    },
+    {
+      "id": "9c8fbb94983abe323df3c069d6f75fcd",
+      "kind": "narrationBundle",
+      "name": "at-elsenmars-gates-victorious-but-at-a-price",
+      "path": "chapters/text/at-elsenmars-gates-victorious-but-at-a-price.loc.narr.bdl"
+    },
+    {
+      "id": "28cfc98736b002ca109e9581b29985df",
+      "kind": "board",
+      "name": "at_elsenmars_gates",
+      "path": "chapters/canvas/at_elsenmars_gates.graph.json"
+    },
+    {
+      "id": "98844f64d0e625ec8713da8579ddbec6",
+      "kind": "audio",
+      "name": "church_bell.mp3",
+      "path": "sfx/church_bell.mp3"
+    },
+    {
+      "id": "d7de6855597371fc5264b3ed90aa94ed",
+      "kind": "soundscape",
+      "name": "combat",
+      "path": "soundscapes/combat.soundscape.json"
+    },
+    {
+      "id": "3997eb92d61576f878e93c464b479635",
+      "kind": "asset",
+      "name": "cover.jpg",
+      "path": "images/cover.jpg"
+    },
+    {
+      "id": "f9c6fb682d88a0cc047082a76ef5feef",
+      "kind": "audio",
+      "name": "Dorian Watch.mp3",
+      "path": "music/Dorian Watch.mp3"
+    },
+    {
+      "id": "31b9951d506422c5cae69d8887498471",
+      "kind": "soundscape",
+      "name": "gates",
+      "path": "soundscapes/gates.soundscape.json"
+    },
+    {
+      "id": "58e9e443c34772e594a2d437f8d5e641",
+      "kind": "component",
+      "name": "guard",
+      "path": "characters/guard.component.json"
+    },
+    {
+      "id": "dab514b1fb342f15698bc920d408cc76",
+      "kind": "asset",
+      "name": "guard.jpg",
+      "path": "images/guard.jpg"
+    },
+    {
+      "id": "76972afdba64b255695834ed429c549d",
+      "kind": "audio",
+      "name": "rain.mp3",
+      "path": "sfx/rain.mp3"
+    },
+    {
+      "id": "18238f5b88e4cd0ea1131f54c478340d",
+      "kind": "asset",
+      "name": "README.md",
+      "path": "README.md"
+    },
+    {
+      "id": "ee968da5b159fa95637cd599d9529d34",
+      "kind": "narrationBundle",
+      "name": "seeking-shelter-a-bed-of-a-kind",
+      "path": "chapters/text/seeking-shelter-a-bed-of-a-kind.loc.narr.bdl"
+    },
+    {
+      "id": "f179c630f567a3519f740f2b13dd9405",
+      "kind": "narrationBundle",
+      "name": "seeking-shelter-rain-on-the-ninth-bell",
+      "path": "chapters/text/seeking-shelter-rain-on-the-ninth-bell.loc.narr.bdl"
+    },
+    {
+      "id": "513e7dbe55813a5156794995d5a4a92c",
+      "kind": "narrationBundle",
+      "name": "seeking-shelter-sermon-and-straw",
+      "path": "chapters/text/seeking-shelter-sermon-and-straw.loc.narr.bdl"
+    },
+    {
+      "id": "5ce16d40dd7de99fe26f03fbb63bcda5",
+      "kind": "narrationBundle",
+      "name": "seeking-shelter-the-salt-cask",
+      "path": "chapters/text/seeking-shelter-the-salt-cask.loc.narr.bdl"
+    },
+    {
+      "id": "2286d746ff09b7d0158036ae99448153",
+      "kind": "board",
+      "name": "seeking_shelter",
+      "path": "chapters/canvas/seeking_shelter.graph.json"
+    },
+    {
+      "id": "94ca2a70187b7038a43ea5fb7b11550d",
+      "kind": "audio",
+      "name": "Stone Archway Struggle.mp3",
+      "path": "music/Stone Archway Struggle.mp3"
+    },
+    {
+      "id": "cd991ff994d30f1f88b9b589bdfcd05f",
+      "kind": "component",
+      "name": "sword",
+      "path": "items/weapons/sword.component.json"
+    },
+    {
+      "id": "a8883df9527873c3c6b726c1cf1910e9",
+      "kind": "asset",
+      "name": "sword.jpg",
+      "path": "images/sword.jpg"
+    },
+    {
+      "id": "3d5b8e5a920e68fa4747de6efc240a73",
+      "kind": "soundscape",
+      "name": "tavern",
+      "path": "soundscapes/tavern.soundscape.json"
+    },
+    {
+      "id": "d31b10ccffd68da57fa916fba9e0fb4d",
+      "kind": "asset",
+      "name": "tavern.jpg",
+      "path": "images/tavern.jpg"
+    },
+    {
+      "id": "4048c666e72787f426ceaf8b1ebe64be",
+      "kind": "audio",
+      "name": "tavern_chatter.mp3",
+      "path": "sfx/tavern_chatter.mp3"
+    },
+    {
+      "id": "01a305793a5d8e4b7502905f8d2ceb13",
+      "kind": "audio",
+      "name": "The Gate Holds.mp3",
+      "path": "music/The Gate Holds.mp3"
+    },
+    {
+      "id": "1866c6e8cd512f714143eb3259395433",
+      "kind": "audio",
+      "name": "The Jig Outside.mp3",
+      "path": "music/The Jig Outside.mp3"
+    },
+    {
+      "id": "149249d5b95f42ed0d829beb46a6be1d",
+      "kind": "audio",
+      "name": "village_ambience.mp3",
+      "path": "sfx/village_ambience.mp3"
+    },
+    {
+      "id": "1d0a36e38de4bf9d8c78423c2261bc5a",
+      "kind": "narrationBundle",
+      "name": "wanted-in-elsenmar-a-handful-of-paper",
+      "path": "chapters/text/wanted-in-elsenmar-a-handful-of-paper.loc.narr.bdl"
+    },
+    {
+      "id": "885186ee47b7ea8353c9f0830d6719c2",
+      "kind": "narrationBundle",
+      "name": "wanted-in-elsenmar-let-it-stand",
+      "path": "chapters/text/wanted-in-elsenmar-let-it-stand.loc.narr.bdl"
+    },
+    {
+      "id": "0aea2ee4a7a64312c7a33f9d789d3567",
+      "kind": "narrationBundle",
+      "name": "wanted-in-elsenmar-the-face-on-the-notice",
+      "path": "chapters/text/wanted-in-elsenmar-the-face-on-the-notice.loc.narr.bdl"
+    },
+    {
+      "id": "43f5cc8d9ac63667bdf5b7a58bb790f9",
+      "kind": "narrationBundle",
+      "name": "wanted-in-elsenmar-the-face-on-the-notice copy",
+      "path": "chapters/text/wanted-in-elsenmar-the-face-on-the-notice copy.loc.narr.bdl"
+    },
+    {
+      "id": "71269a2be62b42f6478a303ba566b3dc",
+      "kind": "asset",
+      "name": "wanted.jpg",
+      "path": "images/wanted.jpg"
+    },
+    {
+      "id": "82fbc03e21e0c79f31f279a636350c57",
+      "kind": "board",
+      "name": "wanted_in_elsenmar",
+      "path": "chapters/canvas/wanted_in_elsenmar.graph.json"
+    },
+    {
+      "id": "9734720f7623d56bc107d89c48154ea0",
+      "kind": "soundscape",
+      "name": "watch",
+      "path": "soundscapes/watch.soundscape.json"
+    }
+  ]
+}

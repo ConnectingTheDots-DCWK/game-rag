@@ -1,0 +1,5335 @@
+{
+  "version": 1,
+  "schema": 3,
+  "package": "fl_nodes_v2/1.3.0",
+  "app": "ripple_effect/1.5.1",
+  "viewport": {
+    "offset": [
+      103.47694496572012,
+      -109.08385254210049
+    ],
+    "scale": 0.6829593179925274
+  },
+  "nodes": [
+    {
+      "id": "start_0",
+      "type": "start",
+      "position": [
+        -673.7744140625,
+        -158.690673828125
+      ],
+      "width": 268.0,
+      "height": 38.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Start"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "out",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_0",
+      "type": "narration",
+      "position": [
+        145.66341667342707,
+        -138.93533120679294
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Closing an eye? Maybe two?",
+            "bundle": "ab6f70e7a3fabb75c6bfb67e36d47d4a",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Count out thirty and look sorry about it",
+                "text": {
+                  "en-US": "Count out thirty and look sorry about it"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_1",
+      "type": "narration",
+      "position": [
+        148.4066907963806,
+        -604.912854598917
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Up for some parkour?",
+            "bundle": "c71ad890606505dda4dd3df1bd4c4c92",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Trust the gutter",
+                "text": {
+                  "en-US": "Trust the gutter"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_2",
+      "type": "narration",
+      "position": [
+        -289.57512422178536,
+        -233.61468125757358
+      ],
+      "width": 268.0,
+      "height": 490.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Reaching Elsenmar's gates",
+            "bundle": "6148777e6d7a6fd3b724480a963e5720",
+            "soundscape": "31b9951d506422c5cae69d8887498471",
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Climb over the wall",
+                "text": {
+                  "en-US": "Climb over the wall"
+                }
+              },
+              "choice_1": {
+                "name": "Bribe the guards",
+                "text": {
+                  "en-US": "Bribe the guards"
+                }
+              },
+              "choice_2": {
+                "name": "Kill the guards",
+                "text": {
+                  "en-US": "Kill the guards"
+                }
+              }
+            },
+            "timer": {
+              "default": "choice_1"
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.03877551020408163
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4530612244897959
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5061224489795918
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.5591836734693878
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.6122448979591837
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.6612244897959184
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7061224489795919
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_2",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7510204081632653
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_3",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7959183673469388
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.6612244897959184
+              ]
+            },
+            {
+              "id": "when.choice_1",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.7061224489795919
+              ]
+            },
+            {
+              "id": "when.choice_2",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.7510204081632653
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_4",
+      "type": "narration",
+      "position": [
+        148.26659814329219,
+        328.8092324317986
+      ],
+      "width": 268.0,
+      "height": 468.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "There will be blood",
+            "bundle": "7912c291b868a50239b74e42d6d73eaa",
+            "soundscape": "d7de6855597371fc5264b3ed90aa94ed",
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Take the captain first",
+                "text": {
+                  "en-US": "Take the captain first"
+                }
+              },
+              "choice_1": {
+                "name": "Go for the winch",
+                "text": {
+                  "en-US": "Go for the winch"
+                }
+              },
+              "choice_2": {
+                "name": "Take the captain first",
+                "text": {
+                  "en-US": "Take the captain first"
+                }
+              }
+            },
+            "timer": {
+              "timeout": "PT5S",
+              "after": "PT2S",
+              "default": "choice_2"
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.0405982905982906
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.47435897435897434
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5299145299145299
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.5854700854700855
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.6410256410256411
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.6923076923076923
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_2",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7393162393162394
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_3",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7863247863247863
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_1",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.6923076923076923
+              ]
+            },
+            {
+              "id": "when.choice_2",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.7393162393162394
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_8",
+      "type": "narration",
+      "position": [
+        614.6702811113245,
+        -221.50922336401598
+      ],
+      "width": 298.32038314028506,
+      "height": 446.0,
+      "minHeight": 264.3767873894838,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Inside the walls",
+            "bundle": "0338422c0fc21c1300168f6096234896",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Keep to the back streets",
+                "text": {
+                  "en-US": "Keep to the back streets"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_12",
+      "type": "narration",
+      "position": [
+        2998.9536612435695,
+        -200.69196624340262
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Path of least resistance",
+            "bundle": "3cbce08dd29b3549a81bce1ffe5f7b1e",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Follow her",
+                "text": {
+                  "en-US": "Follow her"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jump_13",
+      "type": "jump",
+      "position": [
+        3542.443561022744,
+        565.7459018343693
+      ],
+      "width": 268.0,
+      "height": 134.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "target",
+          "values": {
+            "title": "Wanted in Elsenmar",
+            "board": "82fbc03e21e0c79f31f279a636350c57",
+            "node": null
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.1417910447761194
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_3",
+      "type": "narration",
+      "position": [
+        2996.311586278335,
+        270.0033499952974
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Victorious... but at a price",
+            "bundle": "9c8fbb94983abe323df3c069d6f75fcd",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Find a doorway and wait for morning",
+                "text": {
+                  "en-US": "Find a doorway and wait for morning"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comment_1",
+      "type": "__comment__",
+      "position": [
+        -285.65217118699167,
+        -390.5821707470607
+      ],
+      "width": 260.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "values": {
+            "text": "This board showcases a typical tabletop branching narrative unfolding."
+          }
+        }
+      ]
+    },
+    {
+      "id": "narration_5",
+      "type": "narration",
+      "position": [
+        2586.643755479125,
+        -197.9740676672475
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "The captain first",
+            "bundle": "933ed0714d3629f8ce7a4a8b6aee0c30",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Walk in before the watch arrives",
+                "text": {
+                  "en-US": "Walk in before the watch arrives"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_6",
+      "type": "narration",
+      "position": [
+        2584.9633895590487,
+        270.92378469431293
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Drop the gate",
+            "bundle": "8afd02783f8dd01d2b534f022daa82ef",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Climb down the inside",
+                "text": {
+                  "en-US": "Climb down the inside"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jump_0",
+      "type": "jump",
+      "position": [
+        3552.918744531348,
+        102.59723034322967
+      ],
+      "width": 268.0,
+      "height": 134.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "target",
+          "values": {
+            "title": "Seek shelter",
+            "board": "2286d746ff09b7d0158036ae99448153",
+            "node": null
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.1417910447761194
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "component_1",
+      "type": "component",
+      "position": [
+        1350.79575081355,
+        846.0733957543005
+      ],
+      "width": 268.0,
+      "height": 282.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "source",
+          "values": {
+            "title": "adventurer",
+            "component": "bb4000d1627722ff58dd1cd86c0f5989",
+            "schema": [
+              {
+                "label": "HP",
+                "type": "int"
+              },
+              {
+                "label": "Attack bonus",
+                "type": "int"
+              },
+              {
+                "label": "Armour",
+                "type": "int"
+              },
+              {
+                "label": "Last round",
+                "type": "string"
+              }
+            ],
+            "materialise": true,
+            "instance": "You"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "attributes",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.48936170212765956
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.48936170212765956
+              ]
+            },
+            {
+              "id": "instance",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "instance",
+              "anchor": [
+                0.0,
+                0.5815602836879432
+              ]
+            },
+            {
+              "id": "component",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "component",
+              "label": "component",
+              "anchor": [
+                1.0,
+                0.5815602836879432
+              ]
+            },
+            {
+              "id": "set.HP",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                0.0,
+                0.6737588652482269
+              ]
+            },
+            {
+              "id": "attr.HP",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                1.0,
+                0.6737588652482269
+              ]
+            },
+            {
+              "id": "set.Attack bonus",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                0.0,
+                0.7659574468085106
+              ]
+            },
+            {
+              "id": "attr.Attack bonus",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                1.0,
+                0.7659574468085106
+              ]
+            },
+            {
+              "id": "set.Armour",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                0.0,
+                0.8581560283687943
+              ]
+            },
+            {
+              "id": "attr.Armour",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                1.0,
+                0.8581560283687943
+              ]
+            },
+            {
+              "id": "set.Last round",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "Last round",
+              "anchor": [
+                0.0,
+                0.950354609929078
+              ]
+            },
+            {
+              "id": "attr.Last round",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "string",
+              "label": "Last round",
+              "anchor": [
+                1.0,
+                0.950354609929078
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "component_2",
+      "type": "component",
+      "position": [
+        1768.011418509186,
+        852.9215365487255
+      ],
+      "width": 268.0,
+      "height": 256.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "source",
+          "values": {
+            "title": "guard",
+            "component": "58e9e443c34772e594a2d437f8d5e641",
+            "schema": [
+              {
+                "label": "HP",
+                "type": "int"
+              },
+              {
+                "label": "Attack bonus",
+                "type": "int"
+              },
+              {
+                "label": "Armour",
+                "type": "int"
+              }
+            ],
+            "materialise": true,
+            "instance": "Captain of the Watch"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "attributes",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5390625
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.5390625
+              ]
+            },
+            {
+              "id": "instance",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "instance",
+              "anchor": [
+                0.0,
+                0.640625
+              ]
+            },
+            {
+              "id": "component",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "component",
+              "label": "component",
+              "anchor": [
+                1.0,
+                0.640625
+              ]
+            },
+            {
+              "id": "set.HP",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                0.0,
+                0.7421875
+              ]
+            },
+            {
+              "id": "attr.HP",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                1.0,
+                0.7421875
+              ]
+            },
+            {
+              "id": "set.Attack bonus",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                0.0,
+                0.84375
+              ]
+            },
+            {
+              "id": "attr.Attack bonus",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                1.0,
+                0.84375
+              ]
+            },
+            {
+              "id": "set.Armour",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                0.0,
+                0.9453125
+              ]
+            },
+            {
+              "id": "attr.Armour",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                1.0,
+                0.9453125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "while_3",
+      "type": "while",
+      "position": [
+        908.9169204598139,
+        939.9130772690803
+      ],
+      "width": 268.0,
+      "height": 116.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Fight"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "loop",
+          "ports": [
+            {
+              "id": "continue",
+              "direction": "input",
+              "kind": "control",
+              "label": "continue",
+              "anchor": [
+                0.0,
+                0.43103448275862066
+              ]
+            },
+            {
+              "id": "loop",
+              "direction": "output",
+              "kind": "control",
+              "label": "loop",
+              "anchor": [
+                1.0,
+                0.43103448275862066
+              ]
+            },
+            {
+              "id": "break",
+              "direction": "input",
+              "kind": "control",
+              "label": "break",
+              "anchor": [
+                0.0,
+                0.6551724137931034
+              ]
+            },
+            {
+              "id": "exit",
+              "direction": "output",
+              "kind": "control",
+              "label": "exit",
+              "anchor": [
+                1.0,
+                0.6551724137931034
+              ]
+            },
+            {
+              "id": "iteration",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "iteration",
+              "anchor": [
+                1.0,
+                0.8793103448275862
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random.dice_4",
+      "type": "random.dice",
+      "position": [
+        2584.9718247307105,
+        799.0847709212167
+      ],
+      "width": 268.0,
+      "height": 238.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "roll",
+          "values": {
+            "title": "Your attack",
+            "notation": "1d20+5",
+            "count": 1
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.3949579831932773
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.3949579831932773
+              ]
+            },
+            {
+              "id": "notation",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "notation",
+              "anchor": [
+                0.0,
+                0.5042016806722689
+              ]
+            },
+            {
+              "id": "total",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "total",
+              "anchor": [
+                1.0,
+                0.5042016806722689
+              ]
+            },
+            {
+              "id": "count",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "rolls",
+              "anchor": [
+                0.0,
+                0.6134453781512605
+              ]
+            },
+            {
+              "id": "results",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "numberList",
+              "label": "results",
+              "anchor": [
+                1.0,
+                0.6134453781512605
+              ]
+            },
+            {
+              "id": "dice",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "numberList",
+              "label": "dice",
+              "anchor": [
+                1.0,
+                0.7226890756302521
+              ]
+            },
+            {
+              "id": "isCriticalHit",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "critical hit",
+              "anchor": [
+                1.0,
+                0.8319327731092437
+              ]
+            },
+            {
+              "id": "isCriticalFailure",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "critical failure",
+              "anchor": [
+                1.0,
+                0.9411764705882353
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random.dice_13",
+      "type": "random.dice",
+      "position": [
+        2981.0899288449245,
+        794.157503773474
+      ],
+      "width": 268.0,
+      "height": 238.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "roll",
+          "values": {
+            "title": "Your damage",
+            "notation": "1d8+3",
+            "count": 1
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.3949579831932773
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.3949579831932773
+              ]
+            },
+            {
+              "id": "notation",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "notation",
+              "anchor": [
+                0.0,
+                0.5042016806722689
+              ]
+            },
+            {
+              "id": "total",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "total",
+              "anchor": [
+                1.0,
+                0.5042016806722689
+              ]
+            },
+            {
+              "id": "count",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "rolls",
+              "anchor": [
+                0.0,
+                0.6134453781512605
+              ]
+            },
+            {
+              "id": "results",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "numberList",
+              "label": "results",
+              "anchor": [
+                1.0,
+                0.6134453781512605
+              ]
+            },
+            {
+              "id": "dice",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "numberList",
+              "label": "dice",
+              "anchor": [
+                1.0,
+                0.7226890756302521
+              ]
+            },
+            {
+              "id": "isCriticalHit",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "critical hit",
+              "anchor": [
+                1.0,
+                0.8319327731092437
+              ]
+            },
+            {
+              "id": "isCriticalFailure",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "critical failure",
+              "anchor": [
+                1.0,
+                0.9411764705882353
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random.dice_15",
+      "type": "random.dice",
+      "position": [
+        3386.904027192733,
+        798.8210640709381
+      ],
+      "width": 268.0,
+      "height": 238.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "roll",
+          "values": {
+            "title": "The captain's attack",
+            "notation": "1d20+4",
+            "count": 1
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.3949579831932773
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.3949579831932773
+              ]
+            },
+            {
+              "id": "notation",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "notation",
+              "anchor": [
+                0.0,
+                0.5042016806722689
+              ]
+            },
+            {
+              "id": "total",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "total",
+              "anchor": [
+                1.0,
+                0.5042016806722689
+              ]
+            },
+            {
+              "id": "count",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "rolls",
+              "anchor": [
+                0.0,
+                0.6134453781512605
+              ]
+            },
+            {
+              "id": "results",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "numberList",
+              "label": "results",
+              "anchor": [
+                1.0,
+                0.6134453781512605
+              ]
+            },
+            {
+              "id": "dice",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "numberList",
+              "label": "dice",
+              "anchor": [
+                1.0,
+                0.7226890756302521
+              ]
+            },
+            {
+              "id": "isCriticalHit",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "critical hit",
+              "anchor": [
+                1.0,
+                0.8319327731092437
+              ]
+            },
+            {
+              "id": "isCriticalFailure",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "critical failure",
+              "anchor": [
+                1.0,
+                0.9411764705882353
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random.dice_17",
+      "type": "random.dice",
+      "position": [
+        3787.4974978924197,
+        795.1538592537788
+      ],
+      "width": 268.0,
+      "height": 238.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "roll",
+          "values": {
+            "title": "The captain's damage",
+            "notation": "1d6+2",
+            "count": 1
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.3949579831932773
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.3949579831932773
+              ]
+            },
+            {
+              "id": "notation",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "notation",
+              "anchor": [
+                0.0,
+                0.5042016806722689
+              ]
+            },
+            {
+              "id": "total",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "total",
+              "anchor": [
+                1.0,
+                0.5042016806722689
+              ]
+            },
+            {
+              "id": "count",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "rolls",
+              "anchor": [
+                0.0,
+                0.6134453781512605
+              ]
+            },
+            {
+              "id": "results",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "numberList",
+              "label": "results",
+              "anchor": [
+                1.0,
+                0.6134453781512605
+              ]
+            },
+            {
+              "id": "dice",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "numberList",
+              "label": "dice",
+              "anchor": [
+                1.0,
+                0.7226890756302521
+              ]
+            },
+            {
+              "id": "isCriticalHit",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "critical hit",
+              "anchor": [
+                1.0,
+                0.8319327731092437
+              ]
+            },
+            {
+              "id": "isCriticalFailure",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "critical failure",
+              "anchor": [
+                1.0,
+                0.9411764705882353
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow.if_23",
+      "type": "flow.if",
+      "position": [
+        2070.1693172457803,
+        1679.0101659839513
+      ],
+      "width": 268.0,
+      "height": 90.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Captain down?"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5555555555555556
+              ]
+            },
+            {
+              "id": "trueBranch",
+              "direction": "output",
+              "kind": "control",
+              "label": "true",
+              "anchor": [
+                1.0,
+                0.5555555555555556
+              ]
+            },
+            {
+              "id": "condition",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "condition",
+              "anchor": [
+                0.0,
+                0.8444444444444444
+              ]
+            },
+            {
+              "id": "falseBranch",
+              "direction": "output",
+              "kind": "control",
+              "label": "false",
+              "anchor": [
+                1.0,
+                0.8444444444444444
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow.if_27",
+      "type": "flow.if",
+      "position": [
+        2060.645681256084,
+        2145.432956574549
+      ],
+      "width": 268.0,
+      "height": 90.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Still standing?"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5555555555555556
+              ]
+            },
+            {
+              "id": "trueBranch",
+              "direction": "output",
+              "kind": "control",
+              "label": "true",
+              "anchor": [
+                1.0,
+                0.5555555555555556
+              ]
+            },
+            {
+              "id": "condition",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "condition",
+              "anchor": [
+                0.0,
+                0.8444444444444444
+              ]
+            },
+            {
+              "id": "falseBranch",
+              "direction": "output",
+              "kind": "control",
+              "label": "false",
+              "anchor": [
+                1.0,
+                0.8444444444444444
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "component_28",
+      "type": "component",
+      "position": [
+        5447.171529566742,
+        2170.745366401743
+      ],
+      "width": 268.0,
+      "height": 256.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "source",
+          "values": {
+            "title": "guard",
+            "component": "58e9e443c34772e594a2d437f8d5e641",
+            "schema": [
+              {
+                "label": "HP",
+                "type": "int"
+              },
+              {
+                "label": "Attack bonus",
+                "type": "int"
+              },
+              {
+                "label": "Armour",
+                "type": "int"
+              }
+            ],
+            "materialise": true,
+            "instance": "Captain of the Watch"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "attributes",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5390625
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.5390625
+              ]
+            },
+            {
+              "id": "instance",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "instance",
+              "anchor": [
+                0.0,
+                0.640625
+              ]
+            },
+            {
+              "id": "component",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "component",
+              "label": "component",
+              "anchor": [
+                1.0,
+                0.640625
+              ]
+            },
+            {
+              "id": "set.HP",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                0.0,
+                0.7421875
+              ]
+            },
+            {
+              "id": "attr.HP",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                1.0,
+                0.7421875
+              ]
+            },
+            {
+              "id": "set.Attack bonus",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                0.0,
+                0.84375
+              ]
+            },
+            {
+              "id": "attr.Attack bonus",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                1.0,
+                0.84375
+              ]
+            },
+            {
+              "id": "set.Armour",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                0.0,
+                0.9453125
+              ]
+            },
+            {
+              "id": "attr.Armour",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                1.0,
+                0.9453125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "component_29",
+      "type": "component",
+      "position": [
+        4766.67611365235,
+        2184.008911376141
+      ],
+      "width": 268.0,
+      "height": 282.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "source",
+          "values": {
+            "title": "adventurer",
+            "component": "bb4000d1627722ff58dd1cd86c0f5989",
+            "schema": [
+              {
+                "label": "HP",
+                "type": "int"
+              },
+              {
+                "label": "Attack bonus",
+                "type": "int"
+              },
+              {
+                "label": "Armour",
+                "type": "int"
+              },
+              {
+                "label": "Last round",
+                "type": "string"
+              }
+            ],
+            "materialise": true,
+            "instance": "You"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "attributes",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.48936170212765956
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.48936170212765956
+              ]
+            },
+            {
+              "id": "instance",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "instance",
+              "anchor": [
+                0.0,
+                0.5815602836879432
+              ]
+            },
+            {
+              "id": "component",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "component",
+              "label": "component",
+              "anchor": [
+                1.0,
+                0.5815602836879432
+              ]
+            },
+            {
+              "id": "set.HP",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                0.0,
+                0.6737588652482269
+              ]
+            },
+            {
+              "id": "attr.HP",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                1.0,
+                0.6737588652482269
+              ]
+            },
+            {
+              "id": "set.Attack bonus",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                0.0,
+                0.7659574468085106
+              ]
+            },
+            {
+              "id": "attr.Attack bonus",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                1.0,
+                0.7659574468085106
+              ]
+            },
+            {
+              "id": "set.Armour",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                0.0,
+                0.8581560283687943
+              ]
+            },
+            {
+              "id": "attr.Armour",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                1.0,
+                0.8581560283687943
+              ]
+            },
+            {
+              "id": "set.Last round",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "Last round",
+              "anchor": [
+                0.0,
+                0.950354609929078
+              ]
+            },
+            {
+              "id": "attr.Last round",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "string",
+              "label": "Last round",
+              "anchor": [
+                1.0,
+                0.950354609929078
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "component_30",
+      "type": "component",
+      "position": [
+        4765.971190192642,
+        1864.9797915312768
+      ],
+      "width": 268.0,
+      "height": 282.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "source",
+          "values": {
+            "title": "adventurer",
+            "component": "bb4000d1627722ff58dd1cd86c0f5989",
+            "schema": [
+              {
+                "label": "HP",
+                "type": "int"
+              },
+              {
+                "label": "Attack bonus",
+                "type": "int"
+              },
+              {
+                "label": "Armour",
+                "type": "int"
+              },
+              {
+                "label": "Last round",
+                "type": "string"
+              }
+            ],
+            "materialise": true,
+            "instance": "You"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "attributes",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.48936170212765956
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.48936170212765956
+              ]
+            },
+            {
+              "id": "instance",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "instance",
+              "anchor": [
+                0.0,
+                0.5815602836879432
+              ]
+            },
+            {
+              "id": "component",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "component",
+              "label": "component",
+              "anchor": [
+                1.0,
+                0.5815602836879432
+              ]
+            },
+            {
+              "id": "set.HP",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                0.0,
+                0.6737588652482269
+              ]
+            },
+            {
+              "id": "attr.HP",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                1.0,
+                0.6737588652482269
+              ]
+            },
+            {
+              "id": "set.Attack bonus",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                0.0,
+                0.7659574468085106
+              ]
+            },
+            {
+              "id": "attr.Attack bonus",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                1.0,
+                0.7659574468085106
+              ]
+            },
+            {
+              "id": "set.Armour",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                0.0,
+                0.8581560283687943
+              ]
+            },
+            {
+              "id": "attr.Armour",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                1.0,
+                0.8581560283687943
+              ]
+            },
+            {
+              "id": "set.Last round",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "Last round",
+              "anchor": [
+                0.0,
+                0.950354609929078
+              ]
+            },
+            {
+              "id": "attr.Last round",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "string",
+              "label": "Last round",
+              "anchor": [
+                1.0,
+                0.950354609929078
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "component_31",
+      "type": "component",
+      "position": [
+        5452.895445835847,
+        1876.89254169625
+      ],
+      "width": 268.0,
+      "height": 256.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "source",
+          "values": {
+            "title": "guard",
+            "component": "58e9e443c34772e594a2d437f8d5e641",
+            "schema": [
+              {
+                "label": "HP",
+                "type": "int"
+              },
+              {
+                "label": "Attack bonus",
+                "type": "int"
+              },
+              {
+                "label": "Armour",
+                "type": "int"
+              }
+            ],
+            "materialise": true,
+            "instance": "Captain of the Watch"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "attributes",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5390625
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.5390625
+              ]
+            },
+            {
+              "id": "instance",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "string",
+              "label": "instance",
+              "anchor": [
+                0.0,
+                0.640625
+              ]
+            },
+            {
+              "id": "component",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "component",
+              "label": "component",
+              "anchor": [
+                1.0,
+                0.640625
+              ]
+            },
+            {
+              "id": "set.HP",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                0.0,
+                0.7421875
+              ]
+            },
+            {
+              "id": "attr.HP",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "HP",
+              "anchor": [
+                1.0,
+                0.7421875
+              ]
+            },
+            {
+              "id": "set.Attack bonus",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                0.0,
+                0.84375
+              ]
+            },
+            {
+              "id": "attr.Attack bonus",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Attack bonus",
+              "anchor": [
+                1.0,
+                0.84375
+              ]
+            },
+            {
+              "id": "set.Armour",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                0.0,
+                0.9453125
+              ]
+            },
+            {
+              "id": "attr.Armour",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "Armour",
+              "anchor": [
+                1.0,
+                0.9453125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logic.comparator_32",
+      "type": "logic.comparator",
+      "position": [
+        2996.01430679599,
+        1216.6719931119776
+      ],
+      "width": 268.0,
+      "height": 160.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Your blade lands?",
+            "comparator": "greaterEqual"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "a",
+              "direction": "input",
+              "kind": "data",
+              "label": "A",
+              "anchor": [
+                0.0,
+                0.75
+              ]
+            },
+            {
+              "id": "result",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "result",
+              "anchor": [
+                1.0,
+                0.75
+              ]
+            },
+            {
+              "id": "b",
+              "direction": "input",
+              "kind": "data",
+              "label": "B",
+              "anchor": [
+                0.0,
+                0.9125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logic.comparator_33",
+      "type": "logic.comparator",
+      "position": [
+        3791.009625455749,
+        1199.962187527832
+      ],
+      "width": 268.0,
+      "height": 160.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "His blade lands?",
+            "comparator": "greaterEqual"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "a",
+              "direction": "input",
+              "kind": "data",
+              "label": "A",
+              "anchor": [
+                0.0,
+                0.75
+              ]
+            },
+            {
+              "id": "result",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "result",
+              "anchor": [
+                1.0,
+                0.75
+              ]
+            },
+            {
+              "id": "b",
+              "direction": "input",
+              "kind": "data",
+              "label": "B",
+              "anchor": [
+                0.0,
+                0.9125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logic.comparator_34",
+      "type": "logic.comparator",
+      "position": [
+        1546.0816758035287,
+        2062.350033773057
+      ],
+      "width": 268.0,
+      "height": 160.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Captain out of HP?",
+            "comparator": "lessEqual"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "a",
+              "direction": "input",
+              "kind": "data",
+              "label": "A",
+              "anchor": [
+                0.0,
+                0.75
+              ]
+            },
+            {
+              "id": "result",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "result",
+              "anchor": [
+                1.0,
+                0.75
+              ]
+            },
+            {
+              "id": "b",
+              "direction": "input",
+              "kind": "data",
+              "label": "B",
+              "anchor": [
+                0.0,
+                0.9125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logic.comparator_35",
+      "type": "logic.comparator",
+      "position": [
+        1546.807489221687,
+        1834.7329784297392
+      ],
+      "width": 268.0,
+      "height": 160.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "You out of HP?",
+            "comparator": "lessEqual"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "a",
+              "direction": "input",
+              "kind": "data",
+              "label": "A",
+              "anchor": [
+                0.0,
+                0.75
+              ]
+            },
+            {
+              "id": "result",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "result",
+              "anchor": [
+                1.0,
+                0.75
+              ]
+            },
+            {
+              "id": "b",
+              "direction": "input",
+              "kind": "data",
+              "label": "B",
+              "anchor": [
+                0.0,
+                0.9125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logic.comparator_36",
+      "type": "logic.comparator",
+      "position": [
+        1545.7416730974744,
+        2295.0256572778703
+      ],
+      "width": 268.0,
+      "height": 160.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Still on your feet?",
+            "comparator": "greater"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "a",
+              "direction": "input",
+              "kind": "data",
+              "label": "A",
+              "anchor": [
+                0.0,
+                0.75
+              ]
+            },
+            {
+              "id": "result",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "result",
+              "anchor": [
+                1.0,
+                0.75
+              ]
+            },
+            {
+              "id": "b",
+              "direction": "input",
+              "kind": "data",
+              "label": "B",
+              "anchor": [
+                0.0,
+                0.9125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.operator_37",
+      "type": "math.operator",
+      "position": [
+        3393.75619523997,
+        1204.4459051706096
+      ],
+      "width": 268.0,
+      "height": 160.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Captain's HP minus your damage",
+            "operation": "subtract"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "a",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "A",
+              "anchor": [
+                0.0,
+                0.75
+              ]
+            },
+            {
+              "id": "result",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "result",
+              "anchor": [
+                1.0,
+                0.75
+              ]
+            },
+            {
+              "id": "b",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "B",
+              "anchor": [
+                0.0,
+                0.9125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.operator_38",
+      "type": "math.operator",
+      "position": [
+        4200.296896349112,
+        1192.504878285076
+      ],
+      "width": 268.0,
+      "height": 160.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Your HP minus his damage",
+            "operation": "subtract"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.5875
+              ]
+            },
+            {
+              "id": "a",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "A",
+              "anchor": [
+                0.0,
+                0.75
+              ]
+            },
+            {
+              "id": "result",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "result",
+              "anchor": [
+                1.0,
+                0.75
+              ]
+            },
+            {
+              "id": "b",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "B",
+              "anchor": [
+                0.0,
+                0.9125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow.if_39",
+      "type": "flow.if",
+      "position": [
+        5051.480126845527,
+        1680.18404937038
+      ],
+      "width": 268.0,
+      "height": 90.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Hit?"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5555555555555556
+              ]
+            },
+            {
+              "id": "trueBranch",
+              "direction": "output",
+              "kind": "control",
+              "label": "true",
+              "anchor": [
+                1.0,
+                0.5555555555555556
+              ]
+            },
+            {
+              "id": "condition",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "condition",
+              "anchor": [
+                0.0,
+                0.8444444444444444
+              ]
+            },
+            {
+              "id": "falseBranch",
+              "direction": "output",
+              "kind": "control",
+              "label": "false",
+              "anchor": [
+                1.0,
+                0.8444444444444444
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow.if_40",
+      "type": "flow.if",
+      "position": [
+        4343.397232121952,
+        1666.693337768266
+      ],
+      "width": 268.0,
+      "height": 90.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Cut?"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5555555555555556
+              ]
+            },
+            {
+              "id": "trueBranch",
+              "direction": "output",
+              "kind": "control",
+              "label": "true",
+              "anchor": [
+                1.0,
+                0.5555555555555556
+              ]
+            },
+            {
+              "id": "condition",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "condition",
+              "anchor": [
+                0.0,
+                0.8444444444444444
+              ]
+            },
+            {
+              "id": "falseBranch",
+              "direction": "output",
+              "kind": "control",
+              "label": "false",
+              "anchor": [
+                1.0,
+                0.8444444444444444
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow.if_41",
+      "type": "flow.if",
+      "position": [
+        2073.939000907502,
+        1532.678732800177
+      ],
+      "width": 268.0,
+      "height": 90.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "You down?"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.5555555555555556
+              ]
+            },
+            {
+              "id": "trueBranch",
+              "direction": "output",
+              "kind": "control",
+              "label": "true",
+              "anchor": [
+                1.0,
+                0.5555555555555556
+              ]
+            },
+            {
+              "id": "condition",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "condition",
+              "anchor": [
+                0.0,
+                0.8444444444444444
+              ]
+            },
+            {
+              "id": "falseBranch",
+              "direction": "output",
+              "kind": "control",
+              "label": "false",
+              "anchor": [
+                1.0,
+                0.8444444444444444
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "value.number_42",
+      "type": "value.number",
+      "position": [
+        940.6166698924055,
+        2099.2913004794086
+      ],
+      "width": 268.0,
+      "height": 134.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "value",
+          "values": {
+            "title": "Nothing left",
+            "value": 0
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.7014925373134329
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.7014925373134329
+              ]
+            },
+            {
+              "id": "value",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "number",
+              "label": "value",
+              "anchor": [
+                1.0,
+                0.8955223880597015
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "display_43",
+      "type": "display",
+      "position": [
+        5872.246715849732,
+        827.2716647497381
+      ],
+      "width": 268.0,
+      "height": 220.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "shown",
+          "values": {
+            "title": "The exchange",
+            "shape": "{\"your_roll\":\"number\",\"your_damage\":\"number\",\"captain_roll\":\"number\",\"captain_damage\":\"number\",\"your_hp\":\"number\",\"captain_hp\":\"number\"}"
+          }
+        },
+        {
+          "values": {
+            "shapeCopy": {
+              "your_roll": {
+                "untranslated": "Your roll"
+              },
+              "your_damage": {
+                "untranslated": "Your damage"
+              },
+              "captain_roll": {
+                "untranslated": "Captain roll"
+              },
+              "captain_damage": {
+                "untranslated": "Captain damage"
+              },
+              "your_hp": {
+                "untranslated": "Your HP"
+              },
+              "captain_hp": {
+                "untranslated": "Captain HP"
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "shape",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.22727272727272727
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.22727272727272727
+              ]
+            },
+            {
+              "id": "in.your_roll",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "your_roll",
+              "anchor": [
+                0.0,
+                0.34545454545454546
+              ]
+            },
+            {
+              "id": "in.your_damage",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "your_damage",
+              "anchor": [
+                0.0,
+                0.4636363636363636
+              ]
+            },
+            {
+              "id": "in.captain_roll",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "captain_roll",
+              "anchor": [
+                0.0,
+                0.5818181818181818
+              ]
+            },
+            {
+              "id": "in.captain_damage",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "captain_damage",
+              "anchor": [
+                0.0,
+                0.7
+              ]
+            },
+            {
+              "id": "in.your_hp",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "your_hp",
+              "anchor": [
+                0.0,
+                0.8181818181818182
+              ]
+            },
+            {
+              "id": "in.captain_hp",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "number",
+              "label": "captain_hp",
+              "anchor": [
+                0.0,
+                0.9363636363636364
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_45",
+      "type": "narration",
+      "position": [
+        2564.782933733022,
+        2427.9977049171616
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Cut down at the gate",
+            "bundle": "63dab35a6bb8c656de87730fb02b5e5b",
+            "soundscape": "silence",
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Let go",
+                "text": {
+                  "en-US": "Let go"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end_47",
+      "type": "end",
+      "position": [
+        2974.7366574973958,
+        2630.566201356657
+      ],
+      "width": 268.0,
+      "height": 38.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Dead at the gates of Elsenmar"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "value.bool_0",
+      "type": "value.bool",
+      "position": [
+        2054.6403830316835,
+        570.2345618647446
+      ],
+      "width": 268.0,
+      "height": 134.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "value",
+          "values": {
+            "title": "bool",
+            "value": false
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "io",
+          "ports": [
+            {
+              "id": "exec",
+              "direction": "input",
+              "kind": "control",
+              "label": "exec",
+              "anchor": [
+                0.0,
+                0.7014925373134329
+              ]
+            },
+            {
+              "id": "completed",
+              "direction": "output",
+              "kind": "control",
+              "label": "completed",
+              "anchor": [
+                1.0,
+                0.7014925373134329
+              ]
+            },
+            {
+              "id": "value",
+              "direction": "output",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "value",
+              "anchor": [
+                1.0,
+                0.8955223880597015
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "connection_3",
+      "type": "default",
+      "from": {
+        "nodeId": "start_0",
+        "portId": "out"
+      },
+      "to": {
+        "nodeId": "narration_2",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "connection_5",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_2",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "narration_1",
+        "portId": "in"
+      },
+      "label": "Climb over the wall"
+    },
+    {
+      "id": "connection_6",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_2",
+        "portId": "choice_1"
+      },
+      "to": {
+        "nodeId": "narration_0",
+        "portId": "in"
+      },
+      "label": "Bribe the guards"
+    },
+    {
+      "id": "connection_7",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_2",
+        "portId": "choice_2"
+      },
+      "to": {
+        "nodeId": "narration_4",
+        "portId": "in"
+      },
+      "label": "Kill the guards"
+    },
+    {
+      "id": "connection_9",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_0",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "narration_8",
+        "portId": "in"
+      },
+      "label": "Count out thirty and look sorry about it"
+    },
+    {
+      "id": "connection_11",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_1",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "narration_8",
+        "portId": "in"
+      },
+      "label": "Trust the gutter"
+    },
+    {
+      "id": "connection_13",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_8",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "narration_12",
+        "portId": "in"
+      },
+      "label": "Keep to the back streets"
+    },
+    {
+      "id": "connection_4",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_3",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "jump_13",
+        "portId": "in"
+      },
+      "label": "Find a doorway and wait for morning"
+    },
+    {
+      "id": "connection_1",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_12",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "jump_0",
+        "portId": "in"
+      },
+      "label": "Follow her"
+    },
+    {
+      "id": "connection_2",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_4",
+        "portId": "choice_1"
+      },
+      "to": {
+        "nodeId": "narration_6",
+        "portId": "in"
+      },
+      "label": "Go for the winch"
+    },
+    {
+      "id": "connection_8",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_5",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "narration_3",
+        "portId": "in"
+      },
+      "label": "Walk in before the watch arrives"
+    },
+    {
+      "id": "connection_10",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_6",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "narration_3",
+        "portId": "in"
+      },
+      "label": "Climb down the inside"
+    },
+    {
+      "id": "connection_14",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_4",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "random.dice_13",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_16",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_13",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "random.dice_15",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_18",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_15",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "random.dice_17",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_25",
+      "type": "default",
+      "from": {
+        "nodeId": "flow.if_23",
+        "portId": "trueBranch"
+      },
+      "to": {
+        "nodeId": "while_3",
+        "portId": "break"
+      }
+    },
+    {
+      "id": "connection_44",
+      "type": "default",
+      "from": {
+        "nodeId": "flow.if_27",
+        "portId": "trueBranch"
+      },
+      "to": {
+        "nodeId": "narration_5",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "connection_46",
+      "type": "default",
+      "from": {
+        "nodeId": "flow.if_27",
+        "portId": "falseBranch"
+      },
+      "to": {
+        "nodeId": "narration_45",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "connection_48",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_45",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "end_47",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "connection_49",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_4",
+        "portId": "choice_2"
+      },
+      "to": {
+        "nodeId": "while_3",
+        "portId": "continue"
+      }
+    },
+    {
+      "id": "connection_50",
+      "type": "default",
+      "from": {
+        "nodeId": "while_3",
+        "portId": "loop"
+      },
+      "to": {
+        "nodeId": "component_1",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_51",
+      "type": "default",
+      "from": {
+        "nodeId": "component_1",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "component_2",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_52",
+      "type": "default",
+      "from": {
+        "nodeId": "component_2",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "random.dice_4",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_54",
+      "type": "default",
+      "from": {
+        "nodeId": "flow.if_39",
+        "portId": "trueBranch"
+      },
+      "to": {
+        "nodeId": "component_28",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_55",
+      "type": "default",
+      "from": {
+        "nodeId": "flow.if_39",
+        "portId": "falseBranch"
+      },
+      "to": {
+        "nodeId": "flow.if_40",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_56",
+      "type": "default",
+      "from": {
+        "nodeId": "component_28",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "flow.if_40",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_57",
+      "type": "default",
+      "from": {
+        "nodeId": "flow.if_40",
+        "portId": "trueBranch"
+      },
+      "to": {
+        "nodeId": "component_29",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_58",
+      "type": "default",
+      "from": {
+        "nodeId": "flow.if_40",
+        "portId": "falseBranch"
+      },
+      "to": {
+        "nodeId": "component_30",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_59",
+      "type": "default",
+      "from": {
+        "nodeId": "component_29",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "component_30",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_60",
+      "type": "default",
+      "from": {
+        "nodeId": "component_30",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "component_31",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_61",
+      "type": "default",
+      "from": {
+        "nodeId": "component_31",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "display_43",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_63",
+      "type": "default",
+      "from": {
+        "nodeId": "flow.if_23",
+        "portId": "falseBranch"
+      },
+      "to": {
+        "nodeId": "flow.if_41",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_64",
+      "type": "default",
+      "from": {
+        "nodeId": "flow.if_41",
+        "portId": "trueBranch"
+      },
+      "to": {
+        "nodeId": "while_3",
+        "portId": "break"
+      }
+    },
+    {
+      "id": "connection_65",
+      "type": "default",
+      "from": {
+        "nodeId": "flow.if_41",
+        "portId": "falseBranch"
+      },
+      "to": {
+        "nodeId": "while_3",
+        "portId": "continue"
+      }
+    },
+    {
+      "id": "connection_67",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_4",
+        "portId": "total"
+      },
+      "to": {
+        "nodeId": "logic.comparator_32",
+        "portId": "a"
+      }
+    },
+    {
+      "id": "connection_68",
+      "type": "default",
+      "from": {
+        "nodeId": "component_2",
+        "portId": "attr.Armour"
+      },
+      "to": {
+        "nodeId": "logic.comparator_32",
+        "portId": "b"
+      }
+    },
+    {
+      "id": "connection_69",
+      "type": "default",
+      "from": {
+        "nodeId": "logic.comparator_32",
+        "portId": "result"
+      },
+      "to": {
+        "nodeId": "flow.if_39",
+        "portId": "condition"
+      }
+    },
+    {
+      "id": "connection_70",
+      "type": "default",
+      "from": {
+        "nodeId": "component_2",
+        "portId": "attr.HP"
+      },
+      "to": {
+        "nodeId": "math.operator_37",
+        "portId": "a"
+      }
+    },
+    {
+      "id": "connection_71",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_13",
+        "portId": "total"
+      },
+      "to": {
+        "nodeId": "math.operator_37",
+        "portId": "b"
+      }
+    },
+    {
+      "id": "connection_72",
+      "type": "default",
+      "from": {
+        "nodeId": "math.operator_37",
+        "portId": "result"
+      },
+      "to": {
+        "nodeId": "component_28",
+        "portId": "set.HP"
+      }
+    },
+    {
+      "id": "connection_73",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_15",
+        "portId": "total"
+      },
+      "to": {
+        "nodeId": "logic.comparator_33",
+        "portId": "a"
+      }
+    },
+    {
+      "id": "connection_74",
+      "type": "default",
+      "from": {
+        "nodeId": "component_1",
+        "portId": "attr.Armour"
+      },
+      "to": {
+        "nodeId": "logic.comparator_33",
+        "portId": "b"
+      }
+    },
+    {
+      "id": "connection_75",
+      "type": "default",
+      "from": {
+        "nodeId": "logic.comparator_33",
+        "portId": "result"
+      },
+      "to": {
+        "nodeId": "flow.if_40",
+        "portId": "condition"
+      }
+    },
+    {
+      "id": "connection_76",
+      "type": "default",
+      "from": {
+        "nodeId": "component_1",
+        "portId": "attr.HP"
+      },
+      "to": {
+        "nodeId": "math.operator_38",
+        "portId": "a"
+      }
+    },
+    {
+      "id": "connection_77",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_17",
+        "portId": "total"
+      },
+      "to": {
+        "nodeId": "math.operator_38",
+        "portId": "b"
+      }
+    },
+    {
+      "id": "connection_78",
+      "type": "default",
+      "from": {
+        "nodeId": "math.operator_38",
+        "portId": "result"
+      },
+      "to": {
+        "nodeId": "component_29",
+        "portId": "set.HP"
+      }
+    },
+    {
+      "id": "connection_79",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_4",
+        "portId": "total"
+      },
+      "to": {
+        "nodeId": "display_43",
+        "portId": "in.your_roll"
+      }
+    },
+    {
+      "id": "connection_80",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_13",
+        "portId": "total"
+      },
+      "to": {
+        "nodeId": "display_43",
+        "portId": "in.your_damage"
+      }
+    },
+    {
+      "id": "connection_81",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_15",
+        "portId": "total"
+      },
+      "to": {
+        "nodeId": "display_43",
+        "portId": "in.captain_roll"
+      }
+    },
+    {
+      "id": "connection_82",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_17",
+        "portId": "total"
+      },
+      "to": {
+        "nodeId": "display_43",
+        "portId": "in.captain_damage"
+      }
+    },
+    {
+      "id": "connection_83",
+      "type": "default",
+      "from": {
+        "nodeId": "component_30",
+        "portId": "attr.HP"
+      },
+      "to": {
+        "nodeId": "display_43",
+        "portId": "in.your_hp"
+      }
+    },
+    {
+      "id": "connection_84",
+      "type": "default",
+      "from": {
+        "nodeId": "component_31",
+        "portId": "attr.HP"
+      },
+      "to": {
+        "nodeId": "display_43",
+        "portId": "in.captain_hp"
+      }
+    },
+    {
+      "id": "connection_85",
+      "type": "default",
+      "from": {
+        "nodeId": "component_31",
+        "portId": "attr.HP"
+      },
+      "to": {
+        "nodeId": "logic.comparator_34",
+        "portId": "a"
+      }
+    },
+    {
+      "id": "connection_86",
+      "type": "default",
+      "from": {
+        "nodeId": "value.number_42",
+        "portId": "value"
+      },
+      "to": {
+        "nodeId": "logic.comparator_34",
+        "portId": "b"
+      }
+    },
+    {
+      "id": "connection_87",
+      "type": "default",
+      "from": {
+        "nodeId": "logic.comparator_34",
+        "portId": "result"
+      },
+      "to": {
+        "nodeId": "flow.if_23",
+        "portId": "condition"
+      }
+    },
+    {
+      "id": "connection_88",
+      "type": "default",
+      "from": {
+        "nodeId": "component_30",
+        "portId": "attr.HP"
+      },
+      "to": {
+        "nodeId": "logic.comparator_35",
+        "portId": "a"
+      }
+    },
+    {
+      "id": "connection_89",
+      "type": "default",
+      "from": {
+        "nodeId": "value.number_42",
+        "portId": "value"
+      },
+      "to": {
+        "nodeId": "logic.comparator_35",
+        "portId": "b"
+      }
+    },
+    {
+      "id": "connection_90",
+      "type": "default",
+      "from": {
+        "nodeId": "logic.comparator_35",
+        "portId": "result"
+      },
+      "to": {
+        "nodeId": "flow.if_41",
+        "portId": "condition"
+      }
+    },
+    {
+      "id": "connection_91",
+      "type": "default",
+      "from": {
+        "nodeId": "component_30",
+        "portId": "attr.HP"
+      },
+      "to": {
+        "nodeId": "logic.comparator_36",
+        "portId": "a"
+      }
+    },
+    {
+      "id": "connection_92",
+      "type": "default",
+      "from": {
+        "nodeId": "value.number_42",
+        "portId": "value"
+      },
+      "to": {
+        "nodeId": "logic.comparator_36",
+        "portId": "b"
+      }
+    },
+    {
+      "id": "connection_93",
+      "type": "default",
+      "from": {
+        "nodeId": "logic.comparator_36",
+        "portId": "result"
+      },
+      "to": {
+        "nodeId": "flow.if_27",
+        "portId": "condition"
+      }
+    },
+    {
+      "id": "connection_94",
+      "type": "default",
+      "from": {
+        "nodeId": "random.dice_17",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "logic.comparator_32",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_95",
+      "type": "default",
+      "from": {
+        "nodeId": "logic.comparator_32",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "math.operator_37",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_96",
+      "type": "default",
+      "from": {
+        "nodeId": "math.operator_37",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "logic.comparator_33",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_97",
+      "type": "default",
+      "from": {
+        "nodeId": "logic.comparator_33",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "math.operator_38",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_98",
+      "type": "default",
+      "from": {
+        "nodeId": "math.operator_38",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "flow.if_39",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_99",
+      "type": "default",
+      "from": {
+        "nodeId": "display_43",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "logic.comparator_34",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_100",
+      "type": "default",
+      "from": {
+        "nodeId": "logic.comparator_34",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "logic.comparator_35",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_101",
+      "type": "default",
+      "from": {
+        "nodeId": "logic.comparator_35",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "flow.if_23",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_102",
+      "type": "default",
+      "from": {
+        "nodeId": "while_3",
+        "portId": "exit"
+      },
+      "to": {
+        "nodeId": "logic.comparator_36",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_103",
+      "type": "default",
+      "from": {
+        "nodeId": "logic.comparator_36",
+        "portId": "completed"
+      },
+      "to": {
+        "nodeId": "flow.if_27",
+        "portId": "exec"
+      }
+    },
+    {
+      "id": "connection_12",
+      "type": "default",
+      "from": {
+        "nodeId": "value.bool_0",
+        "portId": "value"
+      },
+      "to": {
+        "nodeId": "narration_6",
+        "portId": "when.choice_0"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "group_0",
+      "name": "Setup combat entities",
+      "color": 4282361750,
+      "nodes": [
+        "component_1",
+        "component_2"
+      ]
+    },
+    {
+      "id": "group_1",
+      "name": "Perform attacks",
+      "color": 4291849047,
+      "nodes": [
+        "logic.comparator_32",
+        "logic.comparator_33",
+        "math.operator_37",
+        "math.operator_38",
+        "random.dice_13",
+        "random.dice_15",
+        "random.dice_17",
+        "random.dice_4"
+      ]
+    },
+    {
+      "id": "group_3",
+      "name": "Wrap up conditions checks",
+      "color": 4291730495,
+      "nodes": [
+        "flow.if_23",
+        "flow.if_27",
+        "flow.if_41",
+        "logic.comparator_34",
+        "logic.comparator_35",
+        "logic.comparator_36",
+        "value.number_42"
+      ]
+    },
+    {
+      "id": "group_4",
+      "name": "Entity status updates",
+      "color": 4288310212,
+      "nodes": [
+        "component_28",
+        "component_29",
+        "component_30",
+        "component_31",
+        "flow.if_39",
+        "flow.if_40"
+      ]
+    }
+  ]
+}

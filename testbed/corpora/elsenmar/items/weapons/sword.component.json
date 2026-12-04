@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "name": "sword",
+  "cover": "images/sword.jpg",
+  "attributes": [
+    {
+      "label": "Integrity",
+      "type": "string",
+      "value": ""
+    }
+  ]
+}

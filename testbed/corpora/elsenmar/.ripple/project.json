@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "title": "The City Of Elsenmar",
+  "description": "An example project to showcase Ripple Effect's latest version's features and to act as a reference for newcomers.",
+  "cover": "images/cover.jpg",
+  "defaultLocale": "en-US",
+  "locales": [
+    "en-US",
+    "it-IT"
+  ],
+  "detectLanguages": false
+}
