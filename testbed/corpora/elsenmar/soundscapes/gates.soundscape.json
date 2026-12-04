@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "length": 207680,
+  "loop": true,
+  "fadeIn": 0,
+  "fadeOut": 5000,
+  "volume": 1.0,
+  "tied": false,
+  "tracks": [
+    {
+      "id": "clip_0",
+      "audio": "01a305793a5d8e4b7502905f8d2ceb13",
+      "lane": 0,
+      "start": 0,
+      "clipStart": 0,
+      "clipEnd": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "fadeIn": 0,
+      "fadeOut": 0,
+      "mode": "once"
+    }
+  ]
+}

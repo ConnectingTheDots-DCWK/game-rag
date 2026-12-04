@@ -1,0 +1,754 @@
+{
+  "version": 1,
+  "schema": 2,
+  "package": "fl_nodes_v2/1.3.0",
+  "app": "ripple_effect/1.5.1",
+  "viewport": {
+    "offset": [
+      136.3907561457297,
+      409.80082474974364
+    ],
+    "scale": 0.8673161516443758
+  },
+  "nodes": [
+    {
+      "id": "start_0",
+      "type": "start",
+      "position": [
+        -77.5099861567272,
+        -39.04614721125087
+      ],
+      "width": 268.0,
+      "height": 38.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Start"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "out",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end_0",
+      "type": "end",
+      "position": [
+        1631.427501139728,
+        258.50497573096186
+      ],
+      "width": 268.0,
+      "height": 38.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Dawn over the Reach"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_0",
+      "type": "narration",
+      "position": [
+        300.0,
+        -40.0
+      ],
+      "width": 268.0,
+      "height": 468.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Rain on the ninth bell",
+            "bundle": "f179c630f567a3519f740f2b13dd9405",
+            "soundscape": "9734720f7623d56bc107d89c48154ea0",
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "The Salt Cask, and its open shutters",
+                "text": {
+                  "en-US": "The Salt Cask, and its open shutters"
+                }
+              },
+              "choice_1": {
+                "name": "The almshouse, and its sermon",
+                "text": {
+                  "en-US": "The almshouse, and its sermon"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.0405982905982906
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.47435897435897434
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5299145299145299
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.5854700854700855
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.6410256410256411
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.6923076923076923
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7393162393162394
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_2",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7863247863247863
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.6923076923076923
+              ]
+            },
+            {
+              "id": "when.choice_1",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.7393162393162394
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_1",
+      "type": "narration",
+      "position": [
+        760.0515957998805,
+        -288.09939460677583
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "The Salt Cask",
+            "bundle": "5ce16d40dd7de99fe26f03fbb63bcda5",
+            "soundscape": "3d5b8e5a920e68fa4747de6efc240a73",
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Take the bench and keep your back to the wall",
+                "text": {
+                  "en-US": "Take the bench and keep your back to the wall"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_2",
+      "type": "narration",
+      "position": [
+        760.092597067179,
+        182.42192602522644
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Sermon and straw",
+            "bundle": "513e7dbe55813a5156794995d5a4a92c",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Eat, and sleep with your boots on",
+                "text": {
+                  "en-US": "Eat, and sleep with your boots on"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_3",
+      "type": "narration",
+      "position": [
+        1241.5704699398914,
+        61.39185829198111
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "A bed, of a kind",
+            "bundle": "ee968da5b159fa95637cd599d9529d34",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Sleep",
+                "text": {
+                  "en-US": "Sleep"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "connection_4",
+      "type": "default",
+      "from": {
+        "nodeId": "start_0",
+        "portId": "out"
+      },
+      "to": {
+        "nodeId": "narration_0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "connection_5",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_0",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "narration_1",
+        "portId": "in"
+      },
+      "label": "The Salt Cask, and its open shutters"
+    },
+    {
+      "id": "connection_6",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_0",
+        "portId": "choice_1"
+      },
+      "to": {
+        "nodeId": "narration_2",
+        "portId": "in"
+      },
+      "label": "The almshouse, and its sermon"
+    },
+    {
+      "id": "connection_7",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_1",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "narration_3",
+        "portId": "in"
+      },
+      "label": "Take the bench and keep your back to the wall"
+    },
+    {
+      "id": "connection_8",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_2",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "narration_3",
+        "portId": "in"
+      },
+      "label": "Eat, and sleep with your boots on"
+    },
+    {
+      "id": "connection_9",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_3",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "end_0",
+        "portId": "in"
+      },
+      "label": "Sleep"
+    }
+  ]
+}

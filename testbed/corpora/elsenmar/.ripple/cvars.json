@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "cvars": [
+    {
+      "id": "8d4b8abd3e344c8b10447a31e9b31bf2",
+      "name": "gate_open",
+      "type": "int",
+      "default": 0,
+      "scope": [
+        "28cfc98736b002ca109e9581b29985df",
+        "2286d746ff09b7d0158036ae99448153"
+      ]
+    }
+  ]
+}

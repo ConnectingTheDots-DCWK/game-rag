@@ -11,3 +11,4 @@ our conclusions.
 | | |
 | --- | --- |
 | [`steam-hardware-survey/`](steam-hardware-survey/) | How much of Steam meets the hardware floor (16 GB RAM, 8 GB VRAM). |
+| [`vector-search/`](vector-search/) | Exact scan against USearch, sqlite-vec and LanceDB for masked search over the loaded set. A Rust crate with its own workspace. |

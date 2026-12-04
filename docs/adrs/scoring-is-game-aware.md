@@ -1,0 +1,47 @@
+# Scoring is game-aware, transparent and the host's to weigh
+
+- **Status:** Proposed — the terms are agreed; the formula and default
+  weights are settled on the testbed's suites
+- **Date:** 2026-12-04
+
+## Context
+
+Ranking by semantic similarity alone (and perhaps BM25) is what general RAG
+frameworks do, and in a game it makes characters bring up lore that is
+close in meaning but wrong for the moment, or the same lore every turn. The
+Generative Agents architecture (Park et al., 2023) scores memories by
+relevance, importance and recency; a game needs the same idea adapted to
+static, authored knowledge.
+
+## Decision
+
+A chunk's score is a weighted sum of normalised terms, each one visible in
+the result's explanation ([*game-rag-never-calls-a-model*](game-rag-never-calls-a-model.md)):
+
+| term | from | meaning |
+| --- | --- | --- |
+| **relevance** | the query | dense similarity fused with BM25 |
+| **importance** | the pack | an author-assigned weight per document or chunk |
+| **story time** | the pack + the query | how far a document's optional story-time stamp is from the "now" the host passes |
+| **novelty** | the scope | a penalty for chunks this scope was given recently, so a character does not repeat itself |
+| **boost** | the query | per-document weights the host attaches for this query, saying "this matters now" without the library knowing why |
+
+After scoring, a strong hit may pull in its linked documents' chunks
+(links kept in the pack at bake time), always inside the scope's mask.
+
+The host can change every weight per scope or per query, or replace the
+scorer outright.
+
+## Consequences
+
+- Novelty is the one piece of state the library keeps per scope; it is
+  bounded, resettable, and counted in the budget.
+- Each term needs a suite that shows it helps; a term that does not move
+  the numbers is removed.
+
+## Options considered
+
+- **Similarity only.** The failure this decision exists to fix.
+- **A learned reranker.** A cross-encoder on the CPU is a candidate optional
+  stage, not a replacement: it cannot know importance, story time or what
+  the host wants boosted.

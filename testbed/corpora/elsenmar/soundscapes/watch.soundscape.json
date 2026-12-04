@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "length": 187200,
+  "loop": false,
+  "fadeIn": 0,
+  "fadeOut": 0,
+  "volume": 1.0,
+  "tied": false,
+  "tracks": [
+    {
+      "id": "clip_0",
+      "audio": "f9c6fb682d88a0cc047082a76ef5feef",
+      "lane": 0,
+      "start": 0,
+      "clipStart": 0,
+      "clipEnd": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "fadeIn": 0,
+      "fadeOut": 0,
+      "mode": "once",
+      "interval": 0
+    },
+    {
+      "id": "clip_1",
+      "audio": "98844f64d0e625ec8713da8579ddbec6",
+      "lane": 1,
+      "start": 0,
+      "clipStart": 0,
+      "clipEnd": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "fadeIn": 0,
+      "fadeOut": 0,
+      "mode": "auto",
+      "interval": 30000
+    },
+    {
+      "id": "clip_2",
+      "audio": "76972afdba64b255695834ed429c549d",
+      "lane": 2,
+      "start": 0,
+      "clipStart": 0,
+      "clipEnd": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "fadeIn": 0,
+      "fadeOut": 0,
+      "mode": "auto",
+      "interval": 0
+    }
+  ]
+}

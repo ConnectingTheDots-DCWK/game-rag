@@ -1,0 +1,601 @@
+{
+  "version": 1,
+  "schema": 2,
+  "package": "fl_nodes_v2/1.3.0",
+  "app": "ripple_effect/1.5.1",
+  "viewport": {
+    "offset": [
+      231.24999125100612,
+      250.829322778046
+    ],
+    "scale": 0.8600903626827919
+  },
+  "nodes": [
+    {
+      "id": "start_0",
+      "type": "start",
+      "position": [
+        60.6815952961571,
+        -119.36466902229961
+      ],
+      "width": 268.0,
+      "height": 38.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Start"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "out",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end_1",
+      "type": "end",
+      "position": [
+        1287.9625130750471,
+        -34.78215057120487
+      ],
+      "width": 268.0,
+      "height": 38.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "A different name by morning"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_1",
+      "type": "narration",
+      "position": [
+        431.342674234868,
+        -117.55303131137191
+      ],
+      "width": 268.0,
+      "height": 468.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "The face on the notice",
+            "bundle": "0aea2ee4a7a64312c7a33f9d789d3567",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Tear it down",
+                "text": {
+                  "en-US": "Tear it down",
+                  "it-IT": "Strappalo via"
+                }
+              },
+              "choice_1": {
+                "name": "Leave it where it is",
+                "text": {
+                  "en-US": "Leave it where it is",
+                  "it-IT": "Lascialo dov'è"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.0405982905982906
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.47435897435897434
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5299145299145299
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.5854700854700855
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.6410256410256411
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.6923076923076923
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7393162393162394
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_2",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7863247863247863
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.6923076923076923
+              ]
+            },
+            {
+              "id": "when.choice_1",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.7393162393162394
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_3",
+      "type": "narration",
+      "position": [
+        840.3377980581708,
+        -235.82327111000433
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "A handful of paper",
+            "bundle": "1d0a36e38de4bf9d8c78423c2261bc5a",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Go, before somebody reads it twice",
+                "text": {
+                  "en-US": "Go, before somebody reads it twice",
+                  "it-IT": "Vattene, prima che qualcuno lo legga due volte"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narration_5",
+      "type": "narration",
+      "position": [
+        840.5934961991877,
+        237.93457851864287
+      ],
+      "width": 268.0,
+      "height": 446.0,
+      "draggable": true,
+      "selectable": true,
+      "fields": [
+        {
+          "family": "copy",
+          "values": {
+            "title": "Let it stand",
+            "bundle": "885186ee47b7ea8353c9f0830d6719c2",
+            "soundscape": null,
+            "markdown": ""
+          }
+        },
+        {
+          "values": {
+            "choices": {
+              "choice_0": {
+                "name": "Give them somebody else to look for",
+                "text": {
+                  "en-US": "Give them somebody else to look for",
+                  "it-IT": "Dai loro qualcun altro da cercare"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ports": [
+        {
+          "family": "flow",
+          "ports": [
+            {
+              "id": "in",
+              "direction": "input",
+              "kind": "control",
+              "anchor": [
+                0.0,
+                0.042600896860986545
+              ]
+            }
+          ]
+        },
+        {
+          "family": "timer",
+          "ports": [
+            {
+              "id": "timer.timeout",
+              "direction": "input",
+              "kind": "data",
+              "label": "timeout",
+              "anchor": [
+                0.0,
+                0.4977578475336323
+              ]
+            },
+            {
+              "id": "timer.after",
+              "direction": "input",
+              "kind": "data",
+              "label": "starts after",
+              "anchor": [
+                0.0,
+                0.5560538116591929
+              ]
+            },
+            {
+              "id": "timer.visible",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "shown",
+              "anchor": [
+                0.0,
+                0.6143497757847534
+              ]
+            },
+            {
+              "id": "timer.default",
+              "direction": "input",
+              "kind": "data",
+              "label": "default",
+              "anchor": [
+                0.0,
+                0.672645739910314
+              ]
+            }
+          ]
+        },
+        {
+          "family": "choices",
+          "ports": [
+            {
+              "id": "choice_0",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.726457399103139
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            },
+            {
+              "id": "choice_1",
+              "direction": "output",
+              "kind": "control",
+              "anchor": [
+                1.0,
+                0.7757847533632287
+              ],
+              "maxConnections": 1,
+              "linkType": "choice"
+            }
+          ]
+        },
+        {
+          "family": "guards",
+          "ports": [
+            {
+              "id": "when.choice_0",
+              "direction": "input",
+              "kind": "data",
+              "dataType": "bool",
+              "label": "when",
+              "anchor": [
+                0.0,
+                0.726457399103139
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "connection_2",
+      "type": "default",
+      "from": {
+        "nodeId": "start_0",
+        "portId": "out"
+      },
+      "to": {
+        "nodeId": "narration_1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "connection_4",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_1",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "narration_3",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "connection_6",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_1",
+        "portId": "choice_1"
+      },
+      "to": {
+        "nodeId": "narration_5",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "connection_7",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_3",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "end_1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "connection_8",
+      "type": "choice",
+      "from": {
+        "nodeId": "narration_5",
+        "portId": "choice_0"
+      },
+      "to": {
+        "nodeId": "end_1",
+        "portId": "in"
+      }
+    }
+  ]
+}
