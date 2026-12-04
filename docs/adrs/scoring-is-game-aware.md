@@ -48,6 +48,12 @@ scorer outright.
   through `tanh`; story time halves every `story_half_life` units into the
   past and is 0 for the future. The scorer is the `Scorer` trait, with
   `Weights` as the weighted-sum default.
+- *First numbers (2026-12-04,
+  [bootstrap-baseline](../research/bootstrap-baseline/)):* on the 27-query
+  Elsenmar suites the defaults are within noise of every dense/lexical
+  split tried; a higher dense weight looks slightly better, BM25 alone is
+  clearly worse, and across languages it is noise. Too small a suite to
+  move a default; the SRD and SCP suites decide.
 
 ## Options considered
 

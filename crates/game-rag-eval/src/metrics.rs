@@ -12,6 +12,7 @@
 //!   retriever cannot score twice for returning the same chunk twice.
 
 use std::collections::HashSet;
+use std::hash::BuildHasher;
 
 use crate::Judgements;
 
@@ -61,6 +62,29 @@ pub fn ndcg_at<S: AsRef<str>>(ranked: &[S], qrels: &Judgements, k: usize) -> f64
         .map(|(i, g)| gain(g) / discount(i))
         .sum();
     if idcg == 0.0 { 0.0 } else { dcg / idcg }
+}
+
+/// Fraction of the distinct returned ids that are not in `accessible`: what
+/// a retriever handed to a character that the character may not know. Over
+/// the whole list, not a cutoff — a leak at rank 50 is still a leak — and
+/// `0.0` for an empty list. The only acceptable value is 0.
+#[must_use]
+pub fn leak_rate<S: AsRef<str>, H: BuildHasher>(
+    ranked: &[S],
+    accessible: &HashSet<&str, H>,
+) -> f64 {
+    let (mut returned, mut leaked) = (0usize, 0usize);
+    for id in first_occurrences(ranked) {
+        returned += 1;
+        if !accessible.contains(id) {
+            leaked += 1;
+        }
+    }
+    if returned == 0 {
+        0.0
+    } else {
+        leaked as f64 / returned as f64
+    }
 }
 
 fn hits_at<S: AsRef<str>>(ranked: &[S], qrels: &Judgements, k: usize) -> usize {

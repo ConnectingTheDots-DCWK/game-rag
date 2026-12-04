@@ -28,7 +28,9 @@ narrative tool, and is published standalone so any engine can use it.
 ## Measuring it
 
 ```sh
-# accuracy: score a run against a suite
+# accuracy: answer a suite through game-rag and score it (needs the model)
+cargo run --release -p game-rag-testbed -- run testbed/suites/elsenmar.en.json
+# or score a run file any retriever wrote
 cargo run -p game-rag-testbed -- score testbed/suites/sample.json testbed/runs/sample-oracle.json
 
 # performance: criterion benchmarks, reports in target/criterion/

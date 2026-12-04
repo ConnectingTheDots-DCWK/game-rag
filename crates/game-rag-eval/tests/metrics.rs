@@ -1,6 +1,8 @@
 //! The metrics against hand-computed values, and the conventions
 //! `metrics.rs` documents.
 
+use std::collections::HashSet;
+
 use game_rag_eval::{Judgements, Run, Suite, metrics};
 
 fn close(a: f64, b: f64) -> bool {
@@ -85,4 +87,49 @@ fn validate_names_what_makes_a_suite_meaningless() {
     )
     .unwrap();
     assert_eq!(suite.validate().len(), 3);
+}
+
+#[test]
+fn a_leak_is_a_returned_document_outside_the_accessible_set() {
+    let accessible = HashSet::from(["a", "b"]);
+    assert!(close(
+        metrics::leak_rate(&["a", "x", "b", "y"], &accessible),
+        0.5
+    ));
+    // Counted once however often it is returned, and at any rank.
+    assert!(close(
+        metrics::leak_rate(&["x", "x", "a"], &accessible),
+        0.5
+    ));
+    assert!(close(metrics::leak_rate::<&str, _>(&[], &accessible), 0.0));
+}
+
+#[test]
+fn a_suite_scores_leaks_only_where_it_says_who_asks() {
+    let suite: Suite = serde_json::from_str(
+        r#"{ "name": "t", "corpus": ".", "cutoffs": [1],
+             "queries": [ { "id": "q1", "text": "", "relevant": { "a": 1 }, "accessible": ["a"] },
+                          { "id": "q2", "text": "", "relevant": { "a": 1 } } ] }"#,
+    )
+    .unwrap();
+    assert!(suite.validate().is_empty());
+    let run = Run::from([
+        ("q1".to_owned(), vec!["a".to_owned(), "z".to_owned()]),
+        ("q2".to_owned(), vec!["a".to_owned(), "z".to_owned()]),
+    ]);
+    let report = suite.score(&run);
+    assert!(close(report.per_query[0].1.leak, 0.5));
+    assert!(close(report.per_query[1].1.leak, 0.0));
+    assert!(close(report.mean.leak, 0.25));
+}
+
+#[test]
+fn a_relevant_document_must_be_accessible() {
+    let suite: Suite = serde_json::from_str(
+        r#"{ "name": "t", "corpus": ".",
+             "queries": [ { "id": "q", "text": "", "relevant": { "a": 2, "b": 1, "c": 0 }, "accessible": ["a"] } ] }"#,
+    )
+    .unwrap();
+    // `b` is relevant and not accessible; `c` is graded 0, so it may be.
+    assert_eq!(suite.validate().len(), 1);
 }

@@ -15,10 +15,10 @@ they decide.
 | `crates/game-rag` | The library. `benches/` (criterion, performance) and `examples/`. Must build for `wasm32-unknown-unknown`: no threads, filesystem or clock in the core without a feature gate. |
 | `crates/game-rag-bake` | Manifest → docling chunks → ONNX embeddings → pack; library plus the `game-rag-bake` CLI. Native only. |
 | `crates/game-rag-eval` | Accuracy metrics and the `Suite`/`Run` formats. Knows nothing about how retrieval works — it compares ids. Published, so users can evaluate on their own game data. Must build for wasm too. |
-| `crates/game-rag-testbed` | The harness binary over `testbed/`, and `manifests`, which regenerates the corpora's bake manifests. `publish = false`. Only binaries print: this one and `game-rag-bake`'s CLI. |
+| `crates/game-rag-testbed` | The harness binary over `testbed/`: `run` answers a suite through game-rag (baking its corpus into `.cache/packs/`), `score` judges any run file, `manifests` regenerates the corpora's bake manifests. `publish = false`. Only binaries print: this one and `game-rag-bake`'s CLI. |
 | `testbed/` | Corpora, suites (judged queries), reference runs. Its README defines the grades. |
 | `docs/research/` | Investigations behind decisions: a script per question plus its findings. Scripts download their data into a git-ignored `.cache/`; downloaded data is never committed. |
-| `tool/` | `check.sh` (everything CI runs), `fetch_model.sh` (the default embedding model into `.cache/models/`, digest-checked), `hook.sh` (PATH for git hooks), `labels.sh` (applies `.github/labels.json`), `mise_pin.sh`, the secret scan. |
+| `tool/` | `check.sh` (everything CI runs), `fetch_model.sh` (the default embedding model into `.cache/models/`, digest-checked; `int8` for its quantised variant), `hook.sh` (PATH for git hooks), `labels.sh` (applies `.github/labels.json`), `mise_pin.sh`, the secret scan. |
 
 ## Working here
 
@@ -39,7 +39,7 @@ they decide.
 
 - A test has to be able to fail: break the line it guards and watch it go
   red. Don't test serde, std or Cargo.
-- A retrieval change is judged on a suite (`game-rag-testbed score`), with
+- A retrieval change is judged on a suite (`game-rag-testbed run`), with
   before and after numbers; a hot-path change on a criterion baseline.
   `testbed/suites/sample.json` is a smoke test, not a benchmark — never
   quote a number from it.

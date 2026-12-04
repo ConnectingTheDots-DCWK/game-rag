@@ -27,7 +27,7 @@ step "tests on the real embedding model"
 # Ignored by default because they need a 470 MB download; CI always fetches
 # it and runs them, so here they are a courtesy when the model is present.
 if [ -f .cache/models/multilingual-e5-small/model.onnx ]; then
-  cargo test --locked -p game-rag-bake --test model -- --ignored
+  cargo test --locked -p game-rag-bake -p game-rag-testbed -- --ignored
 else
   echo "skipped: the model is not fetched (bash tool/fetch_model.sh); CI runs them." >&2
 fi

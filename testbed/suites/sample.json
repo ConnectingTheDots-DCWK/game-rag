@@ -1,6 +1,6 @@
 {
   "name": "sample",
-  "corpus": "../corpora/sample",
+  "corpus": "../corpora/sample/manifest.json",
   "cutoffs": [1, 3],
   "queries": [
     {
