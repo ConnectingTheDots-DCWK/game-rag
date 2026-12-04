@@ -17,7 +17,7 @@ mod common;
 use std::collections::{HashMap, HashSet};
 
 use common::{cosine, id, pack, vector};
-use game_rag::{Error, Pack, Rag, ScopeId};
+use game_rag::{Error, Pack, Query, Rag, ScopeId, Weights};
 use proptest::prelude::*;
 
 const DIM: u32 = 8;
@@ -132,6 +132,24 @@ proptest! {
                         prop_assert!((h.score - cosine(&q, &v)).abs() < 1e-5);
                     }
                     prop_assert!(hits.windows(2).all(|w| w[0].score >= w[1].score));
+
+                    // The scored path, links and lexical candidates included,
+                    // keeps to the same sets; unreached documents are
+                    // accessible ones it has not loaded.
+                    let text = format!("doc {} chunk", seed % 12);
+                    let ask = Query { text: &text, embedding: &q, k, unreached: 10, ..Query::default() };
+                    let weights = Weights { unreached_threshold: -1.0, ..Weights::default() };
+                    let r = rag.retrieve(scopes[s], &Query { weights: Some(&weights), ..ask }).unwrap();
+                    prop_assert_eq!(r.hits.len(), k.min(loaded_chunks));
+                    for h in &r.hits {
+                        prop_assert!(model[s].loaded.contains(&h.doc.as_u128()), "retrieved unloaded {}", h.doc);
+                    }
+                    let unreachable = model[s].accessible.difference(&model[s].loaded).count();
+                    prop_assert_eq!(r.unreached.len(), unreachable.min(10));
+                    for u in &r.unreached {
+                        let d = u.doc.as_u128();
+                        prop_assert!(model[s].accessible.contains(&d) && !model[s].loaded.contains(&d), "unreached {d}");
+                    }
                 }
             }
 

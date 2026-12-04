@@ -10,7 +10,7 @@
 use std::hint::black_box;
 
 use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
-use game_rag::{ChunkInput, DocId, DocumentMeta, ModelInfo, Pack, PackWriter, Rag, ScopeId};
+use game_rag::{ChunkInput, DocId, DocumentMeta, ModelInfo, Pack, PackWriter, Query, Rag, ScopeId};
 
 const DIM: usize = 384;
 const DIM_U32: u32 = 384;
@@ -27,6 +27,20 @@ fn vector(seed: u64) -> Vec<f32> {
             ((z ^ (z >> 31)) >> 40) as f32 / (1u64 << 24) as f32 - 0.5
         })
         .collect()
+}
+
+/// `n` words from a 5000-word vocabulary, skewed so a few are common and
+/// most are rare, as in prose.
+#[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // in [0, 5000]
+fn words(seed: u64, n: usize) -> String {
+    let v = vector(seed ^ 0xABCD);
+    (0..n)
+        .map(|i| {
+            let x = (v[i % DIM] + 0.5).clamp(0.0, 1.0);
+            format!("w{}", (x * x * x * 5000.0) as u32)
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 /// A runtime holding `chunks` chunks, with one scope that loaded all of them
@@ -52,7 +66,7 @@ fn setup(chunks: usize) -> (Rag, ScopeId, ScopeId) {
         };
         let cs = (0..CHUNKS_PER_DOC)
             .map(|c| ChunkInput {
-                text: String::new(),
+                text: words((d * CHUNKS_PER_DOC + c) as u64, 60),
                 vector: vector((d * CHUNKS_PER_DOC + c) as u64),
             })
             .collect();
@@ -67,7 +81,9 @@ fn setup(chunks: usize) -> (Rag, ScopeId, ScopeId) {
     rag.load(all, &ids).unwrap();
     let few = rag.create_scope();
     let some: Vec<DocId> = ids.iter().step_by(20).copied().collect();
-    rag.grant(few, &some).unwrap();
+    // Everything accessible, 5% loaded: retrieve's unreached scan then
+    // reads the other 95% of summaries, its worst case.
+    rag.grant(few, &ids).unwrap();
     rag.load(few, &some).unwrap();
     (rag, all, few)
 }
@@ -90,5 +106,33 @@ fn search(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(benches, search);
+fn retrieve(c: &mut Criterion) {
+    let mut group = c.benchmark_group("retrieve k=10");
+    let queries: Vec<(Vec<f32>, String)> = (0..64)
+        .map(|i| (vector(1_000_000 + i), words(2_000_000 + i, 4)))
+        .collect();
+    for chunks in [10_000, 100_000] {
+        let (rag, all, few) = setup(chunks);
+        for (label, scope) in [("100%", all), ("5%, 95% unreached", few)] {
+            group.bench_with_input(BenchmarkId::new(label, chunks), &scope, |b, &scope| {
+                let mut i = 0;
+                b.iter(|| {
+                    i = (i + 1) % queries.len();
+                    let (embedding, text) = &queries[i];
+                    let ask = Query {
+                        text,
+                        embedding,
+                        k: 10,
+                        unreached: 3,
+                        ..Query::default()
+                    };
+                    black_box(rag.retrieve(scope, &ask).unwrap().hits.len())
+                });
+            });
+        }
+    }
+    group.finish();
+}
+
+criterion_group!(benches, search, retrieve);
 criterion_main!(benches);

@@ -140,3 +140,48 @@ fn embedders_can_be_made_again_and_side_by_side() {
         b.embed(Kind::Query, &text).unwrap()
     );
 }
+
+/// The "trying to remember" signal on the real model: a scope that may know
+/// the quest but has not loaded it is told the quest is what it is missing.
+#[test]
+#[ignore = "needs the model: bash tool/fetch_model.sh"]
+fn what_a_scope_has_not_loaded_is_reported_unreached() {
+    let mut m = model();
+    let path = root().join("testbed/corpora/sample/manifest.json");
+    let manifest = read_manifest(&path).unwrap();
+    let pack = bake(
+        &manifest,
+        path.parent().unwrap(),
+        &mut m,
+        Options::default(),
+    )
+    .unwrap()
+    .pack;
+    let mut rag = Rag::new();
+    rag.open_pack(Pack::from_bytes(pack).unwrap()).unwrap();
+    let key = |k: &str| {
+        manifest
+            .documents
+            .iter()
+            .find(|d| d.key.as_deref() == Some(k))
+            .unwrap()
+            .id
+    };
+    let s = rag.create_scope();
+    let all: Vec<DocId> = manifest.documents.iter().map(|d| d.id).collect();
+    rag.grant(s, &all).unwrap();
+    rag.load(s, &[key("blacksmith-orsa"), key("location-fenmoor")])
+        .unwrap();
+    let r = rag
+        .retrieve_text(&mut m, s, "Is there another way into the Hollow Mine?", 2)
+        .unwrap();
+    assert_eq!(
+        r.unreached.first().map(|u| u.doc),
+        Some(key("quest-starsilver"))
+    );
+    assert!(
+        r.hits
+            .iter()
+            .all(|h| h.doc == key("blacksmith-orsa") || h.doc == key("location-fenmoor"))
+    );
+}

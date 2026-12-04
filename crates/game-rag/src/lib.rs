@@ -44,16 +44,19 @@ mod codec;
 mod embed;
 mod error;
 mod kernels;
+mod lexical;
 mod pack;
 mod pool;
 mod rag;
+mod score;
 
 pub use embed::{Embedder, Kind};
 #[cfg(feature = "onnx")]
 pub use embed::{ModelSpec, OnnxEmbedder};
 pub use error::Error;
 pub use pack::{ChunkInput, DocumentMeta, FORMAT_VERSION, ModelInfo, Pack, PackWriter};
-pub use rag::{DEFAULT_BUDGET, Hit, Memory, Rag, ScopeId};
+pub use rag::{DEFAULT_BUDGET, Hit, Memory, NOVELTY_MEMORY, Rag, ScopeId};
+pub use score::{Explanation, Query, Retrieval, Scored, Scorer, Unreached, Weights};
 
 /// A document's id. The library knows documents by id and nothing else
 /// about the game.

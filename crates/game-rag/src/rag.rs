@@ -8,12 +8,14 @@
 //! simply what is loaded, held as a bitmask over the pool's slots and
 //! updated per document as the sets change.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 
 use crate::embed::{Embedder, Kind};
 use crate::kernels::{self, ScanInput, TopK};
+use crate::lexical;
 use crate::pack::{DocumentMeta, ModelInfo, Pack};
 use crate::pool::Pool;
+use crate::score::{self, Explanation, Query, Retrieval, Scored, Scorer, Unreached, Weights};
 use crate::{DocId, Error};
 
 /// How many i8 candidates per requested hit are re-scored in f32. The
@@ -38,9 +40,33 @@ struct Scope {
     loaded: HashSet<DocId>,
     /// Bit per pool slot: set for every slot of every loaded document.
     mask: Vec<u64>,
+    /// Bit per catalogued document: set for those accessible and not
+    /// loaded, the ones an unreached search looks at.
+    reach: Vec<u64>,
+    weights: Weights,
+    /// Chunks the host says it recently gave this scope, oldest first, at
+    /// most [`NOVELTY_MEMORY`]. Bounded so a scope's state cannot grow, and
+    /// small enough (about 1 KiB) to leave out of the pool's budget.
+    used: VecDeque<(DocId, u32)>,
 }
 
+/// How many recently used chunks a scope remembers for the novelty term:
+/// a few prompts' worth.
+pub const NOVELTY_MEMORY: usize = 64;
+
 impl Scope {
+    fn set_reach(&mut self, doc: u32, on: bool) {
+        let w = doc as usize / 64;
+        if self.reach.len() <= w {
+            self.reach.resize(w + 1, 0);
+        }
+        if on {
+            self.reach[w] |= 1 << (doc % 64);
+        } else {
+            self.reach[w] &= !(1 << (doc % 64));
+        }
+    }
+
     fn set_bits(&mut self, slots: std::ops::Range<u32>, on: bool, slot_count: usize) {
         let words = slot_count.div_ceil(64);
         if self.mask.len() < words {
@@ -86,6 +112,9 @@ pub struct Memory {
     pub held: usize,
     /// The budget.
     pub budget: usize,
+    /// Bytes of the open packs' summary table, outside the budget: one
+    /// i8 vector per document, fixed once the packs are open.
+    pub summaries: usize,
 }
 
 /// game-rag's runtime: open packs, a pool of loaded documents, scopes.
@@ -97,7 +126,17 @@ pub struct Memory {
 pub struct Rag {
     model: Option<ModelInfo>,
     packs: Vec<Pack>,
-    catalogue: HashMap<DocId, (usize, usize)>,
+    /// Every open document: its pack, its index there, and its index in
+    /// the summary table.
+    catalogue: HashMap<DocId, (usize, usize, u32)>,
+    /// Every open document's summary vector, i8 like the pool's codes and
+    /// indexed by catalogue order: what unreached searches scan. Contiguous
+    /// and a quarter the size of the f32 summaries in the packs, because the
+    /// scan reads all of a scope's unloaded documents for every query.
+    summary_codes: Vec<i8>,
+    summary_scales: Vec<f32>,
+    /// Catalogue order → (pack, index in pack).
+    entries: Vec<(usize, usize)>,
     pool: Pool,
     scopes: Vec<ScopeSlot>,
     free_scopes: Vec<u32>,
@@ -117,6 +156,9 @@ impl Rag {
             model: None,
             packs: Vec::new(),
             catalogue: HashMap::new(),
+            summary_codes: Vec::new(),
+            summary_scales: Vec::new(),
+            entries: Vec::new(),
             pool: Pool::new(DEFAULT_BUDGET),
             scopes: Vec::new(),
             free_scopes: Vec::new(),
@@ -143,7 +185,12 @@ impl Rag {
         }
         let p = self.packs.len();
         for (i, d) in pack.documents().enumerate() {
-            self.catalogue.insert(d.id, (p, i));
+            let g = u32::try_from(self.entries.len()).expect("under u32::MAX documents");
+            self.catalogue.insert(d.id, (p, i, g));
+            self.entries.push((p, i));
+            let (codes, scale) = kernels::quantise(&pack.summary(i));
+            self.summary_codes.extend(codes);
+            self.summary_scales.push(scale);
         }
         if self.model.is_none() {
             self.pool.dim = pack.model().dim as usize;
@@ -164,7 +211,7 @@ impl Rag {
     pub fn document(&self, id: DocId) -> Option<&DocumentMeta> {
         self.catalogue
             .get(&id)
-            .map(|&(p, i)| &self.packs[p].docs[i].meta)
+            .map(|&(p, i, _)| &self.packs[p].docs[i].meta)
     }
 
     /// A new scope, with nothing accessible and nothing loaded.
@@ -216,9 +263,14 @@ impl Rag {
         if let Some(&d) = docs.iter().find(|d| !self.catalogue.contains_key(d)) {
             return Err(Error::UnknownDocument(d));
         }
-        self.scope_mut(scope)?
-            .accessible
-            .extend(docs.iter().copied());
+        let reach: Vec<u32> = docs.iter().map(|d| self.catalogue[d].2).collect();
+        let s = self.scope_mut(scope)?;
+        for (d, g) in docs.iter().zip(reach) {
+            s.accessible.insert(*d);
+            if !s.loaded.contains(d) {
+                s.set_reach(g, true);
+            }
+        }
         Ok(())
     }
 
@@ -233,9 +285,16 @@ impl Rag {
                 .collect()
         };
         self.unload(scope, &loaded)?;
+        let reach: Vec<Option<u32>> = docs
+            .iter()
+            .map(|d| self.catalogue.get(d).map(|c| c.2))
+            .collect();
         let s = self.scope_mut(scope)?;
-        for d in docs {
+        for (d, g) in docs.iter().zip(reach) {
             s.accessible.remove(d);
+            if let Some(g) = g {
+                s.set_reach(g, false);
+            }
         }
         Ok(())
     }
@@ -256,7 +315,7 @@ impl Rag {
             if self.scope(scope)?.loaded.contains(&d) {
                 continue;
             }
-            let (p, i) = self.catalogue[&d];
+            let (p, i, g) = self.catalogue[&d];
             let pack = &self.packs[p];
             match self.pool.acquire(d, p, || pack.body(i)) {
                 Ok(slots) => {
@@ -264,6 +323,7 @@ impl Rag {
                     let s = self.scope_mut(scope)?;
                     s.loaded.insert(d);
                     s.set_bits(slots, true, count);
+                    s.set_reach(g, false);
                     done.push(d);
                 }
                 Err(e) => {
@@ -290,7 +350,11 @@ impl Rag {
                 .slots
                 .clone();
             let count = self.pool.slot_count();
-            self.scope_mut(scope)?.set_bits(slots, false, count);
+            let g = self.catalogue[d].2;
+            let s = self.scope_mut(scope)?;
+            s.set_bits(slots, false, count);
+            // Loaded implies accessible, so it is unreached again.
+            s.set_reach(g, true);
             self.pool.release(d);
         }
         Ok(())
@@ -318,6 +382,7 @@ impl Rag {
     #[must_use]
     pub fn memory(&self) -> Memory {
         Memory {
+            summaries: self.summary_codes.len() + self.summary_scales.len() * size_of::<f32>(),
             used: self.pool.used,
             held: self
                 .pool
@@ -346,6 +411,11 @@ impl Rag {
         k: usize,
     ) -> Result<Vec<Hit<'_>>, Error> {
         self.scope(scope)?;
+        let query = self.embed_query(embedder, text)?;
+        self.search(scope, &query, k)
+    }
+
+    fn embed_query(&self, embedder: &mut dyn Embedder, text: &str) -> Result<Vec<f32>, Error> {
         if let Some(model) = &self.model
             && model != embedder.model()
         {
@@ -354,22 +424,11 @@ impl Rag {
                 found: embedder.model().label(),
             });
         }
-        let query = embedder.embed(Kind::Query, &[text])?;
-        self.search(scope, &query[0], k)
+        Ok(embedder.embed(Kind::Query, &[text])?.remove(0))
     }
 
-    /// The `k` chunks most similar to `query` among those the scope has
-    /// loaded — and so may access — best first.
-    ///
-    /// `query` is an embedding from the packs' model; it is normalised
-    /// here. Candidates are found over i8 codes and re-scored against the
-    /// pack's f32 vectors, so scores are exact cosines.
-    pub fn search(&self, scope: ScopeId, query: &[f32], k: usize) -> Result<Vec<Hit<'_>>, Error> {
-        let s = self.scope(scope)?;
+    fn unit_query(&self, query: &[f32]) -> Result<Vec<f32>, Error> {
         let dim = self.pool.dim;
-        if self.model.is_none() || k == 0 {
-            return Ok(Vec::new());
-        }
         if query.len() != dim {
             return Err(Error::DimensionMismatch {
                 expected: dim,
@@ -380,9 +439,265 @@ impl Rag {
         if !norm.is_finite() || norm == 0.0 {
             return Err(Error::InvalidQuery);
         }
-        let query: Vec<f32> = query.iter().map(|x| x / norm).collect();
+        Ok(query.iter().map(|x| x / norm).collect())
+    }
+
+    /// The exact cosine of the chunk in `slot` with a unit-length query.
+    fn exact(&self, slot: u32, query: &[f32]) -> f32 {
+        let (r, chunk) = self.pool.locate(slot);
+        self.packs[r.pack].dot(r.vectors_at, chunk as usize, query)
+    }
+
+    /// Sets the weights a scope's retrievals use unless a query overrides
+    /// them.
+    pub fn set_weights(&mut self, scope: ScopeId, weights: Weights) -> Result<(), Error> {
+        self.scope_mut(scope)?.weights = weights;
+        Ok(())
+    }
+
+    /// Tells the scope these chunks were just given to it — put in a
+    /// prompt — so the novelty term ranks them lower for a while and a
+    /// character does not repeat itself. Keeps the last
+    /// [`NOVELTY_MEMORY`].
+    pub fn mark_used(&mut self, scope: ScopeId, chunks: &[(DocId, u32)]) -> Result<(), Error> {
+        let used = &mut self.scope_mut(scope)?.used;
+        for c in chunks {
+            used.retain(|u| u != c);
+            used.push_back(*c);
+            if used.len() > NOVELTY_MEMORY {
+                used.pop_front();
+            }
+        }
+        Ok(())
+    }
+
+    /// Forgets what the scope was given: a new scene, a new conversation.
+    pub fn reset_novelty(&mut self, scope: ScopeId) -> Result<(), Error> {
+        self.scope_mut(scope)?.used.clear();
+        Ok(())
+    }
+
+    /// [`retrieve`](Self::retrieve) for a query in words, embedded with
+    /// `embedder`, with the scope's weights and up to three unreached
+    /// documents.
+    pub fn retrieve_text(
+        &self,
+        embedder: &mut dyn Embedder,
+        scope: ScopeId,
+        text: &str,
+        k: usize,
+    ) -> Result<Retrieval<'_>, Error> {
+        self.scope(scope)?;
+        let embedding = self.embed_query(embedder, text)?;
+        self.retrieve(
+            scope,
+            &Query {
+                text,
+                embedding: &embedding,
+                k,
+                unreached: 3,
+                ..Query::default()
+            },
+        )
+    }
+
+    /// The best `k` chunks the scope has loaded for a query, scored by every
+    /// term of the scoring ADR and explained, plus the accessible documents
+    /// it has not loaded that look relevant.
+    ///
+    /// Candidates are the best by dense similarity and the best by BM25,
+    /// both found within the scope's loaded set; each is scored; then each
+    /// of the top `k` may pull in the best chunk of a document it links to,
+    /// if the scope has that loaded too. Nothing outside the scope's loaded
+    /// set is ever a hit, and nothing outside its accessible set is ever
+    /// unreached.
+    pub fn retrieve(&self, scope: ScopeId, ask: &Query<'_>) -> Result<Retrieval<'_>, Error> {
+        let s = self.scope(scope)?;
+        if self.model.is_none() {
+            return Ok(Retrieval::default());
+        }
+        let query = self.unit_query(ask.embedding)?;
+        let weights = ask.weights.unwrap_or(&s.weights);
+        let scorer: &dyn Scorer = ask.scorer.unwrap_or(weights);
+        let mut out = Retrieval::default();
+
+        // The terms that do not depend on the other candidates.
+        let terms = |slot: u32| {
+            let (r, chunk) = self.pool.locate(slot);
+            let meta = self
+                .document(r.id)
+                .expect("a resident document is catalogued");
+            Explanation {
+                dense: self.exact(slot, &query),
+                importance: meta.importance.tanh(),
+                story: score::story(ask.now, meta.story_time, weights.story_half_life),
+                novelty: if s.used.contains(&(r.id, chunk)) {
+                    1.0
+                } else {
+                    0.0
+                },
+                // A fold from +0, not `sum`: an f32 sum starts at -0, which
+                // would show as `boost: -0.0` in every explanation.
+                boost: ask
+                    .boosts
+                    .iter()
+                    .filter(|(d, _)| *d == r.id)
+                    .fold(0.0, |a, (_, b)| a + b),
+                ..Explanation::default()
+            }
+        };
+
+        if ask.k > 0 {
+            let n = ask.k.saturating_mul(RESCORE_FACTOR).max(32);
+            let input = ScanInput {
+                dim: self.pool.dim,
+                codes: &self.pool.codes,
+                scales: &self.pool.scales,
+                mask: &s.mask,
+            };
+            let mut slots: Vec<u32> = kernels::scan(&input, &query, n)
+                .into_iter()
+                .map(|c| c.slot)
+                .collect();
+            let mut words: Vec<String> = lexical::terms(ask.text).collect();
+            words.sort_unstable();
+            words.dedup();
+            let docs = s.loaded.iter().map(|d| {
+                let r = self
+                    .pool
+                    .resident(d)
+                    .expect("a loaded document is resident");
+                (&r.lexicon, r.slots.start)
+            });
+            let (bm25, touched) = lexical::bm25(docs, &words, self.pool.slot_count());
+            let mut lexical: Vec<(u32, f32)> = touched
+                .iter()
+                .map(|&slot| (slot, bm25[slot as usize]))
+                .collect();
+            lexical.sort_unstable_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
+            slots.extend(lexical.iter().take(n).map(|&(slot, _)| slot));
+            slots.sort_unstable();
+            slots.dedup();
+
+            let mut candidates: Vec<(u32, Explanation)> = slots
+                .iter()
+                .map(|&slot| {
+                    let mut e = terms(slot);
+                    e.lexical = bm25[slot as usize];
+                    (slot, e)
+                })
+                .collect();
+            let mut dense: Vec<f32> = candidates.iter().map(|(_, e)| e.dense).collect();
+            let mut lex: Vec<f32> = candidates.iter().map(|(_, e)| e.lexical).collect();
+            score::normalise(&mut dense);
+            score::normalise(&mut lex);
+            for ((_, e), (d, l)) in candidates.iter_mut().zip(dense.into_iter().zip(lex)) {
+                e.dense_norm = d;
+                e.lexical_norm = l;
+            }
+            let rank = |v: &mut Vec<(u32, Explanation, f32)>| {
+                v.sort_unstable_by(|a, b| b.2.total_cmp(&a.2).then(a.0.cmp(&b.0)));
+            };
+            let mut scored: Vec<(u32, Explanation, f32)> = candidates
+                .into_iter()
+                .map(|(slot, e)| (slot, e, scorer.score(&e)))
+                .collect();
+            rank(&mut scored);
+            scored.truncate(ask.k);
+
+            if weights.link > 0.0 {
+                let mut present: HashSet<DocId> = scored
+                    .iter()
+                    .map(|&(slot, ..)| self.pool.locate(slot).0.id)
+                    .collect();
+                let mut linked = Vec::new();
+                for &(slot, _, parent) in &scored {
+                    let from = self.pool.locate(slot).0.id;
+                    let links = &self.document(from).expect("catalogued").links;
+                    for link in links {
+                        if !s.loaded.contains(link) || !present.insert(*link) {
+                            continue;
+                        }
+                        let r = self
+                            .pool
+                            .resident(link)
+                            .expect("a loaded document is resident");
+                        let best = r
+                            .slots
+                            .clone()
+                            .map(|slot| (slot, self.exact(slot, &query)))
+                            .max_by(|a, b| a.1.total_cmp(&b.1).then(b.0.cmp(&a.0)))
+                            .expect("a document has a chunk")
+                            .0;
+                        let mut e = terms(best);
+                        e.linked_from = Some(from);
+                        linked.push((best, e, parent * weights.link));
+                    }
+                }
+                scored.extend(linked);
+                rank(&mut scored);
+                scored.truncate(ask.k);
+            }
+            out.hits = scored
+                .into_iter()
+                .map(|(slot, explanation, score)| {
+                    let (r, chunk) = self.pool.locate(slot);
+                    Scored {
+                        doc: r.id,
+                        chunk,
+                        text: &r.texts[chunk as usize],
+                        score,
+                        explanation,
+                    }
+                })
+                .collect();
+        }
+
+        if ask.unreached > 0 {
+            let input = ScanInput {
+                dim: self.pool.dim,
+                codes: &self.summary_codes,
+                scales: &self.summary_scales,
+                mask: &s.reach,
+            };
+            let candidates =
+                kernels::scan(&input, &query, ask.unreached.saturating_mul(RESCORE_FACTOR));
+            let mut unreached: Vec<Unreached> = candidates
+                .into_iter()
+                .map(|c| {
+                    let (p, i) = self.entries[c.slot as usize];
+                    Unreached {
+                        doc: self.packs[p].docs[i].meta.id,
+                        similarity: self.packs[p].summary_dot(i, &query),
+                    }
+                })
+                .filter(|u| u.similarity >= weights.unreached_threshold)
+                .collect();
+            unreached.sort_unstable_by(|a, b| {
+                b.similarity
+                    .total_cmp(&a.similarity)
+                    .then(a.doc.cmp(&b.doc))
+            });
+            unreached.truncate(ask.unreached);
+            out.unreached = unreached;
+        }
+        Ok(out)
+    }
+
+    /// The `k` chunks most similar to `query` among those the scope has
+    /// loaded — and so may access — best first.
+    ///
+    /// `query` is an embedding from the packs' model; it is normalised
+    /// here. Candidates are found over i8 codes and re-scored against the
+    /// pack's f32 vectors, so scores are exact cosines.
+    pub fn search(&self, scope: ScopeId, query: &[f32], k: usize) -> Result<Vec<Hit<'_>>, Error> {
+        let s = self.scope(scope)?;
+        if self.model.is_none() || k == 0 {
+            return Ok(Vec::new());
+        }
+        let query = self.unit_query(query)?;
         let input = ScanInput {
-            dim,
+            dim: self.pool.dim,
             codes: &self.pool.codes,
             scales: &self.pool.scales,
             mask: &s.mask,

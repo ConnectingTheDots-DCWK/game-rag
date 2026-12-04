@@ -34,8 +34,14 @@ something, then remembers it on the next turn, reads as human.
 
 - The same signal drives prefetching: what nearly matched is what to load
   next.
-- Memory for summaries is proportional to accessible documents, not chunks,
-  and is counted in the budget.
+- Memory for summaries is proportional to documents, not chunks.
+  *(Amended 2026-12-04, as built: one i8 summary per document of every open
+  pack, in one contiguous table the unreached search scans with the chunk
+  search's kernel under a per-scope mask of accessible-but-unloaded
+  documents. It is fixed once the packs are open and cannot be evicted, so
+  it is reported as `Memory::summaries` beside the budget rather than in
+  it. Keywords per summary are not built yet: BM25 covers loaded chunks
+  only.)*
 - Summary vectors are made at bake time (from the document's chunks), so
   the runtime adds no model work for them.
 
