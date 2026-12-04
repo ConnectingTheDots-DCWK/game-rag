@@ -14,10 +14,12 @@ step "rustfmt"
 cargo fmt --all --check
 
 step "clippy (warnings denied)"
-cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 
 step "tests"
-cargo test --workspace --locked
+# All features: the bake turns `onnx` on anyway, and `templates` is on
+# nowhere else in the workspace.
+cargo test --workspace --all-features --locked
 
 [ "${1:-}" = quick ] && exit 0
 
@@ -31,13 +33,14 @@ else
 fi
 
 step "rustdoc (warnings denied)"
-RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked
+RUSTDOCFLAGS="-D warnings" cargo doc --workspace --all-features --no-deps --locked
 
 step "wasm32-unknown-unknown builds the library crates"
 cargo check --locked --target wasm32-unknown-unknown -p game-rag -p game-rag-eval
+cargo check --locked --target wasm32-unknown-unknown -p game-rag --features templates
 
 step "benches compile"
-cargo bench --workspace --no-run --locked
+cargo bench --workspace --all-features --no-run --locked
 
 step "cargo deny"
 if command -v cargo-deny >/dev/null 2>&1; then

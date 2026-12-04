@@ -59,6 +59,19 @@ pub enum Error {
         /// Bytes free once everything evictable is evicted.
         available: usize,
     },
+    /// A prompt template failed to compile or render. The message is the
+    /// template engine's, with the line.
+    Template(String),
+    /// A tokenizer could not be loaded, or could not count a text.
+    Tokenizer(String),
+    /// A prompt does not fit its token budget even with every hit and
+    /// unreached document dropped: the template alone is over.
+    TokenBudget {
+        /// Tokens the shortest render took.
+        needed: usize,
+        /// The budget.
+        budget: usize,
+    },
 }
 
 impl fmt::Display for Error {
@@ -95,6 +108,12 @@ impl fmt::Display for Error {
             Self::OverBudget { needed, available } => write!(
                 f,
                 "loading needs {needed} bytes but only {available} can be freed within the budget"
+            ),
+            Self::Template(message) => write!(f, "prompt template: {message}"),
+            Self::Tokenizer(message) => write!(f, "tokenizer: {message}"),
+            Self::TokenBudget { needed, budget } => write!(
+                f,
+                "the prompt takes {needed} tokens with nothing retrieved in it; the budget is {budget}"
             ),
         }
     }
