@@ -50,6 +50,12 @@ well on a CPU. ONNX Runtime does not build for `wasm32-unknown-unknown`.
   so queries and chunks cannot drift apart. fastembed-rs was not needed.
 - The default model is `intfloat/multilingual-e5-small` (MIT, 384
   dimensions), fetched by `tool/fetch_model.sh` against pinned digests.
+  *Measured 2026-12-04
+  ([bootstrap-baseline](../research/bootstrap-baseline/)):* its f32 export
+  peaks at 1.6 GB of process memory, over the whole retrieval budget; the
+  int8 export (`fetch_model.sh int8`) peaks at 0.66 GB and loses up to
+  0.05 MRR on the Elsenmar suites. int8 is the candidate default, pending
+  the larger suites and a CPU without AVX-512 VNNI.
 
 ## Options considered
 

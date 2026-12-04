@@ -22,6 +22,7 @@ categories = ["game-development", "text-processing", "algorithms"]
 # One spelling of each shared dependency, so two crates cannot disagree.
 game-rag = { path = "crates/game-rag", version = "0.1.0" }
 game-rag-eval = { path = "crates/game-rag-eval", version = "0.1.0" }
+game-rag-bake = { path = "crates/game-rag-bake", version = "0.1.0" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # Document ids. No default features beyond std: the library parses and

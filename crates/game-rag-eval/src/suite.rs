@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 
 use serde::{Deserialize, Serialize};
 
@@ -23,6 +23,14 @@ impl Judgements {
         self.grades().filter(|&g| g > 0).count()
     }
 
+    /// The ids graded above zero, in id order.
+    pub fn relevant_ids(&self) -> impl Iterator<Item = &str> + '_ {
+        self.0
+            .iter()
+            .filter(|(_, g)| **g > 0)
+            .map(|(id, _)| id.as_str())
+    }
+
     /// Every grade, in document-id order.
     pub fn grades(&self) -> impl Iterator<Item = i32> + '_ {
         self.0.values().copied()
@@ -44,6 +52,11 @@ pub struct Query {
     pub text: String,
     /// Which documents answer it, and how well.
     pub relevant: Judgements,
+    /// The documents whoever asks may know — a character's scope. Absent:
+    /// the whole corpus. A run is scored for [leaks](crate::metrics::leak_rate)
+    /// against it, and every relevant document must be in it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accessible: Option<Vec<String>>,
 }
 
 /// A named set of queries with judgements: the unit an accuracy benchmark is
@@ -52,8 +65,9 @@ pub struct Query {
 pub struct Suite {
     /// Shown in reports.
     pub name: String,
-    /// The corpus the judgements were made against, relative to the suite
-    /// file. Document ids in [`Query::relevant`] are ids in that corpus.
+    /// The corpus the judgements were made against, as a path relative to
+    /// the suite file; the testbed's suites name a bake manifest. Document
+    /// ids in [`Query::relevant`] are ids in that corpus.
     pub corpus: String,
     /// The cutoffs `@k` metrics are reported at.
     #[serde(default = "default_cutoffs")]
@@ -80,6 +94,9 @@ pub struct Scores {
     pub precision: Vec<(usize, f64)>,
     /// `(k, nDCG@k)` for each cutoff.
     pub ndcg: Vec<(usize, f64)>,
+    /// The [leak rate](crate::metrics::leak_rate); 0 for a query with no
+    /// `accessible` set, where nothing can leak.
+    pub leak: f64,
 }
 
 /// A run scored against a suite.
@@ -100,13 +117,23 @@ impl Suite {
     #[must_use]
     pub fn validate(&self) -> Vec<String> {
         let mut problems = Vec::new();
-        let mut seen = std::collections::HashSet::new();
+        let mut seen = HashSet::new();
         for q in &self.queries {
             if !seen.insert(&q.id) {
                 problems.push(format!("query id `{}` appears more than once", q.id));
             }
             if q.relevant.relevant_count() == 0 {
                 problems.push(format!("query `{}` has no relevant document", q.id));
+            }
+            if let Some(accessible) = &q.accessible {
+                for id in q.relevant.relevant_ids() {
+                    if !accessible.iter().any(|a| a == id) {
+                        problems.push(format!(
+                            "query `{}` judges `{id}` relevant but it is not accessible",
+                            q.id
+                        ));
+                    }
+                }
             }
         }
         if self.cutoffs.contains(&0) {
@@ -124,7 +151,7 @@ impl Suite {
             .iter()
             .map(|q| {
                 let ranked = run.get(&q.id).unwrap_or(&empty);
-                (q.id.clone(), self.score_one(ranked, &q.relevant))
+                (q.id.clone(), self.score_one(ranked, q))
             })
             .collect();
         let mean = mean(&per_query, &self.cutoffs);
@@ -135,7 +162,8 @@ impl Suite {
         }
     }
 
-    fn score_one(&self, ranked: &[String], qrels: &Judgements) -> Scores {
+    fn score_one(&self, ranked: &[String], q: &Query) -> Scores {
+        let qrels = &q.relevant;
         let at = |f: fn(&[String], &Judgements, usize) -> f64| {
             self.cutoffs
                 .iter()
@@ -147,6 +175,12 @@ impl Suite {
             recall: at(metrics::recall_at),
             precision: at(metrics::precision_at),
             ndcg: at(metrics::ndcg_at),
+            leak: q.accessible.as_ref().map_or(0.0, |a| {
+                metrics::leak_rate(
+                    ranked,
+                    &a.iter().map(String::as_str).collect::<HashSet<_>>(),
+                )
+            }),
         }
     }
 }
@@ -173,5 +207,6 @@ fn mean(per_query: &[(String, Scores)], cutoffs: &[usize]) -> Scores {
         recall: avg(|s| &s.recall),
         precision: avg(|s| &s.precision),
         ndcg: avg(|s| &s.ndcg),
+        leak: per_query.iter().map(|(_, s)| s.leak).sum::<f64>() / n,
     }
 }

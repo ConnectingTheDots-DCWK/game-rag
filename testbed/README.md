@@ -7,12 +7,22 @@ only what they read.
 | | |
 | --- | --- |
 | `corpora/<name>/` | A game's knowledge as its authors keep it. `sample/` is one Markdown file per document, its id the file stem. `elsenmar/` is a Ripple Effect project folder, unchanged (its `NOTICE.md` says where it came from and what was left out). How a corpus becomes documents is the bake step's job ([ADR](../docs/adrs/content-is-baked-before-the-game-ships.md)): each corpus has bake manifests beside it (`manifest*.json`, one per locale), written by `game-rag-testbed manifests` — regenerate them, don't edit them. |
-| `suites/<name>.json` | Queries with graded relevance judgements against one corpus — the `Suite` type in `game-rag-eval`. Grade `2` is *answers it*, `1` is *useful context*, `0` or absent is *not relevant*. |
+| `suites/<name>.json` | Queries with graded relevance judgements against one corpus — the `Suite` type in `game-rag-eval`; `corpus` names a bake manifest. Grade `2` is *answers it*, `1` is *useful context*, `0` or absent is *not relevant*. A query with `accessible` is asked by someone who may know only those documents: a run that returns any other leaks, and fails. The `elsenmar.*` suites are written by `suites/elsenmar.py` — regenerate them, don't edit them. |
 | `runs/<name>.json` | A retriever's answers: query id to ranked document ids. Only reference runs are committed (an oracle, a baseline); a run you are iterating on stays local. |
 
 ```sh
+bash tool/fetch_model.sh
+cargo run --release -p game-rag-testbed -- run testbed/suites/elsenmar.en.json
+cargo run --release -p game-rag-testbed -- run testbed/suites/elsenmar.it-en.json --weights dense=0.85,lexical=0.15
 cargo run -p game-rag-testbed -- score testbed/suites/sample.json testbed/runs/sample-oracle.json
 ```
+
+`elsenmar.en`, `elsenmar.it` and `elsenmar.it-en` (Italian questions over
+the English pack) share 27 queries and their judgements, two of them asked
+from a scope. They are a regression suite: small, over one night at one
+gate, and written by the retriever's author. Their numbers, and what they
+do and don't say, are in
+[`docs/research/bootstrap-baseline/`](../docs/research/bootstrap-baseline/).
 
 `sample` is four documents and three queries, original content made for
 this repository. It exists so the harness has something to run on and is

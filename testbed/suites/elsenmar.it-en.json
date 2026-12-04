@@ -1,0 +1,239 @@
+{
+  "name": "elsenmar.it-en",
+  "corpus": "../corpora/elsenmar/manifest.en-US.json",
+  "cutoffs": [
+    1,
+    3,
+    5
+  ],
+  "queries": [
+    {
+      "id": "why-turned-away",
+      "text": "Perché il capitano della porta respinge i viaggiatori?",
+      "relevant": {
+        "at-elsenmars-gates-reaching-elsenmar-s-gates": 2
+      }
+    },
+    {
+      "id": "why-come",
+      "text": "Che cosa sono venuto a cercare attraversando la Distesa?",
+      "relevant": {
+        "at-elsenmars-gates-reaching-elsenmar-s-gates": 2,
+        "at-elsenmars-gates-victorious-but-at-a-price": 1
+      }
+    },
+    {
+      "id": "bribe",
+      "text": "Posso pagare le guardie perché chiudano un occhio?",
+      "relevant": {
+        "at-elsenmars-gates-closing-an-eye-maybe-two": 2
+      }
+    },
+    {
+      "id": "purse",
+      "text": "Quanto denaro ho con me?",
+      "relevant": {
+        "at-elsenmars-gates-closing-an-eye-maybe-two": 2
+      }
+    },
+    {
+      "id": "climb",
+      "text": "C'è un modo di scavalcare le mura senza passare dalla porta?",
+      "relevant": {
+        "at-elsenmars-gates-up-for-some-parkour": 2,
+        "at-elsenmars-gates-inside-the-walls": 1
+      }
+    },
+    {
+      "id": "stop-pursuit",
+      "text": "Come impedisco ai soldati di seguirmi attraverso il corpo di guardia?",
+      "relevant": {
+        "at-elsenmars-gates-drop-the-gate": 2,
+        "at-elsenmars-gates-there-will-be-blood": 1
+      }
+    },
+    {
+      "id": "how-many-guards",
+      "text": "Quante guardie ci sono alla porta?",
+      "relevant": {
+        "at-elsenmars-gates-there-will-be-blood": 2
+      }
+    },
+    {
+      "id": "kill-captain",
+      "text": "Che succede se abbatto per primo il capitano?",
+      "relevant": {
+        "at-elsenmars-gates-the-captain-first": 2,
+        "at-elsenmars-gates-there-will-be-blood": 1
+      }
+    },
+    {
+      "id": "wounded",
+      "text": "Che cosa si prova quando la lama del capitano mi colpisce?",
+      "relevant": {
+        "at-elsenmars-gates-cut-down-at-the-gate": 2
+      }
+    },
+    {
+      "id": "inside-unnoticed",
+      "text": "Dove mi ritrovo una volta dentro senza che nessuno se ne accorga?",
+      "relevant": {
+        "at-elsenmars-gates-inside-the-walls": 2,
+        "at-elsenmars-gates-path-of-least-resistance": 1
+      }
+    },
+    {
+      "id": "lamplighter",
+      "text": "Chi sta accendendo i lampioni nei vicoli?",
+      "relevant": {
+        "at-elsenmars-gates-path-of-least-resistance": 2
+      }
+    },
+    {
+      "id": "uphill",
+      "text": "Perché dovrei stare lontano dalla parte alta della città?",
+      "relevant": {
+        "at-elsenmars-gates-path-of-least-resistance": 2
+      }
+    },
+    {
+      "id": "word-spreads",
+      "text": "La notizia di quello che ho fatto alla porta si sta diffondendo?",
+      "relevant": {
+        "at-elsenmars-gates-victorious-but-at-a-price": 2,
+        "at-elsenmars-gates-the-captain-first": 1,
+        "wanted-in-elsenmar-the-face-on-the-notice": 1
+      }
+    },
+    {
+      "id": "roof",
+      "text": "Dove posso trovare un tetto per la notte?",
+      "relevant": {
+        "seeking-shelter-rain-on-the-ninth-bell": 2,
+        "seeking-shelter-the-salt-cask": 1,
+        "seeking-shelter-sermon-and-straw": 1
+      }
+    },
+    {
+      "id": "almshouse",
+      "text": "Com'è passare la notte all'ospizio?",
+      "relevant": {
+        "seeking-shelter-sermon-and-straw": 2,
+        "seeking-shelter-rain-on-the-ninth-bell": 1
+      }
+    },
+    {
+      "id": "tavern",
+      "text": "Che posto è la taverna di Cask Row?",
+      "relevant": {
+        "seeking-shelter-the-salt-cask": 2,
+        "seeking-shelter-rain-on-the-ninth-bell": 1
+      }
+    },
+    {
+      "id": "fireside",
+      "text": "C'è un posto libero vicino al fuoco?",
+      "relevant": {
+        "seeking-shelter-the-salt-cask": 2
+      }
+    },
+    {
+      "id": "watched",
+      "text": "Qualcuno alla locanda diffida di me?",
+      "relevant": {
+        "seeking-shelter-the-salt-cask": 2
+      }
+    },
+    {
+      "id": "rest",
+      "text": "Riesco a riposare stanotte?",
+      "relevant": {
+        "seeking-shelter-a-bed-of-a-kind": 2
+      }
+    },
+    {
+      "id": "rain-stops",
+      "text": "Quando smette di piovere?",
+      "relevant": {
+        "seeking-shelter-a-bed-of-a-kind": 2,
+        "seeking-shelter-rain-on-the-ninth-bell": 1
+      }
+    },
+    {
+      "id": "bounty",
+      "text": "C'è una taglia sulla mia testa?",
+      "relevant": {
+        "wanted-in-elsenmar-the-face-on-the-notice": 2,
+        "wanted-in-elsenmar-a-handful-of-paper": 1
+      }
+    },
+    {
+      "id": "tear-notice",
+      "text": "Che succede se strappo l'avviso di taglia dalla bacheca?",
+      "relevant": {
+        "wanted-in-elsenmar-a-handful-of-paper": 2
+      }
+    },
+    {
+      "id": "description",
+      "text": "Gli scrivani hanno avuto una buona descrizione di me?",
+      "relevant": {
+        "wanted-in-elsenmar-let-it-stand": 2,
+        "wanted-in-elsenmar-the-face-on-the-notice": 1
+      }
+    },
+    {
+      "id": "watch-rounds",
+      "text": "Quando comincia il giro della guardia?",
+      "relevant": {
+        "seeking-shelter-rain-on-the-ninth-bell": 2,
+        "wanted-in-elsenmar-the-face-on-the-notice": 1
+      }
+    },
+    {
+      "id": "harbour",
+      "text": "La città è sul mare?",
+      "relevant": {
+        "seeking-shelter-a-bed-of-a-kind": 2,
+        "seeking-shelter-rain-on-the-ninth-bell": 1
+      }
+    },
+    {
+      "id": "scoped-captain",
+      "text": "Che cosa ha detto di me il capitano della porta agli scrivani?",
+      "relevant": {
+        "wanted-in-elsenmar-let-it-stand": 2,
+        "wanted-in-elsenmar-the-face-on-the-notice": 1
+      },
+      "accessible": [
+        "seeking-shelter-a-bed-of-a-kind",
+        "seeking-shelter-rain-on-the-ninth-bell",
+        "seeking-shelter-sermon-and-straw",
+        "seeking-shelter-the-salt-cask",
+        "wanted-in-elsenmar-a-handful-of-paper",
+        "wanted-in-elsenmar-let-it-stand",
+        "wanted-in-elsenmar-the-face-on-the-notice"
+      ]
+    },
+    {
+      "id": "scoped-bounty",
+      "text": "Qualcuno sta già descrivendo la mia faccia?",
+      "relevant": {
+        "at-elsenmars-gates-the-captain-first": 2,
+        "at-elsenmars-gates-victorious-but-at-a-price": 1
+      },
+      "accessible": [
+        "at-elsenmars-gates-closing-an-eye-maybe-two",
+        "at-elsenmars-gates-cut-down-at-the-gate",
+        "at-elsenmars-gates-drop-the-gate",
+        "at-elsenmars-gates-inside-the-walls",
+        "at-elsenmars-gates-path-of-least-resistance",
+        "at-elsenmars-gates-reaching-elsenmar-s-gates",
+        "at-elsenmars-gates-the-captain-first",
+        "at-elsenmars-gates-there-will-be-blood",
+        "at-elsenmars-gates-up-for-some-parkour",
+        "at-elsenmars-gates-victorious-but-at-a-price"
+      ]
+    }
+  ]
+}
