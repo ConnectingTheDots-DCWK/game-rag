@@ -15,6 +15,11 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 variant="${1:-int8}"
+# multilingual-e5-small unless the variant says large.
+name=multilingual-e5-small
+revision=614241f622f53c4eeff9890bdc4f31cfecc418b3
+tokenizer=0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39
+dim=384
 case "$variant" in
   f32) dest="$root/.cache/models/multilingual-e5-small"
        onnx=(onnx/model.onnx ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665) ;;
@@ -24,10 +29,17 @@ case "$variant" in
   # (docs/research/bootstrap-baseline).
   int8) dest="$root/.cache/models/multilingual-e5-small-int8"
         onnx=(onnx/model_qint8_avx512_vnni.onnx dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88) ;;
-  *) echo "usage: fetch_model.sh [f32|int8]" >&2; exit 2 ;;
+  # multilingual-e5-large's int8 export, 562 MB: the measured alternative
+  # (docs/research/e5-large), not the default.
+  large-int8) name=multilingual-e5-large
+              revision=3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3
+              tokenizer=62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626
+              dim=1024
+              dest="$root/.cache/models/multilingual-e5-large-int8"
+              onnx=(onnx/model_qint8_avx512_vnni.onnx 46f5d13dba7ade0160c67d346087d870162950882be17ff9319f873cf6fedff1) ;;
+  *) echo "usage: fetch_model.sh [f32|int8|large-int8]" >&2; exit 2 ;;
 esac
-revision=614241f622f53c4eeff9890bdc4f31cfecc418b3
-base="https://huggingface.co/intfloat/multilingual-e5-small/resolve/$revision"
+base="https://huggingface.co/intfloat/$name/resolve/$revision"
 
 fetch() { # <remote path> <local name> <sha256>
   local out="$dest/$2"
@@ -42,14 +54,14 @@ fetch() { # <remote path> <local name> <sha256>
 
 mkdir -p "$dest"
 fetch "${onnx[0]}" model.onnx "${onnx[1]}"
-fetch onnx/tokenizer.json tokenizer.json 0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39
+fetch onnx/tokenizer.json tokenizer.json "$tokenizer"
 
 # What the bake needs to know about the model that its files do not say:
 # its name, the prefixes e5 was trained with, and its window.
 cat > "$dest/model.json" <<JSON
 {
-  "id": "intfloat/multilingual-e5-small@$revision$([[ $variant = f32 ]] || echo "/$variant")",
-  "dim": 384,
+  "id": "intfloat/$name@$revision$([[ $variant = f32 ]] || echo "/${variant#large-}")",
+  "dim": $dim,
   "max_tokens": 512,
   "query_prefix": "query: ",
   "passage_prefix": "passage: "
