@@ -18,4 +18,5 @@ mark it **Superseded by** another; the reasoning at the time stays readable.
 | [Retrieval runs on the CPU, in system RAM, within a budget the host sets](retrieval-runs-on-the-cpu-in-system-ram.md) | Accepted |
 | [Embeddings are ONNX models run on the CPU, in-process](embeddings-are-onnx-on-the-cpu.md) | Accepted |
 | [The loaded set is searched exactly, over i8 vectors, by game-rag itself](the-loaded-set-is-searched-exactly.md) | Accepted |
+| [A pack is read from bytes the host owns](a-pack-is-read-from-bytes-the-host-owns.md) | Accepted |
 | [Scoring is game-aware, transparent and the host's to weigh](scoring-is-game-aware.md) | Proposed |

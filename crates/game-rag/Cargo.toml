@@ -11,9 +11,11 @@ description = "Retrieval-augmented generation tailored for games: lore, quests, 
 readme = "../../README.md"
 
 [dependencies]
+uuid = { workspace = true }
 
 [dev-dependencies]
 criterion = { workspace = true }
+proptest = { workspace = true }
 
 # Performance benchmarks: `cargo bench -p game-rag`. One file per concern as
 # they arrive (indexing, query latency, memory), each with harness = false
