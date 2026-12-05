@@ -45,9 +45,10 @@ Against how much is loaded (answerable questions, MRR, small / large):
 ## What we read in it
 
 1. **On lore, small is enough in English.** Large is no better at any mask
-   size, where on SRD it was 0.07–0.10 ahead. SRD's gap came from telling
-   apart hundreds of look-alike catalogue entries described without their
-   names; lore questions name people and places, and the pages differ.
+   size, where on SRD it was 0.07–0.10 ahead. The likely reason, untested:
+   SRD asks to tell apart hundreds of look-alike catalogue entries described
+   without their names, while lore questions name people and places, and
+   the pages differ.
    This confirms small as the default on the use case that matters.
 2. **Across languages large still helps, by 0.04.** Much less than SRD's
    0.13, and small inside a role (0.823) beats large over the whole corpus
