@@ -123,7 +123,7 @@ fn game_rag_answers_the_scoped_elsenmar_suite_without_a_leak() {
         String::from_utf8_lossy(&out.stderr)
     );
     let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
-    assert_eq!(report["mean"]["leak"], 0.0);
+    assert_eq!(report["mean"]["leak_rate"], 0.0);
     let written: serde_json::Value = serde_json::from_slice(&std::fs::read(&run).unwrap()).unwrap();
     assert_eq!(written.as_object().unwrap().len(), 27);
 }

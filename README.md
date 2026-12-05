@@ -146,7 +146,7 @@ runs this whole path for two characters.
 | --- | --- |
 | `crates/game-rag` | The library. Features: `onnx` (the query embedder), `templates` (prompt formatting), `tokenizer` (exact token counts). |
 | `crates/game-rag-bake` | Bakes a game's documents into packs before it ships: Markdown chunked with docling, embedded with ONNX on the CPU. |
-| `crates/game-rag-eval` | Retrieval accuracy: suites of judged queries, and recall, precision, MRR and nDCG over a retriever's runs. Usable on your own game's data. |
+| `crates/game-rag-eval` | Retrieval accuracy: suites of judged queries, scored as Hit Rate, MRR, nDCG, Recall and Leak Rate, with a 95% interval on MRR. Usable on your own game's data. |
 | `crates/game-rag-testbed` | The harness that runs the two over `testbed/`. Not published. |
 | `testbed/` | Corpora, judged query suites and reference runs. See its README. |
 | `docs/adrs/` | Architecture decisions, and why. |

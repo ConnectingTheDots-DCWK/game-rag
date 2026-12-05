@@ -49,6 +49,6 @@ for suite in "$@"; do
     # QEMU warns once per thread about TSX features TCG lacks; that is noise.
     text=$("${run[@]}" "$bin" run "testbed/suites/$suite.json" --model "$model" 2>/dev/null)
     printf "%-15s %-9s %s\n" "$suite" "$where" \
-      "$(awk '$1=="MRR"{printf "MRR %s  ",$2} $1=="recall"{printf "R@10 %s  ",$7} $1=="leak"{printf "leak %s",$2}' <<<"$text")"
+      "$(awk '$1=="MRR"{printf "MRR %s  ",$2} $1=="Recall"{printf "R@10 %s  ",$7} $1=="LeakRate"{printf "leak %s",$2}' <<<"$text")"
   done
 done

@@ -20,6 +20,7 @@
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use game_rag_eval::metrics::Interval;
 use game_rag_eval::{Report, Run, Scores, Suite};
 
 mod manifests;
@@ -128,7 +129,7 @@ fn no_leaks(report: &Report) -> bool {
     let leaked: Vec<&str> = report
         .per_query
         .iter()
-        .filter(|(_, s)| s.leak > 0.0)
+        .filter(|(_, s)| s.leak_rate > 0.0)
         .map(|(q, _)| q.as_str())
         .collect();
     if !leaked.is_empty() {
@@ -181,29 +182,34 @@ fn print(report: &Report, json: bool, latency: Option<&[f64]>) {
         report.answerable,
         game_rag::VERSION
     );
-    print_scores("mean", &report.mean);
+    print_scores(&report.mean, report.mrr_interval);
     if let Some(ms) = latency.filter(|l| !l.is_empty()) {
         let mut sorted = ms.to_vec();
         sorted.sort_by(f64::total_cmp);
         let p95 = sorted[(sorted.len() * 95).div_ceil(100) - 1];
         println!(
-            "  latency    mean {:.1} ms  p95 {p95:.1} ms  (embedding + retrieval)",
+            "  Latency    mean {:.1} ms  p95 {p95:.1} ms  (embedding + retrieval)",
             ms.iter().sum::<f64>() / ms.len() as f64
         );
     }
 }
 
-fn print_scores(label: &str, s: &Scores) {
+/// The means, in the order of ADR
+/// *retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks*; research
+/// scripts read these lines by their first word, so a name is an interface.
+fn print_scores(s: &Scores, mrr: Interval) {
     let fmt = |v: &[(usize, f64)]| {
         v.iter()
             .map(|(k, x)| format!("@{k} {x:.3}"))
             .collect::<Vec<_>>()
             .join("  ")
     };
-    println!("{label}");
-    println!("  MRR        {:.3}", s.mrr);
-    println!("  recall     {}", fmt(&s.recall));
-    println!("  precision  {}", fmt(&s.precision));
+    println!("  HitRate    {}", fmt(&s.hit_rate));
+    println!(
+        "  MRR        {:.3}  (95% CI {:.3}–{:.3})",
+        s.mrr, mrr.low, mrr.high
+    );
     println!("  nDCG       {}", fmt(&s.ndcg));
-    println!("  leak       {:.3}", s.leak);
+    println!("  Recall     {}", fmt(&s.recall));
+    println!("  LeakRate   {:.3}", s.leak_rate);
 }

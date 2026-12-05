@@ -9,6 +9,12 @@ version may break the API.
 
 ### Changed
 
+- `game-rag-eval`: a report shows Hit Rate@k, MRR with its 95% interval,
+  nDCG@k, Recall@k and Leak Rate (ADR
+  *retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks*).
+  `Scores` gains `hit_rate` and loses `precision`; `leak` is renamed
+  `leak_rate`; `Report` gains `mrr_interval`. New `metrics::hit_at` and
+  `metrics::interval`. `metrics::precision_at` stays.
 - `game-rag`: BM25 is left out of a query when few of its words occur in
   the scope's loaded set (`Weights::lexical_coverage`, default 0.15, fading
   in up to twice that), so a question in another language than the text is
@@ -29,6 +35,11 @@ version may break the API.
 
 ### Added
 
+- The `uesp.en` and `uesp.it-en` suites: 309 lore pages of the Unofficial
+  Elder Scrolls Pages around Skyrim, fetched at pinned revisions into
+  `.cache/` by `testbed/corpora/uesp/fetch.py` (CC BY-SA, never committed),
+  with 682 generated questions. The main benchmark from now on: game-rag is
+  for lore, and SRD is a catalogue.
 - `game-rag`: packs (format 0) written by `PackWriter` and opened from bytes
   the host supplies; `Rag`, with scopes whose searches see only the documents
   they have loaded, which must be accessible to them; one shared pool with a
