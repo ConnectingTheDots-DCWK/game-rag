@@ -376,8 +376,9 @@ def stats(corpus, queries, decisions):
     """The review's numbers, as lines to quote."""
     by_id = {q["id"]: q for q in queries if is_base(q)}
     # Only the random sample estimates noise: a question rejected while
-    # pooling was picked for ranking badly, and would bias the rate.
-    qa = [r for r in decisions.values() if r.get("qa")]
+    # pooling was picked for ranking badly, and would bias the rate; a
+    # model's ruling is not a person's reading.
+    qa = [r for r in decisions.values() if r.get("qa") and "by" not in r]
     rejected = sum(r["verdict"] == "reject" for r in qa)
     edited = sum(r["verdict"] == "edit" for r in qa)
     low, high = wilson(rejected, len(qa))
@@ -407,7 +408,7 @@ def stats(corpus, queries, decisions):
                  if any("answerable" in j for j in r["judged"].values())}
     if qa_judged:
         flags = sum(flagged(r) for r in qa_judged.values())
-        read = [r for r in qa_judged.values() if r.get("qa")]
+        read = [r for r in qa_judged.values() if r.get("qa") and "by" not in r]
         rejects = [r for r in read if r["verdict"] == "reject"]
         caught = sum(flagged(r) for r in rejects)
         lines.append(f"Judges, QA: {len(qa_judged)} questions checked, {flags} flagged "
@@ -421,12 +422,19 @@ def stats(corpus, queries, decisions):
             both = sum(not flagged(r) and one_page(r) is None for r in judges_only.values())
             called = [(r["answers"], one_page(judges_only[q]) or
                        ("both" if not flagged(judges_only[q]) else None))
-                      for q, r in hops.items() if "answers" in r]
+                      for q, r in hops.items() if "answers" in r and "by" not in r]
             same = sum(a == b for a, b in called)
             lines.append(f"Judges, multi-hop: of {len(hops)}, one page answers {alone} "
                          f"(no longer counted as multi-hop), both needed {both}, "
                          f"disputed {len(hops) - alone - both}; the person agreed on "
                          f"{same} of {len(called)}")
+    by = sorted({r["by"] for r in decisions.values() if "by" in r})
+    for m in by:
+        mine = [r for r in decisions.values() if r.get("by") == m]
+        lines.append(f"Settled by {m}, not a person: {len(mine)}; "
+                     f"{sum(r['verdict'] == 'reject' for r in mine)} rejected, "
+                     f"{sum(r.get('answers') == 'both' for r in mine)} need both pages, "
+                     f"{sum(r.get('answers') not in (None, 'both') for r in mine)} one page")
     if stale:
         lines.append(f"Stale (question gone or regenerated): {', '.join(sorted(stale))}")
     return lines
@@ -667,6 +675,11 @@ def session(scr, job, items, corpus, english, decisions, name, evidence, replies
                         record["note"] = note
                     if "grades" in record:
                         record["grades"] = {**kept.get("grades", {}), **record["grades"]}
+                    if "verdict" in record:
+                        # A person's verdict replaces a model's ruling whole.
+                        kept.pop("by", None)
+                        if "answers" not in record:
+                            kept.pop("answers", None)
                     decisions[qid] = {**kept, **record, "sha": kept.get("sha", sha(en))}
                     history.append((i, qid, before))
                     save_record(name, qid, decisions[qid])

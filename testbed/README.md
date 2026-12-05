@@ -93,6 +93,13 @@ pages graded 2. In `qa`, a person keeps a multi-hop question with `y`
 (both pages needed) or `1`/`2` (that page alone answers), and their call
 overrides the judges'; on a rewritten question only theirs counts.
 
+What the two judges still dispute on a multi-hop question can be settled
+by a stronger model instead (`judge.py settle`): on UESP, Claude Sonnet
+read both pages in full and ruled keep or reject, and which page answers.
+A ruling stands only if its quotes are on their pages; it is recorded
+`by` the model, counted apart from a person's decisions in `stats` and
+left out of the noise rate, and a person's verdict replaces it.
+
 The judges never reject a question; they only flag one. Their pool grades
 reach a suite only once the audit is complete and their consensus agrees
 with the person: linear-weighted Cohen's kappa of at least 0.6

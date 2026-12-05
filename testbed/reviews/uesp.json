@@ -1510,7 +1510,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Black Marsh page never mentions Versidue-Shaie or Akaviri rule.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:akos-kasaz+cyrodiil": {
   "sha": "5d00696a81e6",
@@ -1523,7 +1527,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says the Horsemen did or did not take part; a No rests on inferring from the timeline.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:akos-kasaz+morrowind": {
   "sha": "8aa887afedcc",
@@ -1568,7 +1576,12 @@
     "answerable": true,
     "answers": "cyrodiil"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Aldmeris page ties the Ayleids to the Aldmeri refugees; Cyrodiil page says the Ayleids built their civilization there.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:alessian-empire+rislav-the-righteous": {
   "sha": "080f005611ae",
@@ -1608,7 +1621,11 @@
     "answerable": true,
     "answers": "amongst-the-draugr"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The draugr page never names a province, and the main page does not mention the barrows.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:anequina+shornhelm": {
   "sha": "def6b94be1fc",
@@ -1621,7 +1638,12 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Each page describes one of the two systems being compared.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:atmora+notes-on-yngol-barrow": {
   "sha": "e287b40d3802",
@@ -1660,7 +1682,12 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Bards College page places it in Skyrim; the Tamriel page gives the Elvish meaning.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:blackreach+aetherium": {
   "sha": "c995d98c8dab",
@@ -1686,7 +1713,11 @@
     "answerable": true,
     "answers": "bloodfall"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says whether the Alessian Empire ruled Bloodfall (a Fourth Era kingdom); the answer is not stated.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:bloodfall+second-empire": {
   "sha": "85a074adc3ae",
@@ -1699,7 +1730,11 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Durak's death is only 'six months after the Great War ended', with no year given for it or for the kingdom's founding.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:bloodfall+yokudan-empire": {
   "sha": "4ffef31206f9",
@@ -1718,7 +1753,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Bloodfall page says nothing about how Urzoga ruled or any council.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:borgas+empire": {
   "sha": "3a5840a0fae0",
@@ -1756,7 +1795,11 @@
     "answerable": true,
     "answers": "brief-history-of-the-empire"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The question's premise is wrong (Tiber reigned thirty-eight years after the Third Era began) and says nothing the pages state about Morrowind being established after unification.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:bruma+ebonheart-pact": {
   "sha": "3d342598ed2f",
@@ -1769,7 +1812,11 @@
     "answerable": true,
     "answers": "bruma"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Pages only say pleas were sent and that passing soldiers helped; the Pact sending aid is never stated.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:camlorn+elsweyr-confederacy": {
   "sha": "4225b865555a",
@@ -1782,7 +1829,11 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Camlorn's page lists no trade benefits from the Eltheric Ocean, only a village on its coast.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:coterie-of-organized-scholars+main-page": {
   "sha": "4ebcf95c8982",
@@ -1808,7 +1859,12 @@
     "answerable": true,
     "answers": "padomaic-ocean"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "padomaic-ocean",
+  "note": "Roscrea fell in 3E 271, after 1E 2703 as given in the question.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:daggerfall-kingdom+the-wolf-queen-v8": {
   "sha": "6273cdfd30f0",
@@ -1821,7 +1877,11 @@
     "answerable": true,
     "answers": "the-wolf-queen-v8"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The pages never say whether Daggerfall did or did not fall under Potema's control.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:direnni-hegemony+vrage": {
   "sha": "0988bac0a5e1",
@@ -1847,7 +1907,11 @@
     "answerable": true,
     "answers": "dragon"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says anything about consuming a draugr's soul, so the question's comparison is unsupported.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:dragonguard+atlas-of-dragons": {
   "sha": "9a3c353e4aa5",
@@ -1873,7 +1937,11 @@
     "answerable": true,
     "answers": "skyrim"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Dragonguard page says nothing of hunting in the Pale, and the Skyrim page names a lake in the Pale, not one draining into a river through it.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:dwemer+first-empire-of-the-nords": {
   "sha": "48eaee9b3054",
@@ -1912,7 +1980,12 @@
     "answerable": true,
     "answers": "blackreach"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "blackreach",
+  "note": "Blackreach states the Dwemer built Great Lifts linking surface ruins to Blackreach.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:eastern-skyrim+haafingar": {
   "sha": "c4e78c82f58e",
@@ -2024,7 +2097,11 @@
     "answerable": false,
     "answers": "eastmarch"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Daedra is never named.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:eldergleam+eastmarch": {
   "sha": "f51acdb8e676",
@@ -2062,7 +2139,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Elsweyr page says the two kingdoms were united into the Elsweyr Confederacy in 2E 309, so 'permanent division into kingdoms' is not supported and the open comparison has no single clear answer.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:elsweyr+third-empire": {
   "sha": "6c91a9684aa0",
@@ -2085,7 +2166,12 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Uriel V led the invasion in the Third Era and the Confederacy formed in 2E 309, so no.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:elsweyr+thras": {
   "sha": "900b68671429",
@@ -2117,7 +2203,12 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Each page gives one side of the contrast.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:elsweyr-confederacy+ysgramor-dynasty": {
   "sha": "d35bc8f4cbd1",
@@ -2130,7 +2221,12 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Moot c. 1E 184 on one page, Confederacy 2E 309 on the other, so before.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:eltheric-ocean+solstheim": {
   "sha": "580a3a2571f5",
@@ -2196,7 +2292,11 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Eye ended up at the College of Winterhold and then was taken by the Psijics; no page says it is stored in Solitude's cavern.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:eyevea+atmora": {
   "sha": "f188a358bffa",
@@ -2215,7 +2315,11 @@
     "answerable": true,
     "answers": "atmora"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page connects Shalidor to the Atmoran migration; the answer is only an absence.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:falkreath-hold+icereach": {
   "sha": "ac6befd173e5",
@@ -2228,7 +2332,12 @@
     "answerable": true,
     "answers": "falkreath-hold"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "falkreath-hold",
+  "note": "Falkreath page names Barrowost alone; Icereach page only supplies the coven.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:falmer+frontier-conquest": {
   "sha": "a1f05e07621c",
@@ -2325,7 +2434,11 @@
     "answerable": true,
     "answers": "black-marsh"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The mineral is stated, but the asked-for contrast is not in either page and is only an interpretation.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:grayhome+nirn": {
   "sha": "be86e209f518",
@@ -2409,7 +2522,12 @@
     "answerable": true,
     "answers": "skyrim"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "skyrim",
+  "note": "Skyrim page says Harald made Windhelm the capital and places Windhelm in the Eastmarch hold; the Harald page never names the hold.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:high-rock+camlorn": {
   "sha": "65c029671451",
@@ -2435,7 +2553,12 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "horker",
+  "note": "Horkers lived on the coast of Wrothgar, the northeastern region of High Rock.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:imperial-geographical-society+tiber-septim": {
   "sha": "de6e09fa34d3",
@@ -2487,7 +2610,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Jehanna page gives no size, so the comparison is only inferable.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:jerall-mountains+imperial-geographical-society": {
   "sha": "816d6c510739",
@@ -2523,7 +2650,11 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page dates Old Fort's construction; same-era answer is only inferred.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:jorunn+akavir": {
   "sha": "42c167db6112",
@@ -2570,7 +2701,12 @@
     "answerable": true,
     "answers": "karthwasten"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "karthwasten",
+  "note": "Karthwasten page alone states the elk were hunted to the Druadach peaks.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:karthwasten+gray-host": {
   "sha": "34e34dc74200",
@@ -2583,7 +2719,12 @@
     "answerable": true,
     "answers": "karthwasten"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "karthwasten",
+  "note": "The village page alone says the wards let it survive, though many people were still turned harrowed.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:kingdom-of-black-marsh+anequina": {
   "sha": "e8256881bb3c",
@@ -2617,7 +2758,11 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page links Fahara'jad (2E) to the Camorian Empire.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:kingdom-of-hammerfell+jehanna": {
   "sha": "4af124ef2a7b",
@@ -2630,7 +2775,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Ar-Azal's reign is not dated, so same-era is not stated.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:kingdoms-of-high-rock+aldmeri-dominion": {
   "sha": "70a905714a83",
@@ -2675,7 +2824,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Akaviri Potentate page never states the Second Empire's size, so the comparison would need an inference.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:lefthand-empire+aldmer": {
   "sha": "24d09d9bf78c",
@@ -2688,7 +2841,11 @@
     "answerable": true,
     "answers": "lefthand-empire"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The splintering is never dated, so before or after is only inferred.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:longhouse-emperors+first-empire-of-the-nords": {
   "sha": "f71dd833db20",
@@ -2733,7 +2890,12 @@
     "answerable": true,
     "answers": "lost-legends"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "lost-legends",
+  "note": "Lost Legends alone states Harald ordered the records destroyed.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:mabjaarn-flame-hair+the-second-akaviri-invasion": {
   "sha": "ec5c2e5d869a",
@@ -2752,7 +2914,12 @@
     "answerable": true,
     "answers": "mabjaarn-flame-hair"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "mabjaarn-flame-hair",
+  "note": "Her page alone gives her title as High Queen of Eastern Skyrim and her death at the Kamal's hands.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:mannimarco+interregnum": {
   "sha": "26d6cca53388",
@@ -2765,7 +2932,12 @@
     "answerable": true,
     "answers": "mannimarco"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "mannimarco",
+  "note": "Mannimarco page alone says he held the true power behind the Empire during the Interregnum and details how.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:mede-dynasty+northpoint": {
   "sha": "c2973fa45133",
@@ -2778,7 +2950,11 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Mede page says High Rock was still held and Hammerfell was lost, so the premise is false.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:morrowind+atlas-of-dragons": {
   "sha": "192d5aff5ada",
@@ -2875,7 +3051,11 @@
     "answerable": true,
     "answers": "ulfric-stormcloak"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Two-part question; the claimed contribution of Voice training to the challenge is not stated.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:nurnhilde+eastmarch": {
   "sha": "94a2b05a1200",
@@ -2945,7 +3125,11 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Nothing says Olaf met or did not meet the Giants.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:old-hroldan+second-empire": {
   "sha": "310beb38d726",
@@ -2984,7 +3168,12 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Orsinium page dates the Joile campaign to 1E 948 and the Society page dates the guide to 2E 864, so the guide came after.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:padomaic-ocean+darkwater-river": {
   "sha": "14d97fca326c",
@@ -2997,7 +3186,11 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Darkwater page never reaches the sea, so the connection would need a chain neither page completes.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:pocket-guide-to-the-empire-1st-edition-skyrim+first-empire-of-the-nords": {
   "sha": "af2c7f349379",
@@ -3033,7 +3226,12 @@
     "answerable": true,
     "answers": "tamriel"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Pocket Guide ties Mereth to Tamriel; Tamriel page gives the meaning.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:provinces-of-tamriel+western-reach": {
   "sha": "a853f51b241e",
@@ -3046,7 +3244,12 @@
     "answerable": true,
     "answers": "western-reach"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Western Reach page gives the High Rock tradition and its Skyrim Hold status; the Provinces page gives the Atmoran Nord settlement of Skyrim.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:pyandonea+anequina": {
   "sha": "a17f70e5ef4e",
@@ -3072,7 +3275,11 @@
     "answerable": true,
     "answers": "axer-rock"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says Axer Rock artisans make bows or that Maormer crafting is safer; the question calls for speculation.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:pyandonea+first-empire-of-the-nords": {
   "sha": "c615bf4059d4",
@@ -3085,7 +3292,11 @@
     "answerable": true,
     "answers": "first-empire-of-the-nords"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says Vrage tried to conquer Pyandonea.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:pyandonea+lyg": {
   "sha": "03318863ce13",
@@ -3098,7 +3309,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Lyg's destruction era is unclear ('prior kalpa') and Orgnum's rule start is not dated.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:reachmen+empire": {
   "sha": "c32d9404049b",
@@ -3160,7 +3375,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Reman III's assassination has no usable date on either page, so the interval cannot be computed.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:rislav-the-righteous+high-rock": {
   "sha": "60eb8375488c",
@@ -3243,7 +3462,12 @@
     "answerable": true,
     "answers": "roleke"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "scandals-of-solitude-s-royalty",
+  "note": "Either page alone says Roleke died at her children's hands hours before Irthvyd arrived.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:sea-of-ghosts+morthal": {
   "sha": "a2240acfe30f",
@@ -3269,7 +3493,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The lunar system is traditional, not instituted to quell tribal unrest, so the premise is unsupported.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:shornhelm+mede-dynasty": {
   "sha": "309bc5279025",
@@ -3288,7 +3516,11 @@
     "answerable": true,
     "answers": "mede-dynasty"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says the Mede Dynasty ruled Shornhelm during the Great War.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:sinderion+dwemer": {
   "sha": "c31c2d8e982d",
@@ -3314,7 +3546,12 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "sky-haven-temple",
+  "note": "The Sky Haven Temple page alone names Reman as the revered figure whose effigy is the entrance.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:skyrim+haafingar": {
   "sha": "ed6f9e0f9de2",
@@ -3372,7 +3609,11 @@
     "answerable": false,
     "answers": "watcher-of-stones"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says Gelyph Sig visited the Windhelm hot springs.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:snow-elf+summerset-isles": {
   "sha": "4044845914ab",
@@ -3385,7 +3626,11 @@
     "answerable": true,
     "answers": "snow-elf"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Snow Elf page says they inhabited Skyrim and High Rock, never that they did not live in the Summerset Isles.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:snow-elf-empire+septim-dynasty": {
   "sha": "81d54ca74c75",
@@ -3419,7 +3664,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Nothing links Snow Elves to Shornhelm's cisterns.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:snow-elf-empire+ysgramor": {
   "sha": "4b7af8838a58",
@@ -3438,7 +3687,12 @@
     "answerable": true,
     "answers": "snow-elf-empire"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "ysgramor",
+  "note": "Ysgramor's page names the power (the Eye of Magnus) and the Night of Tears survivors; the Snow Elf page only says an unnamed ancient power.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:snowhawk+war-of-the-bend-r-mahk": {
   "sha": "16bd9a26d5b3",
@@ -3451,7 +3705,12 @@
     "answerable": true,
     "answers": "snowhawk"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "snowhawk",
+  "note": "Snowhawk page alone states the magical attack that made the stone structures vanish during the siege.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:solitude+jehanna": {
   "sha": "00cc38406025",
@@ -3522,7 +3781,12 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "main-page",
+  "note": "Skyrim is one of Tamriel's provinces, and Tamriel is on the planet Nirn.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:stirk+black-marsh": {
   "sha": "276657317de3",
@@ -3581,7 +3845,11 @@
     "answerable": true,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says Ulfric's ancestor helped found the Third Empire.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:stros-m-kai+empire": {
   "sha": "36c5673275fc",
@@ -3594,7 +3862,11 @@
     "answerable": true,
     "answers": "empire"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The pages list Alessian territories but never state whether Stros M'Kai was or was not included.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:summerset-isles+third-empire": {
   "sha": "fb39938d416c",
@@ -3607,7 +3879,11 @@
     "answerable": true,
     "answers": "summerset-isles"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Nothing ties the Errinorne Sload beachhead to Antiochus's reign; the Third Empire page mentions only Maormer.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:svargrim+jakolar-s-journal": {
   "sha": "362684ad7445",
@@ -3620,7 +3896,11 @@
     "answerable": true,
     "answers": "jakolar-s-journal"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The journal never names a hold, and Ivarstead is not in Western Skyrim.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:tamriel+great-war": {
   "sha": "8394f91c85a7",
@@ -3639,7 +3919,12 @@
     "answerable": true,
     "answers": "tamriel"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "tamriel",
+  "note": "Tamriel page says the Great War raged across Tamriel and gives the meaning.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:tamriel+songs-of-skyrim-revised": {
   "sha": "fc92debd20d4",
@@ -3652,7 +3937,12 @@
     "answerable": true,
     "answers": "tamriel"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "tamriel",
+  "note": "The Tamriel page alone gives the Elvish meaning; the question already names Skyrim.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:the-falmer-a-study+dwemer": {
   "sha": "e4315b50c007",
@@ -3699,7 +3989,12 @@
     "answerable": true,
     "answers": "river-yorgrim"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "river-yorgrim",
+  "note": "River Yorgrim page alone says the river flows out of the lake in the Pale into Eastmarch.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:the-reach+tamriel": {
   "sha": "cf161b3f3119",
@@ -3725,7 +4020,12 @@
     "answerable": true,
     "answers": "riften"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "the-rift",
+  "note": "The Rift is bordered by the Velothi Mountains to the east, its capital is Riften, and the Black-Briars are the mead family.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:the-second-akaviri-invasion+windhelm": {
   "sha": "3e7652ff2a3f",
@@ -3783,7 +4083,11 @@
     "answerable": false,
     "answers": "herne-island"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says the Sload tried to conquer Herne.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:thras+padomaic-ocean": {
   "sha": "b8a52f2ec901",
@@ -3796,7 +4100,12 @@
     "answerable": true,
     "answers": "padomaic-ocean"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Only another ship of his fleet may have perished toward Thras, while Topal himself returned, so the answer is no.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:three-banners-war+the-rift": {
   "sha": "33bd15158d94",
@@ -3815,7 +4124,12 @@
     "answerable": true,
     "answers": "three-banners-war"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "three-banners-war",
+  "note": "Three Banners War page alone names Dortene as invading through the Jerall Mountains.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:throat-of-the-world+jorunn": {
   "sha": "ee7af37055bc",
@@ -3828,7 +4142,11 @@
     "answerable": false,
     "answers": "jorunn"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The shout is never named.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:throat-of-the-world+jorunn-the-skald-king-book": {
   "sha": "21064ca0cc1b",
@@ -3841,7 +4159,12 @@
     "answerable": false,
     "answers": "jorunn-the-skald-king-book"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "jorunn-the-skald-king-book",
+  "note": "Jorunn book alone states the summoning thu'um taught at High Hrothgar.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:tiber-septim+wulfharth": {
   "sha": "0753619189c2",
@@ -3854,7 +4177,11 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page links Wulfharth's lost shouts to the Enantiomorph's power.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:torygg+bards-college": {
   "sha": "7bfa74c6a7ab",
@@ -3906,7 +4233,11 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says Zurin Arctus visited the Bards College.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:valenwood+aldmeris": {
   "sha": "f2711e9543e1",
@@ -3945,7 +4276,11 @@
     "answerable": true,
     "answers": "valenwood"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No feature separating the two provinces is named.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:varieties-of-faith+cyrodiil": {
   "sha": "4c934b3a77a8",
@@ -4009,7 +4344,11 @@
     "answerable": true,
     "answers": "velothi-mountains"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page gives when the coveting began relative to the Third Era.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:vrage+harald": {
   "sha": "a65446c47354",
@@ -4048,7 +4387,11 @@
     "answerable": true,
     "answers": "flaccus-terentius"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Terentius's route is not stated to enter the Western Reach, so a yes or no needs inference.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:western-skyrim+skyrim": {
   "sha": "8f2ffb200e5b",
@@ -4061,7 +4404,12 @@
     "answerable": true,
     "answers": "skyrim"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "skyrim",
+  "note": "Skyrim page alone names Karthald as created from the Reach's northern fringe in the Interregnum and established by Western Skyrim.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:whiterun-hold+falkreath-hold": {
   "sha": "1418393747ce",
@@ -4126,7 +4474,12 @@
     "answerable": false,
     "answers": "both"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "rislav-the-righteous",
+  "note": "Rislav's page has Hoag at the 1E 461 coronation, later called Hoag Merkiller, with Wulfharth rising after his death.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:yath+thras": {
   "sha": "194ae23aad72",
@@ -4152,7 +4505,11 @@
     "answerable": true,
     "answers": "yokuda"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Moesring battle is not dated on the given pages.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:yokudan-empire+hero": {
   "sha": "907c172fd1e2",
@@ -4165,7 +4522,11 @@
     "answerable": true,
     "answers": "hero"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Tarish-Zi's date is not given, so whether the two ever met is not stated.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:yokudan-empire+kingdom-of-black-marsh": {
   "sha": "418d83ae9d99",
@@ -4178,7 +4539,11 @@
     "answerable": true,
     "answers": "yokudan-empire"
    }
-  }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page dates Tarish-Zi's empire or Duskfall, so before/after cannot be determined.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:ysgramor-dynasty+bloodfall": {
   "sha": "fd5390e086d2",
@@ -4204,7 +4569,12 @@
     "answerable": true,
     "answers": "direnni-hegemony"
    }
-  }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "direnni-hegemony",
+  "note": "The Direnni page says the 1E 369 War of Succession was exploited by the Hegemony.",
+  "by": "claude-sonnet-5-5"
  },
  "horker": {
   "sha": "e088e4ffa662",

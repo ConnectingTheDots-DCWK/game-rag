@@ -2,6 +2,7 @@
 
     python3 -I testbed/suites/judge.py pool <suite.json> <run.json> <evidence.json> [--model M ...] [--think]
     python3 -I testbed/suites/judge.py qa <suite.json> [--model M ...] [--think]
+    python3 -I testbed/suites/judge.py settle <suite.json> <rulings.json> ... --by M
 
 Reviewing a suite by hand does not scale: UESP's pool alone is over 200
 documents, and every question deserves a reading. So each judge (by default
@@ -21,6 +22,13 @@ written into testbed/reviews/<corpus>.json, under each record's `judged`;
 review.py then shows a person what the judges dispute or flag, and the
 audit. Replies, quotes included, stay in .cache/judge/, because they quote
 the corpus; a rerun asks only what is new.
+
+What the two judges still dispute on a multi-hop question, a stronger
+model can settle in their place (`settle`): its rulings, a JSON list of
+{id, verdict keep|reject, answers <page>|both, quotes {page: sentence},
+note}, each quote checked against the whole page, become decisions marked
+`by` that model. A ruling whose quote is not on its page is left to a
+person.
 """
 
 import json
@@ -242,12 +250,57 @@ def qa_items(suite, pages, decisions, corpus):
     return items
 
 
+def settled(ruling, question, pages, by):
+    """A stronger model's ruling on a disputed multi-hop question, as a
+    decision marked `by` it; None if the ruling is malformed or a quote it
+    keeps the question on is not on its page."""
+    pair = list(question["relevant"])[:2]
+    note = ruling.get("note") or ""
+    if ruling.get("verdict") == "reject":
+        return {"verdict": "reject", "qa": True, "note": note, "by": by}
+    answers = ruling.get("answers")
+    if ruling.get("verdict") != "keep" or answers not in pair + ["both"]:
+        return None
+    quotes = ruling.get("quotes") or {}
+    if not all(verify_quote(quotes.get(k), pages[k]["text"])
+               for k in (pair if answers == "both" else [answers])):
+        return None
+    return {"verdict": "keep", "qa": True, "answers": answers, "note": note, "by": by}
+
+
+def settle(corpus, suite, pages, rulings, by):
+    """Writes `rulings` that hold as decisions; returns how many did not."""
+    by_id = {q["id"]: q for q in suite["queries"]}
+    decisions, refused = review.load(corpus), 0
+    for ruling in rulings:
+        q = by_id.get(ruling.get("id"))
+        before = decisions.get(ruling.get("id"), {})
+        record = settled(ruling, q, pages, by) if q and q["id"].startswith("hop:") else None
+        if record is None or (before and not review.matches(before, q["text"])):
+            refused += 1
+            continue
+        decisions[q["id"]] = {**before, **record, "sha": before.get("sha", review.sha(q["text"]))}
+    review.save(corpus, decisions)
+    return refused
+
+
 def main(argv):
     usage = __doc__.split("\n\n")[1]
+    valued = ("--model", "--by")
     models = [argv[i + 1] for i, a in enumerate(argv) if a == "--model"] or list(review.JUDGES)
     think = "--think" in argv
     args = [a for i, a in enumerate(argv) if not a.startswith("--")
-            and (i == 0 or argv[i - 1] != "--model")]
+            and (i == 0 or argv[i - 1] not in valued)]
+    by = next((argv[i + 1] for i, a in enumerate(argv) if a == "--by"), None)
+    if args and args[0] == "settle" and len(args) > 2 and by:
+        corpus, suite, pages = suite_and_pages(args[1])
+        rulings = [r for f in args[2:] for r in json.loads(Path(f).read_text(encoding="utf-8"))]
+        refused = settle(corpus, suite, pages, rulings, by)
+        print(f"{len(rulings) - refused} rulings by {by} written, {refused} left to a person",
+              file=sys.stderr)
+        print("\n".join(review.stats(corpus, suite["queries"], review.load(corpus))),
+              file=sys.stderr)
+        return
     if not args or args[0] not in ("pool", "qa") or len(args) != (4 if args[0] == "pool" else 2):
         sys.exit(usage)
     corpus, suite, pages = suite_and_pages(args[1])

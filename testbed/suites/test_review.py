@@ -266,6 +266,42 @@ class OnePage(unittest.TestCase):
         self.assertEqual(review.apply([single], {"c+d": r})[0][0]["relevant"], {"c": 2, "d": 2})
 
 
+class Settle(unittest.TestCase):
+    PAGES = {"a": {"text": "He ruled the hold for forty years."},
+             "b": {"text": "His sister ruled after him."}}
+
+    def ruling(self, **kw):
+        return judge.settled({"id": HOP["id"], **kw}, HOP, self.PAGES, "m")
+
+    def test_a_ruling_holds_only_on_quotes_from_its_pages(self):
+        self.assertEqual(self.ruling(verdict="keep", answers="a",
+                                     quotes={"a": "ruled the hold for forty years"}, note="n"),
+                         {"verdict": "keep", "qa": True, "answers": "a", "note": "n", "by": "m"})
+        self.assertIsNone(self.ruling(verdict="keep", answers="a",
+                                      quotes={"a": "His sister ruled after him"}))
+        both = {"a": "ruled the hold for forty years", "b": "His sister ruled after him"}
+        self.assertEqual(self.ruling(verdict="keep", answers="both", quotes=both)["answers"], "both")
+        self.assertIsNone(self.ruling(verdict="keep", answers="both", quotes={"a": both["a"]}))
+        self.assertIsNone(self.ruling(verdict="keep", answers="c", quotes={"c": both["a"]}))
+        self.assertIsNone(self.ruling(verdict="maybe", answers="a", quotes=both))
+        self.assertEqual(self.ruling(verdict="reject", note="hinted")["verdict"], "reject")
+
+    def test_a_models_ruling_is_counted_apart_from_a_persons(self):
+        decisions = {"p1": {"qa": True, "verdict": "reject"},
+                     "hop:a+b": {"qa": True, "verdict": "reject", "by": "m"},
+                     "hop:c+d": {"qa": True, "verdict": "keep", "answers": "both", "by": "m"},
+                     "hop:e+f": {"qa": True, "verdict": "keep", "answers": "e", "by": "m"}}
+        for qid, r in decisions.items():
+            r["judged"] = {A_JUDGE: {"answerable": False, "answers": None},
+                           B_JUDGE: {"answerable": True, "answers": "both"}}
+        lines = review.stats("t", [], decisions)
+        self.assertIn("QA: 1 read, 1 rejected", lines[1])
+        self.assertIn("of 1 the person rejected, 1 were flagged", "\n".join(lines))
+        self.assertIn("the person agreed on 0 of 0", "\n".join(lines))
+        self.assertIn("Settled by m, not a person: 3; 1 rejected, 1 need both pages, 1 one page",
+                      "\n".join(lines))
+
+
 class Quotes(unittest.TestCase):
     def test_a_quote_must_be_in_the_text(self):
         text = "The Jarl of **Riften** was assassinated.\nHe ruled the hold  for forty years."
