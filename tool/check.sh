@@ -16,6 +16,9 @@ cargo fmt --all --check
 step "clippy (warnings denied)"
 cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 
+step "testbed scripts' tests"
+python3 -I -m unittest discover -s testbed/suites -p 'test_*.py'
+
 step "tests"
 # All features: the bake turns `onnx` on anyway, and `templates` is on
 # nowhere else in the workspace.

@@ -1,0 +1,6979 @@
+{
+ "a-gentleman-s-guide-to-whiterun": {
+  "sha": "b8478cbb1f8a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "a-history-of-daggerfall": {
+  "sha": "29148011bdd1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "a-minor-maze": {
+  "sha": "cfa3bdd275f4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "aetherium": {
+  "sha": "1e545149c0d6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "akavir": {
+  "sha": "068810b7f2db",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "akaviri-potentate": {
+  "verdict": "keep",
+  "qa": true,
+  "sha": "0ca313aaa684",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "akos-kasaz": {
+  "sha": "6930e420918d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "aldmer": {
+  "verdict": "keep",
+  "qa": true,
+  "sha": "d4ba7a888c54",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "aldmeri-dominion": {
+  "sha": "c00803dd9750",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "aldmeris": {
+  "verdict": "keep",
+  "qa": true,
+  "sha": "8e471d2364c0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "alduin": {
+  "sha": "02f488fc0eab",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "alessian-empire": {
+  "verdict": "keep",
+  "qa": true,
+  "sha": "7eafdcf498df",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "empire": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "empire": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "alldimar": {
+  "sha": "f2b637e06a70",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "amongst-the-draugr": {
+  "verdict": "reject",
+  "note": "This is some kind of monologue extract, it doesn't answer the question despite containing related contextual information",
+  "qa": true,
+  "sha": "2ddcb957ffff",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "anequina": {
+  "sha": "f508beaac2b7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "annals-of-the-dragonguard": {
+  "sha": "91073130b127",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "arkngthamz": {
+  "sha": "22eacfa2f027",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "arkngthamz-phng-book": {
+  "sha": "73cdb0d6c4b8",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "kragen": 2,
+     "skyrim": 2,
+     "dwemer": 2,
+     "fang-lair": 2,
+     "arkngthamz": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "kragen": 2,
+     "skyrim": 2,
+     "dwemer": 2,
+     "fang-lair": 2,
+     "arkngthamz": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "atlas-of-dragons": {
+  "sha": "46bccdd149be",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "throat-of-the-world": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "throat-of-the-world": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "atmora": {
+  "sha": "e02be1384e35",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "axer-rock": {
+  "sha": "325193fd95eb",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "answerable": false
+   }
+  }
+ },
+ "ayleid-empire": {
+  "sha": "1bb6807d603c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "bards-college": {
+  "verdict": "keep",
+  "qa": true,
+  "sha": "36e6f2b99b94",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "before-the-ages-of-man": {
+  "sha": "17c821587a05",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "bestiary": {
+  "sha": "20ebcf0602d0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "biography-of-the-wolf-queen": {
+  "verdict": "keep",
+  "qa": true,
+  "sha": "b44cb922032e",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "solitude": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "solitude": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "bjora": {
+  "sha": "429b609b41cc",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "black-marsh": {
+  "sha": "e323a802db93",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "blackbone-isle": {
+  "sha": "0c79e491bb01",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "blacklight": {
+  "verdict": "keep",
+  "qa": true,
+  "sha": "0976eacb7970",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "blackreach": {
+  "sha": "c0bb3da3a883",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "bleakrock-isle": {
+  "sha": "c4518ac9cb41",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "dragon-priest": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "dragon-priest": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "bloodfall": {
+  "sha": "cd5fdd3cd5fa",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "borgas": {
+  "sha": "3c1b99255cc2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "brief-history-of-the-empire": {
+  "sha": "a97ce9298da8",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "bruma": {
+  "sha": "41866c9b3151",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "answerable": false
+   }
+  }
+ },
+ "caddach": {
+  "sha": "ffdacd3c1ae9",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "camlorn": {
+  "sha": "7045767aa2b3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "camorian-empire": {
+  "sha": "0e6f6507e764",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "cats-of-skyrim": {
+  "sha": "217f3f63734a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "children-of-the-sky": {
+  "sha": "e4717493469f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "college-of-winterhold": {
+  "sha": "19fa4835bf80",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "crafting-motif-4-nord-style": {
+  "sha": "cdbb23efdb02",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "cyrodiil": {
+  "sha": "87b768b0eb35",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "daggerfall-covenant": {
+  "sha": "1ec10a8c0b93",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "daggerfall-kingdom": {
+  "sha": "a26fb9c9b771",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "darkwater-river": {
+  "sha": "c164e692892c",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "third-empire": 1,
+     "empire": 1,
+     "fourth-era": 0,
+     "stormcloak-rebellion": 2,
+     "ulfric-stormcloak": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "third-empire": 1,
+     "empire": 1,
+     "fourth-era": 1,
+     "stormcloak-rebellion": 2,
+     "ulfric-stormcloak": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "dawn-era": {
+  "sha": "3ebaa70c91e2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dawnstar": {
+  "sha": "a11af9264cfc",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "deathbrand": {
+  "sha": "be3cd4196b89",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "direnni-hegemony": {
+  "sha": "9bd5b1fdb924",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dragon": {
+  "sha": "4f30591bc7ee",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "shalidor": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "shalidor": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "dragon-bridge": {
+  "sha": "55e4b0107a06",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dragon-cult": {
+  "sha": "aa00349c6c90",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dragon-language": {
+  "sha": "be6f69364cd7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": null
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dragon-language-myth-no-more": {
+  "sha": "70012effca53",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dragon-priest": {
+  "sha": "472e169a3b04",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dragon-s-teeth-mountains": {
+  "sha": "8364d3233322",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "kragen": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "kragen": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "dragonguard": {
+  "sha": "cfb893ad7294",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dragonstar": {
+  "sha": "a558d8186a0c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "drajkmyr": {
+  "sha": "c310cf0f68a6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "draugr": {
+  "sha": "48114bee7ee3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "druadach-mountains": {
+  "sha": "02838e0675fe",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dunmer-of-skyrim": {
+  "sha": "d053e561a496",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dunmeth-pass": {
+  "sha": "4a885a57f461",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dunstad-grove": {
+  "sha": "7da2a9b03fcd",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dwemer": {
+  "sha": "a6d7e9b2f431",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "dwemer-inquiries": {
+  "sha": "6211b27b85f6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "eastern-skyrim": {
+  "sha": "c39f6c020f9a",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "jorunn": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "jorunn": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "eastmarch": {
+  "sha": "0cbf98047942",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "skyrim": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "skyrim": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "ebonheart-pact": {
+  "sha": "5d94b3a3acba",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "eldergleam": {
+  "sha": "35bbfd493403",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "elinhir": {
+  "sha": "cc90035d90c7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "elisif-the-fair": {
+  "sha": "1b9df158f19c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "elsweyr": {
+  "sha": "84e35e6c6085",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "elsweyr-confederacy": {
+  "sha": "3051fe09301d",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "elsweyr": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "elsweyr": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "eltheric-ocean": {
+  "sha": "6318d4a3be8b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "empire": {
+  "sha": "be21787e10e4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "empire-of-cyrodiil-interregnum": {
+  "sha": "efbe39ef16d2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "erling": {
+  "sha": "4dc69261e748",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "evermore": {
+  "sha": "38dd6aef6d5b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "eye-of-magnus": {
+  "sha": "290f65634593",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "fourth-era": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "fourth-era": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "eyevea": {
+  "sha": "617c96a4039c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "falkreath": {
+  "sha": "76521cb50cf7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "falkreath-hold": {
+  "sha": "ad02a7f7e496",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "falkreath": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "falkreath": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "fall-from-glory": {
+  "sha": "15d898abe6af",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "falmer": {
+  "sha": "1ffd4af32644",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "fang-lair": {
+  "sha": "f871be29b055",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "farrun": {
+  "sha": "21cf33090a92",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "high-rock": 2,
+     "kingdoms-of-high-rock": 2,
+     "a-history-of-daggerfall": 0,
+     "akavir": 0,
+     "akaviri-potentate": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "high-rock": 2,
+     "kingdoms-of-high-rock": 2,
+     "a-history-of-daggerfall": 0,
+     "akavir": 0,
+     "akaviri-potentate": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "first-empire-of-the-nords": {
+  "sha": "e2407f3be98f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "five-songs-of-king-wulfharth": {
+  "sha": "68f3ccfa5c5d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "forgotten-vale": {
+  "sha": "8b50ea468e34",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "fortress-of-ice": {
+  "sha": "a93dea44e042",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "fourth-era": {
+  "sha": "69dbfa36e34a",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "red-year": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "red-year": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "freydis": {
+  "sha": "60f8843f555f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "frontier-conquest": {
+  "sha": "691a2a6fb0a7",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "harald": 1,
+     "pocket-guide-to-the-empire-1st-edition-skyrim": 1,
+     "skyrim": 2,
+     "first-empire-of-the-nords": 1,
+     "ysgramor-dynasty": 1
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "harald": 1,
+     "pocket-guide-to-the-empire-1st-edition-skyrim": 1,
+     "skyrim": 2,
+     "first-empire-of-the-nords": 1,
+     "ysgramor-dynasty": 1
+    },
+    "answerable": true
+   }
+  }
+ },
+ "frozen-coast": {
+  "sha": "f0a7e537f489",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "giant": {
+  "sha": "7cbdc3c0c123",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "giant-s-tooth": {
+  "sha": "6d3392074fb6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "glenumbra-banks": {
+  "sha": "fdacb0e3068e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "gray-host": {
+  "sha": "85d25e0b5ebf",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "grayhome": {
+  "sha": "66940ae9c7d9",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "great-arch": {
+  "sha": "db6feb32e7f6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "great-harbingers": {
+  "sha": "539b73f71529",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "great-war": {
+  "sha": "acd93cde3bf0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "guide-to-western-skyrim-haafingar": {
+  "sha": "5b84cfb53aa7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "guide-to-western-skyrim-hjaalmarch": {
+  "sha": "9c8b39a5e6b9",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "guide-to-western-skyrim-karthald": {
+  "sha": "7de20063d3d3",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "karthald": 1,
+     "skyrim": 1,
+     "skyrim-s-rule": 0
+    },
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "karthald": 1,
+     "skyrim": 1,
+     "skyrim-s-rule": 0
+    },
+    "answerable": false
+   }
+  }
+ },
+ "haafingar": {
+  "sha": "f05dd1a08858",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "hagraven": {
+  "sha": "9ec619487e4b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "harald": {
+  "sha": "dc1946635dd6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "heljarchen": {
+  "sha": "13864af6a5db",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "herbalist-s-guide-to-skyrim": {
+  "sha": "88249265c891",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "herbane-s-bestiary": {
+  "sha": "3468bd74bc04",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "herne-island": {
+  "sha": "0d97a8c7884a",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "eyevea": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "eyevea": 1
+    },
+    "answerable": true
+   }
+  }
+ },
+ "hero": {
+  "sha": "8b55a01d86ec",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "high-rock": {
+  "sha": "b4ecddf6ddce",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "hjaalmarch": {
+  "sha": "e7a4b5bd12f6",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "skyrim": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "skyrim": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "hoag-merkiller": {
+  "sha": "cd76a4107e6f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "holdings-of-jarl-gjalund": {
+  "sha": "3d87b5a66bc3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "hop:a-minor-maze+skyrim": {
+  "sha": "d1c3835ea797",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "skyrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "skyrim"
+   }
+  }
+ },
+ "hop:akaviri-potentate+kingdom-of-black-marsh": {
+  "sha": "f4c8fb932172",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "akaviri-potentate"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Black Marsh page never mentions Versidue-Shaie or Akaviri rule.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:akos-kasaz+cyrodiil": {
+  "sha": "5d00696a81e6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says the Horsemen did or did not take part; a No rests on inferring from the timeline.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:akos-kasaz+morrowind": {
+  "sha": "8aa887afedcc",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "morrowind"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "morrowind"
+   }
+  }
+ },
+ "hop:aldmer+morrowind": {
+  "sha": "c429ccc78897",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "aldmer"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "aldmer"
+   }
+  }
+ },
+ "hop:aldmeris+cyrodiil": {
+  "sha": "e4e66d3318da",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "aldmer": 2
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "aldmer": 1
+    },
+    "answerable": true,
+    "answers": "cyrodiil"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Aldmeris page ties the Ayleids to the Aldmeri refugees; Cyrodiil page says the Ayleids built their civilization there.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:alessian-empire+rislav-the-righteous": {
+  "sha": "080f005611ae",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "rislav-the-righteous"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "rislav-the-righteous"
+   }
+  }
+ },
+ "hop:amongst-the-draugr+main-page": {
+  "sha": "0d2678bccd01",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "draugr": 2,
+     "tamriel": 0,
+     "dragon-cult": 2,
+     "dragon-priest": 2,
+     "places": 0
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "draugr": 2,
+     "tamriel": 0,
+     "dragon-cult": 2,
+     "dragon-priest": 1,
+     "places": 0
+    },
+    "answerable": true,
+    "answers": "amongst-the-draugr"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The draugr page never names a province, and the main page does not mention the barrows.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:anequina+shornhelm": {
+  "sha": "def6b94be1fc",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Each page describes one of the two systems being compared.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:atmora+notes-on-yngol-barrow": {
+  "sha": "e287b40d3802",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "notes-on-yngol-barrow"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "notes-on-yngol-barrow"
+   }
+  }
+ },
+ "hop:atmora+pocket-guide-to-the-empire-1st-edition-skyrim": {
+  "sha": "fb9e612dd871",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "atmora"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "atmora"
+   }
+  }
+ },
+ "hop:bards-college+tamriel": {
+  "sha": "3fa20c17cabf",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": null,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Bards College page places it in Skyrim; the Tamriel page gives the Elvish meaning.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:blackreach+aetherium": {
+  "sha": "c995d98c8dab",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "aetherium"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "aetherium"
+   }
+  }
+ },
+ "hop:bloodfall+alessian-empire": {
+  "sha": "499beb054624",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "bloodfall"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says whether the Alessian Empire ruled Bloodfall (a Fourth Era kingdom); the answer is not stated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:bloodfall+second-empire": {
+  "sha": "85a074adc3ae",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Durak's death is only 'six months after the Great War ended', with no year given for it or for the kingdom's founding.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:bloodfall+yokudan-empire": {
+  "sha": "4ffef31206f9",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "yokuda": 0
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "yokuda": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Bloodfall page says nothing about how Urzoga ruled or any council.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:borgas+empire": {
+  "sha": "3a5840a0fae0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "borgas"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "borgas"
+   }
+  }
+ },
+ "hop:brief-history-of-the-empire+morrowind": {
+  "sha": "ce81bff9f623",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "third-empire": 2,
+     "empire": 1,
+     "third-era": 1,
+     "imperial": 0
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "third-empire": 2,
+     "empire": 1,
+     "third-era": 1,
+     "imperial": 1
+    },
+    "answerable": true,
+    "answers": "brief-history-of-the-empire"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The question's premise is wrong (Tiber reigned thirty-eight years after the Third Era began) and says nothing the pages state about Morrowind being established after unification.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:bruma+ebonheart-pact": {
+  "sha": "3d342598ed2f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "bruma"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "bruma"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Pages only say pleas were sent and that passing soldiers helped; the Pact sending aid is never stated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:camlorn+elsweyr-confederacy": {
+  "sha": "4225b865555a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Camlorn's page lists no trade benefits from the Eltheric Ocean, only a village on its coast.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:coterie-of-organized-scholars+main-page": {
+  "sha": "4ebcf95c8982",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "coterie-of-organized-scholars"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "coterie-of-organized-scholars"
+   }
+  }
+ },
+ "hop:cyrodiil+padomaic-ocean": {
+  "sha": "536077bcf96d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "padomaic-ocean"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "padomaic-ocean",
+  "note": "Roscrea fell in 3E 271, after 1E 2703 as given in the question.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:daggerfall-kingdom+the-wolf-queen-v8": {
+  "sha": "6273cdfd30f0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "the-wolf-queen-v8"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "the-wolf-queen-v8"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The pages never say whether Daggerfall did or did not fall under Potema's control.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:direnni-hegemony+vrage": {
+  "sha": "0988bac0a5e1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "direnni-hegemony"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "direnni-hegemony"
+   }
+  }
+ },
+ "hop:dragon+draugr": {
+  "sha": "f522a94be5aa",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "dragon"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says anything about consuming a draugr's soul, so the question's comparison is unsupported.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:dragonguard+atlas-of-dragons": {
+  "sha": "9a3c353e4aa5",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "atlas-of-dragons"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "atlas-of-dragons"
+   }
+  }
+ },
+ "hop:dragonguard+skyrim": {
+  "sha": "dfa3ea4d7d8b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "skyrim"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Dragonguard page says nothing of hunting in the Pale, and the Skyrim page names a lake in the Pale, not one draining into a river through it.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:dwemer+first-empire-of-the-nords": {
+  "sha": "48eaee9b3054",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "first-empire-of-the-nords"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "first-empire-of-the-nords"
+   }
+  }
+ },
+ "hop:dwemer+merethic-era": {
+  "sha": "a629373544dc",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "merethic-era"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "merethic-era"
+   }
+  }
+ },
+ "hop:dwemer-inquiries+blackreach": {
+  "sha": "4dd45bb79e48",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "blackreach"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "blackreach",
+  "note": "Blackreach states the Dwemer built Great Lifts linking surface ruins to Blackreach.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:eastern-skyrim+haafingar": {
+  "sha": "c4e78c82f58e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:eastern-skyrim+jorunn-the-skald-king-book": {
+  "sha": "225b289541aa",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "jorunn-the-skald-king-book"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "jorunn-the-skald-king-book"
+   }
+  }
+ },
+ "hop:eastern-skyrim+main-page": {
+  "sha": "867b8181961f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:eastern-skyrim+the-brothers-war": {
+  "sha": "58e26ede62ab",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "the-brothers-war"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "the-brothers-war"
+   }
+  }
+ },
+ "hop:eastern-skyrim+the-reach": {
+  "sha": "4833163aa685",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "eastern-skyrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "eastern-skyrim"
+   }
+  }
+ },
+ "hop:eastern-skyrim+ysgramor-dynasty": {
+  "sha": "77785393462a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "ysgramor-dynasty"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "ysgramor-dynasty"
+   }
+  }
+ },
+ "hop:eastmarch+darkwater-river": {
+  "sha": "2d4a3a654fea",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:eastmarch+main-page": {
+  "sha": "130fa2911b3b",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "skyrim": 1,
+     "wuunding": null
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "skyrim": 1,
+     "wuunding": 1
+    },
+    "answerable": false,
+    "answers": "eastmarch"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Daedra is never named.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:eldergleam+eastmarch": {
+  "sha": "f51acdb8e676",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "eldergleam"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "eldergleam"
+   }
+  }
+ },
+ "hop:elsweyr+summerset-isles": {
+  "sha": "125ee8c7e5ae",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "pellitine": 0,
+     "anequina": 1,
+     "fourth-era": 0,
+     "elsweyr-confederacy": 0
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "pellitine": 1,
+     "anequina": 1,
+     "fourth-era": 1,
+     "elsweyr-confederacy": 0
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Elsweyr page says the two kingdoms were united into the Elsweyr Confederacy in 2E 309, so 'permanent division into kingdoms' is not supported and the open comparison has no single clear answer.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:elsweyr+third-empire": {
+  "sha": "6c91a9684aa0",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "tiber-septim": 0,
+     "septim-dynasty": 1,
+     "elsweyr-confederacy": 0
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "tiber-septim": 1,
+     "septim-dynasty": 1,
+     "elsweyr-confederacy": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Uriel V led the invasion in the Third Era and the Confederacy formed in 2E 309, so no.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:elsweyr+thras": {
+  "sha": "900b68671429",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "elsweyr"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "elsweyr"
+   }
+  }
+ },
+ "hop:elsweyr-confederacy+yokudan-empire": {
+  "sha": "bbe6f1fcadad",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "yokuda": 1
+    },
+    "answerable": null,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "yokuda": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Each page gives one side of the contrast.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:elsweyr-confederacy+ysgramor-dynasty": {
+  "sha": "d35bc8f4cbd1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": null,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Moot c. 1E 184 on one page, Confederacy 2E 309 on the other, so before.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:eltheric-ocean+solstheim": {
+  "sha": "580a3a2571f5",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:empire-of-cyrodiil-interregnum+hero": {
+  "sha": "e586a04c07e3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "empire-of-cyrodiil-interregnum"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "empire-of-cyrodiil-interregnum"
+   }
+  }
+ },
+ "hop:empire-of-cyrodiil-interregnum+morrowind": {
+  "sha": "d42a7a9dbd76",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "empire": 0,
+     "longhouse-emperors": 0,
+     "imperial": 0,
+     "cyrodiil": 2,
+     "interregnum": 0
+    },
+    "answerable": true,
+    "answers": "morrowind"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "empire": 0,
+     "longhouse-emperors": 1,
+     "imperial": 0,
+     "cyrodiil": 2,
+     "interregnum": 0
+    },
+    "answerable": true,
+    "answers": "morrowind"
+   }
+  }
+ },
+ "hop:eye-of-magnus+solitude": {
+  "sha": "2b519fe2067d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Eye ended up at the College of Winterhold and then was taken by the Psijics; no page says it is stored in Solitude's cavern.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:eyevea+atmora": {
+  "sha": "f188a358bffa",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "shalidor": 0
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "shalidor": 1
+    },
+    "answerable": true,
+    "answers": "atmora"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page connects Shalidor to the Atmoran migration; the answer is only an absence.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:falkreath-hold+icereach": {
+  "sha": "ac6befd173e5",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "falkreath-hold"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "falkreath-hold",
+  "note": "Falkreath page names Barrowost alone; Icereach page only supplies the coven.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:falmer+frontier-conquest": {
+  "sha": "a1f05e07621c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "falmer"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "falmer"
+   }
+  }
+ },
+ "hop:falmer+reachmen": {
+  "sha": "4ab23db31dc3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "reachmen"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "reachmen"
+   }
+  }
+ },
+ "hop:farrun+akaviri-potentate": {
+  "sha": "9a5af0b721ec",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "kingdoms-of-high-rock": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "kingdoms-of-high-rock": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:first-empire-of-the-nords+anequina": {
+  "sha": "07d9325da596",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:first-empire-of-the-nords+daggerfall-kingdom": {
+  "sha": "f1a3fcc7b726",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "daggerfall-kingdom"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "daggerfall-kingdom"
+   }
+  }
+ },
+ "hop:fourth-era+morrowind": {
+  "sha": "15ad397aee30",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "morrowind"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "morrowind"
+   }
+  }
+ },
+ "hop:grayhome+black-marsh": {
+  "sha": "2e896bd0c3da",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "black-marsh"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The mineral is stated, but the asked-for contrast is not in either page and is only an interpretation.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:grayhome+nirn": {
+  "sha": "be86e209f518",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:great-arch+hjaalmarch": {
+  "sha": "7a74d40c70cd",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "karth-river": 2
+    },
+    "answerable": true,
+    "answers": "great-arch"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "karth-river": 2
+    },
+    "answerable": true,
+    "answers": "great-arch"
+   }
+  }
+ },
+ "hop:great-arch+skyrim": {
+  "sha": "b276d44db4b3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "great-arch"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "great-arch"
+   }
+  }
+ },
+ "hop:great-war+black-marsh": {
+  "sha": "9c2784b09c8e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "great-war"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "great-war"
+   }
+  }
+ },
+ "hop:guide-to-western-skyrim-hjaalmarch+morthal": {
+  "sha": "10c0896e3491",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "morthal"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "morthal"
+   }
+  }
+ },
+ "hop:harald+skyrim": {
+  "sha": "bfaf3893912d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": null,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "skyrim"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "skyrim",
+  "note": "Skyrim page says Harald made Windhelm the capital and places Windhelm in the Eastmarch hold; the Harald page never names the hold.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:high-rock+camlorn": {
+  "sha": "65c029671451",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "camlorn"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "camlorn"
+   }
+  }
+ },
+ "hop:horker+high-rock": {
+  "sha": "812ccb8caadb",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "horker"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "horker",
+  "note": "Horkers lived on the coast of Wrothgar, the northeastern region of High Rock.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:imperial-geographical-society+tiber-septim": {
+  "sha": "de6e09fa34d3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "imperial-geographical-society"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "imperial-geographical-society"
+   }
+  }
+ },
+ "hop:ivarstead+throat-of-the-world": {
+  "sha": "b4d27ab869a1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "ivarstead"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "ivarstead"
+   }
+  }
+ },
+ "hop:jehanna+imperial-geographical-society": {
+  "sha": "e663527a563a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:jehanna+lefthand-empire": {
+  "sha": "26d0040f9aae",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Jehanna page gives no size, so the comparison is only inferable.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:jerall-mountains+imperial-geographical-society": {
+  "sha": "816d6c510739",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:jerall-mountains+pocket-guide-to-the-empire-1st-edition-skyrim": {
+  "sha": "85ee8b3f9933",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "first-empire-of-the-nords": 0,
+     "nord": 0,
+     "vrage": 0
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "first-empire-of-the-nords": 1,
+     "nord": 1,
+     "vrage": 1
+    },
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page dates Old Fort's construction; same-era answer is only inferred.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:jorunn+akavir": {
+  "sha": "42c167db6112",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "eastern-skyrim": 0,
+     "the-rift": null
+    },
+    "answerable": true,
+    "answers": "jorunn"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "eastern-skyrim": 1,
+     "the-rift": 0
+    },
+    "answerable": true,
+    "answers": "jorunn"
+   }
+  }
+ },
+ "hop:karth-river+markarth": {
+  "sha": "b49300d6610c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "karth-river"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "karth-river"
+   }
+  }
+ },
+ "hop:karthwasten+druadach-mountains": {
+  "sha": "4b9e2e6c8c07",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "karthwasten"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "karthwasten",
+  "note": "Karthwasten page alone states the elk were hunted to the Druadach peaks.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:karthwasten+gray-host": {
+  "sha": "34e34dc74200",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "karthwasten"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "karthwasten",
+  "note": "The village page alone says the wards let it survive, though many people were still turned harrowed.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:kingdom-of-black-marsh+anequina": {
+  "sha": "e8256881bb3c",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "elsweyr-confederacy": 2,
+     "pellitine": 2
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "elsweyr-confederacy": 1,
+     "pellitine": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:kingdom-of-hammerfell+camorian-empire": {
+  "sha": "413ce2eab27b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page links Fahara'jad (2E) to the Camorian Empire.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:kingdom-of-hammerfell+jehanna": {
+  "sha": "4af124ef2a7b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Ar-Azal's reign is not dated, so same-era is not stated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:kingdoms-of-high-rock+aldmeri-dominion": {
+  "sha": "70a905714a83",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:kjoric-the-white+alessian-empire": {
+  "sha": "4581b4188a22",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "empire": 2
+    },
+    "answerable": true,
+    "answers": "alessian-empire"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "empire": 2
+    },
+    "answerable": true,
+    "answers": "alessian-empire"
+   }
+  }
+ },
+ "hop:lefthand-empire+akaviri-potentate": {
+  "sha": "9d5efb4c5720",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Akaviri Potentate page never states the Second Empire's size, so the comparison would need an inference.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:lefthand-empire+aldmer": {
+  "sha": "24d09d9bf78c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "lefthand-empire"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The splintering is never dated, so before or after is only inferred.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:longhouse-emperors+first-empire-of-the-nords": {
+  "sha": "f71dd833db20",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:longhouse-emperors+interregnum": {
+  "sha": "443b3fb349a1",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "empire-of-cyrodiil-interregnum": 2
+    },
+    "answerable": true,
+    "answers": "longhouse-emperors"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "empire-of-cyrodiil-interregnum": 2
+    },
+    "answerable": true,
+    "answers": "longhouse-emperors"
+   }
+  }
+ },
+ "hop:lost-legends+harald": {
+  "sha": "bde20ca9fecf",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "lost-legends"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "lost-legends",
+  "note": "Lost Legends alone states Harald ordered the records destroyed.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:mabjaarn-flame-hair+the-second-akaviri-invasion": {
+  "sha": "ec5c2e5d869a",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "akavir": null
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "akavir": 0
+    },
+    "answerable": true,
+    "answers": "mabjaarn-flame-hair"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "mabjaarn-flame-hair",
+  "note": "Her page alone gives her title as High Queen of Eastern Skyrim and her death at the Kamal's hands.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:mannimarco+interregnum": {
+  "sha": "26d6cca53388",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "mannimarco"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "mannimarco",
+  "note": "Mannimarco page alone says he held the true power behind the Empire during the Interregnum and details how.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:mede-dynasty+northpoint": {
+  "sha": "c2973fa45133",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Mede page says High Rock was still held and Hammerfell was lost, so the premise is false.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:morrowind+atlas-of-dragons": {
+  "sha": "192d5aff5ada",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "atlas-of-dragons"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "atlas-of-dragons"
+   }
+  }
+ },
+ "hop:morrowind+skyrim": {
+  "sha": "d2ea9514b60e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "skyrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "skyrim"
+   }
+  }
+ },
+ "hop:nirn+thras": {
+  "sha": "b42300a41474",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "thras"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "thras"
+   }
+  }
+ },
+ "hop:nord+dragon-priest": {
+  "sha": "76d6180328e1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "dragon-priest"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "dragon-priest"
+   }
+  }
+ },
+ "hop:nord+jagged-crown": {
+  "sha": "de046318a226",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "dragon": 0
+    },
+    "answerable": true,
+    "answers": "jagged-crown"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "dragon": 0
+    },
+    "answerable": true,
+    "answers": "jagged-crown"
+   }
+  }
+ },
+ "hop:nords-arise+skyrim": {
+  "sha": "81c07192bd8a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "skyrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "skyrim"
+   }
+  }
+ },
+ "hop:nords-arise+ulfric-stormcloak": {
+  "sha": "81eb4bb0ee13",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "ulfric-stormcloak"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Two-part question; the claimed contribution of Voice training to the challenge is not stated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:nurnhilde+eastmarch": {
+  "sha": "94a2b05a1200",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "eastmarch"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "eastmarch"
+   }
+  }
+ },
+ "hop:nurnhilde+the-second-akaviri-invasion": {
+  "sha": "44f66da61966",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "mabjaarn-flame-hair": 2,
+     "eastern-skyrim": 2
+    },
+    "answerable": true,
+    "answers": "nurnhilde"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "mabjaarn-flame-hair": 2,
+     "eastern-skyrim": 2
+    },
+    "answerable": true,
+    "answers": "nurnhilde"
+   }
+  }
+ },
+ "hop:of-crossed-daggers+morrowind": {
+  "sha": "d8a6aaa8a938",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "riften": 0,
+     "the-rift": 0,
+     "fourth-era": 0
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "riften": 1,
+     "the-rift": 1,
+     "fourth-era": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:olaf-one-eye+nord": {
+  "sha": "ad47a32facf5",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Nothing says Olaf met or did not meet the Giants.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:old-hroldan+second-empire": {
+  "sha": "310beb38d726",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "old-hroldan"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "old-hroldan"
+   }
+  }
+ },
+ "hop:olenveld+winterhold-city": {
+  "sha": "2fa720d61b27",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "olenveld"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "olenveld"
+   }
+  }
+ },
+ "hop:orsinium+imperial-geographical-society": {
+  "sha": "703b6e85d3d3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Orsinium page dates the Joile campaign to 1E 948 and the Society page dates the guide to 2E 864, so the guide came after.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:padomaic-ocean+darkwater-river": {
+  "sha": "14d97fca326c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Darkwater page never reaches the sea, so the connection would need a chain neither page completes.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:pocket-guide-to-the-empire-1st-edition-skyrim+first-empire-of-the-nords": {
+  "sha": "af2c7f349379",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "first-empire-of-the-nords"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "first-empire-of-the-nords"
+   }
+  }
+ },
+ "hop:pocket-guide-to-the-empire-1st-edition-skyrim+tamriel": {
+  "sha": "d92ca40b7a1d",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "nord": 0,
+     "aldmer": 0,
+     "before-the-ages-of-man": 0
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "nord": 1,
+     "aldmer": 0,
+     "before-the-ages-of-man": 1
+    },
+    "answerable": true,
+    "answers": "tamriel"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Pocket Guide ties Mereth to Tamriel; Tamriel page gives the meaning.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:provinces-of-tamriel+western-reach": {
+  "sha": "a853f51b241e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "western-reach"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Western Reach page gives the High Rock tradition and its Skyrim Hold status; the Provinces page gives the Atmoran Nord settlement of Skyrim.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:pyandonea+anequina": {
+  "sha": "a17f70e5ef4e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:pyandonea+axer-rock": {
+  "sha": "f1f14f18f3af",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "axer-rock"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says Axer Rock artisans make bows or that Maormer crafting is safer; the question calls for speculation.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:pyandonea+first-empire-of-the-nords": {
+  "sha": "c615bf4059d4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "first-empire-of-the-nords"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says Vrage tried to conquer Pyandonea.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:pyandonea+lyg": {
+  "sha": "03318863ce13",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Lyg's destruction era is unclear ('prior kalpa') and Orgnum's rule start is not dated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:reachmen+empire": {
+  "sha": "c32d9404049b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:reman-dynasty+camorian-empire": {
+  "sha": "acdfc5a88153",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "camorian-empire"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "camorian-empire"
+   }
+  }
+ },
+ "hop:reman-dynasty+elsweyr-confederacy": {
+  "sha": "ed6bab742624",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "akaviri-potentate": 0,
+     "second-empire": 0,
+     "elsweyr": 2
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "akaviri-potentate": 1,
+     "second-empire": 0,
+     "elsweyr": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:reman-dynasty+third-era": {
+  "sha": "44ed7763b542",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Reman III's assassination has no usable date on either page, so the interval cannot be computed.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:rislav-the-righteous+high-rock": {
+  "sha": "60eb8375488c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "rislav-the-righteous"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "rislav-the-righteous"
+   }
+  }
+ },
+ "hop:rourken+volenfell": {
+  "sha": "b132265b656f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "volenfell"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "volenfell"
+   }
+  }
+ },
+ "hop:saarthal+imperial-report-on-saarthal": {
+  "sha": "53f1740b00b2",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "snow-elf": 2,
+     "night-of-tears": 1,
+     "eye-of-magnus": 2,
+     "snow-elf-empire": 1
+    },
+    "answerable": true,
+    "answers": "saarthal"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "snow-elf": 2,
+     "night-of-tears": 1,
+     "eye-of-magnus": 2,
+     "snow-elf-empire": 1
+    },
+    "answerable": true,
+    "answers": "saarthal"
+   }
+  }
+ },
+ "hop:saarthal+night-of-tears": {
+  "sha": "1c8424f0271e",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "snow-elf": 2
+    },
+    "answerable": true,
+    "answers": "saarthal"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "snow-elf": 2
+    },
+    "answerable": true,
+    "answers": "saarthal"
+   }
+  }
+ },
+ "hop:scandals-of-solitude-s-royalty+roleke": {
+  "sha": "3a8cc3ce9f3f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "scandals-of-solitude-s-royalty"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "roleke"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "scandals-of-solitude-s-royalty",
+  "note": "Either page alone says Roleke died at her children's hands hours before Irthvyd arrived.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:sea-of-ghosts+morthal": {
+  "sha": "a2240acfe30f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "morthal"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "morthal"
+   }
+  }
+ },
+ "hop:shornhelm+anequina": {
+  "sha": "8ede91fbd628",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The lunar system is traditional, not instituted to quell tribal unrest, so the premise is unsupported.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:shornhelm+mede-dynasty": {
+  "sha": "309bc5279025",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "kingdoms-of-high-rock": 0
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "kingdoms-of-high-rock": 1
+    },
+    "answerable": true,
+    "answers": "mede-dynasty"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says the Mede Dynasty ruled Shornhelm during the Great War.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:sinderion+dwemer": {
+  "sha": "c31c2d8e982d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "sinderion"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "sinderion"
+   }
+  }
+ },
+ "hop:sky-haven-temple+reman": {
+  "sha": "417d5572bfc1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "sky-haven-temple"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "sky-haven-temple",
+  "note": "The Sky Haven Temple page alone names Reman as the revered figure whose effigy is the entrance.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:skyrim+haafingar": {
+  "sha": "ed6f9e0f9de2",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "great-arch": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "great-arch": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:skyrim+moot": {
+  "sha": "3d3460cffa22",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "moot"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "moot"
+   }
+  }
+ },
+ "hop:skyrim+on-oblivion": {
+  "sha": "a98ea5d77ed4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:skyrim+watcher-of-stones": {
+  "sha": "3b4de543485d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "watcher-of-stones"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says Gelyph Sig visited the Windhelm hot springs.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:snow-elf+summerset-isles": {
+  "sha": "4044845914ab",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "snow-elf"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Snow Elf page says they inhabited Skyrim and High Rock, never that they did not live in the Summerset Isles.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:snow-elf-empire+septim-dynasty": {
+  "sha": "81d54ca74c75",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:snow-elf-empire+shornhelm": {
+  "sha": "f673d15e8c65",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "the-falmer-a-study": 1,
+     "snow-elf": 0
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "the-falmer-a-study": 1,
+     "snow-elf": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Nothing links Snow Elves to Shornhelm's cisterns.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:snow-elf-empire+ysgramor": {
+  "sha": "4b7af8838a58",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "snow-elf": 2
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "snow-elf": 2
+    },
+    "answerable": true,
+    "answers": "snow-elf-empire"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "ysgramor",
+  "note": "Ysgramor's page names the power (the Eye of Magnus) and the Night of Tears survivors; the Snow Elf page only says an unnamed ancient power.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:snowhawk+war-of-the-bend-r-mahk": {
+  "sha": "16bd9a26d5b3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "snowhawk"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "snowhawk",
+  "note": "Snowhawk page alone states the magical attack that made the stone structures vanish during the siege.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:solitude+jehanna": {
+  "sha": "00cc38406025",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "jehanna"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "jehanna"
+   }
+  }
+ },
+ "hop:solitude+olaf-one-eye": {
+  "sha": "630e3c16c97a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "olaf-one-eye"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "olaf-one-eye"
+   }
+  }
+ },
+ "hop:solstheim+hero": {
+  "sha": "6e6c98f69eaf",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:solstheim+solstheim-ashlands": {
+  "sha": "8d75ed52ce2e",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "morrowind": 0
+    },
+    "answerable": true,
+    "answers": "solstheim-ashlands"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "morrowind": 0
+    },
+    "answerable": true,
+    "answers": "solstheim-ashlands"
+   }
+  }
+ },
+ "hop:songs-of-skyrim-revised+main-page": {
+  "sha": "e207cc4666bc",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "main-page"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "main-page",
+  "note": "Skyrim is one of Tamriel's provinces, and Tamriel is on the planet Nirn.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:stirk+black-marsh": {
+  "sha": "276657317de3",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "three-banners-war": 1
+    },
+    "answerable": true,
+    "answers": "stirk"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "three-banners-war": 1
+    },
+    "answerable": true,
+    "answers": "stirk"
+   }
+  }
+ },
+ "hop:stormcloak-rebellion+reachmen": {
+  "sha": "45e24af6868d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "stormcloak-rebellion"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "stormcloak-rebellion"
+   }
+  }
+ },
+ "hop:stormcloak-rebellion+tiber-war": {
+  "sha": "b27fcc66a269",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "torygg": 0,
+     "solitude": 0,
+     "vrage": 0,
+     "elisif-the-fair": 0,
+     "ulfric-stormcloak": 0
+    },
+    "answerable": false,
+    "answers": "stormcloak-rebellion"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "torygg": 0,
+     "solitude": 1,
+     "vrage": 0,
+     "elisif-the-fair": 0,
+     "ulfric-stormcloak": 0
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says Ulfric's ancestor helped found the Third Empire.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:stros-m-kai+empire": {
+  "sha": "36c5673275fc",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "empire"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The pages list Alessian territories but never state whether Stros M'Kai was or was not included.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:summerset-isles+third-empire": {
+  "sha": "fb39938d416c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "summerset-isles"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Nothing ties the Errinorne Sload beachhead to Antiochus's reign; the Third Empire page mentions only Maormer.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:svargrim+jakolar-s-journal": {
+  "sha": "362684ad7445",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "jakolar-s-journal"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The journal never names a hold, and Ivarstead is not in Western Skyrim.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:tamriel+great-war": {
+  "sha": "8394f91c85a7",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "elsweyr": 0
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "elsweyr": 0
+    },
+    "answerable": true,
+    "answers": "tamriel"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "tamriel",
+  "note": "Tamriel page says the Great War raged across Tamriel and gives the meaning.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:tamriel+songs-of-skyrim-revised": {
+  "sha": "fc92debd20d4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "tamriel"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "tamriel",
+  "note": "The Tamriel page alone gives the Elvish meaning; the question already names Skyrim.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:the-falmer-a-study+dwemer": {
+  "sha": "e4315b50c007",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "the-falmer-a-study"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "the-falmer-a-study"
+   }
+  }
+ },
+ "hop:the-improved-emperor-s-guide-to-tamriel-skyrim+jorunn": {
+  "sha": "3ddbcb87cd27",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "riften": 2,
+     "jorunn-the-skald-king-book": 2
+    },
+    "answerable": true,
+    "answers": "jorunn"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "riften": 2,
+     "jorunn-the-skald-king-book": 2
+    },
+    "answerable": true,
+    "answers": "jorunn"
+   }
+  }
+ },
+ "hop:the-pale+river-yorgrim": {
+  "sha": "d5519dfa7c71",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "river-yorgrim"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "river-yorgrim",
+  "note": "River Yorgrim page alone says the river flows out of the lake in the Pale into Eastmarch.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:the-reach+tamriel": {
+  "sha": "cf161b3f3119",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "tamriel"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "tamriel"
+   }
+  }
+ },
+ "hop:the-rift+riften": {
+  "sha": "816196bfd9e1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "riften"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "the-rift",
+  "note": "The Rift is bordered by the Velothi Mountains to the east, its capital is Riften, and the Black-Briars are the mead family.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:the-second-akaviri-invasion+windhelm": {
+  "sha": "3e7652ff2a3f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:the-windhelm-letters+solitude": {
+  "sha": "6fdeea468d8c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "the-windhelm-letters"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "the-windhelm-letters"
+   }
+  }
+ },
+ "hop:third-empire+pocket-guide-to-the-empire-1st-edition-high-rock": {
+  "sha": "a40c6a327af0",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "brief-history-of-the-empire": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "brief-history-of-the-empire": 1
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:thras+herne-island": {
+  "sha": "8ef0fe773c80",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "herne-island"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says the Sload tried to conquer Herne.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:thras+padomaic-ocean": {
+  "sha": "b8a52f2ec901",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "padomaic-ocean"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Only another ship of his fleet may have perished toward Thras, while Topal himself returned, so the answer is no.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:three-banners-war+the-rift": {
+  "sha": "33bd15158d94",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "jerall-mountains": 0
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "jerall-mountains": 1
+    },
+    "answerable": true,
+    "answers": "three-banners-war"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "three-banners-war",
+  "note": "Three Banners War page alone names Dortene as invading through the Jerall Mountains.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:throat-of-the-world+jorunn": {
+  "sha": "ee7af37055bc",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "jorunn"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The shout is never named.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:throat-of-the-world+jorunn-the-skald-king-book": {
+  "sha": "21064ca0cc1b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "jorunn-the-skald-king-book"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "jorunn-the-skald-king-book",
+  "note": "Jorunn book alone states the summoning thu'um taught at High Hrothgar.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:tiber-septim+wulfharth": {
+  "sha": "0753619189c2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page links Wulfharth's lost shouts to the Enantiomorph's power.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:torygg+bards-college": {
+  "sha": "7bfa74c6a7ab",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "torygg"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "torygg"
+   }
+  }
+ },
+ "hop:tundra-plateau+the-reach": {
+  "sha": "97b697f9d9e7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "the-reach"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "the-reach"
+   }
+  }
+ },
+ "hop:ulfric-stormcloak+the-reach": {
+  "sha": "53991885c2f7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "ulfric-stormcloak"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "ulfric-stormcloak"
+   }
+  }
+ },
+ "hop:underking+solitude": {
+  "sha": "58a2a62bf0f2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says Zurin Arctus visited the Bards College.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:valenwood+aldmeris": {
+  "sha": "f2711e9543e1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:valenwood+cyrodiil": {
+  "sha": "055a1e579155",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "valenwood"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "valenwood"
+   }
+  }
+ },
+ "hop:valenwood+elsweyr": {
+  "sha": "21e887de70e3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "valenwood"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No feature separating the two provinces is named.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:varieties-of-faith+cyrodiil": {
+  "sha": "4c934b3a77a8",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:varieties-of-faith+underking": {
+  "sha": "f3515d2721b7",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "tiber-septim": 2
+    },
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "tiber-septim": 2
+    },
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:velothi-mountains+morrowind": {
+  "sha": "db5be952adc9",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "velothi-mountains"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "velothi-mountains"
+   }
+  }
+ },
+ "hop:velothi-mountains+third-era": {
+  "sha": "1d6af876b7e3",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "morrowind": 1
+    },
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "morrowind": 1
+    },
+    "answerable": true,
+    "answers": "velothi-mountains"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page gives when the coveting began relative to the Third Era.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:vrage+harald": {
+  "sha": "a65446c47354",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:war-of-succession+morrowind": {
+  "sha": "5a1830a5eb36",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "war-of-succession"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "war-of-succession"
+   }
+  }
+ },
+ "hop:western-reach+flaccus-terentius": {
+  "sha": "189230d5b5d6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "flaccus-terentius"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Terentius's route is not stated to enter the Western Reach, so a yes or no needs inference.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:western-skyrim+skyrim": {
+  "sha": "8f2ffb200e5b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "skyrim"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "skyrim",
+  "note": "Skyrim page alone names Karthald as created from the Reach's northern fringe in the Interregnum and established by Western Skyrim.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:whiterun-hold+falkreath-hold": {
+  "sha": "1418393747ce",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "falkreath-hold"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "falkreath-hold"
+   }
+  }
+ },
+ "hop:winterhold-city+labyrinthian": {
+  "sha": "b5863beba893",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "labyrinthian"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "labyrinthian"
+   }
+  }
+ },
+ "hop:winterhold-region+night-of-tears": {
+  "sha": "eaad0646936d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "night-of-tears"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "night-of-tears"
+   }
+  }
+ },
+ "hop:wulfharth+cyrodiil": {
+  "sha": "94fec658599a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:wulfharth+rislav-the-righteous": {
+  "sha": "48c0dce41c16",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "rislav-the-righteous",
+  "note": "Rislav's page has Hoag at the 1E 461 coronation, later called Hoag Merkiller, with Wulfharth rising after his death.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:yath+thras": {
+  "sha": "194ae23aad72",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "yath"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "yath"
+   }
+  }
+ },
+ "hop:yokuda+solstheim": {
+  "sha": "d2108877db0d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "yokuda"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Moesring battle is not dated on the given pages.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:yokudan-empire+hero": {
+  "sha": "907c172fd1e2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "hero"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Tarish-Zi's date is not given, so whether the two ever met is not stated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:yokudan-empire+kingdom-of-black-marsh": {
+  "sha": "418d83ae9d99",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "yokudan-empire"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page dates Tarish-Zi's empire or Duskfall, so before/after cannot be determined.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:ysgramor-dynasty+bloodfall": {
+  "sha": "fd5390e086d2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:ysgramor-dynasty+direnni-hegemony": {
+  "sha": "4618044e2599",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "direnni-hegemony"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "direnni-hegemony",
+  "note": "The Direnni page says the 1E 369 War of Succession was exploited by the Hegemony.",
+  "by": "claude-sonnet-5-5"
+ },
+ "horker": {
+  "sha": "e088e4ffa662",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "horker-attacks": {
+  "sha": "0ddd53086ab0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "ice-wraith": {
+  "sha": "7066b3f2c636",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "icereach": {
+  "sha": "2a9d9bd4d287",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "icereach-coven": {
+  "sha": "d97cfa860e94",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "imperial": {
+  "sha": "42d18a335f39",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "imperial-geographical-society": {
+  "sha": "05aa6b350320",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "imperial-report-on-saarthal": {
+  "sha": "b3a0c68e330f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "interregnum": {
+  "sha": "d1a35f50c1a3",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "longhouse-emperors": 1,
+     "imperial": 1
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "longhouse-emperors": 1,
+     "imperial": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "irthvyd": {
+  "sha": "ca4fda872644",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "ivarstead": {
+  "sha": "6acef6b12528",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "jagged-crown": {
+  "sha": "51572f69cf70",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "jakolar-s-journal": {
+  "sha": "b8b441354f9c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "jehanna": {
+  "sha": "4895b0d326f0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "jerall-mountains": {
+  "sha": "840268816273",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "pale-pass": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "pale-pass": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "jorunn": {
+  "sha": "6d405a6eb81a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "jorunn-the-skald-king-book": {
+  "sha": "80b1ef661b3e",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "the-rift": 2,
+     "jorunn": 2,
+     "wulfharth": 2,
+     "the-second-akaviri-invasion": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "the-rift": 2,
+     "jorunn": 2,
+     "wulfharth": 2,
+     "the-second-akaviri-invasion": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "karth-river": {
+  "sha": "fcd3d490296c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "karthald": {
+  "sha": "626ea81514e5",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "karthwasten": {
+  "sha": "d73623456b22",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "karthwatch": {
+  "sha": "7f5b13b7d059",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "karthald": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "karthald": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "king-edward-part-x": {
+  "sha": "52734d20c2ad",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "kingdom-of-alinor": {
+  "sha": "703dee947fcf",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "kingdom-of-black-marsh": {
+  "sha": "81a7f0feb99d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "kingdom-of-hammerfell": {
+  "sha": "b47ab927f281",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "kingdoms-of-high-rock": {
+  "sha": "9484811c0834",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "kjoric-the-white": {
+  "sha": "22edbc4021bb",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "moot": 2,
+     "the-crown-of-freydis": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "moot": 2,
+     "the-crown-of-freydis": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "kragen": {
+  "sha": "15415f7c1ead",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "kyne": {
+  "sha": "3bea0692da55",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": null
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "labyrinthian": {
+  "sha": "8cf94a144931",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "lady-clarisse-laurent-answers-your-questions": {
+  "sha": "4cb8331598c5",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "black-marsh": 0,
+     "kingdom-of-black-marsh": 0,
+     "akavir": 0,
+     "akos-kasaz": 0,
+     "aldmeri-dominion": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "black-marsh": 1,
+     "kingdom-of-black-marsh": 0,
+     "akavir": 0,
+     "akos-kasaz": 0,
+     "aldmeri-dominion": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "lefthand-empire": {
+  "sha": "5d374fe44cb1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "logrolf": {
+  "sha": "89f450688770",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "answerable": false
+   }
+  }
+ },
+ "longhouse-emperors": {
+  "sha": "b7f73aafc573",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "lost-legends": {
+  "sha": "f102b6bd8b01",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "lyg": {
+  "sha": "cf2aa84d0e13",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "mabjaarn-flame-hair": {
+  "sha": "e377d0d1eef9",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "main-page": {
+  "sha": "3de849901382",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "provinces-of-tamriel": 2,
+     "tamriel": null,
+     "nirn": 2,
+     "places": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "provinces-of-tamriel": 2,
+     "tamriel": 1,
+     "nirn": 2,
+     "places": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "mannimarco": {
+  "sha": "00cdcdd790d8",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "markarth": {
+  "sha": "13a1e4b7c580",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "mede-dynasty": {
+  "sha": "c618cab993cf",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "empire": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "empire": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "meet-the-character-eerika-skjoralmor": {
+  "sha": "0d5701f5c3ac",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "merethic-era": {
+  "sha": "eaafe9aa370d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "moot": {
+  "sha": "e29bf92c1942",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "mor-khazgur": {
+  "sha": "dfc362d27269",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "morrowind": {
+  "sha": "e9616c6b416a",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "skyrim": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "skyrim": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "morthal": {
+  "sha": "673577a701b4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "mount-kilkreath": {
+  "sha": "d40dfd3da363",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "the-rift": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "the-rift": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "night-of-tears": {
+  "sha": "230d5a3b27a3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "night-of-tears-book": {
+  "sha": "01fa9f2e88a5",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "nirn": {
+  "sha": "b151e2adcfd6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "nord": {
+  "sha": "105aba5018fd",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "atmora": 2,
+     "saarthal": 2,
+     "snow-elf": 2,
+     "pocket-guide-to-the-empire-1st-edition-skyrim": 2,
+     "ysgramor": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "atmora": 2,
+     "saarthal": 1,
+     "snow-elf": 2,
+     "pocket-guide-to-the-empire-1st-edition-skyrim": 2,
+     "ysgramor": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "nords-arise": {
+  "sha": "24efdb721ae2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "nords-of-skyrim": {
+  "sha": "2bda6065881b",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "skyforge": 2,
+     "whiterun": 2,
+     "fourth-era": 0,
+     "kyne": 0,
+     "main-page": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "skyforge": 2,
+     "whiterun": 2,
+     "fourth-era": 0,
+     "kyne": 0,
+     "main-page": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "northpoint": {
+  "sha": "15833de996b2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "notes-on-yngol-barrow": {
+  "sha": "79032e375064",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "nurnhilde": {
+  "sha": "a481695f6636",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "of-crossed-daggers": {
+  "sha": "d43fcbff9262",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "the-rift": 2,
+     "riften": 2,
+     "fourth-era": 2,
+     "aetherium": 0,
+     "akavir": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "the-rift": 2,
+     "riften": 2,
+     "fourth-era": 2,
+     "aetherium": 0,
+     "akavir": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "olaf-and-the-dragon": {
+  "sha": "35f2d3f06994",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "olaf-one-eye": {
+  "sha": "73d83236eb84",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "old-hroldan": {
+  "sha": "8dd9dd052481",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "tiber-war": 1
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "tiber-war": 1
+    },
+    "answerable": true
+   }
+  }
+ },
+ "olenveld": {
+  "sha": "6261ce0e36c7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "on-oblivion": {
+  "sha": "6f6662de7e81",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "on-the-great-collapse": {
+  "sha": "9d09a182e03a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "orcs-of-skyrim": {
+  "sha": "ccfc65b2fb1e",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "falkreath-hold": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "falkreath-hold": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "orsinium": {
+  "sha": "dd85929be9a4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "padomaic-ocean": {
+  "sha": "59dd2f18f131",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "pale-pass": {
+  "sha": "2b302ac9927b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "pellitine": {
+  "sha": "8108806112ec",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "places": {
+  "sha": "434ce4588325",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "morrowind": 2,
+     "solstheim": 0,
+     "sea-of-ghosts": 2,
+     "tamriel": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "morrowind": 2,
+     "solstheim": 1,
+     "sea-of-ghosts": 2,
+     "tamriel": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "pocket-guide-to-the-empire-1st-edition-high-rock": {
+  "sha": "be9f0bac324f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "pocket-guide-to-the-empire-1st-edition-skyrim": {
+  "sha": "2a640f34b747",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "pocket-guide-to-the-empire-3rd-edition-skyrim": {
+  "sha": "3a0cf96915ca",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "pocket-guide-to-the-empire-1st-edition-skyrim": 2,
+     "borgas": 0,
+     "ysgramor": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "pocket-guide-to-the-empire-1st-edition-skyrim": 2,
+     "borgas": 1,
+     "ysgramor": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "provinces-of-tamriel": {
+  "sha": "25e5d8bf7c23",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "pyandonea": {
+  "sha": "957b31901f43",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "reachmen": {
+  "sha": "4740a1c014ba",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "red-mountain": {
+  "sha": "64bc0d91a913",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "red-year": {
+  "sha": "523c87c5bbee",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "reman": {
+  "sha": "0151fb86312c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "reman-dynasty": {
+  "sha": "85b2cfb7b45e",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "second-empire": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "second-empire": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "riften": {
+  "sha": "2f3cb9752cc7",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "the-rift": 2
+    },
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "the-rift": 2
+    },
+    "answerable": false
+   }
+  }
+ },
+ "rislav-the-righteous": {
+  "sha": "3738952cc7d4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "river-hjaal": {
+  "sha": "a53bfe69b5a2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "river-yorgrim": {
+  "sha": "84bf6fa6d172",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "roleke": {
+  "sha": "db2efb61fbdd",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "rourken": {
+  "sha": "63f88569421b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "saarthal": {
+  "sha": "56a2c1f22cc3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "scandals-of-solitude-s-royalty": {
+  "sha": "804b77a67dbb",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "scourge-of-the-gray-quarter": {
+  "sha": "bf7c97c3f9a3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "sea-of-ghosts": {
+  "sha": "4889d1e07bfd",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "northpoint": 2,
+     "akaviri-potentate": 0,
+     "aldmeri-dominion": 0,
+     "alessian-empire": 0,
+     "anequina": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "northpoint": 2,
+     "akaviri-potentate": 0,
+     "aldmeri-dominion": 0,
+     "alessian-empire": 0,
+     "anequina": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "second-empire": {
+  "sha": "7cfd654ba80a",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "akaviri-potentate": 0,
+     "reman-dynasty": 2,
+     "aldmeri-dominion": 0,
+     "alessian-empire": 0,
+     "anequina": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "akaviri-potentate": 1,
+     "reman-dynasty": 2,
+     "aldmeri-dominion": 0,
+     "alessian-empire": 0,
+     "anequina": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "second-invasion-reports": {
+  "sha": "0c4321d68249",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "eastern-skyrim": 2,
+     "the-second-akaviri-invasion": 2,
+     "mabjaarn-flame-hair": 1,
+     "ebonheart-pact": 2,
+     "riften": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "eastern-skyrim": 1,
+     "the-second-akaviri-invasion": 1,
+     "mabjaarn-flame-hair": 1,
+     "ebonheart-pact": 2,
+     "riften": 1
+    },
+    "answerable": true
+   }
+  }
+ },
+ "septim-dynasty": {
+  "sha": "55c5e58bc863",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "shadowmarks": {
+  "sha": "a21e88b4ec1d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "shalidor": {
+  "sha": "909bdd3ea6b0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": null
+   },
+   "qwen3.8:27b": {
+    "answerable": false
+   }
+  }
+ },
+ "shornhelm": {
+  "sha": "d86631359b19",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "sinderion": {
+  "sha": "d29228784fb9",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "sinderion-s-field-journal": {
+  "sha": "0cac3f48dbf4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "skaal": {
+  "sha": "ef03fa19deef",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "sky-haven-temple": {
+  "sha": "57211cea776b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "skyborn-range": {
+  "sha": "622ed1e13553",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "skyforge": {
+  "sha": "1e1dab36818f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "skyrim": {
+  "sha": "6ecba70f19c4",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "tamriel": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "tamriel": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "skyrim-s-rule": {
+  "sha": "200537f83670",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "slaughterfish": {
+  "sha": "fab1ad57205d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "snow-elf": {
+  "sha": "b71d1470fdec",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "snow-elf-empire": {
+  "sha": "353b18103f92",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "snow-elf": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "snow-elf": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "snowhawk": {
+  "sha": "566e5e74b8e0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "solitude": {
+  "sha": "39cf7f672a25",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "erling": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "erling": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "solstheim": {
+  "sha": "5336935ee0f6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "solstheim-ashlands": {
+  "sha": "bb9b42337182",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "solstheim": 2,
+     "akavir": 0,
+     "akos-kasaz": 0,
+     "aldmeris": 0,
+     "alduin": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "solstheim": 2,
+     "akavir": 0,
+     "akos-kasaz": 0,
+     "aldmeris": 0,
+     "alduin": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "solstice-island": {
+  "sha": "8efe3f440151",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "guide-to-western-skyrim-haafingar": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "guide-to-western-skyrim-haafingar": 1
+    },
+    "answerable": true
+   }
+  }
+ },
+ "songs-of-skyrim-revised": {
+  "sha": "0afb7c01e154",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "bards-college": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "bards-college": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "songs-of-the-return": {
+  "sha": "71291e4adb5e",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "ysgramor": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "ysgramor": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "songs-of-the-return-vol-7": {
+  "sha": "a34a2b4f1a55",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "great-harbingers": 2,
+     "skyforge": null,
+     "whiterun": 2,
+     "ysgramor": 2,
+     "windhelm": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "great-harbingers": 2,
+     "skyforge": 1,
+     "whiterun": 2,
+     "ysgramor": 1,
+     "windhelm": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "stirk": {
+  "sha": "725936e53b21",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "stonehills": {
+  "sha": "9a4d83b3d7e9",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "stormcloak-rebellion": {
+  "sha": "2cbf20eb25c1",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "ulfric-stormcloak": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "ulfric-stormcloak": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "stros-m-kai": {
+  "sha": "0b2b7f3c6ebb",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "summerset-isles": {
+  "sha": "ffa81bc2e8e1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "sundered-hills": {
+  "sha": "3df13bcb126e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "svana": {
+  "sha": "ab44bed0b81f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "svargrim": {
+  "sha": "2f12fbebfea7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "svartr": {
+  "sha": "1e5aba29c053",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "svargrim": 1
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "svargrim": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "systres": {
+  "sha": "e20f6369e793",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "taleon-mythmaker": {
+  "sha": "c685a36b5947",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "talos": {
+  "sha": "3585bd304795",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "tamriel": {
+  "sha": "4671773146f4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "thalmor": {
+  "sha": "78a1974ad684",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-aetherium-wars": {
+  "sha": "dbcff50e6cf2",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "dwemer": 2,
+     "skyrim": 2,
+     "the-pale": 2,
+     "aetherium": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "dwemer": 2,
+     "skyrim": 2,
+     "the-pale": 2,
+     "aetherium": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "the-annotated-anuad": {
+  "sha": "4c509669f44c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-arcturian-heresy": {
+  "sha": "053d9251f0a9",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-bear-of-markarth": {
+  "sha": "79f40378c685",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-brothers-war": {
+  "sha": "f28f51582adf",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "jorunn": 2,
+     "eastern-skyrim": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "jorunn": 2,
+     "eastern-skyrim": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "the-city-of-stone": {
+  "sha": "468421259eeb",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-crown-of-freydis": {
+  "sha": "2802de41032f",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "moot": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "moot": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "the-dragon-war": {
+  "sha": "fe42735c9981",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "dragon-cult": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "dragon-cult": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "the-falmer-a-study": {
+  "sha": "3fb501301858",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-holds-of-skyrim": {
+  "sha": "adcfa8ce6958",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-improved-emperor-s-guide-to-tamriel-skyrim": {
+  "sha": "03f8451a98ed",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-last-king-of-the-ayleids": {
+  "sha": "a9f68a9ee858",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "answerable": false
+   }
+  }
+ },
+ "the-legendary-sancre-tor": {
+  "sha": "3702b69daed6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-pale": {
+  "sha": "63aae8a6d604",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-reach": {
+  "sha": "6a3e5e47a6e1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-rift": {
+  "sha": "37810f4236d4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-second-akaviri-invasion": {
+  "sha": "1e730822b365",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-windhelm-letters": {
+  "sha": "adeb1ab62516",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "the-wolf-queen-v8": {
+  "sha": "607f2094f667",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "septim-dynasty": 0,
+     "empire": 2,
+     "third-empire": 2,
+     "tiber-septim": 0,
+     "third-era": 0
+    },
+    "answerable": false
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "septim-dynasty": 0,
+     "empire": 2,
+     "third-empire": 2,
+     "tiber-septim": 1,
+     "third-era": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "third-empire": {
+  "sha": "49fa76a6e53a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "third-era": {
+  "sha": "8874d6fcd834",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "tiber-septim": 0
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "tiber-septim": 0
+    },
+    "answerable": true
+   }
+  }
+ },
+ "thras": {
+  "sha": "dd9aba7ab1c4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "three-banners-war": {
+  "sha": "31e51e382b2d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "throat-of-the-world": {
+  "sha": "ed3d105be37a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "tiber-septim": {
+  "sha": "e523a7a9fac5",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "tiber-war": {
+  "sha": "e68aaba7b654",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "torygg": {
+  "sha": "14777140f020",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "tsaesci-place": {
+  "sha": "ee52b75643d9",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "tundra-plain": {
+  "sha": "ccbf35d87f4c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "tundra-plateau": {
+  "sha": "6c55af38e9a5",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "atlas-of-dragons": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "atlas-of-dragons": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "ulfric-stormcloak": {
+  "sha": "bc99509c8a40",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "underking": {
+  "sha": "f9afc0905070",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "tiber-septim": 1,
+     "tiber-war": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "tiber-septim": 2,
+     "tiber-war": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "valenwood": {
+  "sha": "ef6cc0240103",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "velothi-mountains": {
+  "sha": "aebe5364151b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "volenfell": {
+  "sha": "9719d72fa37f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "vrage": {
+  "sha": "ff163946182e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "walking-the-world-vol-xi": {
+  "sha": "9ae57068895e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "war-of-succession": {
+  "sha": "ec266b0fc219",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "war-of-the-bend-r-mahk": {
+  "sha": "4483b2bb5cbe",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "wayrest-kingdom": {
+  "sha": "6075896c1548",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "western-reach": {
+  "sha": "dea886fb363e",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "tiber-war": 2,
+     "tiber-septim": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "tiber-war": 2,
+     "tiber-septim": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "western-skyrim": {
+  "sha": "02ffb6773630",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "whiterun": {
+  "sha": "8f9e65ed685a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "whiterun-hold": {
+  "sha": "abcaeba9c358",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "windhelm": {
+  "sha": "802e07d3b99b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "winterhold-city": {
+  "sha": "7d8f3e93246e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "winterhold-region": {
+  "sha": "a952a908f027",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "wulfharth": {
+  "sha": "9a646ad7867d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "wuunding": {
+  "sha": "4d4405668c27",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "skyrim": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "skyrim": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "yath": {
+  "sha": "7480565340c1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "yokuda": {
+  "sha": "8654e5fe9dba",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "yokudan-empire": {
+  "sha": "447f93849675",
+  "judged": {
+   "gemma4:31b": {
+    "grades": {
+     "yokuda": 2
+    },
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "grades": {
+     "yokuda": 2
+    },
+    "answerable": true
+   }
+  }
+ },
+ "ysgramor": {
+  "sha": "9755da1db171",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "ysgramor-dynasty": {
+  "sha": "be187c6434c6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ },
+ "ysmir": {
+  "sha": "8404b8b75718",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true
+   },
+   "qwen3.8:27b": {
+    "answerable": true
+   }
+  }
+ }
+}

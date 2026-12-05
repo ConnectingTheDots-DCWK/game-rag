@@ -51,6 +51,13 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --workspace --all-features --locked
 
+  scripts:
+    name: test · testbed scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -I -m unittest discover -s testbed/suites -p 'test_*.py'
+
   model:
     name: test · real embedding model
     runs-on: ubuntu-latest

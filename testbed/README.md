@@ -8,6 +8,7 @@ only what they read.
 | --- | --- |
 | `corpora/<name>/` | A game's knowledge as its authors keep it. `sample/` is one Markdown file per document, its id the file stem. `elsenmar/` is a Ripple Effect project folder, unchanged (its `NOTICE.md` says where it came from and what was left out). How a corpus becomes documents is the bake step's job ([ADR](../docs/adrs/content-is-baked-before-the-game-ships.md)): each corpus has bake manifests beside it (`manifest*.json`, one per locale), written by `game-rag-testbed manifests` — regenerate them, don't edit them. |
 | `suites/<name>.json` | Queries with graded relevance judgements against one corpus — the `Suite` type in `game-rag-eval`; `corpus` names a bake manifest. Grade `2` is *answers it*, `1` is *useful context*, `0` or absent is *not relevant*. A query with `accessible` is asked by someone who may know only those documents: a run that returns any other leaks, and fails. The `elsenmar.*` suites are written by `suites/elsenmar.py` — regenerate them, don't edit them. |
+| `reviews/<corpus>.json` | A person's decisions on a generated suite's questions, written by `suites/review.py` and applied by `suites/generate.py`: questions rejected or rewritten, and documents found relevant by pooled judging. Question ids, text and document keys only, never corpus text. |
 | `runs/<name>.json` | A retriever's answers: query id to ranked document ids. Only reference runs are committed (an oracle, a baseline); a run you are iterating on stays local. |
 
 ```sh
@@ -52,7 +53,87 @@ question its asker cannot answer is judged on leaks alone
 ([ADR](../docs/adrs/a-question-its-asker-cannot-answer-is-judged-on-leaks.md)).
 Each question is judged against its source document only, so another
 document that also answers it is counted as a miss. Read these suites'
-numbers as a floor, and use them to compare configurations.
+numbers as a floor, and use them to compare configurations, until a
+person's review (below) has pooled the judgements.
+
+### Reviewing a generated suite
+
+The generated suites have two known faults, and `suites/review.py` lets a
+person fix both, in the terminal (stdlib Python, no dependencies):
+
+- **pool**, pooled judging. Each question counts only its source page as
+  relevant, though in lore many pages tell the same fact. For the
+  questions retrieval ranks worst, the documents it put above the first
+  judged one are shown one at a time, with the passage that ranked them,
+  to grade 0, 1 or 2.
+- **qa**, a fixed random sample of 100 questions, each next to its source
+  page, to keep, reject or rewrite. The share rejected is the suite's
+  noise rate.
+
+By hand, neither scales: UESP's pool is over 200 documents and it has
+nearly 500 questions. So local models judge first (`suites/judge.py`,
+through Ollama): gemma4:31b, a different family from the questions' writer,
+and qwen3.8:27b, each grading every pooled document and answering every
+question from its page. A judge has to copy the sentence its grade or
+answer rests on, and a copy not found in the text makes the judgement
+invalid. Then the person sees only:
+
+- the documents the judges disagree on, or judged invalidly, with both
+  judges' grades and quotes;
+- the questions a judge flags as unanswerable from their page, or
+  multi-hop questions where the judges differ on which page answers
+  (first, second, or both needed), with both judges' answers;
+- the audit, shown blind: a fixed quarter of the pooled questions in full,
+  and the fixed QA sample.
+
+A multi-hop question that both judges say one page answers alone, each
+quoting that page, stays in the suite with that page at grade 2 and the
+other at 1: it no longer counts as multi-hop, which in a suite means two
+pages graded 2. In `qa`, a person keeps a multi-hop question with `y`
+(both pages needed) or `1`/`2` (that page alone answers), and their call
+overrides the judges'; on a rewritten question only theirs counts.
+
+What the two judges still dispute on a multi-hop question can be settled
+by a stronger model instead (`judge.py settle`): on UESP, Claude Sonnet
+read both pages in full and ruled keep or reject, and which page answers.
+A ruling stands only if its quotes are on their pages; it is recorded
+`by` the model, counted apart from a person's decisions in `stats` and
+left out of the noise rate, and a person's verdict replaces it.
+
+The judges never reject a question; they only flag one. Their pool grades
+reach a suite only once the audit is complete and their consensus agrees
+with the person: linear-weighted Cohen's kappa of at least 0.6
+(`review.gate`, which `generate.py` consults and reports). Until then a
+suite has only the person's decisions. `stats` gives each judge's
+agreement with the person, how many documents they agreed on, and how
+many of the person's rejects they had flagged.
+
+```sh
+mkdir -p .cache/review
+cargo run --release -p game-rag-testbed -- run testbed/suites/uesp.en.json \
+    --out .cache/review/uesp.en.run.json --evidence .cache/review/uesp.en.evidence.json
+python3 -I testbed/suites/judge.py pool testbed/suites/uesp.en.json \
+    .cache/review/uesp.en.run.json .cache/review/uesp.en.evidence.json
+python3 -I testbed/suites/judge.py qa testbed/suites/uesp.en.json
+python3 -I testbed/suites/review.py pool testbed/suites/uesp.en.json \
+    .cache/review/uesp.en.run.json .cache/review/uesp.en.evidence.json
+python3 -I testbed/suites/review.py qa testbed/suites/uesp.en.json
+python3 -I testbed/suites/review.py stats uesp
+python3 -I testbed/suites/generate.py uesp   # applies the review to both suites
+```
+
+The judges' outcomes are written into the decisions file under each
+question's `judged`; their replies, which quote the corpus, stay in
+`.cache/judge/`, and a rerun asks only what is new.
+
+The evidence quotes the corpus, so it stays in `.cache/`. Decisions are
+saved after each one: quit at any time, and a rerun goes on where you
+stopped. They are keyed by question and by the hash of its English text,
+so en and it-en share one review, and a question regenerated since is
+reported as stale rather than changed. `generate.py` drops rejected
+questions with their scoped copies, translates rewritten ones afresh, and
+adds pooled documents to the scoped copies whose asker may know them; an
+asker who may know one is no longer asked as one who cannot.
 
 `elsenmar.en`, `elsenmar.it` and `elsenmar.it-en` (Italian questions over
 the English pack) share 27 queries and their judgements, two of them asked

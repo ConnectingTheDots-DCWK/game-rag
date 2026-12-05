@@ -35,6 +35,24 @@ version may break the API.
 
 ### Added
 
+- `testbed/suites/review.py`: a person's review of a generated suite in the
+  terminal, stdlib Python only. `pool` grades the documents retrieval ranked
+  above a question's first judged one, worst-ranked questions first; `qa`
+  keeps, rejects or rewrites a fixed random sample; `stats` reports the
+  noise rate with its 95% Wilson interval. Decisions are committed in
+  `testbed/reviews/<corpus>.json`, and `generate.py` applies them when it
+  writes the suites. `game-rag-testbed run --evidence <file>` writes the
+  chunk that ranked each document, for `pool` to show.
+  `testbed/suites/judge.py` has local models (gemma4:31b and qwen3.8:27b,
+  through Ollama) judge first, each grade or answer backed by a quote
+  checked against the text. A person then sees only what the judges
+  dispute or flag, and a blind audit; the judges' pool grades are applied
+  only once the audit is complete and their consensus agrees with the
+  person (weighted kappa of at least 0.6). A multi-hop question that both
+  judges, or the person, say one page answers alone keeps that page at
+  grade 2 and the other at 1, and no longer counts as multi-hop.
+  `judge.py settle` writes a stronger model's rulings on what the judges
+  dispute, each quote checked against its page, marked `by` the model.
 - The `uesp.en` and `uesp.it-en` suites: 309 lore pages of the Unofficial
   Elder Scrolls Pages around Skyrim, fetched at pinned revisions into
   `.cache/` by `testbed/corpora/uesp/fetch.py` (CC BY-SA, never committed),
