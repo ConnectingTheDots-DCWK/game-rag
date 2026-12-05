@@ -58,6 +58,11 @@ well on a CPU. ONNX Runtime does not build for `wasm32-unknown-unknown`.
   the larger suites and a CPU without AVX-512 VNNI. On the SRD and SCP
   suites it is within 0.01 MRR of f32 in English and 0.01–0.02 lower in
   Italian, 25% faster per query: only the CPU question remains.
+  *Settled 2026-12-04:* run under QEMU as a Haswell (AVX2, no AVX-512),
+  int8 queries against a pack baked on a VNNI CPU score srd.en MRR 0.401
+  against 0.409 natively, within the suite's ±0.04
+  ([int8-without-vnni](../research/int8-without-vnni/)). **int8 is the
+  default**; `fetch_model.sh f32` still fetches the original.
 
 ## Options considered
 

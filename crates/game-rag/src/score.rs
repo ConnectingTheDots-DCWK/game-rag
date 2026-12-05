@@ -27,6 +27,13 @@ pub struct Weights {
     pub dense: f32,
     /// BM25, min-max normalised over the candidates.
     pub lexical: f32,
+    /// The share of a query's distinct words, occurring anywhere in the
+    /// scope's loaded set, at or below which BM25 is left out of the query;
+    /// it counts in full from twice this share, and fades in between. A
+    /// query asked in another language than the loaded text matches only
+    /// words the languages happen to share, which ranks noise; one asked in
+    /// the text's language matches most of its words. 0 always counts BM25.
+    pub lexical_coverage: f32,
     /// The document's importance, squashed into (-1, 1) by `tanh`.
     pub importance: f32,
     /// Closeness in story time to the query's `now`: 1 at `now`, halving
@@ -42,6 +49,9 @@ pub struct Weights {
     /// A linked document's best chunk joins the results at this fraction
     /// of the linking hit's score; 0 turns link expansion off.
     pub link: f32,
+    /// The same for a link followed backwards: a hit pulls in a document
+    /// that links to it. 0 follows links forwards only.
+    pub backlink: f32,
     /// The least summary similarity at which an accessible but unloaded
     /// document is reported as unreached. Model-dependent: e5's cosines
     /// sit high, so its useful range is roughly 0.8–0.9.
@@ -53,12 +63,14 @@ impl Default for Weights {
         Self {
             dense: 0.7,
             lexical: 0.3,
+            lexical_coverage: 0.15,
             importance: 0.1,
             story: 0.1,
             story_half_life: 100.0,
             novelty: 0.2,
             boost: 1.0,
-            link: 0.5,
+            link: 0.75,
+            backlink: 0.75,
             unreached_threshold: 0.8,
         }
     }
@@ -85,8 +97,13 @@ pub struct Explanation {
     pub dense_norm: f32,
     /// BM25 score; 0 if no query term occurs in the chunk.
     pub lexical: f32,
-    /// `lexical`, min-max normalised over this retrieval's candidates.
+    /// `lexical`, min-max normalised over this retrieval's candidates, then
+    /// scaled by how much of the query the loaded set covers (see
+    /// [`Weights::lexical_coverage`]).
     pub lexical_norm: f32,
+    /// The share of the query's distinct words that occur in the scope's
+    /// loaded set: the same for every candidate of one retrieval.
+    pub coverage: f32,
     /// The document's importance through `tanh`, in (-1, 1).
     pub importance: f32,
     /// Story-time closeness in [0, 1]: 0 if the query has no `now`, the
@@ -175,6 +192,16 @@ pub(crate) fn normalise(values: &mut [f32]) {
         } else {
             0.0
         };
+    }
+}
+
+/// How much BM25 counts for a query covering `coverage` of its words:
+/// nothing up to `floor`, all of it from twice `floor`, linear between.
+pub(crate) fn lexical_gate(coverage: f32, floor: f32) -> f32 {
+    if floor <= 0.0 {
+        1.0
+    } else {
+        ((coverage - floor) / floor).clamp(0.0, 1.0)
     }
 }
 

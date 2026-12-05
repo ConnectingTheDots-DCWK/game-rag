@@ -60,6 +60,16 @@ scorer outright.
   higher dense weight costs 0.04. The defaults stay. Across languages the
   lexical term only adds noise: a fusion that drops it when query terms
   barely occur is the next thing to try.
+- *Tuned on the same suites (2026-12-04,
+  [bootstrap-baseline](../research/bootstrap-baseline/#tuning-on-the-larger-suites)):*
+  BM25 now counts only when enough of the query's distinct words occur in
+  the loaded set (`lexical_coverage`, 0.15: off at 15%, in full from
+  30%). Same-language queries cover 60–100% of their words and Italian
+  questions over English text at most about 25%, so the gate sorts them
+  without knowing either language. Link expansion follows links backwards
+  too (`backlink`), and both directions join at 0.75 of the hit's score.
+  On the multi-hop questions, both articles reach the top 10 in 70% of
+  cases instead of 59%, and single-article questions do not move.
 
 ## Options considered
 

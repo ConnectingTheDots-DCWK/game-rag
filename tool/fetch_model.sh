@@ -1,25 +1,27 @@
 #!/usr/bin/env bash
-# Downloads the default embedding model into .cache/models/, checked against
+# Downloads the embedding model into .cache/models/, checked against
 # pinned digests: the bake and the tests embed with exactly these bytes, and
 # the pack records their digest, so a changed upstream file must fail loudly
 # here rather than silently produce different vectors.
 #
-# intfloat/multilingual-e5-small, MIT. Not committed: 470 MB, and
-# reproducible from this script.
+# intfloat/multilingual-e5-small, MIT. Not committed: reproducible from
+# this script.
 #
-#   bash tool/fetch_model.sh          the f32 model (the default)
-#   bash tool/fetch_model.sh int8     its int8-quantised variant, 118 MB, in
-#                                     its own directory: a different digest,
-#                                     so packs baked with one refuse the other
+#   bash tool/fetch_model.sh          the int8-quantised model, 118 MB (the default)
+#   bash tool/fetch_model.sh f32      the f32 original, 470 MB, in its own
+#                                     directory: a different digest, so packs
+#                                     baked with one refuse the other
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-variant="${1:-f32}"
+variant="${1:-int8}"
 case "$variant" in
   f32) dest="$root/.cache/models/multilingual-e5-small"
        onnx=(onnx/model.onnx ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665) ;;
   # Quantised for AVX-512 VNNI, the only int8 export upstream; ONNX Runtime
-  # runs it on any x86-64, faster where the instructions exist.
+  # runs it on any x86-64, faster where the instructions exist. On an
+  # emulated AVX2-only CPU it ranked srd.en within noise of a VNNI one
+  # (docs/research/bootstrap-baseline).
   int8) dest="$root/.cache/models/multilingual-e5-small-int8"
         onnx=(onnx/model_qint8_avx512_vnni.onnx dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88) ;;
   *) echo "usage: fetch_model.sh [f32|int8]" >&2; exit 2 ;;

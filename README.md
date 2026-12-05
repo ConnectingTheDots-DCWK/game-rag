@@ -106,7 +106,7 @@ The ONNX embedder for queries runs on the CPU too.
 [ADR](docs/adrs/the-loaded-set-is-searched-exactly.md),
 [ADR](docs/adrs/embeddings-are-onnx-on-the-cpu.md)
 
-**Multilingual.** The default model is multilingual-e5-small. Packs are baked
+**Multilingual.** The default model is multilingual-e5-small, quantised to int8. Packs are baked
 one per locale, because the measurements say so: Italian questions over
 Italian text retrieve as well as English over English, while Italian over
 English text loses a third.

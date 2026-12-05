@@ -23,7 +23,7 @@ pub(crate) fn root() -> PathBuf {
 
 /// The default model directory, as `tool/fetch_model.sh` fills it.
 pub(crate) fn default_model() -> PathBuf {
-    root().join(".cache/models/multilingual-e5-small")
+    root().join(".cache/models/multilingual-e5-small-int8")
 }
 
 /// A baked corpus: the pack's bytes, its manifest, and where it is cached.
@@ -210,12 +210,14 @@ pub(crate) fn parse_weights(spec: &str) -> Result<Weights, String> {
         let field = match k {
             "dense" => &mut w.dense,
             "lexical" => &mut w.lexical,
+            "lexical_coverage" => &mut w.lexical_coverage,
             "importance" => &mut w.importance,
             "story" => &mut w.story,
             "story_half_life" => &mut w.story_half_life,
             "novelty" => &mut w.novelty,
             "boost" => &mut w.boost,
             "link" => &mut w.link,
+            "backlink" => &mut w.backlink,
             "unreached_threshold" => &mut w.unreached_threshold,
             _ => return Err(format!("`{k}` is not a weight")),
         };
