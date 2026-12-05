@@ -11,7 +11,8 @@ review.JUDGES, one after the other, through Ollama) does the work first:
   judged one, 0, 1 or 2, from the passage that ranked it and the page's
   paragraphs most like the question;
 - qa: answers every question from the page head it was written from, or
-  says the page does not answer it.
+  says the page does not answer it; for a multi-hop question, also which
+  page answers alone, or that both are needed.
 
 A judge must copy the sentence its grade or answer rests on, and the copy
 is checked against the text: a grade or answer without a real quote is
@@ -49,8 +50,9 @@ QA = ("You check test questions written about a fantasy world's lore. You get a 
       "to false if the page does not state the answer: if it only hints at it, if the "
       "passage is related context (a character's monologue, a story) that never states "
       "the fact asked, or if the question rests on something the page does not say.")
-QA_HOP = (" This question was written from two pages, FIRST and SECOND. Set `needs_both` "
-          "to true only if answering it takes a fact from each page.")
+QA_HOP = (" This question was written from two pages, FIRST and SECOND. Set `pages` to "
+          "FIRST or SECOND if that page alone states the whole answer, and quote it; to "
+          "BOTH only if answering takes a fact from each page.")
 
 
 def norm(text):
@@ -92,17 +94,26 @@ def pool_outcome(reply, passage):
     return reply["grade"]
 
 
-def qa_outcome(reply, page, hop):
+def qa_outcome(reply, page, hop=None):
     """A QA reply as an outcome: answerable null if it claims an answer it
-    cannot quote."""
+    cannot quote. For a multi-hop question, `hop` is its two pages, (key,
+    text) in order, and `answers` says which page answers alone, or "both";
+    null if the reply names one page and its quote is not in it."""
     if not isinstance(reply, dict) or not isinstance(reply.get("answerable"), bool):
         out = {"answerable": None}
     elif reply["answerable"] and not verify_quote(reply.get("quote"), page):
         out = {"answerable": None}
     else:
         out = {"answerable": reply["answerable"]}
-    if hop and isinstance(reply, dict) and isinstance(reply.get("needs_both"), bool):
-        out["needs_both"] = reply["needs_both"]
+    if hop:
+        which = reply.get("pages") if isinstance(reply, dict) else None
+        if which == "BOTH":
+            out["answers"] = "both"
+        elif which in ("FIRST", "SECOND"):
+            key, text = hop[which == "SECOND"]
+            out["answers"] = key if verify_quote(reply.get("quote"), text) else None
+        else:
+            out["answers"] = None
     return out
 
 
@@ -207,9 +218,10 @@ def qa_items(suite, pages, decisions, corpus):
     for q in suite["queries"] + gone:
         if not review.is_base(q) or not q["relevant"]:
             continue
-        hop = q["id"].startswith("hop:")
         keys = list(q["relevant"])
-        if hop:
+        hop = None
+        if q["id"].startswith("hop:"):
+            hop = [(k, generate.head(pages[k]["text"], 600)) for k in keys[:2]]
             first, second = (pages[k] for k in keys[:2])
             page = (f"FIRST: {first['title']}\n{generate.head(first['text'], 600)}\n\n"
                     f"SECOND: {second['title']}\n{generate.head(second['text'], 600)}")
@@ -221,7 +233,7 @@ def qa_items(suite, pages, decisions, corpus):
         props = {"answer": {"type": "string"}, "quote": {"type": "string"},
                  "answerable": {"type": "boolean"}}
         if hop:
-            props["needs_both"] = {"type": "boolean"}
+            props["pages"] = {"enum": ["FIRST", "SECOND", "BOTH"]}
         schema = {"type": "object", "properties": props, "required": list(props)}
         messages = [{"role": "system", "content": system},
                     {"role": "user", "content": f"Question: {q['text']}\n\nPage:\n{page}"}]

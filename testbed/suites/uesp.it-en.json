@@ -2132,7 +2132,7 @@
    "id": "hop:a-minor-maze+skyrim",
    "text": "Qual è il nome del fiume che drena il Lago Yorgrim nella Pale e che alla fine sfocia nel Mare dei Fantasmi, passando attraverso la hold dove si trovano le rovine di Labyrinthian?",
    "relevant": {
-    "a-minor-maze": 2,
+    "a-minor-maze": 1,
     "skyrim": 2
    }
   },
@@ -2156,7 +2156,7 @@
    "id": "hop:akos-kasaz+morrowind",
    "text": "Se una figlia della Casa di Akos Kasaz dovesse viaggiare da Old Totambu al Distretto di Redoran in Morrowind, quale massa d'acqua dovrebbe attraversare per raggiungere la terraferma da Vvardenfell?",
    "relevant": {
-    "akos-kasaz": 2,
+    "akos-kasaz": 1,
     "morrowind": 2
    }
   },
@@ -2165,7 +2165,7 @@
    "text": "I coloni Aldmeri che colonizzarono Morrowind alla fine si sono divisi in Dwemer e Chimer?",
    "relevant": {
     "aldmer": 2,
-    "morrowind": 2
+    "morrowind": 1
    }
   },
   {
@@ -2180,7 +2180,7 @@
    "id": "hop:alessian-empire+rislav-the-righteous",
    "text": "Quale Imperatore Alessiano fu incoronato nello stesso anno in cui Rislav Larich, tredicenne, assistette alla cerimonia di incoronazione nella Città Imperiale?",
    "relevant": {
-    "alessian-empire": 2,
+    "alessian-empire": 1,
     "rislav-the-righteous": 2
    }
   },
@@ -2204,7 +2204,7 @@
    "id": "hop:atmora+notes-on-yngol-barrow",
    "text": "Cosa è successo a Yngol, il fratello di Ysgramor che ha aiutato a guidare gli Atmorani dalla terra della verità a Tamriel?",
    "relevant": {
-    "atmora": 2,
+    "atmora": 1,
     "notes-on-yngol-barrow": 2
    }
   },
@@ -2213,7 +2213,7 @@
    "text": "Qual era il nome della città fondata da Ysgramor e i suoi coloni nei Campi di Ghiaccio di Winterhold prima che venisse distrutta durante la Notte delle Lacrime?",
    "relevant": {
     "atmora": 2,
-    "pocket-guide-to-the-empire-1st-edition-skyrim": 2
+    "pocket-guide-to-the-empire-1st-edition-skyrim": 1
    }
   },
   {
@@ -2228,7 +2228,7 @@
    "id": "hop:blackreach+aetherium",
    "text": "Quali quattro città-stato Dwemer custodivano i frammenti della Corona dell'Aetherium dopo che le Guerre dell'Aetherium avevano spezzato l'alleanza che in precedenza supervisionava l'estrazione dell'Aetherium a Blackreach?",
    "relevant": {
-    "blackreach": 2,
+    "blackreach": 1,
     "aetherium": 2
    }
   },
@@ -2261,7 +2261,7 @@
    "text": "Quale corno portava il re Borgas quando fu ucciso dalla Caccia Selvaggia nel 369 1E, un anno dopo che i dogmi dell'Ordine Alessiano furono formalmente adottati dall'Impero?",
    "relevant": {
     "borgas": 2,
-    "empire": 2
+    "empire": 1
    }
   },
   {
@@ -2293,7 +2293,7 @@
    "text": "Qual è il nome della provincia in Tamriel dove la Coterie of Organized Scholars ha il diritto esclusivo di perseguire la ricerca accademica?",
    "relevant": {
     "coterie-of-organized-scholars": 2,
-    "main-page": 2
+    "main-page": 1
    }
   },
   {
@@ -2317,7 +2317,7 @@
    "text": "Quale pretesto usò il re Vrage per giustificare la sua guerra contro l'Egemonia Direnni nel 222 1E?",
    "relevant": {
     "direnni-hegemony": 2,
-    "vrage": 2
+    "vrage": 1
    }
   },
   {
@@ -2332,7 +2332,7 @@
    "id": "hop:dragonguard+atlas-of-dragons",
    "text": "Quale drago, noto per aver formato ripetute alleanze con protettori mortali, incluso il re Casimir II di Wayrest, fu bersagliato con successo dalla Guardia dei Draghi nel 369 della Seconda Era, ma successivamente fuggì in una località sconosciuta?",
    "relevant": {
-    "dragonguard": 2,
+    "dragonguard": 1,
     "atlas-of-dragons": 2
    }
   },
@@ -2348,7 +2348,7 @@
    "id": "hop:dwemer+first-empire-of-the-nords",
    "text": "Il regno Dwemer di Vvardenfell rimase indipendente durante la conquista di Morrowind da parte del Primo Impero dei Nords intorno al 240 1E?",
    "relevant": {
-    "dwemer": 2,
+    "dwemer": 1,
     "first-empire-of-the-nords": 2
    }
   },
@@ -2356,7 +2356,7 @@
    "id": "hop:dwemer+merethic-era",
    "text": "Qual è il nome della struttura più antica conosciuta in Tamriel, costruita intorno al 2500 ME, un periodo che precede di migliaia di anni la misteriosa scomparsa dei Dwemer?",
    "relevant": {
-    "dwemer": 2,
+    "dwemer": 1,
     "merethic-era": 2
    }
   },
@@ -2380,7 +2380,7 @@
    "id": "hop:eastern-skyrim+jorunn-the-skald-king-book",
    "text": "Quale Thu'um insegnarono i Grigi a Jorunn ad Alto Hrothgar dopo il sacco di Windhelm?",
    "relevant": {
-    "eastern-skyrim": 2,
+    "eastern-skyrim": 1,
     "jorunn-the-skald-king-book": 2
    }
   },
@@ -2396,7 +2396,7 @@
    "id": "hop:eastern-skyrim+the-brothers-war",
    "text": "Qual era il nome del gruppo di compagni che accompagnava Fildgor Strong-Prince durante l'invasione Akaviri di Windhelm, che in seguito sostenne la sua ribellione contro Jorunn in Eastmarch?",
    "relevant": {
-    "eastern-skyrim": 2,
+    "eastern-skyrim": 1,
     "the-brothers-war": 2
    }
   },
@@ -2405,14 +2405,14 @@
    "text": "Chi ha firmato l'accordo di pace tra Skyrim Orientale, Skyrim Occidentale e la Reach nel 582 della Seconda Era?",
    "relevant": {
     "eastern-skyrim": 2,
-    "the-reach": 2
+    "the-reach": 1
    }
   },
   {
    "id": "hop:eastern-skyrim+ysgramor-dynasty",
    "text": "Le Antiche Tenute che formarono il regno della Skyrim Orientale originarono come i territori fondativi stabiliti da Ysgramor dopo la sua vittoria contro gli Elfi della Neve?",
    "relevant": {
-    "eastern-skyrim": 2,
+    "eastern-skyrim": 1,
     "ysgramor-dynasty": 2
    }
   },
@@ -2437,7 +2437,7 @@
    "text": "Qual è il nome della tundra vulcanica in Skyrim dove si trova l'antico albero Eldergleam?",
    "relevant": {
     "eldergleam": 2,
-    "eastmarch": 2
+    "eastmarch": 1
    }
   },
   {
@@ -2461,7 +2461,7 @@
    "text": "Quanti clan Khajiiti vagavano originariamente per Elsweyr prima della Peste Thrassiana, originatasi dalla terra nativa dei Sload di Thras, che li ridusse a soli due regni?",
    "relevant": {
     "elsweyr": 2,
-    "thras": 2
+    "thras": 1
    }
   },
   {
@@ -2493,14 +2493,14 @@
    "text": "Il necromante Mannimarco, che tradì Varen Aquilarios durante l'Interregno, promise che l'Amuleto dei Re potesse essere usato in un rituale per convincere Akatosh a rendere Varen un Dragonborn?",
    "relevant": {
     "empire-of-cyrodiil-interregnum": 2,
-    "hero": 2
+    "hero": 1
    }
   },
   {
    "id": "hop:empire-of-cyrodiil-interregnum+morrowind",
    "text": "Quale catena montuosa separa Morrowind da Cyrodiil, la provincia governata dagli Imperatori della Longhouse durante l'Interregnum?",
    "relevant": {
-    "empire-of-cyrodiil-interregnum": 2,
+    "empire-of-cyrodiil-interregnum": 1,
     "morrowind": 2
    }
   },
@@ -2533,14 +2533,14 @@
    "text": "I Nords che conquistarono Skyrim e spostarono gli Elfi delle Nevi presero anche schiavi Falmer per aiutare a costruire la città di Windhelm?",
    "relevant": {
     "falmer": 2,
-    "frontier-conquest": 2
+    "frontier-conquest": 1
    }
   },
   {
    "id": "hop:falmer+reachmen",
    "text": "Qual è il nome del Principe Daedrico i cui seguaci tra i Reachmen sostituiscono ritualmente i loro cuori con rovi avvelenati per diventare Cuori di Rovo, una pratica che contrasta con i funghi tossici che hanno accecato i Falmer?",
    "relevant": {
-    "falmer": 2,
+    "falmer": 1,
     "reachmen": 2
    }
   },
@@ -2564,7 +2564,7 @@
    "id": "hop:first-empire-of-the-nords+daggerfall-kingdom",
    "text": "Quale antico artefatto usò il re Edward di Daggerfall per aiutare a liberare l'Alta Rocca dall'Impero Nordico stabilito dal re Vrage?",
    "relevant": {
-    "first-empire-of-the-nords": 2,
+    "first-empire-of-the-nords": 1,
     "daggerfall-kingdom": 2
    }
   },
@@ -2572,7 +2572,7 @@
    "id": "hop:fourth-era+morrowind",
    "text": "Quale isola, situata nel Mare dei Fantasmi, fu formalmente ceduta ai Dunmer dall'Alto Re di Skyrim nel 4E 16 a seguito della devastazione dell'Anno Rosso?",
    "relevant": {
-    "fourth-era": 2,
+    "fourth-era": 1,
     "morrowind": 2
    }
   },
@@ -2597,7 +2597,7 @@
    "text": "Qual è il nome della tenuta che contiene la palude di Drajkmyr, situata appena a sud-est del Grande Arco?",
    "relevant": {
     "great-arch": 2,
-    "hjaalmarch": 2
+    "hjaalmarch": 1
    }
   },
   {
@@ -2605,7 +2605,7 @@
    "text": "Quale fortezza contiene il Grande Arco, un punto di riferimento che funge da frangivento per la città di Solitudine?",
    "relevant": {
     "great-arch": 2,
-    "skyrim": 2
+    "skyrim": 1
    }
   },
   {
@@ -2613,14 +2613,14 @@
    "text": "L'Impero ha perso la Black Marsh prima o dopo che l'ambasciatore Thalmor ha versato le teste degli agenti delle Blades nel 4E 171?",
    "relevant": {
     "great-war": 2,
-    "black-marsh": 2
+    "black-marsh": 1
    }
   },
   {
    "id": "hop:guide-to-western-skyrim-hjaalmarch+morthal",
    "text": "Qual è il nome della donna fantasma che vaga nelle paludi a nord di Morthal, la città costruita su piloni per navigare il Drajkmyr?",
    "relevant": {
-    "guide-to-western-skyrim-hjaalmarch": 2,
+    "guide-to-western-skyrim-hjaalmarch": 1,
     "morthal": 2
    }
   },
@@ -2636,7 +2636,7 @@
    "id": "hop:high-rock+camlorn",
    "text": "Quale potente spada impugnava il Figlio di Ferro, uno dei primi governanti di Camlorn?",
    "relevant": {
-    "high-rock": 2,
+    "high-rock": 1,
     "camlorn": 2
    }
   },
@@ -2653,7 +2653,7 @@
    "text": "Quale imperatore commissionò la prima edizione della Guida Tascabile all'Impero, un'opera pubblicata dalla Società Geografica Imperiale nel 864 della Seconda Era?",
    "relevant": {
     "imperial-geographical-society": 2,
-    "tiber-septim": 2
+    "tiber-septim": 1
    }
   },
   {
@@ -2661,7 +2661,7 @@
    "text": "Qual è il nome del piccolo borgo molitorio alla base della Gola del Mondo da dove iniziano i 7.000 Gradini verso l'Alto Hrothgar?",
    "relevant": {
     "ivarstead": 2,
-    "throat-of-the-world": 2
+    "throat-of-the-world": 1
    }
   },
   {
@@ -2701,7 +2701,7 @@
    "text": "Quale ascia da battaglia leggendaria impugnava Jorunn quando guidò i Nords alla vittoria contro gli invasori Akaviri di Dir-Kamal?",
    "relevant": {
     "jorunn": 2,
-    "akavir": 2
+    "akavir": 1
    }
   },
   {
@@ -2709,7 +2709,7 @@
    "text": "Quale rara pietra scintillante trovata nel Fiume Karth viene usata dai Reachfolk nei rituali per comunicare con gli Spiriti del Reach?",
    "relevant": {
     "karth-river": 2,
-    "markarth": 2
+    "markarth": 1
    }
   },
   {
@@ -2764,7 +2764,7 @@
    "id": "hop:kjoric-the-white+alessian-empire",
    "text": "In che anno l'Impero Alessiano conquistò porzioni del Skyrim meridionale dopo la morte dell'Alto Re Kjoric il Bianco?",
    "relevant": {
-    "kjoric-the-white": 2,
+    "kjoric-the-white": 1,
     "alessian-empire": 2
    }
   },
@@ -2797,7 +2797,7 @@
    "text": "Il signore della guerra Reachman Durcorach il Drago Nero, che ha dato inizio al regno degli Imperatori della Longhouse, è morto durante la sua invasione dell'Alta Rocca o durante la successiva invasione della Skyrim Occidentale guidata da suo figlio Moricar?",
    "relevant": {
     "longhouse-emperors": 2,
-    "interregnum": 2
+    "interregnum": 1
    }
   },
   {
@@ -2836,7 +2836,7 @@
    "id": "hop:morrowind+atlas-of-dragons",
    "text": "Quale drago si crede stia nidificando a Morrowind?",
    "relevant": {
-    "morrowind": 2,
+    "morrowind": 1,
     "atlas-of-dragons": 2
    }
   },
@@ -2844,7 +2844,7 @@
    "id": "hop:morrowind+skyrim",
    "text": "Quale passo in Eastmarch funge da unico passaggio verso Morrowind a causa delle alte e aspre Montagne Velothi?",
    "relevant": {
-    "morrowind": 2,
+    "morrowind": 1,
     "skyrim": 2
    }
   },
@@ -2852,7 +2852,7 @@
    "id": "hop:nirn+thras",
    "text": "Gli Sload di Thras, nativi del piano mortale di Nirn, sono mai riusciti a riconquistare Summerset come parte del loro regno?",
    "relevant": {
-    "nirn": 2,
+    "nirn": 1,
     "thras": 2
    }
   },
@@ -2860,7 +2860,7 @@
    "id": "hop:nord+dragon-priest",
    "text": "Quale Sacerdote del Drago, sepolto nel Labirinto, ottenne il Bastone di Magnus ed entrò in contatto con Savos Aren?",
    "relevant": {
-    "nord": 2,
+    "nord": 1,
     "dragon-priest": 2
    }
   },
@@ -2868,7 +2868,7 @@
    "id": "hop:nord+jagged-crown",
    "text": "Dove fu sepolta la Corona Tagliente, il simbolo dell'ufficio del Re Supremo di Skyrim, forgiata dalle ossa dei draghi dal Re Supremo Harald, dopo la morte del Re Supremo Borgas?",
    "relevant": {
-    "nord": 2,
+    "nord": 1,
     "jagged-crown": 2
    }
   },
@@ -2876,7 +2876,7 @@
    "id": "hop:nords-arise+skyrim",
    "text": "Quale dimora in Skyrim contiene le terme che, secondo la leggenda, furono create quando Wuunding sconfisse un Daedra con un martello fiammante?",
    "relevant": {
-    "nords-arise": 2,
+    "nords-arise": 1,
     "skyrim": 2
    }
   },
@@ -2892,7 +2892,7 @@
    "id": "hop:nurnhilde+eastmarch",
    "text": "Quale fiume attraversa Windhelm, la città dove Nurnhilde morì difendendo il trono contro l'invasione dei Kamal?",
    "relevant": {
-    "nurnhilde": 2,
+    "nurnhilde": 1,
     "eastmarch": 2
    }
   },
@@ -2901,7 +2901,7 @@
    "text": "Chi era il re Kamal che invase Skyrim e uccise la regina Mabjaarn e sua figlia Nurnhilde?",
    "relevant": {
     "nurnhilde": 2,
-    "the-second-akaviri-invasion": 2
+    "the-second-akaviri-invasion": 1
    }
   },
   {
@@ -2925,7 +2925,7 @@
    "text": "Quale evento storico che coinvolge l'Imperatore Kastav si è verificato a Vecchio Hroldan nel 2801 1E, solo tre anni prima che fosse deposto da Reman II?",
    "relevant": {
     "old-hroldan": 2,
-    "second-empire": 2
+    "second-empire": 1
    }
   },
   {
@@ -2933,7 +2933,7 @@
    "text": "Quanto tempo ci vuole per navigare da Winterhold all'isola di Olenveld in condizioni favorevoli?",
    "relevant": {
     "olenveld": 2,
-    "winterhold-city": 2
+    "winterhold-city": 1
    }
   },
   {
@@ -2956,7 +2956,7 @@
    "id": "hop:pocket-guide-to-the-empire-1st-edition-skyrim+first-empire-of-the-nords",
    "text": "Quale città ha fatto da capitale al Primo Impero dei Nords, un regno che ha iniziato la sua espansione sotto il re Vrage il Dotato?",
    "relevant": {
-    "pocket-guide-to-the-empire-1st-edition-skyrim": 2,
+    "pocket-guide-to-the-empire-1st-edition-skyrim": 1,
     "first-empire-of-the-nords": 2
    }
   },
@@ -3020,7 +3020,7 @@
    "id": "hop:reman-dynasty+camorian-empire",
    "text": "Quanti anni sono passati tra la fondazione dell'Impero Camoriano da parte del Re Eplear e la conquista di Valenwood da parte della Dinastia Reman?",
    "relevant": {
-    "reman-dynasty": 2,
+    "reman-dynasty": 1,
     "camorian-empire": 2
    }
   },
@@ -3045,14 +3045,14 @@
    "text": "Rislav il Giusto incontrò mai Ryain Direnni, che in seguito conquistò l'isola di Balfiera in High Rock?",
    "relevant": {
     "rislav-the-righteous": 2,
-    "high-rock": 2
+    "high-rock": 1
    }
   },
   {
    "id": "hop:rourken+volenfell",
    "text": "Quale antico artefatto Dwemer cercava la Legione Imperiale a Volenfell, la città capitale fondata dal clan Rourken dopo aver lanciato il loro martello da guerra Volendrung per determinare la loro nuova dimora?",
    "relevant": {
-    "rourken": 2,
+    "rourken": 1,
     "volenfell": 2
    }
   },
@@ -3061,7 +3061,7 @@
    "text": "Quale specifico artefatto stavano cercando gli Elfi della Neve durante il loro attacco concentrato su Saarthal, che portò alla Notte delle Lacrime?",
    "relevant": {
     "saarthal": 2,
-    "imperial-report-on-saarthal": 2
+    "imperial-report-on-saarthal": 1
    }
   },
   {
@@ -3069,7 +3069,7 @@
    "text": "Quale potente artefatto cercavano di conquistare gli Elfi delle Nevi quando attaccarono Saarthal, causando la Notte delle Lacrime?",
    "relevant": {
     "saarthal": 2,
-    "night-of-tears": 2
+    "night-of-tears": 1
    }
   },
   {
@@ -3084,7 +3084,7 @@
    "id": "hop:sea-of-ghosts+morthal",
    "text": "Qual è il nome della donna fantasma che vaga nelle paludi a nord di Morthal, un paese situato sulla costa del Mare dei Fantasmi?",
    "relevant": {
-    "sea-of-ghosts": 2,
+    "sea-of-ghosts": 1,
     "morthal": 2
    }
   },
@@ -3109,7 +3109,7 @@
    "text": "In quali rovine Dwemer Sinderion ha allestito il suo laboratorio da campo mentre studiava la Nirnroot Cremisi?",
    "relevant": {
     "sinderion": 2,
-    "dwemer": 2
+    "dwemer": 1
    }
   },
   {
@@ -3132,7 +3132,7 @@
    "id": "hop:skyrim+moot",
    "text": "Quale artefatto magico, creato dai maghi delle tenute di Skyrim per testare il valore dei potenziali governanti, ha sostituito la Corona Tagliente perduta come simbolo dei monarchi dopo la morte dell'Alto Re Olaf Occhio di Bue?",
    "relevant": {
-    "skyrim": 2,
+    "skyrim": 1,
     "moot": 2
    }
   },
@@ -3196,7 +3196,7 @@
    "id": "hop:solitude+jehanna",
    "text": "Chi sono i fratelli di Solitudine che hanno orchestrato il complotto contro Pjofr Ice-Blade per prendere il controllo delle terre a est di Jehanna?",
    "relevant": {
-    "solitude": 2,
+    "solitude": 1,
     "jehanna": 2
    }
   },
@@ -3204,7 +3204,7 @@
    "id": "hop:solitude+olaf-one-eye",
    "text": "Qual è il nome della festa che si tiene a Solitudine e che brucia ritualmente un'effige dell'Alto Re che imprigionò il drago Numinex?",
    "relevant": {
-    "solitude": 2,
+    "solitude": 1,
     "olaf-one-eye": 2
    }
   },
@@ -3220,7 +3220,7 @@
    "id": "hop:solstheim+solstheim-ashlands",
    "text": "Quale struttura protettiva ha salvato Raven Rock dall'essere sepolta dalla cenere che ha distrutto la Foresta di Hirstaang?",
    "relevant": {
-    "solstheim": 2,
+    "solstheim": 1,
     "solstheim-ashlands": 2
    }
   },
@@ -3237,7 +3237,7 @@
    "text": "Qual è il nome dello stufato gourmet che prende il nome dall'isola dove i leader della Guerra delle Tre Bandiere si incontrarono per lanciare il loro attacco su Coldharbour?",
    "relevant": {
     "stirk": 2,
-    "black-marsh": 2
+    "black-marsh": 1
    }
   },
   {
@@ -3245,7 +3245,7 @@
    "text": "La milizia di Ulfric Stormcloak ha riconquistato con successo il Reach dagli abitanti nativi che si erano ribellati all'occupazione nordica durante la Grande Guerra?",
    "relevant": {
     "stormcloak-rebellion": 2,
-    "reachmen": 2
+    "reachmen": 1
    }
   },
   {
@@ -3301,14 +3301,14 @@
    "text": "Quale sostanza tossica i Dwemer costrinsero i Falmer a consumare a Blackreach, che alla fine causò la cecità degli elfi delle nevi?",
    "relevant": {
     "the-falmer-a-study": 2,
-    "dwemer": 2
+    "dwemer": 1
    }
   },
   {
    "id": "hop:the-improved-emperor-s-guide-to-tamriel-skyrim+jorunn",
    "text": "Jorunn il Re Scaldo, che riunì i Nords dopo che gli Akaviri bruciarono il Palazzo dei Re a Windhelm, studiò mai al Rifugio dello Scaldo sull'Isola d'Oro?",
    "relevant": {
-    "the-improved-emperor-s-guide-to-tamriel-skyrim": 2,
+    "the-improved-emperor-s-guide-to-tamriel-skyrim": 1,
     "jorunn": 2
    }
   },
@@ -3324,7 +3324,7 @@
    "id": "hop:the-reach+tamriel",
    "text": "Qual è il significato in elfico del nome del continente che contiene la Reach?",
    "relevant": {
-    "the-reach": 2,
+    "the-reach": 1,
     "tamriel": 2
    }
   },
@@ -3349,7 +3349,7 @@
    "text": "Qual è il nome del Jarl che governava Windhelm durante la Seconda Era, come menzionato nelle lettere di Reylia a suo marito a Solitude?",
    "relevant": {
     "the-windhelm-letters": 2,
-    "solitude": 2
+    "solitude": 1
    }
   },
   {
@@ -3413,14 +3413,14 @@
    "text": "Perché il Jarl Elisif ha inizialmente cancellato il festival annuale del College dei Bardi, la Bruciatura del Re Olaf?",
    "relevant": {
     "torygg": 2,
-    "bards-college": 2
+    "bards-college": 1
    }
   },
   {
    "id": "hop:tundra-plateau+the-reach",
    "text": "Quale eroe leggendario Reachman ha guidato la ribellione contro l'Impero, facendogli pagare cara l'invasione della terra che confina con l'Altopiano della Tundra?",
    "relevant": {
-    "tundra-plateau": 2,
+    "tundra-plateau": 1,
     "the-reach": 2
    }
   },
@@ -3429,7 +3429,7 @@
    "text": "Ulfric Stormcloak ha aiutato il Jarl Hrolfdir a riprendere Markarth dai Reachmen guidati da Madanach in cambio del permesso di venerare Talos?",
    "relevant": {
     "ulfric-stormcloak": 2,
-    "the-reach": 2
+    "the-reach": 1
    }
   },
   {
@@ -3453,7 +3453,7 @@
    "text": "Come si collega la connessione dell'Albero di Elden nel Grahtwood alla Torre della Sapa Verde con i falliti tentativi di Anumaril di ricreare la Torre Bianco-Oro a Cyrodiil?",
    "relevant": {
     "valenwood": 2,
-    "cyrodiil": 2
+    "cyrodiil": 1
    }
   },
   {
@@ -3485,7 +3485,7 @@
    "text": "Quale Grande Casa custodisce il fianco occidentale di Morrowind lungo le Montagne Velothi, una catena che separa la provincia da Skyrim?",
    "relevant": {
     "velothi-mountains": 2,
-    "morrowind": 2
+    "morrowind": 1
    }
   },
   {
@@ -3509,7 +3509,7 @@
    "text": "Quale Alto Re di Skyrim, eletto dopo la Guerra di Successione, ha governato durante l'era in cui Skyrim ha perso permanentemente i suoi territori in Morrowind?",
    "relevant": {
     "war-of-succession": 2,
-    "morrowind": 2
+    "morrowind": 1
    }
   },
   {
@@ -3532,7 +3532,7 @@
    "id": "hop:whiterun-hold+falkreath-hold",
    "text": "Se viaggio da Riverwood nella contea di Whiterun verso sud fino a Falkreath, che piatto unico di formaggio, stagionato nelle tombe nordiche, dovrei aspettarmi di trovare lì?",
    "relevant": {
-    "whiterun-hold": 2,
+    "whiterun-hold": 1,
     "falkreath-hold": 2
    }
   },
@@ -3540,7 +3540,7 @@
    "id": "hop:winterhold-city+labyrinthian",
    "text": "Quale antica rovina nordica in Hjaalmarch era originariamente la città di Bromjunaar, che serviva come capitale del Culto del Drago prima che il Grande Collasso riducesse Winterhold a una frazione delle sue dimensioni originali?",
    "relevant": {
-    "winterhold-city": 2,
+    "winterhold-city": 1,
     "labyrinthian": 2
    }
   },
@@ -3548,7 +3548,7 @@
    "id": "hop:winterhold-region+night-of-tears",
    "text": "Quale potente artefatto, nascosto sotto le rovine di Saarthal che furono bruciate durante la Notte delle Lacrime, fu successivamente scoperto dal College of Winterhold?",
    "relevant": {
-    "winterhold-region": 2,
+    "winterhold-region": 1,
     "night-of-tears": 2
    }
   },
@@ -3573,7 +3573,7 @@
    "text": "Quali coloni dell'isola di Yokudan furono cacciati dalle rovine ayleide di Salas En intorno al tempo in cui la Peste Thrassiana spazzò Tamriel?",
    "relevant": {
     "yath": 2,
-    "thras": 2
+    "thras": 1
    }
   },
   {

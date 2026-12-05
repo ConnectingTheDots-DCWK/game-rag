@@ -1491,11 +1491,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "skyrim"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "skyrim"
    }
   }
  },
@@ -1504,11 +1504,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "akaviri-potentate"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -1517,11 +1517,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -1530,11 +1530,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "morrowind"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "morrowind"
    }
   }
  },
@@ -1543,11 +1543,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "aldmer"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "aldmer"
    }
   }
  },
@@ -1559,14 +1559,14 @@
      "aldmer": 2
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "aldmer": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "cyrodiil"
    }
   }
  },
@@ -1575,11 +1575,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "rislav-the-righteous"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "rislav-the-righteous"
    }
   }
  },
@@ -1595,7 +1595,7 @@
      "places": 0
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -1606,7 +1606,7 @@
      "places": 0
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "amongst-the-draugr"
    }
   }
  },
@@ -1615,11 +1615,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
-    "answerable": false,
-    "needs_both": true
+    "answerable": true,
+    "answers": "both"
    }
   }
  },
@@ -1628,11 +1628,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "notes-on-yngol-barrow"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "notes-on-yngol-barrow"
    }
   }
  },
@@ -1641,11 +1641,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "atmora"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "atmora"
    }
   }
  },
@@ -1653,12 +1653,12 @@
   "sha": "3fa20c17cabf",
   "judged": {
    "gemma4:31b": {
-    "answerable": true,
-    "needs_both": true
+    "answerable": null,
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -1667,11 +1667,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "aetherium"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "aetherium"
    }
   }
  },
@@ -1680,11 +1680,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "bloodfall"
    }
   }
  },
@@ -1693,11 +1693,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    }
   }
  },
@@ -1709,14 +1709,14 @@
      "yokuda": 0
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "yokuda": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -1725,11 +1725,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "borgas"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "borgas"
    }
   }
  },
@@ -1744,7 +1744,7 @@
      "imperial": 0
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -1754,7 +1754,7 @@
      "imperial": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "brief-history-of-the-empire"
    }
   }
  },
@@ -1763,11 +1763,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "bruma"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "bruma"
    }
   }
  },
@@ -1776,11 +1776,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -1789,11 +1789,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "coterie-of-organized-scholars"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "coterie-of-organized-scholars"
    }
   }
  },
@@ -1802,11 +1802,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "padomaic-ocean"
    }
   }
  },
@@ -1815,11 +1815,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "the-wolf-queen-v8"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "the-wolf-queen-v8"
    }
   }
  },
@@ -1828,11 +1828,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "direnni-hegemony"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "direnni-hegemony"
    }
   }
  },
@@ -1841,11 +1841,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
-    "answerable": false,
-    "needs_both": false
+    "answerable": true,
+    "answers": "dragon"
    }
   }
  },
@@ -1854,11 +1854,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "atlas-of-dragons"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "atlas-of-dragons"
    }
   }
  },
@@ -1866,12 +1866,12 @@
   "sha": "dfa3ea4d7d8b",
   "judged": {
    "gemma4:31b": {
-    "answerable": true,
-    "needs_both": true
+    "answerable": false,
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "skyrim"
    }
   }
  },
@@ -1880,11 +1880,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "first-empire-of-the-nords"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "first-empire-of-the-nords"
    }
   }
  },
@@ -1893,11 +1893,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "merethic-era"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "merethic-era"
    }
   }
  },
@@ -1906,11 +1906,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "blackreach"
    }
   }
  },
@@ -1919,11 +1919,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -1932,11 +1932,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "jorunn-the-skald-king-book"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "jorunn-the-skald-king-book"
    }
   }
  },
@@ -1945,11 +1945,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -1958,11 +1958,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "the-brothers-war"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "the-brothers-war"
    }
   }
  },
@@ -1971,11 +1971,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "eastern-skyrim"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "eastern-skyrim"
    }
   }
  },
@@ -1984,11 +1984,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "ysgramor-dynasty"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "ysgramor-dynasty"
    }
   }
  },
@@ -1997,11 +1997,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2014,7 +2014,7 @@
      "wuunding": null
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -2022,7 +2022,7 @@
      "wuunding": 1
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "eastmarch"
    }
   }
  },
@@ -2031,11 +2031,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "eldergleam"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "eldergleam"
    }
   }
  },
@@ -2050,7 +2050,7 @@
      "elsweyr-confederacy": 0
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -2060,7 +2060,7 @@
      "elsweyr-confederacy": 0
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2074,7 +2074,7 @@
      "elsweyr-confederacy": 0
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -2083,7 +2083,7 @@
      "elsweyr-confederacy": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2092,11 +2092,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "elsweyr"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "elsweyr"
    }
   }
  },
@@ -2108,14 +2108,14 @@
      "yokuda": 1
     },
     "answerable": null,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "yokuda": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2124,11 +2124,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": null,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2137,11 +2137,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2150,11 +2150,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "empire-of-cyrodiil-interregnum"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "empire-of-cyrodiil-interregnum"
    }
   }
  },
@@ -2170,7 +2170,7 @@
      "interregnum": 0
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "morrowind"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -2181,7 +2181,7 @@
      "interregnum": 0
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "morrowind"
    }
   }
  },
@@ -2190,11 +2190,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2206,14 +2206,14 @@
      "shalidor": 0
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "shalidor": 1
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "atmora"
    }
   }
  },
@@ -2222,11 +2222,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "falkreath-hold"
    }
   }
  },
@@ -2235,11 +2235,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "falmer"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "falmer"
    }
   }
  },
@@ -2248,11 +2248,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "reachmen"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "reachmen"
    }
   }
  },
@@ -2264,14 +2264,14 @@
      "kingdoms-of-high-rock": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "kingdoms-of-high-rock": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2280,11 +2280,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2293,11 +2293,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "daggerfall-kingdom"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "daggerfall-kingdom"
    }
   }
  },
@@ -2306,11 +2306,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "morrowind"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "morrowind"
    }
   }
  },
@@ -2319,11 +2319,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "black-marsh"
    }
   }
  },
@@ -2332,11 +2332,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2348,14 +2348,14 @@
      "karth-river": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "great-arch"
    },
    "qwen3.8:27b": {
     "grades": {
      "karth-river": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "great-arch"
    }
   }
  },
@@ -2364,11 +2364,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "great-arch"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "great-arch"
    }
   }
  },
@@ -2377,11 +2377,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "great-war"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "great-war"
    }
   }
  },
@@ -2390,11 +2390,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "morthal"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "morthal"
    }
   }
  },
@@ -2402,12 +2402,12 @@
   "sha": "bfaf3893912d",
   "judged": {
    "gemma4:31b": {
-    "answerable": true,
-    "needs_both": true
+    "answerable": null,
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "skyrim"
    }
   }
  },
@@ -2416,11 +2416,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "camlorn"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "camlorn"
    }
   }
  },
@@ -2429,11 +2429,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "horker"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2442,11 +2442,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "imperial-geographical-society"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "imperial-geographical-society"
    }
   }
  },
@@ -2455,11 +2455,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "ivarstead"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "ivarstead"
    }
   }
  },
@@ -2468,11 +2468,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2481,11 +2481,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2494,11 +2494,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2512,7 +2512,7 @@
      "vrage": 0
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -2520,8 +2520,8 @@
      "nord": 1,
      "vrage": 1
     },
-    "answerable": true,
-    "needs_both": true
+    "answerable": false,
+    "answers": "both"
    }
   }
  },
@@ -2534,7 +2534,7 @@
      "the-rift": null
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "jorunn"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -2542,7 +2542,7 @@
      "the-rift": 0
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "jorunn"
    }
   }
  },
@@ -2551,11 +2551,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "karth-river"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "karth-river"
    }
   }
  },
@@ -2564,11 +2564,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "karthwasten"
    }
   }
  },
@@ -2577,11 +2577,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "karthwasten"
    }
   }
  },
@@ -2594,7 +2594,7 @@
      "pellitine": 2
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -2602,7 +2602,7 @@
      "pellitine": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2611,11 +2611,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
-    "answerable": true,
-    "needs_both": true
+    "answerable": false,
+    "answers": "both"
    }
   }
  },
@@ -2624,11 +2624,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2637,11 +2637,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2653,14 +2653,14 @@
      "empire": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "alessian-empire"
    },
    "qwen3.8:27b": {
     "grades": {
      "empire": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "alessian-empire"
    }
   }
  },
@@ -2669,11 +2669,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2682,11 +2682,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "lefthand-empire"
    }
   }
  },
@@ -2695,11 +2695,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2711,14 +2711,14 @@
      "empire-of-cyrodiil-interregnum": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "longhouse-emperors"
    },
    "qwen3.8:27b": {
     "grades": {
      "empire-of-cyrodiil-interregnum": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "longhouse-emperors"
    }
   }
  },
@@ -2727,11 +2727,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "lost-legends"
    }
   }
  },
@@ -2743,14 +2743,14 @@
      "akavir": null
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "akavir": 0
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "mabjaarn-flame-hair"
    }
   }
  },
@@ -2759,11 +2759,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "mannimarco"
    }
   }
  },
@@ -2772,11 +2772,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    }
   }
  },
@@ -2785,11 +2785,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "atlas-of-dragons"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "atlas-of-dragons"
    }
   }
  },
@@ -2798,11 +2798,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "skyrim"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "skyrim"
    }
   }
  },
@@ -2811,11 +2811,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "thras"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "thras"
    }
   }
  },
@@ -2824,11 +2824,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "dragon-priest"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "dragon-priest"
    }
   }
  },
@@ -2840,14 +2840,14 @@
      "dragon": 0
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "jagged-crown"
    },
    "qwen3.8:27b": {
     "grades": {
      "dragon": 0
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "jagged-crown"
    }
   }
  },
@@ -2856,11 +2856,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "skyrim"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "skyrim"
    }
   }
  },
@@ -2869,11 +2869,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "ulfric-stormcloak"
    }
   }
  },
@@ -2882,11 +2882,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "eastmarch"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "eastmarch"
    }
   }
  },
@@ -2899,7 +2899,7 @@
      "eastern-skyrim": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "nurnhilde"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -2907,7 +2907,7 @@
      "eastern-skyrim": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "nurnhilde"
    }
   }
  },
@@ -2921,7 +2921,7 @@
      "fourth-era": 0
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -2930,7 +2930,7 @@
      "fourth-era": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2939,11 +2939,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    }
   }
  },
@@ -2952,11 +2952,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "old-hroldan"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "old-hroldan"
    }
   }
  },
@@ -2965,11 +2965,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "olenveld"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "olenveld"
    }
   }
  },
@@ -2977,12 +2977,12 @@
   "sha": "703b6e85d3d3",
   "judged": {
    "gemma4:31b": {
-    "answerable": true,
-    "needs_both": true
+    "answerable": false,
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -2991,11 +2991,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    }
   }
  },
@@ -3004,11 +3004,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "first-empire-of-the-nords"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "first-empire-of-the-nords"
    }
   }
  },
@@ -3022,7 +3022,7 @@
      "before-the-ages-of-man": 0
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -3031,7 +3031,7 @@
      "before-the-ages-of-man": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "tamriel"
    }
   }
  },
@@ -3040,11 +3040,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "western-reach"
    }
   }
  },
@@ -3053,11 +3053,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3066,11 +3066,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "axer-rock"
    }
   }
  },
@@ -3078,12 +3078,12 @@
   "sha": "c615bf4059d4",
   "judged": {
    "gemma4:31b": {
-    "answerable": true,
-    "needs_both": false
+    "answerable": false,
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "first-empire-of-the-nords"
    }
   }
  },
@@ -3092,11 +3092,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3105,11 +3105,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3118,11 +3118,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "camorian-empire"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "camorian-empire"
    }
   }
  },
@@ -3136,7 +3136,7 @@
      "elsweyr": 2
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -3145,7 +3145,7 @@
      "elsweyr": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3154,11 +3154,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3167,11 +3167,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "rislav-the-righteous"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "rislav-the-righteous"
    }
   }
  },
@@ -3180,11 +3180,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "volenfell"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "volenfell"
    }
   }
  },
@@ -3199,7 +3199,7 @@
      "snow-elf-empire": 1
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "saarthal"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -3209,7 +3209,7 @@
      "snow-elf-empire": 1
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "saarthal"
    }
   }
  },
@@ -3221,14 +3221,14 @@
      "snow-elf": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "saarthal"
    },
    "qwen3.8:27b": {
     "grades": {
      "snow-elf": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "saarthal"
    }
   }
  },
@@ -3237,11 +3237,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "scandals-of-solitude-s-royalty"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "roleke"
    }
   }
  },
@@ -3250,11 +3250,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "morthal"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "morthal"
    }
   }
  },
@@ -3263,11 +3263,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
-    "answerable": false,
-    "needs_both": true
+    "answerable": true,
+    "answers": "both"
    }
   }
  },
@@ -3279,14 +3279,14 @@
      "kingdoms-of-high-rock": 0
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "kingdoms-of-high-rock": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "mede-dynasty"
    }
   }
  },
@@ -3294,12 +3294,12 @@
   "sha": "c31c2d8e982d",
   "judged": {
    "gemma4:31b": {
-    "answerable": false,
-    "needs_both": false
+    "answerable": true,
+    "answers": "sinderion"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "sinderion"
    }
   }
  },
@@ -3308,11 +3308,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "sky-haven-temple"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3324,14 +3324,14 @@
      "great-arch": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "great-arch": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3340,11 +3340,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "moot"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "moot"
    }
   }
  },
@@ -3353,11 +3353,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3366,11 +3366,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
-    "answerable": true,
-    "needs_both": false
+    "answerable": false,
+    "answers": "watcher-of-stones"
    }
   }
  },
@@ -3378,12 +3378,12 @@
   "sha": "4044845914ab",
   "judged": {
    "gemma4:31b": {
-    "answerable": true,
-    "needs_both": false
+    "answerable": false,
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "snow-elf"
    }
   }
  },
@@ -3392,11 +3392,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3409,7 +3409,7 @@
      "snow-elf": 0
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -3417,7 +3417,7 @@
      "snow-elf": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3429,14 +3429,14 @@
      "snow-elf": 2
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "snow-elf": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "snow-elf-empire"
    }
   }
  },
@@ -3445,11 +3445,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "snowhawk"
    }
   }
  },
@@ -3458,11 +3458,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "jehanna"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "jehanna"
    }
   }
  },
@@ -3471,11 +3471,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "olaf-one-eye"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "olaf-one-eye"
    }
   }
  },
@@ -3484,11 +3484,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3500,14 +3500,14 @@
      "morrowind": 0
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "solstheim-ashlands"
    },
    "qwen3.8:27b": {
     "grades": {
      "morrowind": 0
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "solstheim-ashlands"
    }
   }
  },
@@ -3516,11 +3516,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "main-page"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3532,14 +3532,14 @@
      "three-banners-war": 1
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "stirk"
    },
    "qwen3.8:27b": {
     "grades": {
      "three-banners-war": 1
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "stirk"
    }
   }
  },
@@ -3548,11 +3548,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "stormcloak-rebellion"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "stormcloak-rebellion"
    }
   }
  },
@@ -3567,8 +3567,8 @@
      "elisif-the-fair": 0,
      "ulfric-stormcloak": 0
     },
-    "answerable": true,
-    "needs_both": true
+    "answerable": false,
+    "answers": "stormcloak-rebellion"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -3579,7 +3579,7 @@
      "ulfric-stormcloak": 0
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3588,11 +3588,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "empire"
    }
   }
  },
@@ -3600,12 +3600,12 @@
   "sha": "fb39938d416c",
   "judged": {
    "gemma4:31b": {
-    "answerable": true,
-    "needs_both": false
+    "answerable": false,
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "summerset-isles"
    }
   }
  },
@@ -3613,12 +3613,12 @@
   "sha": "362684ad7445",
   "judged": {
    "gemma4:31b": {
-    "answerable": true,
-    "needs_both": true
+    "answerable": false,
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "jakolar-s-journal"
    }
   }
  },
@@ -3630,14 +3630,14 @@
      "elsweyr": 0
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "elsweyr": 0
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "tamriel"
    }
   }
  },
@@ -3646,11 +3646,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "tamriel"
    }
   }
  },
@@ -3659,11 +3659,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "the-falmer-a-study"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "the-falmer-a-study"
    }
   }
  },
@@ -3676,7 +3676,7 @@
      "jorunn-the-skald-king-book": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "jorunn"
    },
    "qwen3.8:27b": {
     "grades": {
@@ -3684,7 +3684,7 @@
      "jorunn-the-skald-king-book": 2
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "jorunn"
    }
   }
  },
@@ -3693,11 +3693,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "river-yorgrim"
    }
   }
  },
@@ -3706,11 +3706,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "tamriel"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "tamriel"
    }
   }
  },
@@ -3719,11 +3719,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "riften"
    }
   }
  },
@@ -3732,11 +3732,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3745,11 +3745,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "the-windhelm-letters"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "the-windhelm-letters"
    }
   }
  },
@@ -3761,14 +3761,14 @@
      "brief-history-of-the-empire": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "brief-history-of-the-empire": 1
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3777,11 +3777,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
-    "answerable": true,
-    "needs_both": true
+    "answerable": false,
+    "answers": "herne-island"
    }
   }
  },
@@ -3789,12 +3789,12 @@
   "sha": "b8a52f2ec901",
   "judged": {
    "gemma4:31b": {
-    "answerable": true,
-    "needs_both": true
+    "answerable": false,
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "padomaic-ocean"
    }
   }
  },
@@ -3806,14 +3806,14 @@
      "jerall-mountains": 0
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "jerall-mountains": 1
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "three-banners-war"
    }
   }
  },
@@ -3822,11 +3822,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": true
+    "answers": "jorunn"
    }
   }
  },
@@ -3835,11 +3835,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "jorunn-the-skald-king-book"
    }
   }
  },
@@ -3848,11 +3848,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    }
   }
  },
@@ -3861,11 +3861,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "torygg"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "torygg"
    }
   }
  },
@@ -3874,11 +3874,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "the-reach"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "the-reach"
    }
   }
  },
@@ -3887,11 +3887,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "ulfric-stormcloak"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "ulfric-stormcloak"
    }
   }
  },
@@ -3900,11 +3900,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    }
   }
  },
@@ -3913,11 +3913,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3926,11 +3926,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "valenwood"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "valenwood"
    }
   }
  },
@@ -3939,11 +3939,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "valenwood"
    }
   }
  },
@@ -3952,11 +3952,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3968,14 +3968,14 @@
      "tiber-septim": 2
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "tiber-septim": 2
     },
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -3984,11 +3984,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "velothi-mountains"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "velothi-mountains"
    }
   }
  },
@@ -4000,14 +4000,14 @@
      "morrowind": 1
     },
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
      "morrowind": 1
     },
     "answerable": true,
-    "needs_both": false
+    "answers": "velothi-mountains"
    }
   }
  },
@@ -4016,11 +4016,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
-    "answerable": null,
-    "needs_both": true
+    "answerable": true,
+    "answers": "both"
    }
   }
  },
@@ -4029,11 +4029,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "war-of-succession"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "war-of-succession"
    }
   }
  },
@@ -4042,11 +4042,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "flaccus-terentius"
    }
   }
  },
@@ -4055,11 +4055,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "skyrim"
    }
   }
  },
@@ -4068,11 +4068,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "falkreath-hold"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "falkreath-hold"
    }
   }
  },
@@ -4081,11 +4081,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "labyrinthian"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "labyrinthian"
    }
   }
  },
@@ -4094,11 +4094,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "night-of-tears"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "night-of-tears"
    }
   }
  },
@@ -4107,11 +4107,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -4120,11 +4120,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": false,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -4133,11 +4133,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "yath"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": false
+    "answers": "yath"
    }
   }
  },
@@ -4145,12 +4145,12 @@
   "sha": "d2108877db0d",
   "judged": {
    "gemma4:31b": {
-    "answerable": true,
-    "needs_both": true
+    "answerable": false,
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "yokuda"
    }
   }
  },
@@ -4159,11 +4159,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "hero"
    }
   }
  },
@@ -4172,11 +4172,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": false,
-    "needs_both": false
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "yokudan-empire"
    }
   }
  },
@@ -4185,11 +4185,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    }
   }
  },
@@ -4198,11 +4198,11 @@
   "judged": {
    "gemma4:31b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "both"
    },
    "qwen3.8:27b": {
     "answerable": true,
-    "needs_both": true
+    "answers": "direnni-hegemony"
    }
   }
  },

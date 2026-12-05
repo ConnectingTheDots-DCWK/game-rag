@@ -15,8 +15,9 @@ fact, and nobody has read the questions. Two jobs fix them:
   `game-rag-testbed run <suite> --out <run> --evidence <evidence>`; both go
   in .cache/review/, because evidence quotes the corpus.
 - qa: a fixed random sample of the questions, each next to its source page,
-  kept, rejected or rewritten. The share rejected is the suite's noise
-  rate, which `stats` reports with its interval. Once judges have checked
+  kept, rejected or rewritten; a multi-hop question is kept as needing
+  both pages, or as answered by one alone. The share rejected is the
+  suite's noise rate, which `stats` reports with its interval. Once judges have checked
   the questions, the ones they flag follow the sample.
 
 Local models can do most of it first (judge.py): two judges grade the
@@ -130,12 +131,30 @@ def judged_docs(record):
     return docs
 
 
-def flagged(record, judges=JUDGES):
-    """Whether a judge doubts the question: unanswerable from its page, its
-    quote not in the page (null), or a multi-hop question one page answers."""
+def one_page(record, judges=JUDGES):
+    """For a multi-hop question, the page that alone answers it: a person's
+    call if they made one, else the page every judge named with a quote
+    from it. None if it needs both pages or the judges differ."""
+    if "answers" in record:
+        return None if record["answers"] == "both" else record["answers"]
     js = [record.get("judged", {}).get(m, {}) for m in judges]
-    return any("answerable" in j and (j["answerable"] is not True or j.get("needs_both") is False)
-               for j in js)
+    if not all(j.get("answerable") is True for j in js):
+        return None
+    pages = {j.get("answers") for j in js}
+    return pages.pop() if len(pages) == 1 and "both" not in pages else None
+
+
+def flagged(record, judges=JUDGES):
+    """Whether the judges doubt the question: one says its page does not
+    answer it or quoted what is not there (null), or, multi-hop, they do
+    not name the same page answering, or "both"."""
+    js = [record.get("judged", {}).get(m, {}) for m in judges]
+    if not any("answerable" in j for j in js):
+        return False
+    if any(j.get("answerable") is not True for j in js):
+        return True
+    pages = [j["answers"] for j in js if "answers" in j]
+    return None in pages or len(set(pages)) > 1
 
 
 def merge_judged(decisions, qid, text, model, outcome):
@@ -149,6 +168,10 @@ def merge_judged(decisions, qid, text, model, outcome):
     mine = judged.setdefault(model, {})
     if "grades" in outcome:
         mine["grades"] = {**mine.get("grades", {}), **outcome["grades"]}
+    else:
+        # A QA outcome replaces the last one whole: a field the new prompt
+        # no longer asks for must not linger.
+        judged[model] = mine = {k: v for k, v in mine.items() if k == "grades"}
     mine.update({k: v for k, v in outcome.items() if k != "grades"})
     record["judged"] = judged
     decisions[qid] = record
@@ -212,7 +235,9 @@ def apply(queries, decisions, judges=False):
     """The base questions with their decisions applied, in order: rejected
     ones dropped, rewritten ones rewritten, pooled grades added to their
     judgements; with `judges`, the judges' consensus too, a person's grade
-    overriding it. Returns (queries, ids rewritten, applied, stale): a
+    overriding it. A multi-hop question one page answers (`one_page`) keeps
+    that page at 2 and the other drops to 1: it no longer counts as
+    multi-hop. Returns (queries, ids rewritten, applied, stale): a
     decision whose question is gone or was regenerated is stale and changes
     nothing."""
     out, edited, applied = [], set(), set()
@@ -234,6 +259,15 @@ def apply(queries, decisions, judges=False):
         added = {d: g for d, g in grades.items() if g > 0 and d not in q["relevant"]}
         if added:
             q["relevant"] = {**q["relevant"], **added}
+        # The judges read the question as generated; on a rewrite only a
+        # person's call stands.
+        alone = one_page(r) if q["id"] not in edited else r.get("answers")
+        pair = q["id"].removeprefix("hop:").split("+") if q["id"].startswith("hop:") else []
+        if alone in pair:
+            # Only the other page of the pair drops: a page the pool added
+            # keeps its grade.
+            q["relevant"] = {d: (1 if d in pair and d != alone else g)
+                             for d, g in q["relevant"].items()}
         out.append(q)
     return out, edited, len(applied), sorted(set(decisions) - applied)
 
@@ -379,6 +413,20 @@ def stats(corpus, queries, decisions):
         lines.append(f"Judges, QA: {len(qa_judged)} questions checked, {flags} flagged "
                      f"({flags / len(qa_judged):.1%}); of {len(rejects)} the person rejected, "
                      f"{caught} were flagged")
+        hops = {q: r for q, r in qa_judged.items() if q.startswith("hop:")}
+        if hops:
+            judges_only = {q: {k: v for k, v in r.items() if k != "answers"}
+                           for q, r in hops.items()}
+            alone = sum(one_page(r) is not None for r in judges_only.values())
+            both = sum(not flagged(r) and one_page(r) is None for r in judges_only.values())
+            called = [(r["answers"], one_page(judges_only[q]) or
+                       ("both" if not flagged(judges_only[q]) else None))
+                      for q, r in hops.items() if "answers" in r]
+            same = sum(a == b for a, b in called)
+            lines.append(f"Judges, multi-hop: of {len(hops)}, one page answers {alone} "
+                         f"(no longer counted as multi-hop), both needed {both}, "
+                         f"disputed {len(hops) - alone - both}; the person agreed on "
+                         f"{same} of {len(called)}")
     if stale:
         lines.append(f"Stale (question gone or regenerated): {', '.join(sorted(stale))}")
     return lines
@@ -388,7 +436,9 @@ def stats(corpus, queries, decisions):
 # only how a person sees them and answers.
 
 KEYS = {"pool": "0 not relevant  1 context  2 answers  Tab source  r reject question",
-        "qa": "y keep  r reject  e rewrite  Tab other page"}
+        "qa": "y keep  r reject  e rewrite  Tab other page",
+        "hop": "y keep, needs both  1/2 keep, page 1/2 answers alone  r reject  e rewrite  "
+               "Tab other page"}
 COMMON = "j/k PgUp/PgDn scroll  s skip  n note  u undo  q quit"
 
 
@@ -501,7 +551,8 @@ def said(job, reply):
     if job == "pool":
         return f"grade {reply.get('grade')}: “{reply.get('quote', '')}”"
     verdict = "answers it" if reply.get("answerable") else "says the page does not answer"
-    both = {True: ", needs both pages", False: ", needs one page only"}.get(reply.get("needs_both"), "")
+    both = {"BOTH": ", needs both pages", "FIRST": ", page 1 answers alone",
+            "SECOND": ", page 2 answers alone"}.get(reply.get("pages"), "")
     return f"{verdict}{both}: {reply.get('answer', '')} — “{reply.get('quote', '')}”"
 
 
@@ -552,7 +603,8 @@ def session(scr, job, items, corpus, english, decisions, name, evidence, replies
                         header.append((f"{m} {said(job, reply[target])}", 0))
             if note:
                 header.append((f"note: {note}", ui.c.A_DIM))
-            limit = ui.draw(header, body, (KEYS[job], COMMON), highlight, scroll)
+            hop = job == "qa" and qid.startswith("hop:")
+            limit = ui.draw(header, body, (KEYS["hop" if hop else job], COMMON), highlight, scroll)
             k = scr.get_wch()
             room = max(1, h - len(header) - 4)
             if k in ("j", ui.c.KEY_DOWN):
@@ -599,6 +651,10 @@ def session(scr, job, items, corpus, english, decisions, name, evidence, replies
                         record.update({"qa": True} if job == "qa" else {"grades": {}})
                 elif job == "qa" and k == "y":
                     record = {"verdict": "keep", "qa": True}
+                    if hop:
+                        record["answers"] = "both"
+                elif hop and k in ("1", "2") and int(k) <= len(docs):
+                    record = {"verdict": "keep", "qa": True, "answers": docs[int(k) - 1]}
                 elif job == "qa" and k == "e":
                     text = ui.ask("rewrite: ", en)
                     if text and text != en:

@@ -80,10 +80,18 @@ invalid. Then the person sees only:
 
 - the documents the judges disagree on, or judged invalidly, with both
   judges' grades and quotes;
-- the questions a judge flags as unanswerable from their page, or as a
-  multi-hop question one page answers, with both judges' answers;
+- the questions a judge flags as unanswerable from their page, or
+  multi-hop questions where the judges differ on which page answers
+  (first, second, or both needed), with both judges' answers;
 - the audit, shown blind: a fixed quarter of the pooled questions in full,
   and the fixed QA sample.
+
+A multi-hop question that both judges say one page answers alone, each
+quoting that page, stays in the suite with that page at grade 2 and the
+other at 1: it no longer counts as multi-hop, which in a suite means two
+pages graded 2. In `qa`, a person keeps a multi-hop question with `y`
+(both pages needed) or `1`/`2` (that page alone answers), and their call
+overrides the judges'; on a rewritten question only theirs counts.
 
 The judges never reject a question; they only flag one. Their pool grades
 reach a suite only once the audit is complete and their consensus agrees

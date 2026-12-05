@@ -48,7 +48,9 @@ version may break the API.
   checked against the text. A person then sees only what the judges
   dispute or flag, and a blind audit; the judges' pool grades are applied
   only once the audit is complete and their consensus agrees with the
-  person (weighted kappa of at least 0.6).
+  person (weighted kappa of at least 0.6). A multi-hop question that both
+  judges, or the person, say one page answers alone keeps that page at
+  grade 2 and the other at 1, and no longer counts as multi-hop.
 - The `uesp.en` and `uesp.it-en` suites: 309 lore pages of the Unofficial
   Elder Scrolls Pages around Skyrim, fetched at pinned revisions into
   `.cache/` by `testbed/corpora/uesp/fetch.py` (CC BY-SA, never committed),

@@ -210,6 +210,60 @@ class Judges(unittest.TestCase):
         self.assertTrue(review.merge_judged(decisions, "a", "old", A_JUDGE, {"grades": {"x": 1}}))
         self.assertTrue(review.merge_judged(decisions, "a", "old", A_JUDGE, {"grades": {"y": 0}}))
         self.assertEqual(decisions["a"]["judged"][A_JUDGE]["grades"], {"x": 1, "y": 0})
+        # A QA outcome replaces the last QA outcome, grades kept.
+        decisions["a"]["judged"][A_JUDGE]["needs_both"] = False
+        self.assertTrue(review.merge_judged(decisions, "a", "old", A_JUDGE, {"answerable": True}))
+        self.assertEqual(decisions["a"]["judged"][A_JUDGE],
+                         {"grades": {"x": 1, "y": 0}, "answerable": True})
+
+
+def hop(said_a, said_b, **extra):
+    """A multi-hop record: what each judge said answers it."""
+    return {"sha": review.sha(HOP["text"]), **extra,
+            "judged": {A_JUDGE: {"answerable": True, "answers": said_a},
+                       B_JUDGE: {"answerable": True, "answers": said_b}}}
+
+
+HOP = q("hop:a+b", relevant={"a": 2, "b": 2})
+
+
+class OnePage(unittest.TestCase):
+    def test_one_page_needs_every_judge_naming_it_and_a_person_overrides(self):
+        self.assertEqual(review.one_page(hop("a", "a")), "a")
+        for differ in (hop("a", "b"), hop("a", "both"), hop("both", "both"), hop("a", None)):
+            self.assertIsNone(review.one_page(differ))
+        unsure = hop("a", "a")
+        unsure["judged"][B_JUDGE]["answerable"] = None
+        self.assertIsNone(review.one_page(unsure))
+        self.assertEqual(review.one_page(hop("both", "both", answers="b")), "b")
+        self.assertIsNone(review.one_page(hop("a", "a", answers="both")))
+
+    def test_flagged_when_judges_differ_on_the_page_not_when_they_agree(self):
+        self.assertFalse(review.flagged(hop("a", "a")))
+        self.assertFalse(review.flagged(hop("both", "both")))
+        self.assertTrue(review.flagged(hop("a", "b")))
+        self.assertTrue(review.flagged(hop("a", "both")))
+        self.assertTrue(review.flagged(hop("a", None)))
+        self.assertTrue(review.flagged(hop(None, None)))
+        self.assertTrue(review.flagged({"judged": {A_JUDGE: {"answerable": False},
+                                                   B_JUDGE: {"answerable": True}}}))
+        self.assertFalse(review.flagged({"judged": {A_JUDGE: {"grades": {"x": 2}}}}))
+
+    def test_a_page_that_answers_alone_keeps_2_and_the_other_drops_to_1(self):
+        relevant = lambda r: review.apply([HOP], {HOP["id"]: r})[0][0]["relevant"]
+        self.assertEqual(relevant(hop("b", "b")), {"a": 1, "b": 2})
+        pooled = hop("b", "b", grades={"x": 2})
+        self.assertEqual(relevant(pooled), {"a": 1, "b": 2, "x": 2})
+        self.assertEqual(relevant(hop("b", "b", answers="both")), {"a": 2, "b": 2})
+        self.assertEqual(relevant(hop("both", "both", answers="a")), {"a": 2, "b": 1})
+        # Rewritten, the judges' reading is of other text: only a person's stands.
+        edit = hop("b", "b", verdict="edit", text="Which page now?")
+        self.assertEqual(relevant(edit), {"a": 2, "b": 2})
+        self.assertEqual(relevant({**edit, "answers": "a"}), {"a": 2, "b": 1})
+        # A single-page question is never relabelled, whatever a record says.
+        single = q("c+d", relevant={"c": 2, "d": 2})
+        r = {"sha": review.sha(single["text"]), "answers": "d"}
+        self.assertEqual(review.apply([single], {"c+d": r})[0][0]["relevant"], {"c": 2, "d": 2})
 
 
 class Quotes(unittest.TestCase):
@@ -233,12 +287,23 @@ class Quotes(unittest.TestCase):
                                              passage))
         self.assertIsNone(judge.pool_outcome(None, passage))
         self.assertEqual(judge.qa_outcome({"quote": "nothing like it", "answerable": False},
-                                          passage, False), {"answerable": False})
+                                          passage), {"answerable": False})
         self.assertEqual(judge.qa_outcome({"quote": "nothing like it", "answerable": True},
-                                          passage, False), {"answerable": None})
-        self.assertEqual(judge.qa_outcome({"quote": "ruled the hold for forty years",
-                                           "answerable": True, "needs_both": False},
-                                          passage, True), {"answerable": True, "needs_both": False})
+                                          passage), {"answerable": None})
+
+    def test_a_hop_names_the_page_that_answers_only_if_the_quote_is_there(self):
+        pages = [("a", "He ruled the hold for forty years."), ("b", "His sister ruled after him.")]
+        page = " ".join(t for _, t in pages)
+        said = lambda which, quote: judge.qa_outcome(
+            {"quote": quote, "answerable": True, "pages": which}, page, pages)
+        self.assertEqual(said("FIRST", "ruled the hold for forty years"),
+                         {"answerable": True, "answers": "a"})
+        self.assertEqual(said("SECOND", "His sister ruled after him"),
+                         {"answerable": True, "answers": "b"})
+        self.assertEqual(said("SECOND", "ruled the hold for forty years")["answers"], None)
+        self.assertEqual(said("BOTH", "ruled the hold for forty years")["answers"], "both")
+        self.assertEqual(said("NEITHER", "ruled the hold for forty years")["answers"], None)
+        self.assertEqual(judge.qa_outcome(None, page, pages), {"answerable": None, "answers": None})
 
     def test_the_pool_passage_adds_the_closest_paragraphs_the_chunk_lacks(self):
         page = "Maven Black-Briar runs the Thieves Guild.\n\nRiften has a lake.\n\n" \
