@@ -21,3 +21,4 @@ mark it **Superseded by** another; the reasoning at the time stays readable.
 | [A pack is read from bytes the host owns](a-pack-is-read-from-bytes-the-host-owns.md) | Accepted |
 | [Scoring is game-aware, transparent and the host's to weigh](scoring-is-game-aware.md) | Proposed |
 | [A question its asker cannot answer is judged on leaks, not accuracy](a-question-its-asker-cannot-answer-is-judged-on-leaks.md) | Accepted |
+| [Retrieval is reported as Hit Rate, MRR, nDCG, Recall and Leak Rate](retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks.md) | Accepted |

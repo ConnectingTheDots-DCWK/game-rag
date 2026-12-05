@@ -57,6 +57,37 @@ fn ndcg_is_one_for_the_ideal_order_and_less_otherwise() {
 }
 
 #[test]
+fn a_hit_is_any_relevant_document_in_the_first_k() {
+    // `a` and `b` are relevant, `c` is graded 0.
+    assert!(close(metrics::hit_at(&["c", "x", "b"], &qrels(), 2), 0.0));
+    assert!(close(metrics::hit_at(&["c", "x", "b"], &qrels(), 3), 1.0));
+    // One of two is a full hit, half the recall.
+    assert!(close(metrics::hit_at(&["b"], &qrels(), 1), 1.0));
+    assert!(close(metrics::recall_at(&["b"], &qrels(), 1), 0.5));
+}
+
+#[test]
+fn the_interval_brackets_the_mean_and_narrows_with_more_queries() {
+    let few: Vec<f64> = (0..20).map(|i| f64::from(i % 2)).collect();
+    let many: Vec<f64> = (0..2000).map(|i| f64::from(i % 2)).collect();
+    let (f, m) = (metrics::interval(&few), metrics::interval(&many));
+    assert!(f.low < 0.5 && 0.5 < f.high, "{f:?}");
+    assert!(m.low < 0.5 && 0.5 < m.high, "{m:?}");
+    // About ±0.22 for 20 coin flips, ±0.022 for 2,000.
+    assert!(f.high - f.low > 0.3 && f.high - f.low < 0.55, "{f:?}");
+    assert!(m.high - m.low > 0.03 && m.high - m.low < 0.055, "{m:?}");
+    // The same values, the same interval: reports are reproducible.
+    assert_eq!(metrics::interval(&few), f);
+    assert_eq!(
+        metrics::interval(&[0.7; 5]),
+        metrics::Interval {
+            low: 0.7,
+            high: 0.7
+        }
+    );
+}
+
+#[test]
 fn nothing_relevant_scores_zero_not_nan() {
     let none = Judgements::from_iter([("a", 0)]);
     assert!(close(metrics::recall_at(&["a"], &none, 1), 0.0));
@@ -75,6 +106,7 @@ fn a_query_missing_from_the_run_counts_as_a_miss() {
     let run = Run::from([("q1".to_owned(), vec!["a".to_owned()])]);
     let report = suite.score(&run);
     assert!(close(report.mean.mrr, 0.5));
+    assert_eq!(report.mean.hit_rate, vec![(1, 0.5)]);
     assert_eq!(report.mean.recall, vec![(1, 0.5)]);
 }
 
@@ -118,9 +150,9 @@ fn a_suite_scores_leaks_only_where_it_says_who_asks() {
         ("q2".to_owned(), vec!["a".to_owned(), "z".to_owned()]),
     ]);
     let report = suite.score(&run);
-    assert!(close(report.per_query[0].1.leak, 0.5));
-    assert!(close(report.per_query[1].1.leak, 0.0));
-    assert!(close(report.mean.leak, 0.25));
+    assert!(close(report.per_query[0].1.leak_rate, 0.5));
+    assert!(close(report.per_query[1].1.leak_rate, 0.0));
+    assert!(close(report.mean.leak_rate, 0.25));
 }
 
 #[test]
@@ -154,5 +186,5 @@ fn a_question_the_asker_cannot_answer_is_judged_on_leaks_alone() {
     assert_eq!(report.answerable, 1);
     // Its zero MRR does not drag the mean; its leak counts.
     assert!(close(report.mean.mrr, 1.0));
-    assert!(close(report.mean.leak, 0.25));
+    assert!(close(report.mean.leak_rate, 0.25));
 }
