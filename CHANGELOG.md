@@ -24,6 +24,8 @@ version may break the API.
 - `game-rag-bake`: `Options::batch` defaults to 1, so each chunk is embedded
   alone, as a query is: under a quantised model a chunk's vector otherwise
   depends on the chunks batched with it.
+- `tool/fetch_model.sh large-int8` fetches multilingual-e5-large's int8
+  export, for comparison; the default stays small.
 
 ### Added
 
