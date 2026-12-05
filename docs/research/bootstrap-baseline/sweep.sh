@@ -30,8 +30,8 @@ for model in f32 int8; do
       row() { awk -v k="$1" '$1 == k { print }' <<<"$text"; }
       at() { row "$1" | tr ' ' '\n' | grep -A1 "^@$2$" | tail -1; }
       printf "%-15s %-5s %-24s %6s %6s %6s %7s %5s %6s\n" "$suite" "$model" "${w:-default}" \
-        "$(row MRR | awk '{print $2}')" "$(at recall 1)" "$(at recall 5)" "$(at nDCG 5)" \
-        "$(row leak | awk '{print $2}')" "$(row latency | awk '{print $3}')"
+        "$(row MRR | awk '{print $2}')" "$(at Recall 1)" "$(at Recall 5)" "$(at nDCG 5)" \
+        "$(row LeakRate | awk '{print $2}')" "$(row Latency | awk '{print $3}')"
     done
   done
 done

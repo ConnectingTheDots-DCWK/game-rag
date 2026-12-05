@@ -25,8 +25,8 @@ for m in small large; do
         --weights "$ws" --out "$out/$s.$m.$w.json"; } 2>&1 )
       row() { awk -v k="$1" '$1 == k { print }' <<<"$text"; }
       printf "%-15s %-6s %-10s %6s %6s %5s %6s %7s %7s\n" "$s" "$m" "$w" \
-        "$(row MRR | awk '{print $2}')" "$(row recall | awk '{print $7}')" \
-        "$(row leak | awk '{print $2}')" "$(row latency | awk '{print $3}')" \
+        "$(row MRR | awk '{print $2}')" "$(row Recall | awk '{print $7}')" \
+        "$(row LeakRate | awk '{print $2}')" "$(row Latency | awk '{print $3}')" \
         "$(( $(row RSS | awk '{print $2}') / 1024 ))" "$first"
     done
   done

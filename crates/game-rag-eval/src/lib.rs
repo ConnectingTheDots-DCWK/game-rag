@@ -15,6 +15,7 @@
 //! let qrels = Judgements::from_iter([("blacksmith-bio", 2), ("forge-quest", 1)]);
 //! let ranked = ["tavern", "blacksmith-bio", "forge-quest"];
 //! assert_eq!(metrics::recall_at(&ranked, &qrels, 2), 0.5);
+//! assert_eq!(metrics::hit_at(&ranked, &qrels, 2), 1.0);
 //! assert_eq!(metrics::reciprocal_rank(&ranked, &qrels), 0.5);
 //! ```
 

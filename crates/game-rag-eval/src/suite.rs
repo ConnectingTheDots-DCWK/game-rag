@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, HashSet};
 
 use serde::{Deserialize, Serialize};
 
-use crate::metrics;
+use crate::metrics::{self, Interval};
 
 /// Graded relevance judgements for one query: document id to grade. A grade
 /// of `0` or less means not relevant (see [`crate::metrics`]).
@@ -83,20 +83,24 @@ fn default_cutoffs() -> Vec<usize> {
 /// What a retriever answered: query id to document ids in rank order.
 pub type Run = BTreeMap<String, Vec<String>>;
 
-/// Metrics for one query, or their mean over a suite.
+/// Metrics for one query, or their mean over a suite: the set ADR
+/// *retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks* chose,
+/// under the names RAG evaluations use.
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 pub struct Scores {
-    /// Mean reciprocal rank (for one query, its reciprocal rank).
+    /// `(k, Hit Rate@k)` for each cutoff: did the answer reach the top `k`
+    /// ([`metrics::hit_at`]).
+    pub hit_rate: Vec<(usize, f64)>,
+    /// Mean Reciprocal Rank (for one query, its reciprocal rank).
     pub mrr: f64,
-    /// `(k, recall@k)` for each cutoff.
-    pub recall: Vec<(usize, f64)>,
-    /// `(k, precision@k)` for each cutoff.
-    pub precision: Vec<(usize, f64)>,
-    /// `(k, nDCG@k)` for each cutoff.
+    /// `(k, nDCG@k)` for each cutoff: the ranking, with grades.
     pub ndcg: Vec<(usize, f64)>,
-    /// The [leak rate](crate::metrics::leak_rate); 0 for a query with no
+    /// `(k, Recall@k)` for each cutoff: how many of the relevant documents,
+    /// for questions that need more than one.
+    pub recall: Vec<(usize, f64)>,
+    /// The [Leak Rate](crate::metrics::leak_rate); 0 for a query with no
     /// `accessible` set, where nothing can leak.
-    pub leak: f64,
+    pub leak_rate: f64,
 }
 
 /// A run scored against a suite.
@@ -106,7 +110,7 @@ pub struct Report {
     pub suite: String,
     /// Per query id, in suite order.
     pub per_query: Vec<(String, Scores)>,
-    /// The means. Accuracy (MRR, recall, precision, nDCG) is averaged over
+    /// The means. Accuracy (Hit Rate, MRR, nDCG, Recall) is averaged over
     /// the answerable queries; leak over every query. A query the run has
     /// no entry for scores zero and counts: missing an answer is a wrong
     /// answer.
@@ -114,6 +118,10 @@ pub struct Report {
     /// How many queries have a relevant document. The rest are asked by
     /// someone who cannot know the answer, and are judged on leaks alone.
     pub answerable: usize,
+    /// The 95% interval on [`Scores::mrr`]: how far the mean could move on
+    /// another sample of questions like these. Differences between two
+    /// runs smaller than about half its width are noise.
+    pub mrr_interval: Interval,
 }
 
 impl Suite {
@@ -166,11 +174,18 @@ impl Suite {
             .map(|q| q.relevant.relevant_count() > 0)
             .collect();
         let mean = mean(&per_query, &answerable, &self.cutoffs);
+        let rr: Vec<f64> = per_query
+            .iter()
+            .zip(&answerable)
+            .filter(|(_, a)| **a)
+            .map(|((_, s), _)| s.mrr)
+            .collect();
         Report {
             suite: self.name.clone(),
             per_query,
             mean,
-            answerable: answerable.iter().filter(|&&a| a).count(),
+            answerable: rr.len(),
+            mrr_interval: metrics::interval(&rr),
         }
     }
 
@@ -183,11 +198,11 @@ impl Suite {
                 .collect()
         };
         Scores {
+            hit_rate: at(metrics::hit_at),
             mrr: metrics::reciprocal_rank(ranked, qrels),
-            recall: at(metrics::recall_at),
-            precision: at(metrics::precision_at),
             ndcg: at(metrics::ndcg_at),
-            leak: q.accessible.as_ref().map_or(0.0, |a| {
+            recall: at(metrics::recall_at),
+            leak_rate: q.accessible.as_ref().map_or(0.0, |a| {
                 metrics::leak_rate(
                     ranked,
                     &a.iter().map(String::as_str).collect::<HashSet<_>>(),
@@ -214,10 +229,10 @@ fn mean(per_query: &[(String, Scores)], answerable: &[bool], cutoffs: &[usize]) 
             .collect()
     };
     Scores {
+        hit_rate: avg(|s| &s.hit_rate),
         mrr: scored.iter().map(|s| s.mrr).sum::<f64>() / n,
-        recall: avg(|s| &s.recall),
-        precision: avg(|s| &s.precision),
         ndcg: avg(|s| &s.ndcg),
-        leak: per_query.iter().map(|(_, s)| s.leak).sum::<f64>() / all,
+        recall: avg(|s| &s.recall),
+        leak_rate: per_query.iter().map(|(_, s)| s.leak_rate).sum::<f64>() / all,
     }
 }

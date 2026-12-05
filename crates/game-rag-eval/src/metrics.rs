@@ -1,5 +1,9 @@
 //! The standard ranking metrics, over one query's ranked ids and judgements.
 //!
+//! A report shows Hit Rate, MRR, nDCG, Recall and Leak Rate (ADR
+//! *retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks*);
+//! [`precision_at`] stays for callers who want it.
+//!
 //! Conventions, the same as `trec_eval`'s so numbers can be compared with
 //! published ones:
 //!
@@ -17,6 +21,8 @@
 use std::collections::HashSet;
 use std::hash::BuildHasher;
 
+use serde::Serialize;
+
 use crate::Judgements;
 
 /// Fraction of the relevant documents found in the first `k` ranks.
@@ -27,6 +33,20 @@ pub fn recall_at<S: AsRef<str>>(ranked: &[S], qrels: &Judgements, k: usize) -> f
         return 0.0;
     }
     hits_at(ranked, qrels, k) as f64 / relevant as f64
+}
+
+/// `1.0` if any relevant document is in the first `k` ranks, else `0.0`:
+/// whether the answer reached a context of `k` results at all. Its mean
+/// over queries is the **Hit Rate** (`trec_eval`'s `success@k`). Equal to
+/// recall@k when a query has one relevant document; below it when a query
+/// needs several, of which this asks for any.
+#[must_use]
+pub fn hit_at<S: AsRef<str>>(ranked: &[S], qrels: &Judgements, k: usize) -> f64 {
+    if hits_at(ranked, qrels, k) > 0 {
+        1.0
+    } else {
+        0.0
+    }
 }
 
 /// Fraction of the first `k` ranks that are relevant. Divides by `k`, not by
@@ -87,6 +107,55 @@ pub fn leak_rate<S: AsRef<str>, H: BuildHasher>(
         0.0
     } else {
         leaked as f64 / returned as f64
+    }
+}
+
+/// A 95% confidence interval on a mean, by bootstrap over the queries.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize)]
+pub struct Interval {
+    /// The 2.5th percentile of the resampled means.
+    pub low: f64,
+    /// The 97.5th percentile.
+    pub high: f64,
+}
+
+/// A 95% interval on the mean of `values` (one per query), by percentile
+/// bootstrap: 2,000 resamples, from a fixed seed so the same values always
+/// give the same interval. It says how far the mean could move on another
+/// sample of questions like these; two runs whose means differ by less than
+/// about half its width cannot be told apart. `[0, 0]` for no values.
+#[must_use]
+pub fn interval(values: &[f64]) -> Interval {
+    const RESAMPLES: usize = 2000;
+    if values.is_empty() {
+        return Interval::default();
+    }
+    let n = values.len();
+    // SplitMix64: enough for resampling, and no dependency or clock, so it
+    // builds for wasm and repeats exactly.
+    let mut state: u64 = 0x9E37_79B9_7F4A_7C15;
+    let mut next = || {
+        state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
+    };
+    let mut means: Vec<f64> = (0..RESAMPLES)
+        .map(|_| {
+            let sum: f64 = (0..n)
+                .map(|_| {
+                    let i = usize::try_from(next() % n as u64).expect("below n, a usize");
+                    values[i]
+                })
+                .sum();
+            sum / n as f64
+        })
+        .collect();
+    means.sort_by(f64::total_cmp);
+    Interval {
+        low: means[RESAMPLES * 25 / 1000],
+        high: means[RESAMPLES * 975 / 1000 - 1],
     }
 }
 
