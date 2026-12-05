@@ -35,6 +35,14 @@ version may break the API.
 
 ### Added
 
+- `testbed/suites/review.py`: a person's review of a generated suite in the
+  terminal, stdlib Python only. `pool` grades the documents retrieval ranked
+  above a question's first judged one, worst-ranked questions first; `qa`
+  keeps, rejects or rewrites a fixed random sample; `stats` reports the
+  noise rate with its 95% Wilson interval. Decisions are committed in
+  `testbed/reviews/<corpus>.json`, and `generate.py` applies them when it
+  writes the suites. `game-rag-testbed run --evidence <file>` writes the
+  chunk that ranked each document, for `pool` to show.
 - The `uesp.en` and `uesp.it-en` suites: 309 lore pages of the Unofficial
   Elder Scrolls Pages around Skyrim, fetched at pinned revisions into
   `.cache/` by `testbed/corpora/uesp/fetch.py` (CC BY-SA, never committed),

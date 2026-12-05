@@ -30,6 +30,13 @@ Judgements are the generating document only (grade 2), or both documents of
 a multi-hop pair. Another document that also answers is missed: synthetic
 suites undercount relevance, so their absolute numbers are a floor, and they
 are for comparing configurations rather than quoting.
+
+A person's review (`review.py`, decisions in testbed/reviews/<corpus>.json)
+is applied to the base questions before anything is copied or translated:
+rejected questions are dropped, rewritten ones rewritten and translated
+afresh, and documents pooled judging found relevant are added, to the
+scoped copies too where their asker may know them. Without a review the
+suites are as generated.
 """
 
 import hashlib
@@ -38,6 +45,9 @@ import re
 import sys
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import review  # noqa: E402  (beside this file; -I leaves it off the path)
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "testbed" / "suites"
@@ -212,9 +222,29 @@ def write(name, corpus, queries):
     print(f"wrote {out}: {len(queries)} queries, {answerable} answerable", file=sys.stderr)
 
 
+def reviewed(corpus, queries):
+    """`queries` with the corpus's review applied, and the ids rewritten."""
+    decisions = review.load(corpus)
+    if not decisions:
+        return queries, set()
+    out, edited, applied, stale = review.apply(queries, decisions)
+    print(f"{corpus}: {applied} review decisions applied"
+          f"{f', {len(stale)} stale: ' + ', '.join(stale) if stale else ''}", file=sys.stderr)
+    return out, edited
+
+
+def translation_key(q, edited):
+    """What a question's Italian is cached under: its base question, and for
+    a rewritten one the rewrite too, so the Italian follows the text."""
+    b = review.base_id(q["id"])
+    return f"{b}#{review.sha(q['text'])}" if b in edited else b
+
+
 def scoped(base, groups, keys_of, salt, share):
     """Scoped copies of `base` queries: for a sample of them, one asker who
-    may know the answer and one who may not."""
+    may know the answer and one who may not. An asker is judged only on
+    what they may know; one who may know any relevant document can answer,
+    so no copy is made for them as one who cannot."""
     out = []
     for q in base:
         doc = next(iter(q["relevant"]))
@@ -224,11 +254,14 @@ def scoped(base, groups, keys_of, salt, share):
         blind = [g for g in sorted(groups) if doc not in groups[g]]
         if knows:
             g = knows[int(hashlib.sha256(doc.encode()).hexdigest(), 16) % len(knows)]
-            out.append({**q, "id": f"{g}:{q['id']}", "accessible": keys_of(g)})
+            relevant = {k: v for k, v in q["relevant"].items() if k in groups[g]}
+            out.append({**q, "id": f"{g}:{q['id']}", "relevant": relevant,
+                        "accessible": keys_of(g)})
         if blind:
             g = blind[int(hashlib.sha256(doc.encode()).hexdigest(), 16) % len(blind)]
-            out.append({**q, "id": f"{g}-cannot:{q['id']}", "relevant": {},
-                        "accessible": keys_of(g)})
+            if not any(k in groups[g] for k in q["relevant"]):
+                out.append({**q, "id": f"{g}-cannot:{q['id']}", "relevant": {},
+                            "accessible": keys_of(g)})
     return out
 
 
@@ -243,6 +276,7 @@ def srd():
         if q:
             queries.append({"id": d["key"], "text": q, "relevant": {d["key"]: 2}})
     print(file=sys.stderr)
+    queries, edited = reviewed("srd", queries)
     classes = json.loads((corpus / "classes.json").read_text())
     groups = {c: set(k) for c, k in classes.items() if len(k) >= 30}
     scopes = scoped(queries, groups, lambda g: sorted(groups[g]), "srd-scope", 0.15)
@@ -250,7 +284,7 @@ def srd():
         out = []
         for q in queries + scopes:
             if lang != "en":
-                text = italian(cache_it, q["id"].split(":")[-1], q["text"])
+                text = italian(cache_it, translation_key(q, edited), q["text"])
                 if text is None:
                     continue
                 q = {**q, "text": text}
@@ -286,6 +320,9 @@ def scp():
             if q and not re.search(r"\bscp-?\s?\d", q, re.I):
                 hops.append({"id": f"hop:{key}", "text": q,
                              "relevant": {d["key"]: 2, other["key"]: 2}})
+    both, _ = reviewed("scp", queries + hops)
+    queries = [q for q in both if not q["id"].startswith("hop:")]
+    hops = [q for q in both if q["id"].startswith("hop:")]
     classes = json.loads((corpus / "classes.json").read_text())
     # Clearance levels, as the wiki's fiction has them loosely: who may read
     # about which object classes.
@@ -336,6 +373,9 @@ def uesp():
             if q and clean(q, "", may_name=True):
                 hops.append({"id": f"hop:{key}", "text": q,
                              "relevant": {d["key"]: 2, other["key"]: 2}})
+    both, edited = reviewed("uesp", queries + hops)
+    queries = [q for q in both if not q["id"].startswith("hop:")]
+    hops = [q for q in both if q["id"].startswith("hop:")]
     kinds = json.loads((corpus / "kinds.json").read_text())
     groups = {role: {k for k, kind in kinds.items() if kind in allowed}
               for role, allowed in LORE_ROLES.items()}
@@ -345,8 +385,8 @@ def uesp():
     italian_queries = []
     for q in queries + hops + scopes:
         # A scoped copy asks its base question's text: translated once.
-        base_id = q["id"] if q["id"].startswith("hop:") else q["id"].split(":")[-1]
-        text = italian(cache_it, base_id, q["text"], system=LORE_TRANSLATE, model=LORE_MODEL)
+        text = italian(cache_it, translation_key(q, edited), q["text"],
+                       system=LORE_TRANSLATE, model=LORE_MODEL)
         if text is not None:
             italian_queries.append({**q, "text": text})
     write("uesp.it-en", base, italian_queries)
