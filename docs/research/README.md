@@ -11,7 +11,7 @@ our conclusions.
 | | |
 | --- | --- |
 | [`bootstrap-baseline/`](bootstrap-baseline/) | The first end-to-end numbers: Elsenmar, then the SRD (English, Italian, across) and SCP suites; f32 against int8; a dense/lexical weight sweep; multi-hop; scopes and leaks. |
-| [`embedding-model-size/`](embedding-model-size/) | multilingual-e5-small against e5-large, both int8: accuracy on every suite against memory, latency and pack size. |
+| [`embedding-model-size/`](embedding-model-size/) | multilingual-e5-small against e5-base and e5-large, all int8: accuracy on every suite against memory, latency and pack size. |
 | [`mask-size/`](mask-size/) | Accuracy against how much the asker may know: the whole corpus, a role, or the answer plus 10–100 random documents, for small and large. |
 | [`uesp-baseline/`](uesp-baseline/) | First numbers on lore (UESP, 309 pages): small equals large in English, large +0.04 across languages; multi-hop is the weak point. |
 | [`int8-without-vnni/`](int8-without-vnni/) | Whether the VNNI-quantised int8 model ranks as well on an AVX2-only CPU, under QEMU: it does. |
