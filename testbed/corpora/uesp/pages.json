@@ -1,0 +1,1856 @@
+[
+  {
+    "title": "Lore:A Gentleman's Guide to Whiterun",
+    "revision": 1764080,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AA_Gentleman%27s_Guide_to_Whiterun"
+  },
+  {
+    "title": "Lore:A History of Daggerfall",
+    "revision": 3669104,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AA_History_of_Daggerfall"
+  },
+  {
+    "title": "Lore:A Minor Maze",
+    "revision": 2756599,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AA_Minor_Maze"
+  },
+  {
+    "title": "Lore:Aetherium",
+    "revision": 3487037,
+    "kind": "other",
+    "url": "https://en.uesp.net/wiki/Lore%3AAetherium"
+  },
+  {
+    "title": "Lore:Akavir",
+    "revision": 3558484,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AAkavir"
+  },
+  {
+    "title": "Lore:Akaviri Potentate",
+    "revision": 3641310,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AAkaviri_Potentate"
+  },
+  {
+    "title": "Lore:Akos Kasaz",
+    "revision": 3494555,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AAkos_Kasaz"
+  },
+  {
+    "title": "Lore:Aldmer",
+    "revision": 3692644,
+    "kind": "race",
+    "url": "https://en.uesp.net/wiki/Lore%3AAldmer"
+  },
+  {
+    "title": "Lore:Aldmeri Dominion",
+    "revision": 3522171,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3AAldmeri_Dominion"
+  },
+  {
+    "title": "Lore:Aldmeris",
+    "revision": 3583035,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AAldmeris"
+  },
+  {
+    "title": "Lore:Alduin",
+    "revision": 3690897,
+    "kind": "god",
+    "url": "https://en.uesp.net/wiki/Lore%3AAlduin"
+  },
+  {
+    "title": "Lore:Alessian Empire",
+    "revision": 3628567,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AAlessian_Empire"
+  },
+  {
+    "title": "Lore:Alldimar",
+    "revision": 3527717,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AAlldimar"
+  },
+  {
+    "title": "Lore:Amongst the Draugr",
+    "revision": 1764155,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AAmongst_the_Draugr"
+  },
+  {
+    "title": "Lore:Anequina",
+    "revision": 3676407,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AAnequina"
+  },
+  {
+    "title": "Lore:Annals of the Dragonguard",
+    "revision": 2704470,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AAnnals_of_the_Dragonguard"
+  },
+  {
+    "title": "Lore:Arkngthamz",
+    "revision": 3421868,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AArkngthamz"
+  },
+  {
+    "title": "Lore:Arkngthamz-Phng (book)",
+    "revision": 2954165,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AArkngthamz-Phng_%28book%29"
+  },
+  {
+    "title": "Lore:Atlas of Dragons",
+    "revision": 3551966,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AAtlas_of_Dragons"
+  },
+  {
+    "title": "Lore:Atmora",
+    "revision": 3346701,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AAtmora"
+  },
+  {
+    "title": "Lore:Axer Rock",
+    "revision": 3672407,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AAxer_Rock"
+  },
+  {
+    "title": "Lore:Ayleid Empire",
+    "revision": 3670725,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AAyleid_Empire"
+  },
+  {
+    "title": "Lore:Bards College",
+    "revision": 3663846,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3ABards_College"
+  },
+  {
+    "title": "Lore:Before the Ages of Man",
+    "revision": 3551774,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ABefore_the_Ages_of_Man"
+  },
+  {
+    "title": "Lore:Bestiary",
+    "revision": 3687455,
+    "kind": "other",
+    "url": "https://en.uesp.net/wiki/Lore%3ABestiary"
+  },
+  {
+    "title": "Lore:Biography of the Wolf Queen",
+    "revision": 3266507,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ABiography_of_the_Wolf_Queen"
+  },
+  {
+    "title": "Lore:Bjora",
+    "revision": 3497511,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ABjora"
+  },
+  {
+    "title": "Lore:Black Marsh",
+    "revision": 3686122,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ABlack_Marsh"
+  },
+  {
+    "title": "Lore:Blackbone Isle",
+    "revision": 3547815,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ABlackbone_Isle"
+  },
+  {
+    "title": "Lore:Blacklight",
+    "revision": 3663805,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ABlacklight"
+  },
+  {
+    "title": "Lore:Blackreach",
+    "revision": 3566502,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ABlackreach"
+  },
+  {
+    "title": "Lore:Bleakrock Isle",
+    "revision": 3131739,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ABleakrock_Isle"
+  },
+  {
+    "title": "Lore:Bloodfall",
+    "revision": 3670233,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ABloodfall"
+  },
+  {
+    "title": "Lore:Borgas",
+    "revision": 3661714,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ABorgas"
+  },
+  {
+    "title": "Lore:Brief History of the Empire",
+    "revision": 2656293,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ABrief_History_of_the_Empire"
+  },
+  {
+    "title": "Lore:Bruma",
+    "revision": 3609830,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ABruma"
+  },
+  {
+    "title": "Lore:Caddach",
+    "revision": 3678057,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ACaddach"
+  },
+  {
+    "title": "Lore:Camlorn",
+    "revision": 3656193,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ACamlorn"
+  },
+  {
+    "title": "Lore:Camorian Empire",
+    "revision": 3533100,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3ACamorian_Empire"
+  },
+  {
+    "title": "Lore:Cats of Skyrim",
+    "revision": 3122380,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ACats_of_Skyrim"
+  },
+  {
+    "title": "Lore:Children of the Sky",
+    "revision": 3286124,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AChildren_of_the_Sky"
+  },
+  {
+    "title": "Lore:College of Winterhold",
+    "revision": 3276797,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3ACollege_of_Winterhold"
+  },
+  {
+    "title": "Lore:Coterie of Organized Scholars",
+    "revision": 3487028,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3ACoterie_of_Organized_Scholars"
+  },
+  {
+    "title": "Lore:Crafting Motif 4: Nord Style",
+    "revision": 3587622,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ACrafting_Motif_4%3A_Nord_Style"
+  },
+  {
+    "title": "Lore:Cyrodiil",
+    "revision": 3686136,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ACyrodiil"
+  },
+  {
+    "title": "Lore:Daggerfall (kingdom)",
+    "revision": 3662226,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ADaggerfall_%28kingdom%29"
+  },
+  {
+    "title": "Lore:Daggerfall Covenant",
+    "revision": 3637626,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3ADaggerfall_Covenant"
+  },
+  {
+    "title": "Lore:Darkwater River",
+    "revision": 3131710,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ADarkwater_River"
+  },
+  {
+    "title": "Lore:Dawn Era",
+    "revision": 3674324,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3ADawn_Era"
+  },
+  {
+    "title": "Lore:Dawnstar",
+    "revision": 3655126,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ADawnstar"
+  },
+  {
+    "title": "Lore:Deathbrand",
+    "revision": 2907436,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ADeathbrand"
+  },
+  {
+    "title": "Lore:Direnni Hegemony",
+    "revision": 3658267,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3ADirenni_Hegemony"
+  },
+  {
+    "title": "Lore:Dragon",
+    "revision": 3686262,
+    "kind": "race",
+    "url": "https://en.uesp.net/wiki/Lore%3ADragon"
+  },
+  {
+    "title": "Lore:Dragon Bridge",
+    "revision": 3576223,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ADragon_Bridge"
+  },
+  {
+    "title": "Lore:Dragon Cult",
+    "revision": 3643801,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3ADragon_Cult"
+  },
+  {
+    "title": "Lore:Dragon Language",
+    "revision": 3690539,
+    "kind": "other",
+    "url": "https://en.uesp.net/wiki/Lore%3ADragon_Language"
+  },
+  {
+    "title": "Lore:Dragon Language: Myth no More",
+    "revision": 1764399,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ADragon_Language%3A_Myth_no_More"
+  },
+  {
+    "title": "Lore:Dragon Priest",
+    "revision": 3676915,
+    "kind": "creature",
+    "url": "https://en.uesp.net/wiki/Lore%3ADragon_Priest"
+  },
+  {
+    "title": "Lore:Dragon's Teeth Mountains",
+    "revision": 3548325,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ADragon%27s_Teeth_Mountains"
+  },
+  {
+    "title": "Lore:Dragonguard",
+    "revision": 3665619,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3ADragonguard"
+  },
+  {
+    "title": "Lore:Dragonstar",
+    "revision": 3642474,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ADragonstar"
+  },
+  {
+    "title": "Lore:Drajkmyr",
+    "revision": 3446787,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ADrajkmyr"
+  },
+  {
+    "title": "Lore:Draugr",
+    "revision": 3641337,
+    "kind": "creature",
+    "url": "https://en.uesp.net/wiki/Lore%3ADraugr"
+  },
+  {
+    "title": "Lore:Druadach Mountains",
+    "revision": 3422008,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ADruadach_Mountains"
+  },
+  {
+    "title": "Lore:Dunmer of Skyrim",
+    "revision": 2748006,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ADunmer_of_Skyrim"
+  },
+  {
+    "title": "Lore:Dunmeth Pass",
+    "revision": 3339532,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ADunmeth_Pass"
+  },
+  {
+    "title": "Lore:Dunstad Grove",
+    "revision": 3131875,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ADunstad_Grove"
+  },
+  {
+    "title": "Lore:Dwemer",
+    "revision": 3677963,
+    "kind": "race",
+    "url": "https://en.uesp.net/wiki/Lore%3ADwemer"
+  },
+  {
+    "title": "Lore:Dwemer Inquiries",
+    "revision": 1763246,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ADwemer_Inquiries"
+  },
+  {
+    "title": "Lore:Eastern Skyrim",
+    "revision": 3641410,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AEastern_Skyrim"
+  },
+  {
+    "title": "Lore:Eastmarch",
+    "revision": 3619710,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AEastmarch"
+  },
+  {
+    "title": "Lore:Ebonheart Pact",
+    "revision": 3485706,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3AEbonheart_Pact"
+  },
+  {
+    "title": "Lore:Eldergleam",
+    "revision": 3566458,
+    "kind": "creature",
+    "url": "https://en.uesp.net/wiki/Lore%3AEldergleam"
+  },
+  {
+    "title": "Lore:Elinhir",
+    "revision": 3575651,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AElinhir"
+  },
+  {
+    "title": "Lore:Elisif the Fair",
+    "revision": 3166124,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AElisif_the_Fair"
+  },
+  {
+    "title": "Lore:Elsweyr",
+    "revision": 3686047,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AElsweyr"
+  },
+  {
+    "title": "Lore:Elsweyr Confederacy",
+    "revision": 3193753,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AElsweyr_Confederacy"
+  },
+  {
+    "title": "Lore:Eltheric Ocean",
+    "revision": 3674825,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AEltheric_Ocean"
+  },
+  {
+    "title": "Lore:Empire",
+    "revision": 3629950,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AEmpire"
+  },
+  {
+    "title": "Lore:Empire of Cyrodiil (Interregnum)",
+    "revision": 3656506,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AEmpire_of_Cyrodiil_%28Interregnum%29"
+  },
+  {
+    "title": "Lore:Erling",
+    "revision": 3131719,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AErling"
+  },
+  {
+    "title": "Lore:Evermore",
+    "revision": 3640721,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AEvermore"
+  },
+  {
+    "title": "Lore:Eye of Magnus",
+    "revision": 3662301,
+    "kind": "item",
+    "url": "https://en.uesp.net/wiki/Lore%3AEye_of_Magnus"
+  },
+  {
+    "title": "Lore:Eyevea",
+    "revision": 3404601,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AEyevea"
+  },
+  {
+    "title": "Lore:Falkreath",
+    "revision": 3663548,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AFalkreath"
+  },
+  {
+    "title": "Lore:Falkreath Hold",
+    "revision": 3495667,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AFalkreath_Hold"
+  },
+  {
+    "title": "Lore:Fall from Glory",
+    "revision": 1850555,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AFall_from_Glory"
+  },
+  {
+    "title": "Lore:Falmer",
+    "revision": 3678013,
+    "kind": "race",
+    "url": "https://en.uesp.net/wiki/Lore%3AFalmer"
+  },
+  {
+    "title": "Lore:Fang Lair",
+    "revision": 3131804,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AFang_Lair"
+  },
+  {
+    "title": "Lore:Farrun",
+    "revision": 3640852,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AFarrun"
+  },
+  {
+    "title": "Lore:First Empire of the Nords",
+    "revision": 3661706,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AFirst_Empire_of_the_Nords"
+  },
+  {
+    "title": "Lore:Five Songs of King Wulfharth",
+    "revision": 3671421,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AFive_Songs_of_King_Wulfharth"
+  },
+  {
+    "title": "Lore:Flaccus Terentius",
+    "revision": 3514878,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AFlaccus_Terentius"
+  },
+  {
+    "title": "Lore:Forgotten Vale",
+    "revision": 3495882,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AForgotten_Vale"
+  },
+  {
+    "title": "Lore:Fortress of Ice",
+    "revision": 3558905,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AFortress_of_Ice"
+  },
+  {
+    "title": "Lore:Fourth Era",
+    "revision": 3691254,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AFourth_Era"
+  },
+  {
+    "title": "Lore:Freydis",
+    "revision": 3587529,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AFreydis"
+  },
+  {
+    "title": "Lore:Frontier, Conquest",
+    "revision": 3086275,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AFrontier%2C_Conquest"
+  },
+  {
+    "title": "Lore:Frozen Coast",
+    "revision": 3334414,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AFrozen_Coast"
+  },
+  {
+    "title": "Lore:Giant",
+    "revision": 3674549,
+    "kind": "creature",
+    "url": "https://en.uesp.net/wiki/Lore%3AGiant"
+  },
+  {
+    "title": "Lore:Giant's Tooth",
+    "revision": 3407621,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AGiant%27s_Tooth"
+  },
+  {
+    "title": "Lore:Glenumbra Banks",
+    "revision": 3524188,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AGlenumbra_Banks"
+  },
+  {
+    "title": "Lore:Gray Host",
+    "revision": 3411799,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3AGray_Host"
+  },
+  {
+    "title": "Lore:Grayhome",
+    "revision": 3485515,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AGrayhome"
+  },
+  {
+    "title": "Lore:Great Arch",
+    "revision": 3574081,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AGreat_Arch"
+  },
+  {
+    "title": "Lore:Great Harbingers",
+    "revision": 2755334,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AGreat_Harbingers"
+  },
+  {
+    "title": "Lore:Great War",
+    "revision": 3675417,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AGreat_War"
+  },
+  {
+    "title": "Lore:Guide to Western Skyrim: Haafingar",
+    "revision": 3421113,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AGuide_to_Western_Skyrim%3A_Haafingar"
+  },
+  {
+    "title": "Lore:Guide to Western Skyrim: Hjaalmarch",
+    "revision": 3421114,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AGuide_to_Western_Skyrim%3A_Hjaalmarch"
+  },
+  {
+    "title": "Lore:Guide to Western Skyrim: Karthald",
+    "revision": 3421115,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AGuide_to_Western_Skyrim%3A_Karthald"
+  },
+  {
+    "title": "Lore:Haafingar",
+    "revision": 3676928,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AHaafingar"
+  },
+  {
+    "title": "Lore:Hagraven",
+    "revision": 3656128,
+    "kind": "creature",
+    "url": "https://en.uesp.net/wiki/Lore%3AHagraven"
+  },
+  {
+    "title": "Lore:Harald",
+    "revision": 3645551,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AHarald"
+  },
+  {
+    "title": "Lore:Heljarchen",
+    "revision": 3106361,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AHeljarchen"
+  },
+  {
+    "title": "Lore:Herbalist's Guide to Skyrim",
+    "revision": 2099081,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AHerbalist%27s_Guide_to_Skyrim"
+  },
+  {
+    "title": "Lore:Herbane's Bestiary",
+    "revision": 3161851,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AHerbane%27s_Bestiary"
+  },
+  {
+    "title": "Lore:Herne (island)",
+    "revision": 3674827,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AHerne_%28island%29"
+  },
+  {
+    "title": "Lore:Hero",
+    "revision": 3694621,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AHero"
+  },
+  {
+    "title": "Lore:High Rock",
+    "revision": 3679882,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AHigh_Rock"
+  },
+  {
+    "title": "Lore:Hjaalmarch",
+    "revision": 3676669,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AHjaalmarch"
+  },
+  {
+    "title": "Lore:Hoag Merkiller",
+    "revision": 3108219,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AHoag_Merkiller"
+  },
+  {
+    "title": "Lore:Holdings of Jarl Gjalund",
+    "revision": 3161853,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AHoldings_of_Jarl_Gjalund"
+  },
+  {
+    "title": "Lore:Horker",
+    "revision": 3587046,
+    "kind": "creature",
+    "url": "https://en.uesp.net/wiki/Lore%3AHorker"
+  },
+  {
+    "title": "Lore:Horker Attacks",
+    "revision": 1779159,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AHorker_Attacks"
+  },
+  {
+    "title": "Lore:Ice Wraith",
+    "revision": 3660696,
+    "kind": "creature",
+    "url": "https://en.uesp.net/wiki/Lore%3AIce_Wraith"
+  },
+  {
+    "title": "Lore:Icereach",
+    "revision": 3676549,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AIcereach"
+  },
+  {
+    "title": "Lore:Icereach Coven",
+    "revision": 3676548,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3AIcereach_Coven"
+  },
+  {
+    "title": "Lore:Imperial",
+    "revision": 3631469,
+    "kind": "race",
+    "url": "https://en.uesp.net/wiki/Lore%3AImperial"
+  },
+  {
+    "title": "Lore:Imperial Geographical Society",
+    "revision": 3581723,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3AImperial_Geographical_Society"
+  },
+  {
+    "title": "Lore:Imperial Report on Saarthal",
+    "revision": 1764645,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AImperial_Report_on_Saarthal"
+  },
+  {
+    "title": "Lore:Interregnum",
+    "revision": 3410897,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AInterregnum"
+  },
+  {
+    "title": "Lore:Irthvyd",
+    "revision": 3527656,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AIrthvyd"
+  },
+  {
+    "title": "Lore:Ivarstead",
+    "revision": 3580202,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AIvarstead"
+  },
+  {
+    "title": "Lore:Jagged Crown",
+    "revision": 3485968,
+    "kind": "item",
+    "url": "https://en.uesp.net/wiki/Lore%3AJagged_Crown"
+  },
+  {
+    "title": "Lore:Jakolar's Journal",
+    "revision": 3450739,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AJakolar%27s_Journal"
+  },
+  {
+    "title": "Lore:Jehanna",
+    "revision": 3500236,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AJehanna"
+  },
+  {
+    "title": "Lore:Jerall Mountains",
+    "revision": 3402766,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AJerall_Mountains"
+  },
+  {
+    "title": "Lore:Jorunn",
+    "revision": 3663844,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AJorunn"
+  },
+  {
+    "title": "Lore:Jorunn the Skald-King (book)",
+    "revision": 3266667,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AJorunn_the_Skald-King_%28book%29"
+  },
+  {
+    "title": "Lore:Karth River",
+    "revision": 3656790,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AKarth_River"
+  },
+  {
+    "title": "Lore:Karthald",
+    "revision": 3422109,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AKarthald"
+  },
+  {
+    "title": "Lore:Karthwasten",
+    "revision": 3609851,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AKarthwasten"
+  },
+  {
+    "title": "Lore:Karthwatch",
+    "revision": 3497919,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AKarthwatch"
+  },
+  {
+    "title": "Lore:King Edward, Part X",
+    "revision": 3491199,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AKing_Edward%2C_Part_X"
+  },
+  {
+    "title": "Lore:Kingdom of Alinor",
+    "revision": 3599624,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AKingdom_of_Alinor"
+  },
+  {
+    "title": "Lore:Kingdom of Black Marsh",
+    "revision": 3678138,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AKingdom_of_Black_Marsh"
+  },
+  {
+    "title": "Lore:Kingdom of Hammerfell",
+    "revision": 3668588,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AKingdom_of_Hammerfell"
+  },
+  {
+    "title": "Lore:Kingdoms of High Rock",
+    "revision": 3598256,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AKingdoms_of_High_Rock"
+  },
+  {
+    "title": "Lore:Kjoric the White",
+    "revision": 3654200,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AKjoric_the_White"
+  },
+  {
+    "title": "Lore:Kragen",
+    "revision": 3262247,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3AKragen"
+  },
+  {
+    "title": "Lore:Kyne",
+    "revision": 3566478,
+    "kind": "god",
+    "url": "https://en.uesp.net/wiki/Lore%3AKyne"
+  },
+  {
+    "title": "Lore:Labyrinthian",
+    "revision": 3495646,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ALabyrinthian"
+  },
+  {
+    "title": "Lore:Lady Clarisse Laurent Answers Your Questions",
+    "revision": 3266841,
+    "kind": "other",
+    "url": "https://en.uesp.net/wiki/Lore%3ALady_Clarisse_Laurent_Answers_Your_Questions"
+  },
+  {
+    "title": "Lore:Lefthand Empire",
+    "revision": 3477401,
+    "kind": "other",
+    "url": "https://en.uesp.net/wiki/Lore%3ALefthand_Empire"
+  },
+  {
+    "title": "Lore:Logrolf",
+    "revision": 3577853,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ALogrolf"
+  },
+  {
+    "title": "Lore:Longhouse Emperors",
+    "revision": 3414588,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3ALonghouse_Emperors"
+  },
+  {
+    "title": "Lore:Lost Legends",
+    "revision": 2097139,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ALost_Legends"
+  },
+  {
+    "title": "Lore:Lyg",
+    "revision": 3485516,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ALyg"
+  },
+  {
+    "title": "Lore:Mabjaarn Flame-Hair",
+    "revision": 3578684,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AMabjaarn_Flame-Hair"
+  },
+  {
+    "title": "Lore:Main Page",
+    "revision": 3579709,
+    "kind": "other",
+    "url": "https://en.uesp.net/wiki/Lore%3AMain_Page"
+  },
+  {
+    "title": "Lore:Mannimarco",
+    "revision": 3679494,
+    "kind": "god",
+    "url": "https://en.uesp.net/wiki/Lore%3AMannimarco"
+  },
+  {
+    "title": "Lore:Markarth",
+    "revision": 3561265,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AMarkarth"
+  },
+  {
+    "title": "Lore:Mede Dynasty",
+    "revision": 3576975,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AMede_Dynasty"
+  },
+  {
+    "title": "Lore:Meet the Character - Eerika Skjoralmor",
+    "revision": 3109236,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AMeet_the_Character_-_Eerika_Skjoralmor"
+  },
+  {
+    "title": "Lore:Merethic Era",
+    "revision": 3678255,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AMerethic_Era"
+  },
+  {
+    "title": "Lore:Moot",
+    "revision": 3664951,
+    "kind": "other",
+    "url": "https://en.uesp.net/wiki/Lore%3AMoot"
+  },
+  {
+    "title": "Lore:Mor Khazgur",
+    "revision": 3343896,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AMor_Khazgur"
+  },
+  {
+    "title": "Lore:Morrowind",
+    "revision": 3680656,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AMorrowind"
+  },
+  {
+    "title": "Lore:Morthal",
+    "revision": 3690554,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AMorthal"
+  },
+  {
+    "title": "Lore:Mount Kilkreath",
+    "revision": 3402756,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AMount_Kilkreath"
+  },
+  {
+    "title": "Lore:Night of Tears",
+    "revision": 3667733,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3ANight_of_Tears"
+  },
+  {
+    "title": "Lore:Night of Tears (book)",
+    "revision": 2460428,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ANight_of_Tears_%28book%29"
+  },
+  {
+    "title": "Lore:Nirn",
+    "revision": 3602608,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ANirn"
+  },
+  {
+    "title": "Lore:Nord",
+    "revision": 3692590,
+    "kind": "race",
+    "url": "https://en.uesp.net/wiki/Lore%3ANord"
+  },
+  {
+    "title": "Lore:Nords Arise!",
+    "revision": 1850704,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ANords_Arise%21"
+  },
+  {
+    "title": "Lore:Nords of Skyrim",
+    "revision": 2638134,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ANords_of_Skyrim"
+  },
+  {
+    "title": "Lore:Northpoint",
+    "revision": 3486558,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ANorthpoint"
+  },
+  {
+    "title": "Lore:Notes on Yngol Barrow",
+    "revision": 2211646,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ANotes_on_Yngol_Barrow"
+  },
+  {
+    "title": "Lore:Nurnhilde",
+    "revision": 3579592,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ANurnhilde"
+  },
+  {
+    "title": "Lore:Of Crossed Daggers",
+    "revision": 3121822,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AOf_Crossed_Daggers"
+  },
+  {
+    "title": "Lore:Olaf One-Eye",
+    "revision": 3675282,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AOlaf_One-Eye"
+  },
+  {
+    "title": "Lore:Olaf and the Dragon",
+    "revision": 2227798,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AOlaf_and_the_Dragon"
+  },
+  {
+    "title": "Lore:Old Hroldan",
+    "revision": 3517072,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AOld_Hroldan"
+  },
+  {
+    "title": "Lore:Olenveld",
+    "revision": 3553798,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AOlenveld"
+  },
+  {
+    "title": "Lore:On Oblivion",
+    "revision": 3012196,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AOn_Oblivion"
+  },
+  {
+    "title": "Lore:On the Great Collapse",
+    "revision": 3148667,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AOn_the_Great_Collapse"
+  },
+  {
+    "title": "Lore:Orcs of Skyrim",
+    "revision": 2642801,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AOrcs_of_Skyrim"
+  },
+  {
+    "title": "Lore:Orsinium",
+    "revision": 3656187,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AOrsinium"
+  },
+  {
+    "title": "Lore:Padomaic Ocean",
+    "revision": 3671813,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3APadomaic_Ocean"
+  },
+  {
+    "title": "Lore:Pale Pass",
+    "revision": 3536508,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3APale_Pass"
+  },
+  {
+    "title": "Lore:Pellitine",
+    "revision": 3676409,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3APellitine"
+  },
+  {
+    "title": "Lore:Places",
+    "revision": 3168615,
+    "kind": "other",
+    "url": "https://en.uesp.net/wiki/Lore%3APlaces"
+  },
+  {
+    "title": "Lore:Pocket Guide to the Empire, 1st Edition/High Rock",
+    "revision": 3266248,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3APocket_Guide_to_the_Empire%2C_1st_Edition/High_Rock"
+  },
+  {
+    "title": "Lore:Pocket Guide to the Empire, 1st Edition/Skyrim",
+    "revision": 3651334,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3APocket_Guide_to_the_Empire%2C_1st_Edition/Skyrim"
+  },
+  {
+    "title": "Lore:Pocket Guide to the Empire, 3rd Edition/Skyrim",
+    "revision": 3661462,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3APocket_Guide_to_the_Empire%2C_3rd_Edition/Skyrim"
+  },
+  {
+    "title": "Lore:Provinces of Tamriel",
+    "revision": 3055802,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AProvinces_of_Tamriel"
+  },
+  {
+    "title": "Lore:Pyandonea",
+    "revision": 3588360,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3APyandonea"
+  },
+  {
+    "title": "Lore:Reachmen",
+    "revision": 3679389,
+    "kind": "race",
+    "url": "https://en.uesp.net/wiki/Lore%3AReachmen"
+  },
+  {
+    "title": "Lore:Red Mountain",
+    "revision": 3660305,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ARed_Mountain"
+  },
+  {
+    "title": "Lore:Red Year",
+    "revision": 3474563,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3ARed_Year"
+  },
+  {
+    "title": "Lore:Reman",
+    "revision": 3629942,
+    "kind": "god",
+    "url": "https://en.uesp.net/wiki/Lore%3AReman"
+  },
+  {
+    "title": "Lore:Reman Dynasty",
+    "revision": 3422849,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AReman_Dynasty"
+  },
+  {
+    "title": "Lore:Riften",
+    "revision": 3664377,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ARiften"
+  },
+  {
+    "title": "Lore:Rislav The Righteous",
+    "revision": 3031595,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ARislav_The_Righteous"
+  },
+  {
+    "title": "Lore:River Hjaal",
+    "revision": 3132593,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ARiver_Hjaal"
+  },
+  {
+    "title": "Lore:River Yorgrim",
+    "revision": 3132594,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ARiver_Yorgrim"
+  },
+  {
+    "title": "Lore:Roleke",
+    "revision": 3688819,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ARoleke"
+  },
+  {
+    "title": "Lore:Rourken",
+    "revision": 3557915,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3ARourken"
+  },
+  {
+    "title": "Lore:Saarthal",
+    "revision": 3495625,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASaarthal"
+  },
+  {
+    "title": "Lore:Scandals of Solitude's Royalty",
+    "revision": 3688703,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AScandals_of_Solitude%27s_Royalty"
+  },
+  {
+    "title": "Lore:Scourge of the Gray Quarter",
+    "revision": 2946213,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AScourge_of_the_Gray_Quarter"
+  },
+  {
+    "title": "Lore:Sea of Ghosts",
+    "revision": 3670623,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASea_of_Ghosts"
+  },
+  {
+    "title": "Lore:Second Empire",
+    "revision": 3452543,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3ASecond_Empire"
+  },
+  {
+    "title": "Lore:Second Invasion: Reports",
+    "revision": 2827547,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ASecond_Invasion%3A_Reports"
+  },
+  {
+    "title": "Lore:Septim Dynasty",
+    "revision": 3576972,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3ASeptim_Dynasty"
+  },
+  {
+    "title": "Lore:Shadowmarks",
+    "revision": 2133680,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AShadowmarks"
+  },
+  {
+    "title": "Lore:Shalidor",
+    "revision": 3664804,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AShalidor"
+  },
+  {
+    "title": "Lore:Shornhelm",
+    "revision": 3640727,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AShornhelm"
+  },
+  {
+    "title": "Lore:Sinderion",
+    "revision": 3561844,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ASinderion"
+  },
+  {
+    "title": "Lore:Sinderion's Field Journal",
+    "revision": 1850574,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ASinderion%27s_Field_Journal"
+  },
+  {
+    "title": "Lore:Skaal",
+    "revision": 3690523,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3ASkaal"
+  },
+  {
+    "title": "Lore:Sky Haven Temple",
+    "revision": 3231092,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASky_Haven_Temple"
+  },
+  {
+    "title": "Lore:Skyborn Range",
+    "revision": 3495668,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASkyborn_Range"
+  },
+  {
+    "title": "Lore:Skyforge",
+    "revision": 3585807,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASkyforge"
+  },
+  {
+    "title": "Lore:Skyrim",
+    "revision": 3685982,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASkyrim"
+  },
+  {
+    "title": "Lore:Skyrim's Rule",
+    "revision": 2761901,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ASkyrim%27s_Rule"
+  },
+  {
+    "title": "Lore:Slaughterfish",
+    "revision": 3612699,
+    "kind": "creature",
+    "url": "https://en.uesp.net/wiki/Lore%3ASlaughterfish"
+  },
+  {
+    "title": "Lore:Snow Elf",
+    "revision": 3687352,
+    "kind": "race",
+    "url": "https://en.uesp.net/wiki/Lore%3ASnow_Elf"
+  },
+  {
+    "title": "Lore:Snow Elf Empire",
+    "revision": 3354031,
+    "kind": "other",
+    "url": "https://en.uesp.net/wiki/Lore%3ASnow_Elf_Empire"
+  },
+  {
+    "title": "Lore:Snowhawk",
+    "revision": 3486544,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASnowhawk"
+  },
+  {
+    "title": "Lore:Solitude",
+    "revision": 3652828,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASolitude"
+  },
+  {
+    "title": "Lore:Solstheim",
+    "revision": 3678086,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASolstheim"
+  },
+  {
+    "title": "Lore:Solstheim Ashlands",
+    "revision": 3455040,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASolstheim_Ashlands"
+  },
+  {
+    "title": "Lore:Solstice (island)",
+    "revision": 3666723,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASolstice_%28island%29"
+  },
+  {
+    "title": "Lore:Songs of Skyrim: Revised",
+    "revision": 1850703,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ASongs_of_Skyrim%3A_Revised"
+  },
+  {
+    "title": "Lore:Songs of the Return",
+    "revision": 1883446,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ASongs_of_the_Return"
+  },
+  {
+    "title": "Lore:Songs of the Return, Vol 7",
+    "revision": 3118665,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3ASongs_of_the_Return%2C_Vol_7"
+  },
+  {
+    "title": "Lore:Stirk",
+    "revision": 3671412,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AStirk"
+  },
+  {
+    "title": "Lore:Stonehills",
+    "revision": 3641100,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AStonehills"
+  },
+  {
+    "title": "Lore:Stormcloak Rebellion",
+    "revision": 3652061,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AStormcloak_Rebellion"
+  },
+  {
+    "title": "Lore:Stros M'Kai",
+    "revision": 3680702,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AStros_M%27Kai"
+  },
+  {
+    "title": "Lore:Summerset Isles",
+    "revision": 3692630,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASummerset_Isles"
+  },
+  {
+    "title": "Lore:Sundered Hills",
+    "revision": 3469543,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASundered_Hills"
+  },
+  {
+    "title": "Lore:Svana",
+    "revision": 3450637,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ASvana"
+  },
+  {
+    "title": "Lore:Svargrim",
+    "revision": 3653371,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ASvargrim"
+  },
+  {
+    "title": "Lore:Svartr",
+    "revision": 3676937,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ASvartr"
+  },
+  {
+    "title": "Lore:Systres",
+    "revision": 3686330,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ASystres"
+  },
+  {
+    "title": "Lore:Taleon Mythmaker",
+    "revision": 3486975,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ATaleon_Mythmaker"
+  },
+  {
+    "title": "Lore:Talos",
+    "revision": 3560492,
+    "kind": "god",
+    "url": "https://en.uesp.net/wiki/Lore%3ATalos"
+  },
+  {
+    "title": "Lore:Tamriel",
+    "revision": 3689382,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ATamriel"
+  },
+  {
+    "title": "Lore:Thalmor",
+    "revision": 3615744,
+    "kind": "faction",
+    "url": "https://en.uesp.net/wiki/Lore%3AThalmor"
+  },
+  {
+    "title": "Lore:The Aetherium Wars",
+    "revision": 2397358,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Aetherium_Wars"
+  },
+  {
+    "title": "Lore:The Annotated Anuad",
+    "revision": 3556259,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Annotated_Anuad"
+  },
+  {
+    "title": "Lore:The Arcturian Heresy",
+    "revision": 3511978,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Arcturian_Heresy"
+  },
+  {
+    "title": "Lore:The Bear of Markarth",
+    "revision": 3539963,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Bear_of_Markarth"
+  },
+  {
+    "title": "Lore:The Brothers' War",
+    "revision": 3413601,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Brothers%27_War"
+  },
+  {
+    "title": "Lore:The City of Stone",
+    "revision": 1765321,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_City_of_Stone"
+  },
+  {
+    "title": "Lore:The Crown of Freydis",
+    "revision": 3253349,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Crown_of_Freydis"
+  },
+  {
+    "title": "Lore:The Dragon War",
+    "revision": 2756710,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Dragon_War"
+  },
+  {
+    "title": "Lore:The Falmer: A Study",
+    "revision": 1770529,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Falmer%3A_A_Study"
+  },
+  {
+    "title": "Lore:The Holds of Skyrim",
+    "revision": 2069683,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Holds_of_Skyrim"
+  },
+  {
+    "title": "Lore:The Improved Emperor's Guide to Tamriel/Skyrim",
+    "revision": 3476584,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Improved_Emperor%27s_Guide_to_Tamriel/Skyrim"
+  },
+  {
+    "title": "Lore:The Last King of the Ayleids",
+    "revision": 1765424,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Last_King_of_the_Ayleids"
+  },
+  {
+    "title": "Lore:The Legendary Sancre Tor",
+    "revision": 3688786,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Legendary_Sancre_Tor"
+  },
+  {
+    "title": "Lore:The Pale",
+    "revision": 3655125,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Pale"
+  },
+  {
+    "title": "Lore:The Reach",
+    "revision": 3539547,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Reach"
+  },
+  {
+    "title": "Lore:The Red Year",
+    "revision": 2826924,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Red_Year"
+  },
+  {
+    "title": "Lore:The Rift",
+    "revision": 3655789,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Rift"
+  },
+  {
+    "title": "Lore:The Second Akaviri Invasion",
+    "revision": 3266776,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Second_Akaviri_Invasion"
+  },
+  {
+    "title": "Lore:The Windhelm Letters",
+    "revision": 3689679,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Windhelm_Letters"
+  },
+  {
+    "title": "Lore:The Wolf Queen, v8",
+    "revision": 3642780,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AThe_Wolf_Queen%2C_v8"
+  },
+  {
+    "title": "Lore:Third Empire",
+    "revision": 3669423,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AThird_Empire"
+  },
+  {
+    "title": "Lore:Third Era",
+    "revision": 3670938,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AThird_Era"
+  },
+  {
+    "title": "Lore:Thras",
+    "revision": 3680758,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AThras"
+  },
+  {
+    "title": "Lore:Three Banners War",
+    "revision": 3607387,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AThree_Banners_War"
+  },
+  {
+    "title": "Lore:Throat of the World",
+    "revision": 3580483,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AThroat_of_the_World"
+  },
+  {
+    "title": "Lore:Tiber Septim",
+    "revision": 3679852,
+    "kind": "god",
+    "url": "https://en.uesp.net/wiki/Lore%3ATiber_Septim"
+  },
+  {
+    "title": "Lore:Tiber War",
+    "revision": 3631926,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3ATiber_War"
+  },
+  {
+    "title": "Lore:Torygg",
+    "revision": 3507717,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3ATorygg"
+  },
+  {
+    "title": "Lore:Tsaesci (place)",
+    "revision": 3403308,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ATsaesci_%28place%29"
+  },
+  {
+    "title": "Lore:Tundra Plain",
+    "revision": 3339166,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ATundra_Plain"
+  },
+  {
+    "title": "Lore:Tundra Plateau",
+    "revision": 3486756,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3ATundra_Plateau"
+  },
+  {
+    "title": "Lore:Ulfric Stormcloak",
+    "revision": 3691952,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AUlfric_Stormcloak"
+  },
+  {
+    "title": "Lore:Underking",
+    "revision": 3667936,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AUnderking"
+  },
+  {
+    "title": "Lore:Valenwood",
+    "revision": 3680572,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AValenwood"
+  },
+  {
+    "title": "Lore:Varieties of Faith...",
+    "revision": 3692546,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AVarieties_of_Faith..."
+  },
+  {
+    "title": "Lore:Velothi Mountains",
+    "revision": 3402778,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AVelothi_Mountains"
+  },
+  {
+    "title": "Lore:Volenfell",
+    "revision": 3557923,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AVolenfell"
+  },
+  {
+    "title": "Lore:Vrage",
+    "revision": 3676907,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AVrage"
+  },
+  {
+    "title": "Lore:Walking the World, Vol XI",
+    "revision": 3121375,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AWalking_the_World%2C_Vol_XI"
+  },
+  {
+    "title": "Lore:War of Succession",
+    "revision": 3660299,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AWar_of_Succession"
+  },
+  {
+    "title": "Lore:War of the Bend'r-mahk",
+    "revision": 3422364,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AWar_of_the_Bend%27r-mahk"
+  },
+  {
+    "title": "Lore:Watcher of Stones",
+    "revision": 1765721,
+    "kind": "book",
+    "url": "https://en.uesp.net/wiki/Lore%3AWatcher_of_Stones"
+  },
+  {
+    "title": "Lore:Wayrest (kingdom)",
+    "revision": 3613604,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AWayrest_%28kingdom%29"
+  },
+  {
+    "title": "Lore:Western Reach",
+    "revision": 3133079,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AWestern_Reach"
+  },
+  {
+    "title": "Lore:Western Skyrim",
+    "revision": 3676929,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AWestern_Skyrim"
+  },
+  {
+    "title": "Lore:Whiterun",
+    "revision": 3654603,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AWhiterun"
+  },
+  {
+    "title": "Lore:Whiterun Hold",
+    "revision": 3608362,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AWhiterun_Hold"
+  },
+  {
+    "title": "Lore:Windhelm",
+    "revision": 3640735,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AWindhelm"
+  },
+  {
+    "title": "Lore:Winterhold (city)",
+    "revision": 3691668,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AWinterhold_%28city%29"
+  },
+  {
+    "title": "Lore:Winterhold (region)",
+    "revision": 3679748,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AWinterhold_%28region%29"
+  },
+  {
+    "title": "Lore:Wulfharth",
+    "revision": 3648105,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AWulfharth"
+  },
+  {
+    "title": "Lore:Wuunding",
+    "revision": 3449308,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AWuunding"
+  },
+  {
+    "title": "Lore:Yath",
+    "revision": 3524651,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AYath"
+  },
+  {
+    "title": "Lore:Yokuda",
+    "revision": 3672813,
+    "kind": "place",
+    "url": "https://en.uesp.net/wiki/Lore%3AYokuda"
+  },
+  {
+    "title": "Lore:Yokudan Empire",
+    "revision": 3674297,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AYokudan_Empire"
+  },
+  {
+    "title": "Lore:Ysgramor",
+    "revision": 3637818,
+    "kind": "person",
+    "url": "https://en.uesp.net/wiki/Lore%3AYsgramor"
+  },
+  {
+    "title": "Lore:Ysgramor Dynasty",
+    "revision": 3561477,
+    "kind": "history",
+    "url": "https://en.uesp.net/wiki/Lore%3AYsgramor_Dynasty"
+  },
+  {
+    "title": "Lore:Ysmir",
+    "revision": 3556205,
+    "kind": "god",
+    "url": "https://en.uesp.net/wiki/Lore%3AYsmir"
+  }
+]

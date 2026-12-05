@@ -25,9 +25,25 @@ cargo run -p game-rag-testbed -- score testbed/suites/sample.json testbed/runs/s
 | `elsenmar.{en,it,it-en}` | 17 Elsenmar passages | 27, hand-written |
 | `srd.{en,it,it-en}` | 318 D&D SRD 5.1 spells, English and Italian, committed (CC BY 4.0) | about 360, generated, some asked by a class that may or may not know the spell |
 | `scp.en` | 200 SCP wiki articles, downloaded by `corpora/scp/fetch.py` into `.cache/` (CC BY-SA, never committed) | about 300, generated: single-article, multi-hop across linked articles, and asked at a clearance level |
+| `uesp.{en,it-en}` | 309 pages of UESP's Lore namespace around Skyrim: places, people, factions, history, gods and in-world books. Downloaded by `corpora/uesp/fetch.py` into `.cache/` at pinned revisions (CC BY-SA, never committed) | 682, generated: single-page, 186 multi-hop, and asked by a scholar or a traveller; Italian questions over the English pages |
 
-The SRD and SCP questions come from `suites/generate.py`, which uses a
-small local model (qwen3:4b, through Ollama). It writes a question per
+**What each suite is for.** game-rag's realistic use is lore and world
+knowledge. A catalogue of items that share a category and properties
+(spells, weapons, stat sheets) belongs in a structured store a game queries
+exactly, for example through tool calling. So:
+
+- **`uesp`** is the main benchmark: lore at realistic size, linked, with
+  questions that name people and places as players do, while dozens of
+  pages mention each.
+- **`srd`** is a catalogue: it checks scale, the cross-lingual path and
+  leaks, and should not drive tuning.
+- **`scp`** is near its ceiling: it checks leaks, clearance scopes and
+  multi-hop.
+- **`elsenmar`** is the regression suite: original text, small.
+
+The SRD, SCP and UESP questions come from `suites/generate.py`, which uses
+local models through Ollama: qwen3:4b for SRD and SCP, qwen3.6-27b for
+UESP. It writes a question per
 document without naming the document, translates the SRD questions into
 Italian, and adds scoped copies. A scoped copy is asked by someone who may
 know only part of the corpus: a class's spells, or a clearance level's

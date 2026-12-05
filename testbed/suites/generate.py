@@ -3,8 +3,10 @@ writes the suites.
 
     python3 -I testbed/suites/generate.py srd    # srd.en, srd.it, srd.it-en
     python3 -I testbed/suites/generate.py scp    # scp.en (needs corpora/scp/fetch.py first)
+    python3 -I testbed/suites/generate.py uesp   # uesp.en, uesp.it-en (corpora/uesp/fetch.py)
 
-Needs Ollama with qwen3:4b. Answers are cached in .cache/questions/, so a
+Needs Ollama with qwen3:4b, and qwen3.6-27b for UESP: lore questions and
+their Italian need more than the 4B model's translations gave SRD. Answers are cached in .cache/questions/, so a
 rerun only asks for what is missing, and the same model, seed and prompt
 give the same questions.
 
@@ -15,6 +17,10 @@ What is generated, per corpus:
 - SRD: each question translated into Italian, for the Italian and the
   cross-lingual suites;
 - SCP: a question per pair of linked articles that needs both (multi-hop);
+- UESP: questions about lore may name people and places, as a player asking
+  a character would, and dozens of pages mention each; multi-hop questions
+  for a sample of linked pairs; each question in Italian, asked over the
+  English text;
 - scoped copies, asked by a character who may know only part of the corpus
   (a class's spell list; a clearance level's object classes): some it can
   answer, some it cannot, which are judged on leaks alone (ADR
@@ -37,6 +43,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "testbed" / "suites"
 CACHE = ROOT / ".cache" / "questions"
 MODEL = "qwen3:4b"
+LORE_MODEL = "qwen3.6-27b-32k:latest"
 SEED = 7
 WORDS = 900  # of a document shown to the model; enough to find a fact
 
@@ -46,6 +53,12 @@ ASK = {
             "ask, describing a situation or a need that this spell solves, in their own "
             "words. Vary how you start it. Never use the spell's name. One sentence, "
             "concrete, no placeholders."),
+    "uesp": ("You write test questions for a search engine over a fantasy world's lore. "
+             "Read the page. Write ONE question that a player might ask a character in the "
+             "world, and that this page answers: about a specific fact in it (who someone "
+             "is or did, where something is, what happened and when, why, what a group "
+             "believes or what a book claims). You may name people and places. Do not "
+             "mention the page, the article or the book you read. One sentence."),
     "scp": ("You write test questions for a search engine over the SCP Foundation's "
             "archive. Read the article. Write ONE question a Foundation researcher might "
             "ask that this article answers, about a specific fact in it (what the object "
@@ -63,9 +76,9 @@ TRANSLATE = ("You translate English into natural Italian, as an Italian player w
              "`question`.")
 
 
-def chat(system, user, temperature=0.2, field="question"):
+def chat(system, user, temperature=0.2, field="question", model=MODEL):
     schema = {"type": "object", "properties": {field: {"type": "string"}}, "required": [field]}
-    body = {"model": MODEL, "stream": False, "think": False, "format": schema,
+    body = {"model": model, "stream": False, "think": False, "format": schema,
             "options": {"temperature": temperature, "seed": SEED, "num_ctx": 8192,
                         "num_predict": 200},
             "messages": [{"role": "system", "content": system},
@@ -103,15 +116,17 @@ def names(title):
     return {w for w in re.findall(r"[a-z]+", title.lower()) if len(w) > 3 and w not in stop}
 
 
-def clean(q, title):
+def clean(q, title, may_name=False):
     """None if the question names its document (every word of its name, or
-    a number), is a template left unfilled, is about "this article" rather
-    than the world, or is too short to mean much."""
+    a number) where that is not allowed, is a template left unfilled, is
+    about "this article" rather than the world, or is too short to mean
+    much."""
     words = set(re.findall(r"[a-z]+", q.lower()))
     name = names(title)
-    if (name and name <= words) or re.search(r"\bscp-?\s?\d", q, re.I) \
+    if (name and name <= words and not may_name) or re.search(r"\bscp-?\s?\d", q, re.I) \
             or "..." in q or "…" in q or len(q.split()) < 6 \
-            or re.search(r"\b(this|the) (article|document)\b|\bdoes this\b", q, re.I):
+            or re.search(r"\b(this|the) (article|document|page|book|text)\b|\bdoes this\b",
+                         q, re.I):
         return None
     return q
 
@@ -146,12 +161,17 @@ def unname(q, title, what):
 ENGLISH = re.compile(r"\b(the|and|you|your|what|how|with|need|can)\b", re.I)
 
 
-def italian(cache, base, text):
+LORE_TRANSLATE = ("You translate English into natural Italian, as an Italian player would "
+                  "ask it. Keep the names of people, places and gods as they are. Put the "
+                  "Italian in `question`.")
+
+
+def italian(cache, base, text, system=TRANSLATE, model=MODEL):
     """The Italian of a question; asked again, warmer, if it comes back in
     English, and None if it does twice."""
     def make():
         for attempt in range(2):
-            it = chat(TRANSLATE, f"English: {text}", temperature=0.2 + 0.5 * attempt)
+            it = chat(system, f"English: {text}", temperature=0.2 + 0.5 * attempt, model=model)
             if len(ENGLISH.findall(it)) < 2:
                 return it
         return None
@@ -161,10 +181,11 @@ def italian(cache, base, text):
 def question(cache, corpus, key, title, text):
     def make():
         for attempt in range(2):
-            q = chat(ASK[corpus], f"{title}\n\n{head(text)}", temperature=0.5 + 0.3 * attempt)
+            q = chat(ASK[corpus], f"{title}\n\n{head(text)}", temperature=0.5 + 0.3 * attempt,
+                     model=LORE_MODEL if corpus == "uesp" else MODEL)
             if corpus == "scp":
                 q = unname(q, title, describe(cache, {"key": key, "title": title, "text": text}))
-            if clean(q, title):
+            if clean(q, title, may_name=corpus == "uesp"):
                 return q
         return None
     return cache.get(key, make)
@@ -275,5 +296,61 @@ def scp():
     write("scp.en", "../../.cache/corpora/scp/manifest.en-US.json", queries + hops + scopes)
 
 
+LORE_HOP = ("You write test questions for a search engine over a fantasy world's lore. "
+            "Read both pages. Write ONE question a player might ask a character in the "
+            "world that can only be answered by combining a fact from the FIRST page with a "
+            "fact from the SECOND. You may name people and places. Do not mention the "
+            "pages. One sentence.")
+# Who may know what, by the kind of page: a scholar reads histories, books,
+# gods and magic; a traveller knows places, people, factions and creatures.
+# Races and everything else are common knowledge, known to both.
+LORE_ROLES = {"scholar": {"history", "book", "god", "magic", "race", "other"},
+              "traveller": {"place", "person", "faction", "creature", "item", "race", "other"}}
+
+
+def uesp():
+    corpus = ROOT / ".cache" / "corpora" / "uesp"
+    if not corpus.exists():
+        sys.exit("run testbed/corpora/uesp/fetch.py first")
+    docs = manifest(corpus / "manifest.en-US.json")
+    by_id = {d["id"]: d for d in docs}
+    cache, cache_it = Cache("uesp"), Cache("uesp.it")
+    queries = []
+    for n, d in enumerate(docs):
+        q = question(cache, "uesp", d["key"], d["title"], d["text"])
+        print(f"\r{n + 1}/{len(docs)}", end="", file=sys.stderr)
+        if q:
+            queries.append({"id": d["key"], "text": q, "relevant": {d["key"]: 2}})
+    print(file=sys.stderr)
+    hops = []
+    for d in docs:
+        for link in d.get("links", []):
+            other = by_id[link]
+            key = f"{d['key']}+{other['key']}"
+            if not pick(key, "uesp-hop", 0.02):
+                continue
+            q = cache.get(key, lambda: chat(
+                LORE_HOP, f"FIRST: {d['title']}\n{head(d['text'], 600)}\n\n"
+                          f"SECOND: {other['title']}\n{head(other['text'], 600)}",
+                model=LORE_MODEL))
+            if q and clean(q, "", may_name=True):
+                hops.append({"id": f"hop:{key}", "text": q,
+                             "relevant": {d["key"]: 2, other["key"]: 2}})
+    kinds = json.loads((corpus / "kinds.json").read_text())
+    groups = {role: {k for k, kind in kinds.items() if kind in allowed}
+              for role, allowed in LORE_ROLES.items()}
+    scopes = scoped(queries, groups, lambda g: sorted(groups[g]), "uesp-scope", 0.3)
+    base = "../../.cache/corpora/uesp/manifest.en-US.json"
+    write("uesp.en", base, queries + hops + scopes)
+    italian_queries = []
+    for q in queries + hops + scopes:
+        # A scoped copy asks its base question's text: translated once.
+        base_id = q["id"] if q["id"].startswith("hop:") else q["id"].split(":")[-1]
+        text = italian(cache_it, base_id, q["text"], system=LORE_TRANSLATE, model=LORE_MODEL)
+        if text is not None:
+            italian_queries.append({**q, "text": text})
+    write("uesp.it-en", base, italian_queries)
+
+
 if __name__ == "__main__":
-    {"srd": srd, "scp": scp}[sys.argv[1] if len(sys.argv) > 1 else ""]()
+    {"srd": srd, "scp": scp, "uesp": uesp}[sys.argv[1] if len(sys.argv) > 1 else ""]()

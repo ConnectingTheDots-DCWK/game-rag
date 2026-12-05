@@ -9,7 +9,8 @@ Writes <name>.<mask>.json into <out dir>, one per mask:
            questions are mostly asked
 - r10 ...  the answer plus random documents, 10, 25, 50 and 100 in all
 - role     a role's documents: on SRD the spell list of a class that knows
-           every answer, on SCP the object classes of the answers
+           every answer, on SCP the object classes of the answers, on UESP
+           the scholar's or the traveller's pages
 
 Unanswerable questions are left out: they are judged on leaks, not
 accuracy. Fixed seed, so the suites are the same on every run.
@@ -45,6 +46,16 @@ elif "/scp/" in corpus:
 
     def roles(answers):
         return [set().union(*(by_class[of[a]] for a in answers))]
+
+elif "/uesp/" in corpus:
+    # The roles of testbed/suites/generate.py: a scholar and a traveller.
+    kinds = json.load(open(os.path.join(os.path.dirname(corpus), "kinds.json")))
+    known = {"scholar": {"history", "book", "god", "magic", "race", "other"},
+             "traveller": {"place", "person", "faction", "creature", "item", "race", "other"}}
+    by_role = {r: {k for k, kind in kinds.items() if kind in allowed} for r, allowed in known.items()}
+
+    def roles(answers):
+        return [keys for keys in by_role.values() if answers <= keys]
 
 else:
     sys.exit(f"no roles known for {corpus}")

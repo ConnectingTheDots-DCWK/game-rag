@@ -35,6 +35,11 @@ version may break the API.
 
 ### Added
 
+- The `uesp.en` and `uesp.it-en` suites: 309 lore pages of the Unofficial
+  Elder Scrolls Pages around Skyrim, fetched at pinned revisions into
+  `.cache/` by `testbed/corpora/uesp/fetch.py` (CC BY-SA, never committed),
+  with 682 generated questions. The main benchmark from now on: game-rag is
+  for lore, and SRD is a catalogue.
 - `game-rag`: packs (format 0) written by `PackWriter` and opened from bytes
   the host supplies; `Rag`, with scopes whose searches see only the documents
   they have loaded, which must be accessible to them; one shared pool with a
