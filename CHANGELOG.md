@@ -43,6 +43,12 @@ version may break the API.
   `testbed/reviews/<corpus>.json`, and `generate.py` applies them when it
   writes the suites. `game-rag-testbed run --evidence <file>` writes the
   chunk that ranked each document, for `pool` to show.
+  `testbed/suites/judge.py` has local models (gemma4:31b and qwen3.8:27b,
+  through Ollama) judge first, each grade or answer backed by a quote
+  checked against the text. A person then sees only what the judges
+  dispute or flag, and a blind audit; the judges' pool grades are applied
+  only once the audit is complete and their consensus agrees with the
+  person (weighted kappa of at least 0.6).
 - The `uesp.en` and `uesp.it-en` suites: 309 lore pages of the Unofficial
   Elder Scrolls Pages around Skyrim, fetched at pinned revisions into
   `.cache/` by `testbed/corpora/uesp/fetch.py` (CC BY-SA, never committed),

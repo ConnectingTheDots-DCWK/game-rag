@@ -32,7 +32,9 @@ suites undercount relevance, so their absolute numbers are a floor, and they
 are for comparing configurations rather than quoting.
 
 A person's review (`review.py`, decisions in testbed/reviews/<corpus>.json)
-is applied to the base questions before anything is copied or translated:
+is applied to the base questions before anything is copied or translated,
+with the local judges' pool grades (`judge.py`) once the person's audit
+says they can be trusted (`review.gate`):
 rejected questions are dropped, rewritten ones rewritten and translated
 afresh, and documents pooled judging found relevant are added, to the
 scoped copies too where their asker may know them. Without a review the
@@ -86,27 +88,37 @@ TRANSLATE = ("You translate English into natural Italian, as an Italian player w
              "`question`.")
 
 
-def chat(system, user, temperature=0.2, field="question", model=MODEL):
-    schema = {"type": "object", "properties": {field: {"type": "string"}}, "required": [field]}
-    body = {"model": model, "stream": False, "think": False, "format": schema,
+def ask(messages, schema, model, temperature=0.2, num_predict=200, think=False):
+    """One reply from a local model through Ollama, held to `schema`; None if
+    it was cut off before the JSON closed."""
+    body = {"model": model, "stream": False, "think": think, "format": schema,
             "options": {"temperature": temperature, "seed": SEED, "num_ctx": 8192,
-                        "num_predict": 200},
-            "messages": [{"role": "system", "content": system},
-                         {"role": "user", "content": user}]}
+                        "num_predict": num_predict},
+            "messages": messages}
     req = urllib.request.Request("http://localhost:11434/api/chat",
                                  data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
     reply = json.load(urllib.request.urlopen(req, timeout=300))["message"]["content"]
     try:
-        return json.loads(reply)[field].strip()
-    except (json.JSONDecodeError, KeyError):
+        return json.loads(reply)
+    except json.JSONDecodeError:
+        return None
+
+
+def chat(system, user, temperature=0.2, field="question", model=MODEL):
+    schema = {"type": "object", "properties": {field: {"type": "string"}}, "required": [field]}
+    reply = ask([{"role": "system", "content": system}, {"role": "user", "content": user}],
+                schema, model, temperature)
+    try:
+        return reply[field].strip()
+    except (TypeError, KeyError):
         return ""  # cut off at num_predict: the callers' checks refuse it
 
 
 class Cache:
-    def __init__(self, name):
-        CACHE.mkdir(parents=True, exist_ok=True)
-        self.path = CACHE / f"{name}.json"
+    def __init__(self, name, folder=CACHE):
+        folder.mkdir(parents=True, exist_ok=True)
+        self.path = folder / f"{name}.json"
         self.data = json.loads(self.path.read_text()) if self.path.exists() else {}
 
     def get(self, key, make):
@@ -227,9 +239,11 @@ def reviewed(corpus, queries):
     decisions = review.load(corpus)
     if not decisions:
         return queries, set()
-    out, edited, applied, stale = review.apply(queries, decisions)
+    is_open, why = review.gate(decisions)
+    out, edited, applied, stale = review.apply(queries, decisions, judges=is_open)
     print(f"{corpus}: {applied} review decisions applied"
-          f"{f', {len(stale)} stale: ' + ', '.join(stale) if stale else ''}", file=sys.stderr)
+          f"{f', {len(stale)} stale: ' + ', '.join(stale) if stale else ''}; judges' pool "
+          f"grades {'applied' if is_open else 'not applied'} ({why})", file=sys.stderr)
     return out, edited
 
 

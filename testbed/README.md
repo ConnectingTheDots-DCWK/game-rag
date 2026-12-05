@@ -70,16 +70,46 @@ person fix both, in the terminal (stdlib Python, no dependencies):
   page, to keep, reject or rewrite. The share rejected is the suite's
   noise rate.
 
+By hand, neither scales: UESP's pool is over 200 documents and it has
+nearly 500 questions. So local models judge first (`suites/judge.py`,
+through Ollama): gemma4:31b, a different family from the questions' writer,
+and qwen3.8:27b, each grading every pooled document and answering every
+question from its page. A judge has to copy the sentence its grade or
+answer rests on, and a copy not found in the text makes the judgement
+invalid. Then the person sees only:
+
+- the documents the judges disagree on, or judged invalidly, with both
+  judges' grades and quotes;
+- the questions a judge flags as unanswerable from their page, or as a
+  multi-hop question one page answers, with both judges' answers;
+- the audit, shown blind: a fixed quarter of the pooled questions in full,
+  and the fixed QA sample.
+
+The judges never reject a question; they only flag one. Their pool grades
+reach a suite only once the audit is complete and their consensus agrees
+with the person: linear-weighted Cohen's kappa of at least 0.6
+(`review.gate`, which `generate.py` consults and reports). Until then a
+suite has only the person's decisions. `stats` gives each judge's
+agreement with the person, how many documents they agreed on, and how
+many of the person's rejects they had flagged.
+
 ```sh
 mkdir -p .cache/review
 cargo run --release -p game-rag-testbed -- run testbed/suites/uesp.en.json \
     --out .cache/review/uesp.en.run.json --evidence .cache/review/uesp.en.evidence.json
+python3 -I testbed/suites/judge.py pool testbed/suites/uesp.en.json \
+    .cache/review/uesp.en.run.json .cache/review/uesp.en.evidence.json
+python3 -I testbed/suites/judge.py qa testbed/suites/uesp.en.json
 python3 -I testbed/suites/review.py pool testbed/suites/uesp.en.json \
     .cache/review/uesp.en.run.json .cache/review/uesp.en.evidence.json
 python3 -I testbed/suites/review.py qa testbed/suites/uesp.en.json
 python3 -I testbed/suites/review.py stats uesp
 python3 -I testbed/suites/generate.py uesp   # applies the review to both suites
 ```
+
+The judges' outcomes are written into the decisions file under each
+question's `judged`; their replies, which quote the corpus, stay in
+`.cache/judge/`, and a rerun asks only what is new.
 
 The evidence quotes the corpus, so it stays in `.cache/`. Decisions are
 saved after each one: quit at any time, and a rerun goes on where you

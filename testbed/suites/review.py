@@ -16,7 +16,16 @@ fact, and nobody has read the questions. Two jobs fix them:
   in .cache/review/, because evidence quotes the corpus.
 - qa: a fixed random sample of the questions, each next to its source page,
   kept, rejected or rewritten. The share rejected is the suite's noise
-  rate, which `stats` reports with its interval.
+  rate, which `stats` reports with its interval. Once judges have checked
+  the questions, the ones they flag follow the sample.
+
+Local models can do most of it first (judge.py): two judges grade the
+pool and check every question. A person then sees only what they dispute
+or flag, and a fixed random audit, shown blind, that measures how far
+their grades can be trusted. Their pool grades reach a suite only once the
+audit is complete and their consensus agrees with the person (weighted
+kappa at least 0.6); their QA checks only ever flag a question for a
+person, never reject one.
 
 Decisions are written to testbed/reviews/<corpus>.json after each one, so
 quitting loses nothing and a rerun goes on where the last stopped. They
@@ -41,6 +50,12 @@ ROOT = Path(__file__).resolve().parents[2]
 REVIEWS = ROOT / "testbed" / "reviews"
 SEED = 20261205
 DEPTH = 5  # documents above the first relevant one shown for grading
+# The judges, in order: a family other than the questions' writer first,
+# then one of its lineage; each is measured against the person on its own.
+JUDGES = ("gemma4:31b", "qwen3.8:27b")
+POOL_AUDIT = 0.25  # share of pooled questions a person grades blind
+KAPPA = 0.6  # agreement the judges' consensus needs before it is applied
+JUDGE_CACHE = ROOT / ".cache" / "judge"
 STOP = set("what which where when who whom whose does have that this with from they them "
            "their there were been into about would could should after before other than "
            "some most more such only also".split())
@@ -79,17 +94,127 @@ def save(corpus, decisions):
     os.replace(tmp, REVIEWS / f"{corpus}.json")
 
 
+def save_record(corpus, qid, record):
+    """One decision, merged into the file as it is on disk now, so the
+    terminal and a judging run writing at once lose nothing of each
+    other's."""
+    decisions = load(corpus)
+    if record is None:
+        decisions.pop(qid, None)
+    else:
+        decisions[qid] = record
+    save(corpus, decisions)
+
+
+def picked(key, share, seed=SEED):
+    """A stable choice by hash: the same whatever else is in the file."""
+    return int(hashlib.sha256(f"{seed}:{key}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF < share
+
+
+def audited(qid):
+    return picked(qid, POOL_AUDIT)
+
+
+def consensus(record, doc, judges=JUDGES):
+    """The grade every judge gave `doc` with a quote that checked out; None
+    if one is missing, invalid (null) or differs."""
+    js = record.get("judged", {})
+    grades = [js.get(m, {}).get("grades", {}).get(doc) for m in judges]
+    return grades[0] if grades[0] in (0, 1, 2) and all(g == grades[0] for g in grades) else None
+
+
+def judged_docs(record):
+    docs = []
+    for j in record.get("judged", {}).values():
+        docs += [d for d in j.get("grades", {}) if d not in docs]
+    return docs
+
+
+def flagged(record, judges=JUDGES):
+    """Whether a judge doubts the question: unanswerable from its page, its
+    quote not in the page (null), or a multi-hop question one page answers."""
+    js = [record.get("judged", {}).get(m, {}) for m in judges]
+    return any("answerable" in j and (j["answerable"] is not True or j.get("needs_both") is False)
+               for j in js)
+
+
+def merge_judged(decisions, qid, text, model, outcome):
+    """A judge's outcome on a question, added to its record; False, and
+    nothing added, if the record belongs to other text."""
+    record = decisions.get(qid)
+    if record is not None and not matches(record, text):
+        return False
+    record = dict(record or {"sha": sha(text)})
+    judged = {m: dict(j) for m, j in record.get("judged", {}).items()}
+    mine = judged.setdefault(model, {})
+    if "grades" in outcome:
+        mine["grades"] = {**mine.get("grades", {}), **outcome["grades"]}
+    mine.update({k: v for k, v in outcome.items() if k != "grades"})
+    record["judged"] = judged
+    decisions[qid] = record
+    return True
+
+
+def weighted_kappa(pairs, k=3):
+    """Cohen's kappa with linear weights over grades 0..k-1: agreement
+    beyond chance, where 2 against 1 is half a disagreement."""
+    n = len(pairs)
+    if n == 0:
+        return 0.0
+    w = lambda i, j: 1 - abs(i - j) / (k - 1)
+    po = sum(w(a, b) for a, b in pairs) / n
+    pa = [sum(a == i for a, _ in pairs) / n for i in range(k)]
+    pb = [sum(b == j for _, b in pairs) / n for j in range(k)]
+    pe = sum(w(i, j) * pa[i] * pb[j] for i in range(k) for j in range(k))
+    return 1.0 if pe == 1 else (po - pe) / (1 - pe)
+
+
+def audit_pairs(decisions, judge=None):
+    """(person's grade, judges' grade) over the audit's documents: the
+    consensus where there is one, or one judge's own grades."""
+    pairs = []
+    for qid, r in decisions.items():
+        if not audited(qid) or "judged" not in r or r.get("verdict") == "reject":
+            continue
+        for d, g in r.get("grades", {}).items():
+            m = consensus(r, d) if judge is None else \
+                r["judged"].get(judge, {}).get("grades", {}).get(d)
+            if m in (0, 1, 2):
+                pairs.append((g, m))
+    return pairs
+
+
+def gate(decisions):
+    """Whether the judges' pool grades may be applied, and why: only once
+    every audit document has a person's grade and the consensus agrees
+    with the person."""
+    audit = {q: r for q, r in decisions.items()
+             if audited(q) and judged_docs(r) and r.get("verdict") != "reject"}
+    if not audit:
+        return False, "no judged question in the audit yet"
+    missing = sum(d not in r.get("grades", {}) for r in audit.values() for d in judged_docs(r))
+    if missing:
+        return False, f"{missing} audit documents still to grade"
+    pairs = audit_pairs(decisions)
+    k = weighted_kappa(pairs)
+    if k < KAPPA:
+        return False, f"consensus kappa {k:.2f} on {len(pairs)} audit documents, below {KAPPA}"
+    return True, f"consensus kappa {k:.2f} on {len(pairs)} audit documents"
+
+
 def matches(record, text):
     """Whether a decision was made on this question: the text it was made
     on, or the text it rewrote that one to."""
     return record.get("sha") == sha(text) or record.get("text") == text
 
 
-def apply(queries, decisions):
+def apply(queries, decisions, judges=False):
     """The base questions with their decisions applied, in order: rejected
     ones dropped, rewritten ones rewritten, pooled grades added to their
-    judgements. Returns (queries, ids rewritten, applied, stale): a decision
-    whose question is gone or was regenerated is stale and changes nothing."""
+    judgements; with `judges`, the judges' consensus too, a person's grade
+    overriding it. Returns (queries, ids rewritten, applied, stale): a
+    decision whose question is gone or was regenerated is stale and changes
+    nothing."""
     out, edited, applied = [], set(), set()
     for q in queries:
         r = decisions.get(q["id"])
@@ -103,7 +228,10 @@ def apply(queries, decisions):
         if r.get("verdict") == "edit" and r.get("text"):
             q["text"] = r["text"]
             edited.add(q["id"])
-        added = {d: g for d, g in r.get("grades", {}).items() if g > 0 and d not in q["relevant"]}
+        grades = {d: g for d in judged_docs(r) if (g := consensus(r, d)) is not None} \
+            if judges else {}
+        grades.update(r.get("grades", {}))
+        added = {d: g for d, g in grades.items() if g > 0 and d not in q["relevant"]}
         if added:
             q["relevant"] = {**q["relevant"], **added}
         out.append(q)
@@ -115,25 +243,64 @@ def first_relevant(ranked, relevant):
     return next((i + 1 for i, d in enumerate(ranked) if relevant.get(d, 0) > 0), None)
 
 
+def candidates(q, ranked, depth=DEPTH):
+    """The documents ranked above a question's first relevant one, not yet
+    judged in the suite; with its rank (None if missed)."""
+    rank = first_relevant(ranked, q["relevant"])
+    above = ranked[:depth] if rank is None else ranked[:min(rank - 1, depth)]
+    return rank, [d for d in above if d not in q["relevant"]]
+
+
 def pool(queries, run, decisions, depth=DEPTH):
     """Answerable base questions retrieval did not rank first, worst first
-    (missed, then rank 10 down to 2), each with the unjudged documents
-    ranked above its first relevant one; those already pooled are done."""
+    (missed, then rank 10 down to 2), each with the documents ranked above
+    its first relevant one that a person still has to grade, and whether it
+    is shown blind. Once judges have graded a question, that is only what
+    they dispute, unless it is in the audit: then all of it, blind."""
     out = []
     for q in queries:
         if not is_base(q) or not any(g > 0 for g in q["relevant"].values()):
             continue
         r = decisions.get(q["id"])
-        if r is not None and "grades" in r and matches(r, q["text"]):
+        r = r if r is not None and matches(r, q["text"]) else {}
+        if r.get("verdict") == "reject":
             continue
-        ranked = run.get(q["id"], [])
-        rank = first_relevant(ranked, q["relevant"])
-        above = ranked[:depth] if rank is None else ranked[:min(rank - 1, depth)]
-        candidates = [d for d in above if d not in q["relevant"]]
-        if candidates:
-            out.append((math.inf if rank is None else rank, q, candidates))
+        rank, docs = candidates(q, run.get(q["id"], []), depth)
+        human = r.get("grades", {})
+        blind = "judged" in r and audited(q["id"])
+        show = [d for d in docs if d not in human
+                and (blind or "judged" not in r or consensus(r, d) is None)]
+        if show:
+            out.append((math.inf if rank is None else rank, q, show, blind))
     out.sort(key=lambda t: (-t[0], t[1]["id"]))
-    return [(None if r == math.inf else r, q, c) for r, q, c in out]
+    return [(None if r == math.inf else r, q, c, b) for r, q, c, b in out]
+
+
+def qa_queue(queries, decisions, n):
+    """The questions a person still has to read: the fixed sample, which is
+    the audit and is shown blind, then any other a judge flagged."""
+    out = []
+    in_sample = {q["id"] for q in sample(queries, n)}
+    for q in sorted((q for q in queries if is_base(q)),
+                    key=lambda q: (q["id"] not in in_sample, q["id"])):
+        r = decisions.get(q["id"], {})
+        if r.get("qa") and matches(r, q["text"]):
+            continue
+        if q["id"] in in_sample:
+            out.append((q, True))
+        elif flagged(r) and matches(r, q["text"]):
+            out.append((q, False))
+    return out
+
+
+def examples(decisions, sample_ids, job):
+    """A person's decisions a judge may learn from: never the audit's, which
+    measure the judge, so a judge is never graded on its own examples."""
+    if job == "pool":
+        return [(q, d, g) for q, r in sorted(decisions.items()) if not audited(q)
+                for d, g in r.get("grades", {}).items()]
+    return [(q, r) for q, r in sorted(decisions.items())
+            if r.get("qa") and q not in sample_ids]
 
 
 def sample(queries, n, seed=SEED):
@@ -191,6 +358,27 @@ def stats(corpus, queries, decisions):
              f"Pool: {len(pooled)} questions judged, {sum(added)} documents added "
              f"({sum(added) / max(1, len(pooled)):.2f} a question); "
              f"{answers} questions had another document that answers them"]
+    judged = {q: r for q, r in decisions.items() if "judged" in r}
+    pool_judged = {q: r for q, r in judged.items() if judged_docs(r)}
+    if pool_judged:
+        docs = [(r, d) for r in pool_judged.values() for d in judged_docs(r)]
+        agreed = sum(consensus(r, d) is not None for r, d in docs)
+        is_open, why = gate(decisions)
+        kappas = [f"{m} {weighted_kappa(audit_pairs(decisions, m)):.2f}" for m in JUDGES]
+        lines.append(f"Judges, pool: {len(docs)} documents of {len(pool_judged)} questions; "
+                     f"agreed on {agreed} ({agreed / len(docs):.0%}); applied: "
+                     f"{'yes' if is_open else 'no'}, {why}")
+        lines.append(f"Judges against the person on the audit (weighted kappa): {', '.join(kappas)}")
+    qa_judged = {q: r for q, r in judged.items()
+                 if any("answerable" in j for j in r["judged"].values())}
+    if qa_judged:
+        flags = sum(flagged(r) for r in qa_judged.values())
+        read = [r for r in qa_judged.values() if r.get("qa")]
+        rejects = [r for r in read if r["verdict"] == "reject"]
+        caught = sum(flagged(r) for r in rejects)
+        lines.append(f"Judges, QA: {len(qa_judged)} questions checked, {flags} flagged "
+                     f"({flags / len(qa_judged):.1%}); of {len(rejects)} the person rejected, "
+                     f"{caught} were flagged")
     if stale:
         lines.append(f"Stale (question gone or regenerated): {', '.join(sorted(stale))}")
     return lines
@@ -306,15 +494,28 @@ class Screen:
                 at += 1
 
 
-def session(scr, job, items, corpus, english, decisions, name, evidence):
+def said(job, reply):
+    """A judge's reply, as a line beside the text it judged."""
+    if not isinstance(reply, dict):
+        return "no usable reply"
+    if job == "pool":
+        return f"grade {reply.get('grade')}: “{reply.get('quote', '')}”"
+    verdict = "answers it" if reply.get("answerable") else "says the page does not answer"
+    both = {True: ", needs both pages", False: ", needs one page only"}.get(reply.get("needs_both"), "")
+    return f"{verdict}{both}: {reply.get('answer', '')} — “{reply.get('quote', '')}”"
+
+
+def session(scr, job, items, corpus, english, decisions, name, evidence, replies):
     """Shows `items` one at a time until they are done or the reviewer quits.
-    Each is (rank, question, documents to show): for pool, the candidates
-    to grade; for qa, the question's own pages."""
+    Each is (rank, question, documents to show, blind): for pool, the
+    candidates to grade; for qa, the question's own pages. The judges'
+    replies are shown beside what they dispute or flag, never beside the
+    audit, which is shown blind so that it measures them."""
     ui = Screen(scr)
     history = []  # (index, question id, its record before), for undo
     i = 0
     while 0 <= i < len(items):
-        rank, q, docs = items[i]
+        rank, q, docs, blind = items[i]
         qid, en = q["id"], english.get(q["id"], q["text"])
         grades, note, page, scroll = {}, None, 0, None
         highlight = words(en) | words(q["text"])
@@ -341,7 +542,14 @@ def session(scr, job, items, corpus, english, decisions, name, evidence):
                          else f"source: {showing}")
             else:
                 label = f"page {page + 1}/{len(docs)}: {showing}"
-            header.append((label + ("  (passage that ranked it)" if passage else ""), ui.c.A_BOLD))
+            header.append((label + ("  (passage that ranked it)" if passage else "")
+                           + ("  [audit: judges hidden]" if blind else ""), ui.c.A_BOLD))
+            if not blind:
+                for m in JUDGES:
+                    reply = replies.get(qid, {}).get(m, {})
+                    target = "qa" if job == "qa" else showing
+                    if target in reply:
+                        header.append((f"{m} {said(job, reply[target])}", 0))
             if note:
                 header.append((f"note: {note}", ui.c.A_DIM))
             limit = ui.draw(header, body, (KEYS[job], COMMON), highlight, scroll)
@@ -375,7 +583,7 @@ def session(scr, job, items, corpus, english, decisions, name, evidence):
                         decisions.pop(back, None)
                     else:
                         decisions[back] = before
-                    save(name, decisions)
+                    save_record(name, back, before)
                     break
             else:
                 record = None
@@ -396,13 +604,16 @@ def session(scr, job, items, corpus, english, decisions, name, evidence):
                     if text and text != en:
                         record = {"verdict": "edit", "text": text, "qa": True}
                 if record is not None:
-                    before = decisions.get(qid)
+                    # As on disk now: a judging run may have written since.
+                    before = load(name).get(qid)
                     kept = dict(before) if before and matches(before, en) else {}
                     if note and "note" not in record:
                         record["note"] = note
+                    if "grades" in record:
+                        record["grades"] = {**kept.get("grades", {}), **record["grades"]}
                     decisions[qid] = {**kept, **record, "sha": kept.get("sha", sha(en))}
                     history.append((i, qid, before))
-                    save(name, decisions)
+                    save_record(name, qid, decisions[qid])
                     i += 1
                     break
 
@@ -436,12 +647,15 @@ def main(argv):
         items = pool([{**q, "text": english.get(q["id"], q["text"])} for q in suite["queries"]],
                      run, decisions)
         by_id = {q["id"]: q for q in suite["queries"]}
-        items = [(r, by_id[q["id"]], c) for r, q, c in items]
+        items = [(r, by_id[q["id"]], c, b) for r, q, c, b in items]
     else:
         n = int(argv[argv.index("--n") + 1]) if "--n" in argv else 100
-        items = [(None, q, list(q["relevant"])) for q in sample(suite["queries"], n)
-                 if not ((r := decisions.get(q["id"])) and r.get("qa")
-                         and matches(r, english.get(q["id"], q["text"])))]
+        by_id = {q["id"]: q for q in suite["queries"]}
+        queue = qa_queue([{**q, "text": english.get(q["id"], q["text"])} for q in suite["queries"]],
+                         decisions, n)
+        items = [(None, by_id[q["id"]], list(q["relevant"])[:2], b) for q, b in queue]
+    path = JUDGE_CACHE / f"{name}.replies.json"
+    replies = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     if not items:
         print(f"nothing left to review: {len(decisions)} decisions in "
               f"{REVIEWS / (name + '.json')}", file=sys.stderr)
@@ -449,8 +663,8 @@ def main(argv):
     import curses
     os.environ.setdefault("ESCDELAY", "25")  # Esc cancels at once, not after a second
     curses.wrapper(session, argv[0], items, Corpus(suite_path, suite), english, decisions,
-                   name, evidence)
-    print("\n".join(stats(name, json.loads(en_path.read_text())["queries"], decisions)
+                   name, evidence, replies)
+    print("\n".join(stats(name, json.loads(en_path.read_text())["queries"], load(name))
                     if en_path.exists() else []), file=sys.stderr)
 
 
