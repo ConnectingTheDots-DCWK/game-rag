@@ -18,8 +18,10 @@ difference is noise.
 
 game-rag never calls a model (ADR *game-rag-never-calls-a-model*). It
 retrieves; the host generates. So only the retrieval metrics measure
-game-rag. Generation and end-to-end metrics measure the host's model and
-prompt, and belong to the host's evaluation, Ripple Effect's for Ripple.
+game-rag's own output, and they are what a report shows. Generation and
+end-to-end metrics measure what a model makes of that output. They belong
+in the testbed, which may call a model because it never ships, as a
+separate, optional evaluation. They never belong in the library.
 
 Our suites mostly have one relevant document per question. SCP's multi-hop
 questions have two, and unanswerable questions have none.
@@ -70,11 +72,16 @@ Conventions stay `trec_eval`'s (`crates/game-rag-eval/src/metrics.rs`).
   write. The overlap ones also reward copying a reference, where a
   character should answer in its own voice.
 - **End-to-end metrics (answer relevance, context utilisation,
-  groundedness, hallucination rate, coherence, relevancy score).** They
-  need the generated answer, so they belong to the host. The word-overlap
-  formulas in the survey miss paraphrase and contradiction, and coherence
-  and relevancy scores cannot capture enough nuance. When the host measures
-  these, an LLM judge or human review is the instrument.
+  groundedness, hallucination rate, coherence, relevancy score) in this
+  report.** They need a generated answer, so they wait for the testbed's
+  generation evaluation, which is planned. That evaluation will pick its
+  own small set. Likely candidates are Faithfulness, Answer Correctness,
+  and an honest-refusal rate on questions the asker cannot answer. The
+  survey's word-overlap formulas miss paraphrase and contradiction, and
+  coherence and relevancy scores cannot capture enough nuance, so the
+  instrument will be an LLM judge with human spot checks. It runs on
+  original text such as Elsenmar: a model may answer SRD or SCP questions
+  from its training rather than from the retrieved text.
 - **A paired comparison of two runs in the testbed.** It is the right test
   for "is B better than A", but it compares runs rather than reports one,
   and the research scripts do it today. It can be added when comparisons
