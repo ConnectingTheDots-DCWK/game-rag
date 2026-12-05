@@ -20,3 +20,4 @@ mark it **Superseded by** another; the reasoning at the time stays readable.
 | [The loaded set is searched exactly, over i8 vectors, by game-rag itself](the-loaded-set-is-searched-exactly.md) | Accepted |
 | [A pack is read from bytes the host owns](a-pack-is-read-from-bytes-the-host-owns.md) | Accepted |
 | [Scoring is game-aware, transparent and the host's to weigh](scoring-is-game-aware.md) | Proposed |
+| [A question its asker cannot answer is judged on leaks, not accuracy](a-question-its-asker-cannot-answer-is-judged-on-leaks.md) | Accepted |

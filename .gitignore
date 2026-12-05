@@ -28,3 +28,6 @@ docs/research/**/.cache/
 /.cache/
 # Research crates have their own workspaces and build here.
 docs/research/**/target/
+
+# Python bytecode from the testbed scripts.
+__pycache__/

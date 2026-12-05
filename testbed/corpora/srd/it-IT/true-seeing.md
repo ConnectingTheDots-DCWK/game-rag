@@ -1,0 +1,10 @@
+# Visione del vero
+
+*Divinazione di 6° livello*
+
+**Tempo di lancio:** 1 azione
+**Gittata:** Contatto
+**Componenti:** V, S, M (un unguento per gli occhi del costo di 25 mo, realizzato con polvere di funghi, zafferano e grasso, che l'incantesimo consuma)
+**Durata:** 1 ora
+
+Questo incantesimo conferisce alla creatura consenziente toccata dall'incantatore la capacità di vedere le cose per ciò che sono. Per la durata dell'incantesimo, la creatura è dotata di vista pura, nota le porte segrete nascoste dalla magia ed è in grado di vedere sul Piano Etereo, entro un raggio di 36 metri.

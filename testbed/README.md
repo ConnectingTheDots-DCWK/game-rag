@@ -17,6 +17,27 @@ cargo run --release -p game-rag-testbed -- run testbed/suites/elsenmar.it-en.jso
 cargo run -p game-rag-testbed -- score testbed/suites/sample.json testbed/runs/sample-oracle.json
 ```
 
+### The suites
+
+| Suite | Corpus | Queries |
+| --- | --- | --- |
+| `sample` | 4 Fenmoor documents | 3, a smoke test |
+| `elsenmar.{en,it,it-en}` | 17 Elsenmar passages | 27, hand-written |
+| `srd.{en,it,it-en}` | 318 D&D SRD 5.1 spells, English and Italian, committed (CC BY 4.0) | about 360, generated, some asked by a class that may or may not know the spell |
+| `scp.en` | 200 SCP wiki articles, downloaded by `corpora/scp/fetch.py` into `.cache/` (CC BY-SA, never committed) | about 300, generated: single-article, multi-hop across linked articles, and asked at a clearance level |
+
+The SRD and SCP questions come from `suites/generate.py`, which uses a
+small local model (qwen3:4b, through Ollama). It writes a question per
+document without naming the document, translates the SRD questions into
+Italian, and adds scoped copies. A scoped copy is asked by someone who may
+know only part of the corpus: a class's spells, or a clearance level's
+object classes. Some of those askers can answer and some cannot; a
+question its asker cannot answer is judged on leaks alone
+([ADR](../docs/adrs/a-question-its-asker-cannot-answer-is-judged-on-leaks.md)).
+Each question is judged against its source document only, so another
+document that also answers it is counted as a miss. Read these suites'
+numbers as a floor, and use them to compare configurations.
+
 `elsenmar.en`, `elsenmar.it` and `elsenmar.it-en` (Italian questions over
 the English pack) share 27 queries and their judgements, two of them asked
 from a scope. They are a regression suite: small, over one night at one

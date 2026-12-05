@@ -54,6 +54,12 @@ scorer outright.
   split tried; a higher dense weight looks slightly better, BM25 alone is
   clearly worse, and across languages it is noise. Too small a suite to
   move a default; the SRD and SCP suites decide.
+- *On the SRD and SCP suites (2026-12-04, same page):* the default 0.7 /
+  0.3 is within 0.01 MRR of the best split on both English suites, and
+  clearly above dense alone or BM25 alone (0.41 against 0.30 on SRD); a
+  higher dense weight costs 0.04. The defaults stay. Across languages the
+  lexical term only adds noise: a fusion that drops it when query terms
+  barely occur is the next thing to try.
 
 ## Options considered
 

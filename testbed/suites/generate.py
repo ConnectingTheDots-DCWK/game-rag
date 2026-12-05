@@ -1,0 +1,279 @@
+"""Generates the SRD and SCP suites' questions with a small local model, and
+writes the suites.
+
+    python3 -I testbed/suites/generate.py srd    # srd.en, srd.it, srd.it-en
+    python3 -I testbed/suites/generate.py scp    # scp.en (needs corpora/scp/fetch.py first)
+
+Needs Ollama with qwen3:4b. Answers are cached in .cache/questions/, so a
+rerun only asks for what is missing, and the same model, seed and prompt
+give the same questions.
+
+What is generated, per corpus:
+
+- one question per document, phrased as a need without the document's name
+  (a filter drops any question that names it, then asks once more);
+- SRD: each question translated into Italian, for the Italian and the
+  cross-lingual suites;
+- SCP: a question per pair of linked articles that needs both (multi-hop);
+- scoped copies, asked by a character who may know only part of the corpus
+  (a class's spell list; a clearance level's object classes): some it can
+  answer, some it cannot, which are judged on leaks alone (ADR
+  a-question-its-asker-cannot-answer-is-judged-on-leaks).
+
+Judgements are the generating document only (grade 2), or both documents of
+a multi-hop pair. Another document that also answers is missed: synthetic
+suites undercount relevance, so their absolute numbers are a floor, and they
+are for comparing configurations rather than quoting.
+"""
+
+import hashlib
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = ROOT / "testbed" / "suites"
+CACHE = ROOT / ".cache" / "questions"
+MODEL = "qwen3:4b"
+SEED = 7
+WORDS = 900  # of a document shown to the model; enough to find a fact
+
+ASK = {
+    "srd": ("You write test questions for a search engine over a fantasy role-playing "
+            "game's spells. Read the spell. Write ONE question a player at the table might "
+            "ask, describing a situation or a need that this spell solves, in their own "
+            "words. Vary how you start it. Never use the spell's name. One sentence, "
+            "concrete, no placeholders."),
+    "scp": ("You write test questions for a search engine over the SCP Foundation's "
+            "archive. Read the article. Write ONE question a Foundation researcher might "
+            "ask that this article answers, about a specific fact in it (what the object "
+            "does, how it is contained, what happened in a test or incident). One "
+            "sentence."),
+}
+DESCRIBE = ("Reply with a noun phrase of at most eight words naming what the described "
+            "object physically is. Do not use any number or code.")
+HOP = ("You write test questions for a search engine over the SCP Foundation's archive. "
+       "Read both articles. Write ONE question that can only be answered by combining a "
+       "fact from the FIRST article with a fact from the SECOND. Never mention SCP "
+       "numbers or designations. One sentence.")
+TRANSLATE = ("You translate English into natural Italian, as an Italian player would say "
+             "it at the table, with the Italian edition's game terms. Put the Italian in "
+             "`question`.")
+
+
+def chat(system, user, temperature=0.2, field="question"):
+    schema = {"type": "object", "properties": {field: {"type": "string"}}, "required": [field]}
+    body = {"model": MODEL, "stream": False, "think": False, "format": schema,
+            "options": {"temperature": temperature, "seed": SEED, "num_ctx": 8192,
+                        "num_predict": 200},
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": user}]}
+    req = urllib.request.Request("http://localhost:11434/api/chat",
+                                 data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    reply = json.load(urllib.request.urlopen(req, timeout=300))["message"]["content"]
+    try:
+        return json.loads(reply)[field].strip()
+    except (json.JSONDecodeError, KeyError):
+        return ""  # cut off at num_predict: the callers' checks refuse it
+
+
+class Cache:
+    def __init__(self, name):
+        CACHE.mkdir(parents=True, exist_ok=True)
+        self.path = CACHE / f"{name}.json"
+        self.data = json.loads(self.path.read_text()) if self.path.exists() else {}
+
+    def get(self, key, make):
+        if key not in self.data:
+            self.data[key] = make()
+            self.path.write_text(json.dumps(self.data, indent=1, ensure_ascii=False))
+        return self.data[key]
+
+
+def head(text, words=WORDS):
+    return " ".join(text.split()[:words])
+
+
+def names(title):
+    """Words of a document's name that a question must not contain."""
+    stop = {"the", "and", "with", "from", "into", "spell", "scp"}
+    return {w for w in re.findall(r"[a-z]+", title.lower()) if len(w) > 3 and w not in stop}
+
+
+def clean(q, title):
+    """None if the question names its document (every word of its name, or
+    a number), is a template left unfilled, is about "this article" rather
+    than the world, or is too short to mean much."""
+    words = set(re.findall(r"[a-z]+", q.lower()))
+    name = names(title)
+    if (name and name <= words) or re.search(r"\bscp-?\s?\d", q, re.I) \
+            or "..." in q or "…" in q or len(q.split()) < 6 \
+            or re.search(r"\b(this|the) (article|document)\b|\bdoes this\b", q, re.I):
+        return None
+    return q
+
+
+def describe(cache, doc):
+    """What an SCP object is, in a few words, from its article with its
+    designation hidden; "" if the model's answer still carries a number."""
+    def make():
+        shown = re.sub(re.escape(doc["title"]) + r"(-\w+)?", "the object", head(doc["text"], 250))
+        what = chat(DESCRIBE, f"{shown}\n\nWhat is the object, in at most eight words?",
+                    field="noun_phrase").strip().rstrip(".")
+        return "" if re.search(r"\d|scp", what, re.I) or not what else what
+    return cache.get(f"what:{doc['key']}", make)
+
+
+def unname(q, title, what):
+    """An SCP question with its own designation replaced by a description: a
+    small model told not to name the object names it anyway, so the name is
+    swapped for words afterwards."""
+    number = re.escape(title)
+    if not re.search(number, q):
+        return q
+    if not what:
+        return ""
+    what = what[0].lower() + what[1:]
+    if not what.startswith(("the ", "a ", "an ")):
+        what = "the " + what
+    q = re.sub(number + r"-\w+", f"an instance of {what}", q)
+    return re.sub(number, what, q)
+
+
+ENGLISH = re.compile(r"\b(the|and|you|your|what|how|with|need|can)\b", re.I)
+
+
+def italian(cache, base, text):
+    """The Italian of a question; asked again, warmer, if it comes back in
+    English, and None if it does twice."""
+    def make():
+        for attempt in range(2):
+            it = chat(TRANSLATE, f"English: {text}", temperature=0.2 + 0.5 * attempt)
+            if len(ENGLISH.findall(it)) < 2:
+                return it
+        return None
+    return cache.get(base, make)
+
+
+def question(cache, corpus, key, title, text):
+    def make():
+        for attempt in range(2):
+            q = chat(ASK[corpus], f"{title}\n\n{head(text)}", temperature=0.5 + 0.3 * attempt)
+            if corpus == "scp":
+                q = unname(q, title, describe(cache, {"key": key, "title": title, "text": text}))
+            if clean(q, title):
+                return q
+        return None
+    return cache.get(key, make)
+
+
+def pick(key, salt, share):
+    """A stable pseudo-random choice: the same documents every run."""
+    h = int(hashlib.sha256(f"{salt}:{key}".encode()).hexdigest()[:8], 16)
+    return h / 0xFFFFFFFF < share
+
+
+def manifest(path):
+    m = json.loads(path.read_text(encoding="utf-8"))
+    for d in m["documents"]:
+        d["text"] = (path.parent / d["path"]).read_text(encoding="utf-8")
+    return m["documents"]
+
+
+def write(name, corpus, queries):
+    suite = {"name": name, "corpus": corpus, "cutoffs": [1, 5, 10], "queries": queries}
+    out = HERE / f"{name}.json"
+    out.write_text(json.dumps(suite, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    answerable = sum(1 for q in queries if q["relevant"])
+    print(f"wrote {out}: {len(queries)} queries, {answerable} answerable", file=sys.stderr)
+
+
+def scoped(base, groups, keys_of, salt, share):
+    """Scoped copies of `base` queries: for a sample of them, one asker who
+    may know the answer and one who may not."""
+    out = []
+    for q in base:
+        doc = next(iter(q["relevant"]))
+        if not pick(doc, salt, share):
+            continue
+        knows = [g for g in sorted(groups) if doc in groups[g]]
+        blind = [g for g in sorted(groups) if doc not in groups[g]]
+        if knows:
+            g = knows[int(hashlib.sha256(doc.encode()).hexdigest(), 16) % len(knows)]
+            out.append({**q, "id": f"{g}:{q['id']}", "accessible": keys_of(g)})
+        if blind:
+            g = blind[int(hashlib.sha256(doc.encode()).hexdigest(), 16) % len(blind)]
+            out.append({**q, "id": f"{g}-cannot:{q['id']}", "relevant": {},
+                        "accessible": keys_of(g)})
+    return out
+
+
+def srd():
+    corpus = ROOT / "testbed" / "corpora" / "srd"
+    en = manifest(corpus / "manifest.en-US.json")
+    cache, cache_it = Cache("srd"), Cache("srd.it")
+    queries = []
+    for n, d in enumerate(en):
+        q = question(cache, "srd", d["key"], d["title"], d["text"])
+        print(f"\r{n + 1}/{len(en)}", end="", file=sys.stderr)
+        if q:
+            queries.append({"id": d["key"], "text": q, "relevant": {d["key"]: 2}})
+    print(file=sys.stderr)
+    classes = json.loads((corpus / "classes.json").read_text())
+    groups = {c: set(k) for c, k in classes.items() if len(k) >= 30}
+    scopes = scoped(queries, groups, lambda g: sorted(groups[g]), "srd-scope", 0.15)
+    for lang, pack in (("en", "en-US"), ("it", "it-IT"), ("it-en", "en-US")):
+        out = []
+        for q in queries + scopes:
+            if lang != "en":
+                text = italian(cache_it, q["id"].split(":")[-1], q["text"])
+                if text is None:
+                    continue
+                q = {**q, "text": text}
+            out.append(q)
+        write(f"srd.{lang}", f"../corpora/srd/manifest.{pack}.json", out)
+
+
+def scp():
+    corpus = ROOT / ".cache" / "corpora" / "scp"
+    if not corpus.exists():
+        sys.exit("run testbed/corpora/scp/fetch.py first")
+    docs = manifest(corpus / "manifest.en-US.json")
+    by_id = {d["id"]: d for d in docs}
+    cache = Cache("scp")
+    queries = []
+    for n, d in enumerate(docs):
+        q = question(cache, "scp", d["key"], d["title"], d["text"])
+        print(f"\r{n + 1}/{len(docs)}", end="", file=sys.stderr)
+        if q:
+            queries.append({"id": d["key"], "text": q, "relevant": {d["key"]: 2}})
+    print(file=sys.stderr)
+    hops = []
+    for d in docs:
+        for link in d.get("links", []):
+            other = by_id[link]
+            key = f"{d['key']}+{other['key']}"
+            q = cache.get(key, lambda: chat(
+                HOP, f"FIRST: {d['title']}\n{head(d['text'], 600)}\n\n"
+                     f"SECOND: {other['title']}\n{head(other['text'], 600)}"))
+            if q:
+                for doc in (d, other):
+                    q = unname(q, doc["title"], describe(cache, doc))
+            if q and not re.search(r"\bscp-?\s?\d", q, re.I):
+                hops.append({"id": f"hop:{key}", "text": q,
+                             "relevant": {d["key"]: 2, other["key"]: 2}})
+    classes = json.loads((corpus / "classes.json").read_text())
+    # Clearance levels, as the wiki's fiction has them loosely: who may read
+    # about which object classes.
+    levels = {"level-1": {"safe"}, "level-2": {"safe", "euclid"}}
+    groups = {lvl: {k for k, c in classes.items() if c in allowed}
+              for lvl, allowed in levels.items()}
+    scopes = scoped(queries, groups, lambda g: sorted(groups[g]), "scp-scope", 0.3)
+    write("scp.en", "../../.cache/corpora/scp/manifest.en-US.json", queries + hops + scopes)
+
+
+if __name__ == "__main__":
+    {"srd": srd, "scp": scp}[sys.argv[1] if len(sys.argv) > 1 else ""]()

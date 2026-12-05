@@ -55,7 +55,9 @@ well on a CPU. ONNX Runtime does not build for `wasm32-unknown-unknown`.
   peaks at 1.6 GB of process memory, over the whole retrieval budget; the
   int8 export (`fetch_model.sh int8`) peaks at 0.66 GB and loses up to
   0.05 MRR on the Elsenmar suites. int8 is the candidate default, pending
-  the larger suites and a CPU without AVX-512 VNNI.
+  the larger suites and a CPU without AVX-512 VNNI. On the SRD and SCP
+  suites it is within 0.01 MRR of f32 in English and 0.01–0.02 lower in
+  Italian, 25% faster per query: only the CPU question remains.
 
 ## Options considered
 

@@ -6,8 +6,11 @@
 //! - A judgement of `0` or less is **not relevant**; it is the same as no
 //!   judgement. Grades above zero only matter to nDCG.
 //! - A query with no relevant document scores `0.0` on every metric rather
-//!   than `NaN`, and a suite should not contain one: [`crate::Suite::validate`]
-//!   refuses it.
+//!   than `NaN`. A suite contains one only when the query says who asks
+//!   (`accessible`) and that asker cannot know the answer: it is then judged
+//!   on leaks alone, and left out of the accuracy means (ADR
+//!   *a-question-its-asker-cannot-answer-is-judged-on-leaks*).
+//!   [`crate::Suite::validate`] refuses any other.
 //! - A ranked list may repeat an id; only its first occurrence counts, so a
 //!   retriever cannot score twice for returning the same chunk twice.
 

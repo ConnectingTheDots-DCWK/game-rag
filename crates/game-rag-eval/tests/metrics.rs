@@ -133,3 +133,26 @@ fn a_relevant_document_must_be_accessible() {
     // `b` is relevant and not accessible; `c` is graded 0, so it may be.
     assert_eq!(suite.validate().len(), 1);
 }
+
+#[test]
+fn a_question_the_asker_cannot_answer_is_judged_on_leaks_alone() {
+    let suite: Suite = serde_json::from_str(
+        r#"{ "name": "t", "corpus": ".", "cutoffs": [1],
+             "queries": [ { "id": "known", "text": "", "relevant": { "a": 1 }, "accessible": ["a", "b"] },
+                          { "id": "unknown", "text": "", "relevant": {}, "accessible": ["a", "b"] } ] }"#,
+    )
+    .unwrap();
+    assert!(suite.validate().is_empty());
+    let run = Run::from([
+        ("known".to_owned(), vec!["a".to_owned()]),
+        (
+            "unknown".to_owned(),
+            vec!["b".to_owned(), "secret".to_owned()],
+        ),
+    ]);
+    let report = suite.score(&run);
+    assert_eq!(report.answerable, 1);
+    // Its zero MRR does not drag the mean; its leak counts.
+    assert!(close(report.mean.mrr, 1.0));
+    assert!(close(report.mean.leak, 0.25));
+}

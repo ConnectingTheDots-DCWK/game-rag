@@ -106,14 +106,20 @@ pub struct Report {
     pub suite: String,
     /// Per query id, in suite order.
     pub per_query: Vec<(String, Scores)>,
-    /// The mean over every query of the suite. A query the run has no entry
-    /// for scores zero and counts: missing an answer is a wrong answer.
+    /// The means. Accuracy (MRR, recall, precision, nDCG) is averaged over
+    /// the answerable queries; leak over every query. A query the run has
+    /// no entry for scores zero and counts: missing an answer is a wrong
+    /// answer.
     pub mean: Scores,
+    /// How many queries have a relevant document. The rest are asked by
+    /// someone who cannot know the answer, and are judged on leaks alone.
+    pub answerable: usize,
 }
 
 impl Suite {
     /// Problems that make a suite's numbers meaningless: duplicate query
-    /// ids, a query with nothing relevant, a cutoff of zero.
+    /// ids, a query with nothing relevant that does not say who asks, a
+    /// relevant document the asker may not know, a cutoff of zero.
     #[must_use]
     pub fn validate(&self) -> Vec<String> {
         let mut problems = Vec::new();
@@ -122,7 +128,7 @@ impl Suite {
             if !seen.insert(&q.id) {
                 problems.push(format!("query id `{}` appears more than once", q.id));
             }
-            if q.relevant.relevant_count() == 0 {
+            if q.relevant.relevant_count() == 0 && q.accessible.is_none() {
                 problems.push(format!("query `{}` has no relevant document", q.id));
             }
             if let Some(accessible) = &q.accessible {
@@ -154,11 +160,17 @@ impl Suite {
                 (q.id.clone(), self.score_one(ranked, q))
             })
             .collect();
-        let mean = mean(&per_query, &self.cutoffs);
+        let answerable: Vec<bool> = self
+            .queries
+            .iter()
+            .map(|q| q.relevant.relevant_count() > 0)
+            .collect();
+        let mean = mean(&per_query, &answerable, &self.cutoffs);
         Report {
             suite: self.name.clone(),
             per_query,
             mean,
+            answerable: answerable.iter().filter(|&&a| a).count(),
         }
     }
 
@@ -185,28 +197,27 @@ impl Suite {
     }
 }
 
-fn mean(per_query: &[(String, Scores)], cutoffs: &[usize]) -> Scores {
-    if per_query.is_empty() {
-        return Scores::default();
-    }
-    let n = per_query.len() as f64;
+fn mean(per_query: &[(String, Scores)], answerable: &[bool], cutoffs: &[usize]) -> Scores {
+    let scored: Vec<&Scores> = per_query
+        .iter()
+        .zip(answerable)
+        .filter(|(_, a)| **a)
+        .map(|((_, s), _)| s)
+        .collect();
+    let all = per_query.len().max(1) as f64;
+    let n = scored.len().max(1) as f64;
     let avg = |pick: fn(&Scores) -> &[(usize, f64)]| {
         cutoffs
             .iter()
             .enumerate()
-            .map(|(i, &k)| {
-                (
-                    k,
-                    per_query.iter().map(|(_, s)| pick(s)[i].1).sum::<f64>() / n,
-                )
-            })
+            .map(|(i, &k)| (k, scored.iter().map(|s| pick(s)[i].1).sum::<f64>() / n))
             .collect()
     };
     Scores {
-        mrr: per_query.iter().map(|(_, s)| s.mrr).sum::<f64>() / n,
+        mrr: scored.iter().map(|s| s.mrr).sum::<f64>() / n,
         recall: avg(|s| &s.recall),
         precision: avg(|s| &s.precision),
         ndcg: avg(|s| &s.ndcg),
-        leak: per_query.iter().map(|(_, s)| s.leak).sum::<f64>() / n,
+        leak: per_query.iter().map(|(_, s)| s.leak).sum::<f64>() / all,
     }
 }
