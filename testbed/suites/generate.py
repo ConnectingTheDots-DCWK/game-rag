@@ -5,10 +5,12 @@ writes the suites.
     python3 -I testbed/suites/generate.py scp    # scp.en (needs corpora/scp/fetch.py first)
     python3 -I testbed/suites/generate.py uesp   # uesp.en, uesp.it-en (corpora/uesp/fetch.py)
 
-Needs Ollama with qwen3:4b, and qwen3.6-27b for UESP: lore questions and
-their Italian need more than the 4B model's translations gave SRD. Answers are cached in .cache/questions/, so a
-rerun only asks for what is missing, and the same model, seed and prompt
-give the same questions.
+Needs Ollama with qwen3:4b, and qwen3.8:27b for UESP: lore questions and
+their Italian need more than the 4B model's translations gave SRD. UESP's
+single-page questions and their Italian were written by qwen3.6-27b, no
+longer installed; the multi-hop ones by qwen3.8:27b. Answers are cached in
+.cache/questions/, so a rerun only asks for what is missing, and the same
+model, seed and prompt give the same questions.
 
 What is generated, per corpus:
 
@@ -30,6 +32,15 @@ Judgements are the generating document only (grade 2), or both documents of
 a multi-hop pair. Another document that also answers is missed: synthetic
 suites undercount relevance, so their absolute numbers are a floor, and they
 are for comparing configurations rather than quoting.
+
+A person's review (`review.py`, decisions in testbed/reviews/<corpus>.json)
+is applied to the base questions before anything is copied or translated,
+with the local judges' pool grades (`judge.py`) once the person's audit
+says they can be trusted (`review.gate`):
+rejected questions are dropped, rewritten ones rewritten and translated
+afresh, and documents pooled judging found relevant are added, to the
+scoped copies too where their asker may know them. Without a review the
+suites are as generated.
 """
 
 import hashlib
@@ -39,11 +50,14 @@ import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import review  # noqa: E402  (beside this file; -I leaves it off the path)
+
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "testbed" / "suites"
 CACHE = ROOT / ".cache" / "questions"
 MODEL = "qwen3:4b"
-LORE_MODEL = "qwen3.6-27b-32k:latest"
+LORE_MODEL = "qwen3.8:27b"
 SEED = 7
 WORDS = 900  # of a document shown to the model; enough to find a fact
 
@@ -76,27 +90,37 @@ TRANSLATE = ("You translate English into natural Italian, as an Italian player w
              "`question`.")
 
 
-def chat(system, user, temperature=0.2, field="question", model=MODEL):
-    schema = {"type": "object", "properties": {field: {"type": "string"}}, "required": [field]}
-    body = {"model": model, "stream": False, "think": False, "format": schema,
+def ask(messages, schema, model, temperature=0.2, num_predict=200, think=False):
+    """One reply from a local model through Ollama, held to `schema`; None if
+    it was cut off before the JSON closed."""
+    body = {"model": model, "stream": False, "think": think, "format": schema,
             "options": {"temperature": temperature, "seed": SEED, "num_ctx": 8192,
-                        "num_predict": 200},
-            "messages": [{"role": "system", "content": system},
-                         {"role": "user", "content": user}]}
+                        "num_predict": num_predict},
+            "messages": messages}
     req = urllib.request.Request("http://localhost:11434/api/chat",
                                  data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
     reply = json.load(urllib.request.urlopen(req, timeout=300))["message"]["content"]
     try:
-        return json.loads(reply)[field].strip()
-    except (json.JSONDecodeError, KeyError):
+        return json.loads(reply)
+    except json.JSONDecodeError:
+        return None
+
+
+def chat(system, user, temperature=0.2, field="question", model=MODEL):
+    schema = {"type": "object", "properties": {field: {"type": "string"}}, "required": [field]}
+    reply = ask([{"role": "system", "content": system}, {"role": "user", "content": user}],
+                schema, model, temperature)
+    try:
+        return reply[field].strip()
+    except (TypeError, KeyError):
         return ""  # cut off at num_predict: the callers' checks refuse it
 
 
 class Cache:
-    def __init__(self, name):
-        CACHE.mkdir(parents=True, exist_ok=True)
-        self.path = CACHE / f"{name}.json"
+    def __init__(self, name, folder=CACHE):
+        folder.mkdir(parents=True, exist_ok=True)
+        self.path = folder / f"{name}.json"
         self.data = json.loads(self.path.read_text()) if self.path.exists() else {}
 
     def get(self, key, make):
@@ -212,9 +236,31 @@ def write(name, corpus, queries):
     print(f"wrote {out}: {len(queries)} queries, {answerable} answerable", file=sys.stderr)
 
 
+def reviewed(corpus, queries):
+    """`queries` with the corpus's review applied, and the ids rewritten."""
+    decisions = review.load(corpus)
+    if not decisions:
+        return queries, set()
+    is_open, why = review.gate(decisions)
+    out, edited, applied, stale = review.apply(queries, decisions, judges=is_open)
+    print(f"{corpus}: {applied} review decisions applied"
+          f"{f', {len(stale)} stale: ' + ', '.join(stale) if stale else ''}; judges' pool "
+          f"grades {'applied' if is_open else 'not applied'} ({why})", file=sys.stderr)
+    return out, edited
+
+
+def translation_key(q, edited):
+    """What a question's Italian is cached under: its base question, and for
+    a rewritten one the rewrite too, so the Italian follows the text."""
+    b = review.base_id(q["id"])
+    return f"{b}#{review.sha(q['text'])}" if b in edited else b
+
+
 def scoped(base, groups, keys_of, salt, share):
     """Scoped copies of `base` queries: for a sample of them, one asker who
-    may know the answer and one who may not."""
+    may know the answer and one who may not. An asker is judged only on
+    what they may know; one who may know any relevant document can answer,
+    so no copy is made for them as one who cannot."""
     out = []
     for q in base:
         doc = next(iter(q["relevant"]))
@@ -224,11 +270,14 @@ def scoped(base, groups, keys_of, salt, share):
         blind = [g for g in sorted(groups) if doc not in groups[g]]
         if knows:
             g = knows[int(hashlib.sha256(doc.encode()).hexdigest(), 16) % len(knows)]
-            out.append({**q, "id": f"{g}:{q['id']}", "accessible": keys_of(g)})
+            relevant = {k: v for k, v in q["relevant"].items() if k in groups[g]}
+            out.append({**q, "id": f"{g}:{q['id']}", "relevant": relevant,
+                        "accessible": keys_of(g)})
         if blind:
             g = blind[int(hashlib.sha256(doc.encode()).hexdigest(), 16) % len(blind)]
-            out.append({**q, "id": f"{g}-cannot:{q['id']}", "relevant": {},
-                        "accessible": keys_of(g)})
+            if not any(k in groups[g] for k in q["relevant"]):
+                out.append({**q, "id": f"{g}-cannot:{q['id']}", "relevant": {},
+                            "accessible": keys_of(g)})
     return out
 
 
@@ -243,6 +292,7 @@ def srd():
         if q:
             queries.append({"id": d["key"], "text": q, "relevant": {d["key"]: 2}})
     print(file=sys.stderr)
+    queries, edited = reviewed("srd", queries)
     classes = json.loads((corpus / "classes.json").read_text())
     groups = {c: set(k) for c, k in classes.items() if len(k) >= 30}
     scopes = scoped(queries, groups, lambda g: sorted(groups[g]), "srd-scope", 0.15)
@@ -250,7 +300,7 @@ def srd():
         out = []
         for q in queries + scopes:
             if lang != "en":
-                text = italian(cache_it, q["id"].split(":")[-1], q["text"])
+                text = italian(cache_it, translation_key(q, edited), q["text"])
                 if text is None:
                     continue
                 q = {**q, "text": text}
@@ -286,6 +336,9 @@ def scp():
             if q and not re.search(r"\bscp-?\s?\d", q, re.I):
                 hops.append({"id": f"hop:{key}", "text": q,
                              "relevant": {d["key"]: 2, other["key"]: 2}})
+    both, _ = reviewed("scp", queries + hops)
+    queries = [q for q in both if not q["id"].startswith("hop:")]
+    hops = [q for q in both if q["id"].startswith("hop:")]
     classes = json.loads((corpus / "classes.json").read_text())
     # Clearance levels, as the wiki's fiction has them loosely: who may read
     # about which object classes.
@@ -297,15 +350,36 @@ def scp():
 
 
 LORE_HOP = ("You write test questions for a search engine over a fantasy world's lore. "
-            "Read both pages. Write ONE question a player might ask a character in the "
-            "world that can only be answered by combining a fact from the FIRST page with a "
-            "fact from the SECOND. You may name people and places. Do not mention the "
-            "pages. One sentence.")
+            "Read both pages. Find a fact on the FIRST page and a fact on the SECOND that "
+            "connect: they share a person, place, group or event, and together answer "
+            "something neither answers alone. Copy each fact word for word, one sentence "
+            "each, into `first` and `second`. Then write ONE question a player might ask a "
+            "character in the world whose answer needs both facts, for example by asking "
+            "about something in one fact while naming it only through the other. The "
+            "question must rest on nothing the two facts do not state, must not be answered "
+            "yes or no, and must not mention the pages. You may name people and places. "
+            "One sentence. If the pages share no such facts, leave all three fields empty.")
+HOP_FIELDS = ("first", "second", "question")
 # Who may know what, by the kind of page: a scholar reads histories, books,
 # gods and magic; a traveller knows places, people, factions and creatures.
 # Races and everything else are common knowledge, known to both.
 LORE_ROLES = {"scholar": {"history", "book", "god", "magic", "race", "other"},
               "traveller": {"place", "person", "faction", "creature", "item", "race", "other"}}
+
+
+def hop_question(reply, first, second):
+    """The question of a multi-hop reply, or None: unless it quotes a fact
+    from each page as written, it is the invented link or false premise
+    that sank most of the first set, and a yes-or-no question is answered
+    by a guess as well as by the pages."""
+    if not isinstance(reply, dict):
+        return None
+    q = reply.get("question", "").strip()
+    if not (review.verify_quote(reply.get("first"), first)
+            and review.verify_quote(reply.get("second"), second)) \
+            or re.match(r"(did|does|do|is|was|were|are|has|have|had|can|could|will)\b", q, re.I):
+        return None
+    return clean(q, "", may_name=True)
 
 
 def uesp():
@@ -314,7 +388,7 @@ def uesp():
         sys.exit("run testbed/corpora/uesp/fetch.py first")
     docs = manifest(corpus / "manifest.en-US.json")
     by_id = {d["id"]: d for d in docs}
-    cache, cache_it = Cache("uesp"), Cache("uesp.it")
+    cache, cache_it, hop_cache = Cache("uesp"), Cache("uesp.it"), Cache("uesp.hop")
     queries = []
     for n, d in enumerate(docs):
         q = question(cache, "uesp", d["key"], d["title"], d["text"])
@@ -327,15 +401,23 @@ def uesp():
         for link in d.get("links", []):
             other = by_id[link]
             key = f"{d['key']}+{other['key']}"
-            if not pick(key, "uesp-hop", 0.02):
+            if not pick(key, "uesp-hop", 0.04):
                 continue
-            q = cache.get(key, lambda: chat(
-                LORE_HOP, f"FIRST: {d['title']}\n{head(d['text'], 600)}\n\n"
-                          f"SECOND: {other['title']}\n{head(other['text'], 600)}",
-                model=LORE_MODEL))
-            if q and clean(q, "", may_name=True):
+            first, second = head(d["text"], 600), head(other["text"], 600)
+            reply = hop_cache.get(key, lambda: ask(
+                [{"role": "system", "content": LORE_HOP},
+                 {"role": "user", "content": f"FIRST: {d['title']}\n{first}\n\n"
+                                             f"SECOND: {other['title']}\n{second}"}],
+                {"type": "object", "properties": {f: {"type": "string"} for f in HOP_FIELDS},
+                 "required": list(HOP_FIELDS)},
+                LORE_MODEL, num_predict=400))
+            q = hop_question(reply, first, second)
+            if q:
                 hops.append({"id": f"hop:{key}", "text": q,
                              "relevant": {d["key"]: 2, other["key"]: 2}})
+    both, edited = reviewed("uesp", queries + hops)
+    queries = [q for q in both if not q["id"].startswith("hop:")]
+    hops = [q for q in both if q["id"].startswith("hop:")]
     kinds = json.loads((corpus / "kinds.json").read_text())
     groups = {role: {k for k, kind in kinds.items() if kind in allowed}
               for role, allowed in LORE_ROLES.items()}
@@ -345,8 +427,8 @@ def uesp():
     italian_queries = []
     for q in queries + hops + scopes:
         # A scoped copy asks its base question's text: translated once.
-        base_id = q["id"] if q["id"].startswith("hop:") else q["id"].split(":")[-1]
-        text = italian(cache_it, base_id, q["text"], system=LORE_TRANSLATE, model=LORE_MODEL)
+        text = italian(cache_it, translation_key(q, edited), q["text"],
+                       system=LORE_TRANSLATE, model=LORE_MODEL)
         if text is not None:
             italian_queries.append({**q, "text": text})
     write("uesp.it-en", base, italian_queries)

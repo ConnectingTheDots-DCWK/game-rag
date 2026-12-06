@@ -2,7 +2,7 @@
 //!
 //! ```sh
 //! cargo run -p game-rag-testbed -- run testbed/suites/elsenmar.en.json
-//! cargo run -p game-rag-testbed -- run <suite> [--model <dir>] [--weights dense=0.5,...] [--out <run.json>] [--json]
+//! cargo run -p game-rag-testbed -- run <suite> [--model <dir>] [--weights dense=0.5,...] [--out <run.json>] [--evidence <file>] [--json]
 //! cargo run -p game-rag-testbed -- bake testbed/corpora/sample/manifest.json [--model <dir>]
 //! cargo run -p game-rag-testbed -- score <suite> <run> [--json]
 //! cargo run -p game-rag-testbed -- manifests
@@ -14,7 +14,10 @@
 //! scope. `bake` only bakes. `score` judges a run file someone else
 //! produced, so a baseline written in any language can be compared on the
 //! same suite. `manifests` regenerates the bake manifests of the committed
-//! corpora (`testbed/corpora/*/manifest*.json`).
+//! corpora (`testbed/corpora/*/manifest*.json`). `--evidence` writes, beside
+//! the run, the chunk that ranked each document, for `suites/review.py`; it
+//! holds corpus text, so it belongs in `.cache/`, like the corpora it
+//! quotes.
 #![allow(clippy::print_stdout, clippy::print_stderr, clippy::exit)]
 
 use std::path::{Path, PathBuf};
@@ -26,13 +29,13 @@ use game_rag_eval::{Report, Run, Scores, Suite};
 mod manifests;
 mod run;
 
-const USAGE: &str = "usage: game-rag-testbed run <suite.json> [--model <dir>] [--weights <name=value,...>] [--out <run.json>] [--json]
+const USAGE: &str = "usage: game-rag-testbed run <suite.json> [--model <dir>] [--weights <name=value,...>] [--out <run.json>] [--evidence <file>] [--json]
        game-rag-testbed bake <manifest.json> [--model <dir>]
        game-rag-testbed score <suite.json> <run.json> [--json]
        game-rag-testbed manifests";
 
 /// Options that take a value; everything else starting `--` is a flag.
-const VALUED: [&str; 3] = ["--model", "--weights", "--out"];
+const VALUED: [&str; 4] = ["--model", "--weights", "--out", "--evidence"];
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -68,6 +71,7 @@ fn main() -> ExitCode {
             &model,
             value("--weights").unwrap_or(""),
             value("--out").map(Path::new),
+            value("--evidence").map(Path::new),
             json,
         ),
         _ => {
@@ -107,6 +111,7 @@ fn run_suite(
     model_dir: &Path,
     weights: &str,
     out: Option<&Path>,
+    evidence: Option<&Path>,
     json: bool,
 ) -> Result<bool, String> {
     let suite = read_suite(suite_path)?;
@@ -117,6 +122,10 @@ fn run_suite(
     if let Some(out) = out {
         let text = serde_json::to_string_pretty(&answered.run).expect("a run serialises");
         std::fs::write(out, text + "\n").map_err(|e| format!("{}: {e}", out.display()))?;
+    }
+    if let Some(path) = evidence {
+        let text = serde_json::to_string(&answered.evidence).expect("evidence serialises");
+        std::fs::write(path, text + "\n").map_err(|e| format!("{}: {e}", path.display()))?;
     }
     let report = suite.score(&answered.run);
     print(&report, json, Some(&answered.latency));

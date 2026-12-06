@@ -6,6 +6,7 @@
 //! corpus unless the query says otherwise — and the documents of its hits,
 //! best first, are the run.
 
+use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
@@ -108,6 +109,17 @@ pub(crate) struct Answered {
     pub(crate) run: Run,
     /// Milliseconds per query, embedding included, in suite order.
     pub(crate) latency: Vec<f64>,
+    /// Per query, the run's documents in order, each with the text of its
+    /// best-ranked chunk: what a person judging the run needs to read,
+    /// rather than whole pages.
+    pub(crate) evidence: BTreeMap<String, Vec<Passage>>,
+}
+
+/// A ranked document and the chunk that ranked it.
+#[derive(serde::Serialize)]
+pub(crate) struct Passage {
+    pub(crate) doc: String,
+    pub(crate) text: String,
 }
 
 /// Answers every query of `suite` (whose file is `suite_path`) with
@@ -152,6 +164,7 @@ pub(crate) fn answer(
     let all: Vec<DocId> = baked.manifest.documents.iter().map(|d| d.id).collect();
     let mut run = Run::new();
     let mut latency = Vec::with_capacity(suite.queries.len());
+    let mut evidence = BTreeMap::new();
     for q in &suite.queries {
         let access = match &q.accessible {
             Some(names) => names
@@ -184,17 +197,26 @@ pub(crate) fn answer(
             .map_err(|e| e.to_string())?;
         latency.push(started.elapsed().as_secs_f64() * 1000.0);
         let mut docs: Vec<String> = Vec::new();
+        let mut passages = Vec::new();
         for h in &retrieval.hits {
             let n = name(h.doc);
-            if !docs.contains(&n) {
-                docs.push(n);
+            if !docs.contains(&n) && docs.len() < depth {
+                docs.push(n.clone());
+                passages.push(Passage {
+                    doc: n,
+                    text: h.text.to_owned(),
+                });
             }
         }
-        docs.truncate(depth);
         run.insert(q.id.clone(), docs);
+        evidence.insert(q.id.clone(), passages);
         rag.drop_scope(scope).map_err(|e| e.to_string())?;
     }
-    Ok(Answered { run, latency })
+    Ok(Answered {
+        run,
+        latency,
+        evidence,
+    })
 }
 
 /// Parses `dense=0.5,lexical=0.5` over the default weights.
