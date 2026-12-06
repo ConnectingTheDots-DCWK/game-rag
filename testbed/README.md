@@ -26,7 +26,7 @@ cargo run -p game-rag-testbed -- score testbed/suites/sample.json testbed/runs/s
 | `elsenmar.{en,it,it-en}` | 17 Elsenmar passages | 27, hand-written |
 | `srd.{en,it,it-en}` | 318 D&D SRD 5.1 spells, English and Italian, committed (CC BY 4.0) | about 360, generated, some asked by a class that may or may not know the spell |
 | `scp.en` | 200 SCP wiki articles, downloaded by `corpora/scp/fetch.py` into `.cache/` (CC BY-SA, never committed) | about 300, generated: single-article, multi-hop across linked articles, and asked at a clearance level |
-| `uesp.{en,it-en}` | 309 pages of UESP's Lore namespace around Skyrim: places, people, factions, history, gods and in-world books. Downloaded by `corpora/uesp/fetch.py` into `.cache/` at pinned revisions (CC BY-SA, never committed) | 603, generated: single-page, 32 multi-hop (each written from a sentence quoted from each page, and found to need both), and asked by a scholar or a traveller; Italian questions over the English pages |
+| `uesp.{en,it-en}` | 309 pages of UESP's Lore namespace around Skyrim: places, people, factions, history, gods and in-world books. Downloaded by `corpora/uesp/fetch.py` into `.cache/` at pinned revisions (CC BY-SA, never committed) | 723, generated: single-page, 69 multi-hop (each written from a sentence quoted from each page, and found to need both), and asked by a scholar or a traveller; Italian questions over the English pages |
 
 **What each suite is for.** game-rag's realistic use is lore and world
 knowledge. A catalogue of items that share a category and properties

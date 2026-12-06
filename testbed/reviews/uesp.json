@@ -1513,6 +1513,19 @@
    }
   }
  },
+ "hop:a-minor-maze+shalidor": {
+  "sha": "d07de4fd94a0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "a-minor-maze"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "a-minor-maze"
+   }
+  }
+ },
  "hop:a-minor-maze+skyrim": {
   "sha": "2b22774b0551",
   "judged": {
@@ -1528,6 +1541,72 @@
   "verdict": "reject",
   "qa": true,
   "note": "Labyrinthian/Bromjunaar is in Hjaalmarch, not an Old Hold; the premise is false.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:a-minor-maze+winterhold-city": {
+  "sha": "e78dc0fd4c76",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "a-minor-maze"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "a-minor-maze",
+  "note": "Shalidor is named on the first page; the second only supplies the landmark clause.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:aetherium+fourth-era": {
+  "sha": "b59ef14d6f22",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "aetherium"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "aetherium"
+   }
+  }
+ },
+ "hop:akavir+hero": {
+  "sha": "3386531f400b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "akavir"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "akavir",
+  "note": "Akavir alone gives the answer; the Akatosh clause is decoration and hero never links it to the Receptacle.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:akaviri-potentate+northpoint": {
+  "sha": "d4169f434565",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": null,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Glues two unrelated questions (Fighters Guild founder and House Dorell's seat) with 'and'.",
   "by": "claude-sonnet-5-5"
  },
  "hop:akos-kasaz+cyrodiil": {
@@ -1546,6 +1625,19 @@
   "qa": true,
   "note": "No page dates the Horsemen's colony to the Direnni's rule of High Rock; the link is an inference.",
   "by": "claude-sonnet-5-5"
+ },
+ "hop:akos-kasaz+herne-island": {
+  "sha": "9e86d0374992",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "akos-kasaz"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "akos-kasaz"
+   }
+  }
  },
  "hop:akos-kasaz+morrowind": {
   "sha": "b88cdb6d4316",
@@ -1586,6 +1678,32 @@
    }
   }
  },
+ "hop:aldmeris+tamriel": {
+  "sha": "5c2664ddaf28",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "tamriel"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "tamriel"
+   }
+  }
+ },
+ "hop:alduin+flaccus-terentius": {
+  "sha": "695f333ea950",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "flaccus-terentius"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "flaccus-terentius"
+   }
+  }
+ },
  "hop:amongst-the-draugr+main-page": {
   "sha": "e2a4118793fc",
   "judged": {
@@ -1615,6 +1733,19 @@
   "qa": true,
   "note": "Neither page compares the military capabilities of the two kingdoms with the Breton forces at the Charge of the Montclair Knights.",
   "by": "claude-sonnet-5-5"
+ },
+ "hop:annals-of-the-dragonguard+sky-haven-temple": {
+  "sha": "51e429558b96",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "annals-of-the-dragonguard"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "annals-of-the-dragonguard"
+   }
+  }
  },
  "hop:atmora+notes-on-yngol-barrow": {
   "sha": "c5a1420e10be",
@@ -1721,6 +1852,50 @@
   "note": "Borgas page places the Wild Hunt in Valenwood; Empire page says Miscarcand's people fled to Valenwood.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:borgas+moot": {
+  "sha": "e4471c47bbe4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "borgas"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "borgas",
+  "note": "Borgas states the whole cause.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:borgas+ulfric-stormcloak": {
+  "sha": "7cae617771c7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "borgas"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "borgas"
+   }
+  }
+ },
+ "hop:brief-history-of-the-empire+summerset-isles": {
+  "sha": "23e65b277433",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "brief-history-of-the-empire"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "brief-history-of-the-empire"
+   }
+  }
+ },
  "hop:bruma+ebonheart-pact": {
   "sha": "922212238e2b",
   "judged": {
@@ -1736,6 +1911,75 @@
  },
  "hop:camlorn+elsweyr-confederacy": {
   "sha": "3d8347572077",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:camlorn+first-empire-of-the-nords": {
+  "sha": "80fed5f8d75a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:camlorn+western-skyrim": {
+  "sha": "d34a0588b12c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Glues two unrelated facts (Camlorn's kingdom status, Western Skyrim's reunification) into a comparison neither page makes.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:camorian-empire+kingdom-of-hammerfell": {
+  "sha": "5ce4ee3fcbd5",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "kingdom-of-hammerfell"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "kingdom-of-hammerfell"
+   }
+  }
+ },
+ "hop:cats-of-skyrim+main-page": {
+  "sha": "f1f6d1e51e90",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "cats-of-skyrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "cats-of-skyrim"
+   }
+  }
+ },
+ "hop:college-of-winterhold+dwemer": {
+  "sha": "90b915f8d21a",
   "judged": {
    "gemma4:31b": {
     "answerable": true,
@@ -1778,6 +2022,19 @@
   "note": "Daggerfall page names Edward of Daggerfall and the Red Diamond autonomy.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:daggerfall-kingdom+tiber-septim": {
+  "sha": "3b1b96d9e168",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "daggerfall-kingdom"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "daggerfall-kingdom"
+   }
+  }
+ },
  "hop:dawn-era+black-marsh": {
   "sha": "2acc95b1d001",
   "judged": {
@@ -1795,6 +2052,49 @@
   "note": "Question has a false premise; the pages say they went extinct and not how they survived.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:dawn-era+eltheric-ocean": {
+  "sha": "bee75af84457",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The Walkabout goes to the 'Far Shores', which the Eltheric Ocean page does not list among the four continents it touches.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:dawnstar+winterhold-city": {
+  "sha": "8a115d4af361",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "dawnstar"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "dawnstar"
+   }
+  }
+ },
+ "hop:direnni-hegemony+elsweyr-confederacy": {
+  "sha": "cc661f504f65",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "elsweyr-confederacy"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "elsweyr-confederacy"
+   }
+  }
+ },
  "hop:direnni-hegemony+vrage": {
   "sha": "7153bd1bc970",
   "judged": {
@@ -1807,6 +2107,71 @@
     "answers": "vrage"
    }
   }
+ },
+ "hop:direnni-hegemony+yokudan-empire": {
+  "sha": "3dc23d4d0074",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Pages do not say who ruled the Hegemony in 1E 376 nor that the Na-Totambu abolished the emperor; ruler list is uncertain.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:dragon+dragon-priest": {
+  "sha": "e027fca04634",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "dragon-priest"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "dragon-priest"
+   }
+  }
+ },
+ "hop:dragon+elsweyr": {
+  "sha": "729a6e00ee71",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "dragon"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Elsweyr gives Rim-Men as descended from the Akaviri; dragon gives Akavir's literal meaning.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:dragon+giant": {
+  "sha": "1626383def38",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "dragon"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "giant"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says giants originated from Atmora alongside dragons; the link is the question's own.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:dragonguard+atlas-of-dragons": {
   "sha": "d01c0579086f",
@@ -1826,6 +2191,19 @@
   "note": "Atlas alone names Nahfahlaar's last known protector; the Ja'darri detail is only context.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:dragonguard+interregnum": {
+  "sha": "04f7f0227a25",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "dragonguard"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "dragonguard"
+   }
+  }
+ },
  "hop:dragonguard+skyrim": {
   "sha": "8adc817f106f",
   "judged": {
@@ -1843,6 +2221,45 @@
   "answers": "both",
   "note": "Temple in Cyrodiil (one page), Cyrodiil south of the Jerall Mountains (other); weak inference.",
   "by": "claude-sonnet-5-5"
+ },
+ "hop:dunmeth-pass+pocket-guide-to-the-empire-1st-edition-skyrim": {
+  "sha": "2702394b9e2a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "pocket-guide-to-the-empire-1st-edition-skyrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "pocket-guide-to-the-empire-1st-edition-skyrim"
+   }
+  }
+ },
+ "hop:dwemer+arkngthamz": {
+  "sha": "7686c81cbc56",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "arkngthamz"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "arkngthamz"
+   }
+  }
+ },
+ "hop:dwemer+dawn-era": {
+  "sha": "beafe0a2c374",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "dwemer"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "dwemer"
+   }
+  }
  },
  "hop:dwemer+first-empire-of-the-nords": {
   "sha": "572d53865d40",
@@ -1880,6 +2297,32 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "blackreach"
+   }
+  }
+ },
+ "hop:eastern-skyrim+daggerfall-kingdom": {
+  "sha": "15cd9106c468",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "daggerfall-kingdom"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "daggerfall-kingdom"
+   }
+  }
+ },
+ "hop:eastern-skyrim+farrun": {
+  "sha": "5582fdee6bc6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "farrun"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "farrun"
    }
   }
  },
@@ -1966,6 +2409,32 @@
    }
   }
  },
+ "hop:eastmarch+sundered-hills": {
+  "sha": "4b604d49fb4d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "sundered-hills"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "sundered-hills"
+   }
+  }
+ },
+ "hop:ebonheart-pact+aldmeri-dominion": {
+  "sha": "32f0b4f7d774",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "aldmeri-dominion"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "aldmeri-dominion"
+   }
+  }
+ },
  "hop:eldergleam+eastmarch": {
   "sha": "7c4cd4b773af",
   "judged": {
@@ -1983,6 +2452,19 @@
   "answers": "eastmarch",
   "note": "Eastmarch page lists Eldergleam Sanctuary and names Windhelm as its only sizable city.",
   "by": "claude-sonnet-5-5"
+ },
+ "hop:elsweyr+eyevea": {
+  "sha": "daeeeff5d686",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "eyevea"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "eyevea"
+   }
+  }
  },
  "hop:elsweyr+summerset-isles": {
   "sha": "478b2f9b2861",
@@ -2024,6 +2506,19 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "thras"
+   }
+  }
+ },
+ "hop:elsweyr-confederacy+tiber-war": {
+  "sha": "b8836413cf4a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "tiber-war"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "tiber-war"
    }
   }
  },
@@ -2074,6 +2569,36 @@
   "note": "Eltheric page names no island Topal passed; the link from Topal's Sea of Ghosts leg to Solstheim is not stated anywhere.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:empire+jehanna": {
+  "sha": "efb9ed6c28f5",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:empire+tamriel": {
+  "sha": "6a2fc8684d31",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "tamriel"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Tamriel cites the All Flags Navy, not the Black Marsh pirate campaign, as a moment of unity; false premise.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:empire-of-cyrodiil-interregnum+hero": {
   "sha": "e746486bb0d8",
   "judged": {
@@ -2086,6 +2611,40 @@
     "answers": "both"
    }
   }
+ },
+ "hop:evermore+yokudan-empire": {
+  "sha": "2dd863c401e4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "yokudan-empire"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says the Na-Totambu migration influenced Sentinel's Redguards contesting Evermore; the link is invented.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:eye-of-magnus+skyrim": {
+  "sha": "726f504f1633",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "skyrim"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says which hold Saarthal lies in.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:eye-of-magnus+solitude": {
   "sha": "626a7ec77632",
@@ -2104,6 +2663,23 @@
   "note": "Asks for a comparison neither page makes.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:eyevea+aldmeris": {
+  "sha": "59b5f18ed103",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "eyevea"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "aldmeris"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Nine-Prow Landing was on Auridon, the main island; Eyevea is the NW island, so the premise contradicts itself.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:eyevea+atmora": {
   "sha": "fb52f7fa884e",
   "judged": {
@@ -2119,6 +2695,41 @@
   "verdict": "reject",
   "qa": true,
   "note": "The pages state both events but no relation between them.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:eyevea+cyrodiil": {
+  "sha": "70e7d07b7031",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "cyrodiil"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "cyrodiil",
+  "note": "Cyrodiil alone names the Imperial City as the Empire's capital; eyevea only says the guild was expelled from Cyrodiil.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:falkreath-hold+borgas": {
+  "sha": "5aeb59566d8c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "falkreath-hold"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Falkreath page says only that 'at some point' a coven worshipped Hircine, with no tie to 1E 369.",
   "by": "claude-sonnet-5-5"
  },
  "hop:falmer+frontier-conquest": {
@@ -2155,6 +2766,32 @@
   "qa": true,
   "note": "Asks for a contrast of living arrangements; the Falmer page gives none.",
   "by": "claude-sonnet-5-5"
+ },
+ "hop:fang-lair+arkngthamz": {
+  "sha": "97cfb3a530b7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "fang-lair"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "fang-lair"
+   }
+  }
+ },
+ "hop:fang-lair+skyrim": {
+  "sha": "cb4b38df436d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "fang-lair"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "fang-lair"
+   }
+  }
  },
  "hop:farrun+akaviri-potentate": {
   "sha": "4f1a6395f61c",
@@ -2204,6 +2841,32 @@
   "note": "Pages give Nord expulsion in 1E 416 and Darloc Brae ruling Ne Quin-al by 1E 461, so no ruler 'immediately following' is stated.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:first-empire-of-the-nords+skyrim": {
+  "sha": "093ff18a0c14",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:forgotten-vale+nord": {
+  "sha": "a895eb53580e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "forgotten-vale"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "forgotten-vale"
+   }
+  }
+ },
  "hop:fourth-era+morrowind": {
   "sha": "82fba026e8f1",
   "judged": {
@@ -2216,6 +2879,54 @@
     "answers": "morrowind"
    }
   }
+ },
+ "hop:fourth-era+summerset-isles": {
+  "sha": "ff268e75779f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "summerset-isles"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "summerset-isles"
+   }
+  }
+ },
+ "hop:frozen-coast+places": {
+  "sha": "fe0dbe89a556",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "places"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Frozen Coast page never says it borders Morrowind; the link is not stated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:giant+ysgramor": {
+  "sha": "0484ce821f6c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "ysgramor"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "ysgramor",
+  "note": "Ysgramor alone states he was an Atmoran and first human ruler of Skyrim.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:grayhome+nirn": {
   "sha": "f5bbcccf4bb2",
@@ -2252,6 +2963,24 @@
   "note": "Great Arch names the Karth River; Hjaalmarch places its delta at the Sea of Ghosts.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:great-arch+places": {
+  "sha": "5c1824d672d1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "places"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "great-arch",
+  "note": "Great Arch page alone names the province; the Nords descriptor is only a cue.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:great-arch+skyrim": {
   "sha": "fed0d8c30ef3",
   "judged": {
@@ -2262,6 +2991,19 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "both"
+   }
+  }
+ },
+ "hop:great-war+anequina": {
+  "sha": "82e3f43a27d7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "anequina"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "anequina"
    }
   }
  },
@@ -2283,6 +3025,54 @@
   "note": "Black Marsh page gives both the unnamed-nation premise and the secession; Great War page only says it was already lost.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:great-war+interregnum": {
+  "sha": "f4fc6edfd52b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:great-war+merethic-era": {
+  "sha": "a8b235bc3f18",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "great-war"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says where the Concordat was signed or links it to the Eight Islands.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:guide-to-western-skyrim-haafingar+solitude": {
+  "sha": "d30dd53e3b0d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "solitude"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "solitude",
+  "note": "Solitude alone ties Kilkreath Temple to Mount Kilkreath; the guide only says mountains of Haafingar.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:guide-to-western-skyrim-hjaalmarch+morthal": {
   "sha": "0b96999646a5",
   "judged": {
@@ -2293,6 +3083,45 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "morthal"
+   }
+  }
+ },
+ "hop:haafingar+the-holds-of-skyrim": {
+  "sha": "c6f6f157bdfa",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "the-holds-of-skyrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "the-holds-of-skyrim"
+   }
+  }
+ },
+ "hop:hagraven+borgas": {
+  "sha": "a2cbd24e8eef",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "hagraven"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "hagraven"
+   }
+  }
+ },
+ "hop:hagraven+imperial-geographical-society": {
+  "sha": "ec5b9229b1d5",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "imperial-geographical-society"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "imperial-geographical-society"
    }
   }
  },
@@ -2309,6 +3138,36 @@
    }
   }
  },
+ "hop:heljarchen+main-page": {
+  "sha": "8995a902ffee",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "heljarchen"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "heljarchen"
+   }
+  }
+ },
+ "hop:herbalist-s-guide-to-skyrim+hagraven": {
+  "sha": "a2e91bb2ab76",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Agneta shared her method with court wizards, not witches; the witch link is invented.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:high-rock+camlorn": {
   "sha": "2b078c888f65",
   "judged": {
@@ -2319,6 +3178,19 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "camlorn"
+   }
+  }
+ },
+ "hop:high-rock+dragonguard": {
+  "sha": "23a2e7d8e121",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
    }
   }
  },
@@ -2334,6 +3206,90 @@
     "answers": "both"
    }
   }
+ },
+ "hop:horker+skyrim": {
+  "sha": "2ba4b669c1d7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "horker"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "horker",
+  "note": "Horker page gives three tusks; Skyrim page only identifies the nine-hold province.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:horker-attacks+horker": {
+  "sha": "a5620e07b433",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "horker"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Horker-attacks identifies the creature as a horker; horker lists the meals.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:icereach-coven+gray-host": {
+  "sha": "854c5f8b7ad8",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "icereach-coven"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "icereach-coven"
+   }
+  }
+ },
+ "hop:icereach-coven+morthal": {
+  "sha": "7e17e28420be",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "morthal"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Morthal says wooden statues; Icereach makes wicker effigies, and no page links the coven's effigies to Morthal's belief.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:icereach-coven+reachmen": {
+  "sha": "9876954782e0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "reachmen"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Coven is Reachfolk (page 1); Reachfolk clans worship Hircine (page 2).",
+  "by": "claude-sonnet-5-5"
  },
  "hop:imperial-geographical-society+tiber-septim": {
   "sha": "4d882174b89d",
@@ -2379,6 +3335,23 @@
    }
   }
  },
+ "hop:jehanna+orsinium": {
+  "sha": "55a4c88c5edc",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "jehanna"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Jehanna places the dock by Mount Sorrow and Fharun Stronghold; neither page relates it to Orsinium.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:jerall-mountains+imperial-geographical-society": {
   "sha": "5a09c67d44f1",
   "judged": {
@@ -2409,6 +3382,19 @@
   "note": "Jerall page gives the reason for the First Nordic Empire but never ties it to Vrage's forces.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:jerall-mountains+tamriel": {
+  "sha": "df94234aaeb2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "jerall-mountains"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "jerall-mountains"
+   }
+  }
+ },
  "hop:jorunn+akavir": {
   "sha": "e19dafa33dab",
   "judged": {
@@ -2419,6 +3405,19 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "akavir"
+   }
+  }
+ },
+ "hop:karth-river+main-page": {
+  "sha": "2bf84faf9f0f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
    }
   }
  },
@@ -2466,6 +3465,24 @@
    }
   }
  },
+ "hop:karthwatch+gray-host": {
+  "sha": "9452ecf44ccf",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "karthwatch"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Karthwatch ties the reliquaries to the Gray Host; the Gray Host page says what kind of army it was.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:kingdom-of-alinor+daggerfall-covenant": {
   "sha": "573786e7cbc1",
   "judged": {
@@ -2482,6 +3499,54 @@
   "qa": true,
   "note": "Asks for a causal influence neither page states.",
   "by": "claude-sonnet-5-5"
+ },
+ "hop:kingdom-of-alinor+imperial-geographical-society": {
+  "sha": "ad81e28c6e35",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "kingdom-of-alinor"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Society page says nothing of naval expeditions; the link between the two is not stated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:kingdom-of-alinor+main-page": {
+  "sha": "a6571a78ad83",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "main-page"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "kingdom-of-alinor"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "main-page",
+  "note": "Main page states Tamriel is on Nirn; Alinor's page only repeats Nirn.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:kingdom-of-alinor+tamriel": {
+  "sha": "14f2556982c0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "kingdom-of-alinor"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "kingdom-of-alinor"
+   }
+  }
  },
  "hop:kingdom-of-black-marsh+anequina": {
   "sha": "7aefcd766f51",
@@ -2543,6 +3608,57 @@
    }
   }
  },
+ "hop:lefthand-empire+hero": {
+  "sha": "7084e22c3c71",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "lefthand-empire"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Hero page gives no date for the Nibenese presence in Tamriel, so no comparison is possible.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:longhouse-emperors+akaviri-potentate": {
+  "sha": "8b6311fb2289",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "longhouse-emperors"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says how the Elder Council membership was changed or what it was before.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:longhouse-emperors+camlorn": {
+  "sha": "0db439f31eb4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says how Camlorn's inhabitants viewed Durcorach's defeat at Daggerfall.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:longhouse-emperors+first-empire-of-the-nords": {
   "sha": "a7fb16fd71b3",
   "judged": {
@@ -2561,6 +3677,19 @@
   "note": "Longhouse page alone answers.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:longhouse-emperors+high-rock": {
+  "sha": "854954ad4a40",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "longhouse-emperors"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "longhouse-emperors"
+   }
+  }
+ },
  "hop:longhouse-emperors+interregnum": {
   "sha": "d32c7bb1c27d",
   "judged": {
@@ -2571,6 +3700,67 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "interregnum"
+   }
+  }
+ },
+ "hop:longhouse-emperors+jehanna": {
+  "sha": "12bcb73eb28e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:lyg+olenveld": {
+  "sha": "885df1c26b99",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page relates the 3E 431 necromancy ban to the Oblivion Crisis.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:lyg+places": {
+  "sha": "4d660a759f52",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "lyg"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "lyg",
+  "note": "Lyg page states the location; Places only supplies the no-evidence descriptor.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:lyg+thras": {
+  "sha": "a04e69ebf812",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
    }
   }
  },
@@ -2605,6 +3795,96 @@
   "note": "Mannimarco page alone states it for the Interregnum.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:markarth+flaccus-terentius": {
+  "sha": "371a5a8aeb36",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "flaccus-terentius"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Ill-posed: Markarth was founded on Nchuand-Zel, which Flaccus entered after Markarth, so the 'city before' is ambiguous and not stated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:markarth+main-page": {
+  "sha": "14c6a8481f35",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "markarth"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "markarth"
+   }
+  }
+ },
+ "hop:mede-dynasty+evermore": {
+  "sha": "80c5bb2d47eb",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "evermore"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says Evermore remains under Imperial control in 4E 201.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:mede-dynasty+reman-dynasty": {
+  "sha": "5907fba49ef3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Founding dates are in different eras (1E 2703 vs 4E 22) and era lengths are not given.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:moot+first-empire-of-the-nords": {
+  "sha": "8781f0e0164c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:moot+the-last-king-of-the-ayleids": {
+  "sha": "99316870c725",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "moot"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "moot"
+   }
+  }
+ },
  "hop:morrowind+atlas-of-dragons": {
   "sha": "a458a4d7ccf2",
   "judged": {
@@ -2635,6 +3915,36 @@
   "note": "Two unrelated questions glued with 'and' (Eastmarch near Dunmeth Pass; why Skyrim ceded Solstheim); both facts are on the Skyrim page.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:morrowind+snow-elf": {
+  "sha": "bdb29ba6d6c9",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Snow Elf page puts their homeland in Skyrim, not Solstheim as the primary one, and Morrowind's claim was conceded to it in 4E 16, so the premise fails.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:night-of-tears+saarthal": {
+  "sha": "97def297e2d2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "saarthal"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "saarthal"
+   }
+  }
+ },
  "hop:nord+jagged-crown": {
   "sha": "7b4e1406bb09",
   "judged": {
@@ -2645,6 +3955,53 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "jagged-crown"
+   }
+  }
+ },
+ "hop:nord+night-of-tears-book": {
+  "sha": "b937c3edc074",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "night-of-tears-book"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "The book only says its author believes Ysgramor knew something; what he knew is not stated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:nord+tamriel": {
+  "sha": "056e4267c837",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "nord"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Nord page dates the self-naming after the Redguards arrived, not relative to the Aldmeri migration; the link is not stated.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:nords-arise+great-war": {
+  "sha": "3f872bce72e1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "great-war"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "great-war"
    }
   }
  },
@@ -2753,6 +4110,32 @@
    }
   }
  },
+ "hop:old-hroldan+dragon-cult": {
+  "sha": "71c47ca7512e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "dragon-cult"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "dragon-cult"
+   }
+  }
+ },
+ "hop:old-hroldan+markarth": {
+  "sha": "bdbe200de031",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
  "hop:old-hroldan+second-empire": {
   "sha": "d7debec10ddf",
   "judged": {
@@ -2766,6 +4149,23 @@
    }
   }
  },
+ "hop:olenveld+orsinium": {
+  "sha": "b66559da62ed",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "orsinium"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Orsinium's 4E 201 location is given relative to Hammerfell and Skyrim; nothing relates it to Olenveld.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:olenveld+winterhold-city": {
   "sha": "64a6f24748ae",
   "judged": {
@@ -2778,6 +4178,54 @@
     "answers": "olenveld"
    }
   }
+ },
+ "hop:orsinium+blackbone-isle": {
+  "sha": "c82d40eecb0a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Orsinium page never mentions Blackbone Isle, and no relative position is given.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:orsinium+systres": {
+  "sha": "2949588121e3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:padomaic-ocean+black-marsh": {
+  "sha": "e1e9b9627ae7",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "black-marsh"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "black-marsh",
+  "note": "Black Marsh page gives both the river and the surviving Hist corner.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:padomaic-ocean+darkwater-river": {
   "sha": "775722b03fa9",
@@ -2805,6 +4253,24 @@
    }
   }
  },
+ "hop:pocket-guide-to-the-empire-1st-edition-skyrim+harald": {
+  "sha": "d003b63e948e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "pocket-guide-to-the-empire-1st-edition-skyrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "harald"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "harald",
+  "note": "Harald states the relinquishing and formal founding of the Kingdom of Skyrim.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:pocket-guide-to-the-empire-1st-edition-skyrim+tamriel": {
   "sha": "fdc19dd1fd46",
   "judged": {
@@ -2821,6 +4287,24 @@
   "qa": true,
   "answers": "both",
   "note": "Ysgramor fled from Atmora (one page); Atmora split from Nirn with Tamriel (other).",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:pocket-guide-to-the-empire-3rd-edition-skyrim+harald": {
+  "sha": "d12e9ba24c4f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "harald"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "harald",
+  "note": "Harald page alone gives the birth year (note the pocket guide's 113th year refers to his reign).",
   "by": "claude-sonnet-5-5"
  },
  "hop:provinces-of-tamriel+western-reach": {
@@ -2879,6 +4363,55 @@
    }
   }
  },
+ "hop:pyandonea+third-empire": {
+  "sha": "b416d83efb2f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "pyandonea"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "pyandonea",
+  "note": "Pyandonea states the loss in 3E 110; Third Empire only gives the near-loss of Summerset that year.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:reachmen+aldmer": {
+  "sha": "f63236a3d296",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "reachmen"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "reachmen"
+   }
+  }
+ },
+ "hop:reachmen+ulfric-stormcloak": {
+  "sha": "0a8e63e9eaee",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "reachmen"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Ulfric identifies the event; reachmen gives the name adopted after it.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:reman-dynasty+camorian-empire": {
   "sha": "06d7b3d46948",
   "judged": {
@@ -2920,6 +4453,24 @@
   "verdict": "reject",
   "qa": true,
   "note": "Reman Dynasty page says two emperors have unlabeled tombs but names neither, and Third Era names no emperors before Tiber Septim's proclamation.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:rislav-the-righteous+anequina": {
+  "sha": "e294bb3973a8",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "anequina"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Rislav page has him attending the coronation; Anequina page makes him ruler of Ne Quin-al.",
   "by": "claude-sonnet-5-5"
  },
  "hop:rislav-the-righteous+high-rock": {
@@ -2987,6 +4538,19 @@
    }
   }
  },
+ "hop:septim-dynasty+tiber-war": {
+  "sha": "63fb57045c43",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "tiber-war"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "tiber-war"
+   }
+  }
+ },
  "hop:shornhelm+anequina": {
   "sha": "b08e0fe4f646",
   "judged": {
@@ -3003,6 +4567,19 @@
   "qa": true,
   "note": "Charge was 1E 480; Anequina page gives a ruler only for 1E 461, so the answer is an inference.",
   "by": "claude-sonnet-5-5"
+ },
+ "hop:shornhelm+kingdom-of-alinor": {
+  "sha": "2b617187060d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "kingdom-of-alinor"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "kingdom-of-alinor"
+   }
+  }
  },
  "hop:sinderion+dwemer": {
   "sha": "c1eea915a76f",
@@ -3021,6 +4598,23 @@
   "note": "Sinderion page says only 'denizens of Blackreach'; no page names who killed him.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:sinderion-s-field-journal+skyrim": {
+  "sha": "b8fc56966c73",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "sinderion-s-field-journal"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Journal says only that Obeth was from Skyrim; no hold is named.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:sky-haven-temple+reman": {
   "sha": "f7665d16f8a1",
   "judged": {
@@ -3037,6 +4631,24 @@
   "qa": true,
   "answers": "sky-haven-temple",
   "note": "Sky Haven page states it; the question largely restates its own answer, and Reman page never mentions the Blades.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:skyborn-range+places": {
+  "sha": "441eea08eadb",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": null,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Skyborn gives the province; places gives its human race.",
   "by": "claude-sonnet-5-5"
  },
  "hop:skyrim+haafingar": {
@@ -3064,6 +4676,49 @@
     "answers": "moot"
    }
   }
+ },
+ "hop:skyrim+red-year": {
+  "sha": "cc4738300ee4",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:skyrim+river-yorgrim": {
+  "sha": "6a0c420013c3",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "river-yorgrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "river-yorgrim"
+   }
+  }
+ },
+ "hop:skyrim+third-era": {
+  "sha": "885c6694ec33",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Third Era page records the marriage but neither page says it affected the Pact of Chieftains succession laws.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:skyrim+watcher-of-stones": {
   "sha": "ad7042c3b12b",
@@ -3096,6 +4751,19 @@
   "note": "Province identified on one page, inhabitants on the other; near-trivial.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:snow-elf-empire+northpoint": {
+  "sha": "e2f784d9c5ac",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "snow-elf-empire"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "snow-elf-empire"
+   }
+  }
+ },
  "hop:snow-elf-empire+shornhelm": {
   "sha": "2b26f5429c4c",
   "judged": {
@@ -3119,6 +4787,19 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "ysgramor"
+   }
+  }
+ },
+ "hop:snowhawk+fourth-era": {
+  "sha": "3dbdf97e8007",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
    }
   }
  },
@@ -3171,6 +4852,19 @@
   "note": "Olaf page alone gives the festival name, annual, in Solitude, with the effigy.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:solitude+reman": {
+  "sha": "11f5064539ea",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "solitude"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "solitude"
+   }
+  }
+ },
  "hop:solstheim+solstheim-ashlands": {
   "sha": "fe80409626b2",
   "judged": {
@@ -3183,6 +4877,37 @@
     "answers": "solstheim"
    }
   }
+ },
+ "hop:solstheim+thras": {
+  "sha": "03e4a3748a69",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "solstheim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "solstheim"
+   }
+  }
+ },
+ "hop:solstice-island+summerset-isles": {
+  "sha": "a4998040436f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Settlers descend from Corelanya clan, one of the early Altmer clans of Summerset; open question, loose fit.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:songs-of-skyrim-revised+main-page": {
   "sha": "31eaba802959",
@@ -3207,6 +4932,45 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "black-marsh"
+   }
+  }
+ },
+ "hop:stirk+blackbone-isle": {
+  "sha": "be6a27c31dbe",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:stirk+systres": {
+  "sha": "c85e8b1affd6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "systres"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "systres"
+   }
+  }
+ },
+ "hop:stonehills+morthal": {
+  "sha": "5507c40847a1",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
    }
   }
  },
@@ -3240,6 +5004,58 @@
   "note": "False premise: Ulfric was not captured by the Thalmor in the Tiber War.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:summerset-isles+eltheric-ocean": {
+  "sha": "30dafcf32ebf",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "eltheric-ocean"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "eltheric-ocean",
+  "note": "Eltheric states Margaux sailed into the Sea of Pearls; summerset only confirms it washes the west.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:sundered-hills+main-page": {
+  "sha": "8b12ae1c8a34",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No comparison of ten Reach kingdoms to nine provinces is stated; open-ended synthesis.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:sundered-hills+tamriel": {
+  "sha": "369663ebffe6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "sundered-hills"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Sundered Hills is a region of the Reach, not a province, and Tamriel page does not mention it; answer sits on one page with a false premise.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:svargrim+jakolar-s-journal": {
   "sha": "0a4a000b7cd1",
   "judged": {
@@ -3250,6 +5066,71 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "jakolar-s-journal"
+   }
+  }
+ },
+ "hop:svargrim+whiterun-hold": {
+  "sha": "7f7cfb256741",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:systres+eltheric-ocean": {
+  "sha": "7a20b3271c48",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:systres+glenumbra-banks": {
+  "sha": "6e0537038d6c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:systres+stros-m-kai": {
+  "sha": "d83c62d110ee",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:tamriel+druadach-mountains": {
+  "sha": "c1776e93c06f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "druadach-mountains"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "druadach-mountains"
    }
   }
  },
@@ -3269,6 +5150,50 @@
   "qa": true,
   "note": "Glues two questions with 'and'; the song names the Empire only as Skyrim's foe.",
   "by": "claude-sonnet-5-5"
+ },
+ "hop:thalmor+imperial-geographical-society": {
+  "sha": "ae2b69c1e91f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:the-annotated-anuad+dwemer": {
+  "sha": "90b882f78b0d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": null,
+    "answers": null
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "dwemer",
+  "note": "Dwemer alone names Morrowind; the Anuad page only equates the Old Ehlnofey realm with Tamriel.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:the-arcturian-heresy+tiber-septim": {
+  "sha": "df511d04c151",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "tiber-septim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "tiber-septim"
+   }
+  }
  },
  "hop:the-falmer-a-study+dwemer": {
   "sha": "4cc1fae18580",
@@ -3296,6 +5221,32 @@
    }
   }
  },
+ "hop:the-improved-emperor-s-guide-to-tamriel-skyrim+ysgramor": {
+  "sha": "a15cd0323a0d",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "ysgramor"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "ysgramor"
+   }
+  }
+ },
+ "hop:the-last-king-of-the-ayleids+skyrim": {
+  "sha": "65173f2f8a48",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
  "hop:the-pale+river-yorgrim": {
   "sha": "473b90e04e44",
   "judged": {
@@ -3308,6 +5259,54 @@
     "answers": "river-yorgrim"
    }
   }
+ },
+ "hop:the-pale+tundra-plateau": {
+  "sha": "3e6aff7fa5c6",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "tundra-plateau"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Pale page gives the southern neighbour; Tundra Plateau page confirms it contains the plateau.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:the-pale+ulfric-stormcloak": {
+  "sha": "302b720d49bb",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:the-reach+annals-of-the-dragonguard": {
+  "sha": "504543a2d168",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "annals-of-the-dragonguard"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Annals name Markarth and Hroldan; the Reach page puts only Karthwasten and Old Hroldan on the Karth, not Markarth.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:the-reach+tamriel": {
   "sha": "7988a0427712",
@@ -3383,8 +5382,65 @@
    }
   }
  },
+ "hop:third-era+third-empire": {
+  "sha": "89faab2c2600",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "third-era"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "third-era"
+   }
+  }
+ },
+ "hop:thras+first-empire-of-the-nords": {
+  "sha": "c028f882d099",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "first-empire-of-the-nords"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "first-empire-of-the-nords"
+   }
+  }
+ },
+ "hop:thras+kingdom-of-black-marsh": {
+  "sha": "20922dcd927b",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "kingdom-of-black-marsh"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Thras gives the ritual as sacrifice; black marsh names the city where priest-kings performed it.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:thras+padomaic-ocean": {
   "sha": "59153ead62ba",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:three-banners-war+ebonheart-pact": {
+  "sha": "59b939682c46",
   "judged": {
    "gemma4:31b": {
     "answerable": true,
@@ -3422,6 +5478,19 @@
    }
   }
  },
+ "hop:throat-of-the-world+the-improved-emperor-s-guide-to-tamriel-skyrim": {
+  "sha": "8c788c906825",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "throat-of-the-world"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "throat-of-the-world"
+   }
+  }
+ },
  "hop:tiber-septim+wulfharth": {
   "sha": "33910a5cd979",
   "judged": {
@@ -3439,6 +5508,23 @@
   "note": "Pages do not say Tiber Septim fought at Red Mountain; the question's premise is unstated.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:tiber-war+old-hroldan": {
+  "sha": "371becad117f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "tiber-war"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page says the shifting control of Old Hroldan influenced the alliance.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:torygg+bards-college": {
   "sha": "4bdf213fa8cc",
   "judged": {
@@ -3449,6 +5535,32 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "torygg"
+   }
+  }
+ },
+ "hop:tundra-plain+holdings-of-jarl-gjalund": {
+  "sha": "d182515d12d0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "holdings-of-jarl-gjalund"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "holdings-of-jarl-gjalund"
+   }
+  }
+ },
+ "hop:tundra-plateau+dunmeth-pass": {
+  "sha": "34bf2ee50d44",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "dunmeth-pass"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "dunmeth-pass"
    }
   }
  },
@@ -3481,6 +5593,24 @@
     "answers": "ulfric-stormcloak"
    }
   }
+ },
+ "hop:ulfric-stormcloak+ysgramor": {
+  "sha": "1602e8a89956",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "both",
+  "note": "Each page states one side of the contrast: detractors called Ulfric a usurper; Companions revere Ysgramor as their only true leader.",
+  "by": "claude-sonnet-5-5"
  },
  "hop:underking+solitude": {
   "sha": "781de9d841ba",
@@ -3529,6 +5659,19 @@
   "note": "Valenwood and Elsweyr border each other, so no province lies between them.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:valenwood+padomaic-ocean": {
+  "sha": "0091fa6d1f38",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "valenwood"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "valenwood"
+   }
+  }
+ },
  "hop:varieties-of-faith+cyrodiil": {
   "sha": "bcc958765252",
   "judged": {
@@ -3552,6 +5695,19 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "underking"
+   }
+  }
+ },
+ "hop:varieties-of-faith+yokuda": {
+  "sha": "61202c93098a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "yokuda"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "yokuda"
    }
   }
  },
@@ -3616,6 +5772,24 @@
    }
   }
  },
+ "hop:wayrest-kingdom+varieties-of-faith": {
+  "sha": "978b91118669",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "varieties-of-faith"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "varieties-of-faith",
+  "note": "Varieties lists the Bretony pantheon; Wayrest is a Breton kingdom but its page names no pantheon (only patron Akatosh), so 'governs' is loose.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:western-reach+flaccus-terentius": {
   "sha": "7e8adec17060",
   "judged": {
@@ -3633,6 +5807,71 @@
   "note": "Flaccus began the guide in 2E 578 but the Western Reach attack is dated 2E 582.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:western-skyrim+aldmeri-dominion": {
+  "sha": "c6ebc84c7b2c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page states any effect of the Gray Host on the Ebonheart Pact's commitments.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:western-skyrim+eastern-skyrim": {
+  "sha": "ed8fd0ed0827",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "eastern-skyrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "eastern-skyrim"
+   }
+  }
+ },
+ "hop:western-skyrim+kragen": {
+  "sha": "c0ce6d51b278",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "kragen"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Kragen settled in the Reach only; Western Skyrim lists other holds and does not mention Kragen.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:western-skyrim+pyandonea": {
+  "sha": "cf32bf35b9fc",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "western-skyrim"
+   }
+  },
+  "verdict": "keep",
+  "qa": true,
+  "answers": "western-skyrim",
+  "note": "Western Skyrim alone lists the provinces; the Pyandonea period clause is decoration.",
+  "by": "claude-sonnet-5-5"
+ },
  "hop:western-skyrim+skyrim": {
   "sha": "ff90ca04d1e8",
   "judged": {
@@ -3643,6 +5882,83 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "western-skyrim"
+   }
+  }
+ },
+ "hop:western-skyrim+third-empire": {
+  "sha": "ce5911f9de0e",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "western-skyrim"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "western-skyrim"
+   }
+  }
+ },
+ "hop:western-skyrim+thras": {
+  "sha": "71bfee339d4f",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": false,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "No page connects Sload necromancy to the Gray Host's reemergence.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:whiterun+bards-college": {
+  "sha": "1fdf81df60b8",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": null,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Two unrelated questions glued with and.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:whiterun+imperial-geographical-society": {
+  "sha": "a60dc381cd78",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "whiterun"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Imperial Geographical Society page names no city; Whiterun's page never mentions the Society.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:whiterun+nord": {
+  "sha": "d610181edf9a",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "nord"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "nord"
    }
   }
  },
@@ -3662,6 +5978,23 @@
   "qa": true,
   "answers": "whiterun-hold",
   "note": "Whiterun page gives Labyrinthian and lists Falkreath to its south; compound but chained question, Falkreath page only confirms Whiterun is to the north.",
+  "by": "claude-sonnet-5-5"
+ },
+ "hop:windhelm+talos": {
+  "sha": "86fae5485fb0",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": false,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  },
+  "verdict": "reject",
+  "qa": true,
+  "note": "Neither page says Talos is called Stormcrown in Windhelm; false premise.",
   "by": "claude-sonnet-5-5"
  },
  "hop:winterhold-city+labyrinthian": {
@@ -3705,6 +6038,19 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "both"
+   }
+  }
+ },
+ "hop:wulfharth+the-second-akaviri-invasion": {
+  "sha": "4963db18a5f2",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "the-second-akaviri-invasion"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "the-second-akaviri-invasion"
    }
   }
  },
@@ -3768,6 +6114,19 @@
   "note": "Neither page compares Hammerfell's fragmentation after the Na-Totambu migration with Black Marsh's secession; the comparison is not stated.",
   "by": "claude-sonnet-5-5"
  },
+ "hop:ysgramor+nord": {
+  "sha": "80f9df6b0f9c",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
  "hop:ysgramor-dynasty+direnni-hegemony": {
   "sha": "45b439a0e4f2",
   "judged": {
@@ -3785,6 +6144,32 @@
   "answers": "direnni-hegemony",
   "note": "Direnni page alone answers.",
   "by": "claude-sonnet-5-5"
+ },
+ "hop:ysgramor-dynasty+high-rock": {
+  "sha": "70d36b3ef991",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "both"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "both"
+   }
+  }
+ },
+ "hop:ysgramor-dynasty+kingdom-of-alinor": {
+  "sha": "a4ed88d2ba35",
+  "judged": {
+   "gemma4:31b": {
+    "answerable": true,
+    "answers": "kingdom-of-alinor"
+   },
+   "qwen3.8:27b": {
+    "answerable": true,
+    "answers": "kingdom-of-alinor"
+   }
+  }
  },
  "horker": {
   "sha": "e088e4ffa662",

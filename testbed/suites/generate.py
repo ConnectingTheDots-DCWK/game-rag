@@ -401,7 +401,7 @@ def uesp():
         for link in d.get("links", []):
             other = by_id[link]
             key = f"{d['key']}+{other['key']}"
-            if not pick(key, "uesp-hop", 0.02):
+            if not pick(key, "uesp-hop", 0.04):
                 continue
             first, second = head(d["text"], 600), head(other["text"], 600)
             reply = hop_cache.get(key, lambda: ask(

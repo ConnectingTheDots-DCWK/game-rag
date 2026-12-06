@@ -2217,6 +2217,46 @@
    }
   },
   {
+   "id": "hop:a-minor-maze+shalidor",
+   "text": "In what specific location within the ruins of Bromjunaar did Shalidor build the labyrinth used to test new Archmages?",
+   "relevant": {
+    "a-minor-maze": 2,
+    "shalidor": 1
+   }
+  },
+  {
+   "id": "hop:a-minor-maze+winterhold-city",
+   "text": "Which archmage is credited with founding the College of Winterhold, which stands as the most well-known landmark in the city?",
+   "relevant": {
+    "a-minor-maze": 2,
+    "winterhold-city": 1
+   }
+  },
+  {
+   "id": "hop:aetherium+fourth-era",
+   "text": "How did the Nedes use Aetherium to manifest the Celestials in Mundus before the High King of Skyrim transferred Solstheim to the Dunmer?",
+   "relevant": {
+    "aetherium": 2,
+    "fourth-era": 1
+   }
+  },
+  {
+   "id": "hop:akavir+hero",
+   "text": "What specific entity were the Dir-Kamal searching for when they invaded Tamriel in 2E 572, according to the belief that such figures are blessed by Akatosh?",
+   "relevant": {
+    "akavir": 2,
+    "hero": 1
+   }
+  },
+  {
+   "id": "hop:akos-kasaz+herne-island",
+   "text": "Where was the capital of the Yokudans located before the Na-Totambu sought refuge on Herne?",
+   "relevant": {
+    "akos-kasaz": 2,
+    "herne-island": 1
+   }
+  },
+  {
    "id": "hop:akos-kasaz+morrowind",
    "text": "Which province did the Nords of Skyrim concede to Morrowind in 4E 16, and what is the name of the group that founded a colony in the Vale of Silverhoof in High Rock?",
    "relevant": {
@@ -2241,11 +2281,35 @@
    }
   },
   {
+   "id": "hop:aldmeris+tamriel",
+   "text": "According to the Anuad, what is the ancestral relationship between the settled Ehlnofey who formed the ruined realm that became Tamriel and the Aldmer?",
+   "relevant": {
+    "aldmeris": 1,
+    "tamriel": 2
+   }
+  },
+  {
+   "id": "hop:alduin+flaccus-terentius",
+   "text": "What specific ritualistic mark was branded onto Flaccus Terentius by the necromancer Uwafa before the Ash'abah rescued him?",
+   "relevant": {
+    "alduin": 1,
+    "flaccus-terentius": 2
+   }
+  },
+  {
    "id": "hop:amongst-the-draugr+main-page",
    "text": "In which realm is the College where Bernadette Bantien paused to transcribe her notes located?",
    "relevant": {
     "amongst-the-draugr": 2,
     "main-page": 2
+   }
+  },
+  {
+   "id": "hop:annals-of-the-dragonguard+sky-haven-temple",
+   "text": "What specific justification did the Grandmaster cite for supporting the Master's refusal to send the Dragonguard to suppress the Winterhold Rebellion?",
+   "relevant": {
+    "annals-of-the-dragonguard": 2,
+    "sky-haven-temple": 1
    }
   },
   {
@@ -2297,6 +2361,30 @@
    }
   },
   {
+   "id": "hop:borgas+moot",
+   "text": "Why did the Moot's refusal to select Jarl Hanse of Winterhold as High King lead to the outbreak of the War of Succession?",
+   "relevant": {
+    "borgas": 2,
+    "moot": 1
+   }
+  },
+  {
+   "id": "hop:borgas+ulfric-stormcloak",
+   "text": "Who was the second-in-command of the Stormcloak rebellion that Ulfric Stormcloak led when he killed High King Torygg?",
+   "relevant": {
+    "borgas": 2,
+    "ulfric-stormcloak": 1
+   }
+  },
+  {
+   "id": "hop:brief-history-of-the-empire+summerset-isles",
+   "text": "Which former Queen of Silvenar became the first Emperor of Tamriel to use the imperial name Uriel after her death?",
+   "relevant": {
+    "brief-history-of-the-empire": 2,
+    "summerset-isles": 1
+   }
+  },
+  {
    "id": "hop:bruma+ebonheart-pact",
    "text": "Which specific military alliance, composed of the Great Houses of Morrowind, the Kingdom of Eastern Skyrim, and the tribes of Black Marsh, did the survivors of Bruma appeal to for assistance during the attack by Dremora and Shadowed Path cultists?",
    "relevant": {
@@ -2310,6 +2398,38 @@
    "relevant": {
     "camlorn": 2,
     "elsweyr-confederacy": 2
+   }
+  },
+  {
+   "id": "hop:camlorn+first-empire-of-the-nords",
+   "text": "Which specific Nordic expansion phase led to the founding of Camlorn during the occupation of High Rock?",
+   "relevant": {
+    "camlorn": 2,
+    "first-empire-of-the-nords": 2
+   }
+  },
+  {
+   "id": "hop:camorian-empire+kingdom-of-hammerfell",
+   "text": "How did the political status of Hammerfell change following the collapse of the Second Empire, the same power that had previously conquered Valenwood?",
+   "relevant": {
+    "camorian-empire": 1,
+    "kingdom-of-hammerfell": 2
+   }
+  },
+  {
+   "id": "hop:cats-of-skyrim+main-page",
+   "text": "Which specific feline part is listed as an alchemical ingredient for creating potions that restore stamina?",
+   "relevant": {
+    "cats-of-skyrim": 2,
+    "main-page": 1
+   }
+  },
+  {
+   "id": "hop:college-of-winterhold+dwemer",
+   "text": "How does the age of the College of Winterhold compare to the period when scholars first identified significant Dwemer settlements outside of Morrowind?",
+   "relevant": {
+    "college-of-winterhold": 2,
+    "dwemer": 2
    }
   },
   {
@@ -2329,11 +2449,51 @@
    }
   },
   {
+   "id": "hop:daggerfall-kingdom+tiber-septim",
+   "text": "Which historical Breton kingdom in High Rock was located on the north half of the Iliac Bay, in the same province where the man known as General Talos eventually became Emperor?",
+   "relevant": {
+    "daggerfall-kingdom": 2,
+    "tiber-septim": 1
+   }
+  },
+  {
+   "id": "hop:dawnstar+winterhold-city",
+   "text": "Which settlement serves as the last non-icebound port before Windhelm, located to the west of Winterhold?",
+   "relevant": {
+    "dawnstar": 2,
+    "winterhold-city": 1
+   }
+  },
+  {
+   "id": "hop:direnni-hegemony+elsweyr-confederacy",
+   "text": "Which Aldmeri monarch signed the Elden Accord that formed the First Aldmeri Dominion, a political entity that eventually succeeded the Hegemony whose power was strengthened when Ryain Direnni purchased the Isle of Balfiera?",
+   "relevant": {
+    "direnni-hegemony": 1,
+    "elsweyr-confederacy": 2
+   }
+  },
+  {
    "id": "hop:direnni-hegemony+vrage",
    "text": "What did King Vrage do to the Ayleids who fled to Skyrim after their empire's downfall?",
    "relevant": {
     "direnni-hegemony": 1,
     "vrage": 2
+   }
+  },
+  {
+   "id": "hop:dragon+dragon-priest",
+   "text": "Who was the first mortal to be born with the soul of a Dragon and thus possess the ability to absorb the souls of their quarry?",
+   "relevant": {
+    "dragon": 1,
+    "dragon-priest": 2
+   }
+  },
+  {
+   "id": "hop:dragon+elsweyr",
+   "text": "What is the literal meaning of the homeland from which the Rim-Men in Elsweyr are descended?",
+   "relevant": {
+    "dragon": 2,
+    "elsweyr": 2
    }
   },
   {
@@ -2345,11 +2505,43 @@
    }
   },
   {
+   "id": "hop:dragonguard+interregnum",
+   "text": "During the period between the fall of the Second Empire and the proclamation of the Third Empire, what was the primary purpose of the pretender emperors forming their own versions of the Dragonguard?",
+   "relevant": {
+    "dragonguard": 2,
+    "interregnum": 1
+   }
+  },
+  {
    "id": "hop:dragonguard+skyrim",
    "text": "Where is the Cloud Ruler Temple located in relation to the Jerall Mountains?",
    "relevant": {
     "dragonguard": 2,
     "skyrim": 2
+   }
+  },
+  {
+   "id": "hop:dunmeth-pass+pocket-guide-to-the-empire-1st-edition-skyrim",
+   "text": "Which king initiated the expansion that created the First Empire of the Nords, the power that historically used Windhelm to garrison troops guarding the passes to Morrowind?",
+   "relevant": {
+    "dunmeth-pass": 1,
+    "pocket-guide-to-the-empire-1st-edition-skyrim": 2
+   }
+  },
+  {
+   "id": "hop:dwemer+arkngthamz",
+   "text": "Which Dwemer clan led the alliance of four city-states in ancient Skyrim that is often mistakenly depicted in popular novels as being similar to humans?",
+   "relevant": {
+    "dwemer": 1,
+    "arkngthamz": 2
+   }
+  },
+  {
+   "id": "hop:dwemer+dawn-era",
+   "text": "What specific phenomenon did the Dwemer study during the period when the laws of nature were still unset?",
+   "relevant": {
+    "dwemer": 2,
+    "dawn-era": 1
    }
   },
   {
@@ -2374,6 +2566,22 @@
    "relevant": {
     "dwemer-inquiries": 1,
     "blackreach": 2
+   }
+  },
+  {
+   "id": "hop:eastern-skyrim+daggerfall-kingdom",
+   "text": "Which Nordic High King led the Skyrim Conquests that first recorded the name of the kingdom located in the southwest portion of High Rock?",
+   "relevant": {
+    "eastern-skyrim": 1,
+    "daggerfall-kingdom": 2
+   }
+  },
+  {
+   "id": "hop:eastern-skyrim+farrun",
+   "text": "Why did the Orcish stronghold of Fharun remain neutral during the conflict in which Eastern Skyrim fought alongside the Ebonheart Pact?",
+   "relevant": {
+    "eastern-skyrim": 1,
+    "farrun": 2
    }
   },
   {
@@ -2425,11 +2633,35 @@
    }
   },
   {
+   "id": "hop:eastmarch+sundered-hills",
+   "text": "In which region was the legendary king Faolan the Red Eagle born, given that he is a figure from the Reach rather than the holder of Windhelm?",
+   "relevant": {
+    "eastmarch": 1,
+    "sundered-hills": 2
+   }
+  },
+  {
+   "id": "hop:ebonheart-pact+aldmeri-dominion",
+   "text": "What was the primary objective of the Aldmeri Dominion when they entered the Alliance War in 2E 580?",
+   "relevant": {
+    "ebonheart-pact": 1,
+    "aldmeri-dominion": 2
+   }
+  },
+  {
    "id": "hop:eldergleam+eastmarch",
    "text": "Which city serves as the primary urban center for the hold where the Eldergleam Sanctuary is located?",
    "relevant": {
     "eldergleam": 1,
     "eastmarch": 2
+   }
+  },
+  {
+   "id": "hop:elsweyr+eyevea",
+   "text": "Who was the Mages Guild member tasked with decrypting the tomes required to restore Eyevea, given that the guild's operations in the Rim Territories rely on the Anequina Aqueduct for their Moonsugar cane supply?",
+   "relevant": {
+    "elsweyr": 1,
+    "eyevea": 2
    }
   },
   {
@@ -2449,11 +2681,27 @@
    }
   },
   {
+   "id": "hop:elsweyr-confederacy+tiber-war",
+   "text": "Who was the Colovian warlord who initiated the Tiber War, the same conflict during which Colovian armies invaded and annexed northern Elsweyr?",
+   "relevant": {
+    "elsweyr-confederacy": 1,
+    "tiber-war": 2
+   }
+  },
+  {
    "id": "hop:elsweyr-confederacy+ysgramor-dynasty",
    "text": "How did the political alliance formed by the signing of the Elden Accord differ from the military expansion initiated by King Vrage?",
    "relevant": {
     "elsweyr-confederacy": 2,
     "ysgramor-dynasty": 2
+   }
+  },
+  {
+   "id": "hop:empire+jehanna",
+   "text": "How did the political status of the region containing Jehanna change between the era of Empress Hestra and the period following the displacement of the Nordic colonials by the Direnni Hegemony?",
+   "relevant": {
+    "empire": 2,
+    "jehanna": 2
    }
   },
   {
@@ -2465,11 +2713,35 @@
    }
   },
   {
+   "id": "hop:eyevea+cyrodiil",
+   "text": "Which specific city in Cyrodiil served as the seat of the Holy Cyrodilic Empire from which the Mages Guild was expelled in 2E 582?",
+   "relevant": {
+    "eyevea": 1,
+    "cyrodiil": 2
+   }
+  },
+  {
    "id": "hop:falmer+frontier-conquest",
    "text": "Why did the Nords under King Harald succeed in driving the Snow Elves from Skyrim when other Nedic peoples managed to live peacefully with the Elves?",
    "relevant": {
     "falmer": 1,
     "frontier-conquest": 2
+   }
+  },
+  {
+   "id": "hop:fang-lair+arkngthamz",
+   "text": "Which mountain range did Clan Kragen dig through to establish the sister city that eventually replaced Arkngthamz as their seat of power?",
+   "relevant": {
+    "fang-lair": 2,
+    "arkngthamz": 1
+   }
+  },
+  {
+   "id": "hop:fang-lair+skyrim",
+   "text": "From which province did the Dwarven clan Kragen migrate west to settle in the Reach region of Skyrim?",
+   "relevant": {
+    "fang-lair": 2,
+    "skyrim": 1
    }
   },
   {
@@ -2489,11 +2761,43 @@
    }
   },
   {
+   "id": "hop:first-empire-of-the-nords+skyrim",
+   "text": "Which hold in Skyrim contains the only passage to Morrowind where Indoril Nerevar and Dumac Dwarfking repelled the Nord invaders?",
+   "relevant": {
+    "first-empire-of-the-nords": 2,
+    "skyrim": 2
+   }
+  },
+  {
+   "id": "hop:forgotten-vale+nord",
+   "text": "Why did the Snow Elves of the Forgotten Vale survive the initial wave of the invasion led by Ysgramor and his Five Hundred Companions?",
+   "relevant": {
+    "forgotten-vale": 2,
+    "nord": 1
+   }
+  },
+  {
    "id": "hop:fourth-era+morrowind",
    "text": "What event in the Fourth Era led to the Nords of Skyrim conceding the island of Solstheim to the Dunmer?",
    "relevant": {
     "fourth-era": 1,
     "morrowind": 2
+   }
+  },
+  {
+   "id": "hop:fourth-era+summerset-isles",
+   "text": "What is the official name of the province that the Thalmor seized control of in 4E 22?",
+   "relevant": {
+    "fourth-era": 1,
+    "summerset-isles": 2
+   }
+  },
+  {
+   "id": "hop:giant+ysgramor",
+   "text": "What is the ancestral racial origin of Ysgramor, the first human ruler of Skyrim?",
+   "relevant": {
+    "giant": 1,
+    "ysgramor": 2
    }
   },
   {
@@ -2505,11 +2809,27 @@
    }
   },
   {
+   "id": "hop:great-arch+places",
+   "text": "In which province of Tamriel, known for being inhabited by Nords, is the Great Arch located?",
+   "relevant": {
+    "great-arch": 2,
+    "places": 1
+   }
+  },
+  {
    "id": "hop:great-arch+skyrim",
    "text": "What is the name of the province that contains the Great Arch and is also known as the Old Kingdom?",
    "relevant": {
     "great-arch": 2,
     "skyrim": 2
+   }
+  },
+  {
+   "id": "hop:great-war+anequina",
+   "text": "What specific military or economic traits distinguished the kingdoms of Anequina and Pellitine before they were re-established as client states of the Aldmeri Dominion?",
+   "relevant": {
+    "great-war": 1,
+    "anequina": 2
    }
   },
   {
@@ -2521,11 +2841,51 @@
    }
   },
   {
+   "id": "hop:great-war+interregnum",
+   "text": "How many years separated the assassination of Savirien-Chorak from the start of the conflict between the Third Empire and the Third Aldmeri Dominion?",
+   "relevant": {
+    "great-war": 2,
+    "interregnum": 2
+   }
+  },
+  {
+   "id": "hop:guide-to-western-skyrim-haafingar+solitude",
+   "text": "On which specific mountain is the Kilkreath Temple located?",
+   "relevant": {
+    "guide-to-western-skyrim-haafingar": 1,
+    "solitude": 2
+   }
+  },
+  {
    "id": "hop:guide-to-western-skyrim-hjaalmarch+morthal",
    "text": "Who is permitted to wear the triskelion tattoo that symbolizes the town serving as the jarl's seat of power in Hjaalmarch?",
    "relevant": {
     "guide-to-western-skyrim-hjaalmarch": 1,
     "morthal": 2
+   }
+  },
+  {
+   "id": "hop:haafingar+the-holds-of-skyrim",
+   "text": "Who is the general commanding the legions stationed in the headquarters of the Imperial Legion within Skyrim?",
+   "relevant": {
+    "haafingar": 1,
+    "the-holds-of-skyrim": 2
+   }
+  },
+  {
+   "id": "hop:hagraven+borgas",
+   "text": "What specific monstrosity did the Reachfolk capture in Skyrim during the Wild Hunt that was originally created to kill High King Borgas?",
+   "relevant": {
+    "hagraven": 2,
+    "borgas": 1
+   }
+  },
+  {
+   "id": "hop:hagraven+imperial-geographical-society",
+   "text": "Which organization published the Improved Emperor's Guide to Tamriel in 2E 578, a text that predates the first Pocket Guide to the Empire?",
+   "relevant": {
+    "hagraven": 1,
+    "imperial-geographical-society": 2
    }
   },
   {
@@ -2537,6 +2897,14 @@
    }
   },
   {
+   "id": "hop:heljarchen+main-page",
+   "text": "Which of the nine provinces of Tamriel contains the historical settlement of Heljarchen?",
+   "relevant": {
+    "heljarchen": 2,
+    "main-page": 1
+   }
+  },
+  {
    "id": "hop:high-rock+camlorn",
    "text": "How do the inhabitants of Camlorn view the cultural refinement of their neighbors in Daggerfall?",
    "relevant": {
@@ -2545,11 +2913,51 @@
    }
   },
   {
+   "id": "hop:high-rock+dragonguard",
+   "text": "Which region of High Rock is the birthplace of the Dragonborn who caused the Dragonguard remnants to shift their allegiance from Cuhlecain?",
+   "relevant": {
+    "high-rock": 2,
+    "dragonguard": 2
+   }
+  },
+  {
    "id": "hop:horker+high-rock",
    "text": "Which of the six main regions of High Rock is home to the northeastern population of horkers?",
    "relevant": {
     "horker": 2,
     "high-rock": 2
+   }
+  },
+  {
+   "id": "hop:horker+skyrim",
+   "text": "How many tusks do the aquatic mammals that Nords hunt for meat and horns possess in the province divided into nine holds?",
+   "relevant": {
+    "horker": 2,
+    "skyrim": 1
+   }
+  },
+  {
+   "id": "hop:horker-attacks+horker",
+   "text": "What specific culinary preparations do Nords and Dark Elves make from the meat of the creature that Gromm encountered while trapping fox pelts in the frozen tundra?",
+   "relevant": {
+    "horker-attacks": 2,
+    "horker": 2
+   }
+  },
+  {
+   "id": "hop:icereach-coven+gray-host",
+   "text": "What type of supernatural army did the Icereach Coven begin working with after returning to their island base in the late Second Era?",
+   "relevant": {
+    "icereach-coven": 2,
+    "gray-host": 1
+   }
+  },
+  {
+   "id": "hop:icereach-coven+reachmen",
+   "text": "Which Daedric Prince is worshipped by the clans that form the majority of the Icereach Coven?",
+   "relevant": {
+    "icereach-coven": 2,
+    "reachmen": 2
    }
   },
   {
@@ -2585,11 +2993,27 @@
    }
   },
   {
+   "id": "hop:jerall-mountains+tamriel",
+   "text": "Which two provinces of the Empire share the border defined by the Jerall Mountains?",
+   "relevant": {
+    "jerall-mountains": 2,
+    "tamriel": 1
+   }
+  },
+  {
    "id": "hop:jorunn+akavir",
    "text": "Why did the Dir-Kamal fleet bypass Morrowind entirely to land near Windhelm, given that the Nordic army eventually entered Morrowind for the first time since the Battle of Red Mountain?",
    "relevant": {
     "jorunn": 1,
     "akavir": 2
+   }
+  },
+  {
+   "id": "hop:karth-river+main-page",
+   "text": "In which realm of existence do the Reachfolk perform their rituals using the Bright River-Shale?",
+   "relevant": {
+    "karth-river": 2,
+    "main-page": 2
    }
   },
   {
@@ -2617,6 +3041,30 @@
    }
   },
   {
+   "id": "hop:karthwatch+gray-host",
+   "text": "What type of army were the mortal remains contained in the ancient reliquaries that the Reachmen used to drain the life energy of Karthwatch's inhabitants?",
+   "relevant": {
+    "karthwatch": 2,
+    "gray-host": 2
+   }
+  },
+  {
+   "id": "hop:kingdom-of-alinor+main-page",
+   "text": "On which planet is the continent of Tamriel located, given that the Kingdom of Alinor is one of the earliest known ruling kingdoms on that same world?",
+   "relevant": {
+    "kingdom-of-alinor": 1,
+    "main-page": 2
+   }
+  },
+  {
+   "id": "hop:kingdom-of-alinor+tamriel",
+   "text": "Which settlement established by High Lord Torinaan served as a foothold for the Aldmeri after they fled Aldmeris for Tamriel?",
+   "relevant": {
+    "kingdom-of-alinor": 2,
+    "tamriel": 1
+   }
+  },
+  {
    "id": "hop:kingdoms-of-high-rock+aldmeri-dominion",
    "text": "Which neutral island did the Kingdoms of High Rock use to negotiate treaties, and which alliance did the Summerset Isles join with Valenwood and Elsweyr to form the Aldmeri Dominion?",
    "relevant": {
@@ -2641,11 +3089,43 @@
    }
   },
   {
+   "id": "hop:longhouse-emperors+high-rock",
+   "text": "Who was the Breton noble who slew Durcorach the Black Drake outside the city-state of Daggerfall?",
+   "relevant": {
+    "longhouse-emperors": 2,
+    "high-rock": 1
+   }
+  },
+  {
    "id": "hop:longhouse-emperors+interregnum",
    "text": "What specific promise to the Kingdom of Sentinel helped cement the political longevity of the Daggerfall Covenant after High King Emeric defeated Durcorach's horde?",
    "relevant": {
     "longhouse-emperors": 1,
     "interregnum": 2
+   }
+  },
+  {
+   "id": "hop:longhouse-emperors+jehanna",
+   "text": "How far did the territory of the Longhouse Emperors extend relative to the location of the dock named after the Breton kingdom of Jehanna?",
+   "relevant": {
+    "longhouse-emperors": 2,
+    "jehanna": 2
+   }
+  },
+  {
+   "id": "hop:lyg+places",
+   "text": "In what location, which is noted for lacking solid evidence of its physical existence, was Mehrunes Dagon created by the Magna Ge?",
+   "relevant": {
+    "lyg": 2,
+    "places": 1
+   }
+  },
+  {
+   "id": "hop:lyg+thras",
+   "text": "Which entity is cited by conflicting sources as a possible cause for the whirlpool that sank the archipelago of Thras, and what was that entity's role among the dreugh in the Dawn Era?",
+   "relevant": {
+    "lyg": 2,
+    "thras": 2
    }
   },
   {
@@ -2665,6 +3145,30 @@
    }
   },
   {
+   "id": "hop:markarth+main-page",
+   "text": "Which of the nine distinct provinces of Tamriel contains the city known as Markarth?",
+   "relevant": {
+    "markarth": 2,
+    "main-page": 1
+   }
+  },
+  {
+   "id": "hop:moot+first-empire-of-the-nords",
+   "text": "In what year did Indoril Nerevar and Dumac Dwarfking repel the invaders from Morrowind, and how many years before the collapse of the First Empire of the Nords did this occur?",
+   "relevant": {
+    "moot": 2,
+    "first-empire-of-the-nords": 2
+   }
+  },
+  {
+   "id": "hop:moot+the-last-king-of-the-ayleids",
+   "text": "Who was elected High King of Skyrim immediately after the Battle of Glenumbra Moors, the same conflict in which the last king of the Ayleids fought?",
+   "relevant": {
+    "moot": 2,
+    "the-last-king-of-the-ayleids": 1
+   }
+  },
+  {
    "id": "hop:morrowind+atlas-of-dragons",
    "text": "Which dragon is believed to be lairing in the province that the Nords of Skyrim conceded to the Dunmer in 4E 16?",
    "relevant": {
@@ -2673,11 +3177,27 @@
    }
   },
   {
+   "id": "hop:night-of-tears+saarthal",
+   "text": "What specific artifact did the Nords bury beneath Saarthal that the elves sought to claim during the Night of Tears?",
+   "relevant": {
+    "night-of-tears": 1,
+    "saarthal": 2
+   }
+  },
+  {
    "id": "hop:nord+jagged-crown",
    "text": "Who forged the Jagged Crown from the bones and teeth of ancient dragons?",
    "relevant": {
     "nord": 1,
     "jagged-crown": 2
+   }
+  },
+  {
+   "id": "hop:nords-arise+great-war",
+   "text": "What was the specific name of the peace treaty that King Torygg agreed to with the Thalmor, which the Empire was forced to sign at the end of the Great War?",
+   "relevant": {
+    "nords-arise": 1,
+    "great-war": 2
    }
   },
   {
@@ -2729,6 +3249,22 @@
    }
   },
   {
+   "id": "hop:old-hroldan+dragon-cult",
+   "text": "What was the status of the Dragon Cult in Skyrim during the Late Merethic Era, given that Old Hroldan is considered a foothold from the post-Dragon Cult era?",
+   "relevant": {
+    "old-hroldan": 1,
+    "dragon-cult": 2
+   }
+  },
+  {
+   "id": "hop:old-hroldan+markarth",
+   "text": "Which city served as the focal point of power in the region when Hroldan was the seat of an unknown Jarl?",
+   "relevant": {
+    "old-hroldan": 2,
+    "markarth": 2
+   }
+  },
+  {
    "id": "hop:old-hroldan+second-empire",
    "text": "Who was the emperor who ordered the hostage-taking at Old Hroldan in 1E 2801, and what happened to him three years later?",
    "relevant": {
@@ -2742,6 +3278,22 @@
    "relevant": {
     "olenveld": 2,
     "winterhold-city": 1
+   }
+  },
+  {
+   "id": "hop:orsinium+systres",
+   "text": "How far southwest of the province that Warlord Thulgeg fled from in 1E 874 is the Duchy of Systres located?",
+   "relevant": {
+    "orsinium": 2,
+    "systres": 2
+   }
+  },
+  {
+   "id": "hop:padomaic-ocean+black-marsh",
+   "text": "Which river flows from Topal Bay into the small corner of the Hist's former domain that remains standing on Tamriel?",
+   "relevant": {
+    "padomaic-ocean": 1,
+    "black-marsh": 2
    }
   },
   {
@@ -2761,11 +3313,27 @@
    }
   },
   {
+   "id": "hop:pocket-guide-to-the-empire-1st-edition-skyrim+harald",
+   "text": "What specific political act did High King Harald perform regarding Atmora that marked the formal establishment of the Kingdom of Skyrim?",
+   "relevant": {
+    "pocket-guide-to-the-empire-1st-edition-skyrim": 1,
+    "harald": 2
+   }
+  },
+  {
    "id": "hop:pocket-guide-to-the-empire-1st-edition-skyrim+tamriel",
    "text": "How did the landmass that Ysgramor fled from relate to the continent he settled?",
    "relevant": {
     "pocket-guide-to-the-empire-1st-edition-skyrim": 2,
     "tamriel": 2
+   }
+  },
+  {
+   "id": "hop:pocket-guide-to-the-empire-3rd-edition-skyrim+harald",
+   "text": "In which year of the First Era did the descendant of Ysgramor who ruled the entirety of modern Skyrim come into the world?",
+   "relevant": {
+    "pocket-guide-to-the-empire-3rd-edition-skyrim": 1,
+    "harald": 2
    }
   },
   {
@@ -2793,6 +3361,30 @@
    }
   },
   {
+   "id": "hop:pyandonea+third-empire",
+   "text": "What specific financial disaster struck the Maormer kingdom in 3E 110 that coincided with their near-conquest of Summerset?",
+   "relevant": {
+    "pyandonea": 2,
+    "third-empire": 1
+   }
+  },
+  {
+   "id": "hop:reachmen+aldmer",
+   "text": "How did the occupation of the Western Reach by the Direnni Hegemony contribute to the Reachmen's genetic makeup?",
+   "relevant": {
+    "reachmen": 2,
+    "aldmer": 1
+   }
+  },
+  {
+   "id": "hop:reachmen+ulfric-stormcloak",
+   "text": "What name did the Reachmen rebels adopt after the event that first brought Ulfric Stormcloak to prominence?",
+   "relevant": {
+    "reachmen": 2,
+    "ulfric-stormcloak": 2
+   }
+  },
+  {
    "id": "hop:reman-dynasty+camorian-empire",
    "text": "What specific event or force finally broke the resistance of the Camoran rulers in Valenwood in 1E 2714?",
    "relevant": {
@@ -2806,6 +3398,14 @@
    "relevant": {
     "reman-dynasty": 2,
     "elsweyr-confederacy": 2
+   }
+  },
+  {
+   "id": "hop:rislav-the-righteous+anequina",
+   "text": "Who was the ruler of Ne Quin-al who attended the coronation of Emperor Gorieus?",
+   "relevant": {
+    "rislav-the-righteous": 2,
+    "anequina": 2
    }
   },
   {
@@ -2849,11 +3449,35 @@
    }
   },
   {
+   "id": "hop:septim-dynasty+tiber-war",
+   "text": "Who was the Imperial Battlemage that crowned general Talos as Tiber Septim to found the Septim Dynasty?",
+   "relevant": {
+    "septim-dynasty": 1,
+    "tiber-war": 2
+   }
+  },
+  {
+   "id": "hop:shornhelm+kingdom-of-alinor",
+   "text": "Which settlement in the Kingdom of Alinor was established by High Lord Torinaan before the Bretons of Shornhelm participated in the Battle of Glenumbria Moors?",
+   "relevant": {
+    "shornhelm": 1,
+    "kingdom-of-alinor": 2
+   }
+  },
+  {
    "id": "hop:sky-haven-temple+reman",
    "text": "Why did the ancient Blades revere the founder of the Reman Dynasty for ending the Akaviri invasion?",
    "relevant": {
     "sky-haven-temple": 2,
     "reman": 1
+   }
+  },
+  {
+   "id": "hop:skyborn-range+places",
+   "text": "Which human race inhabits the province where the Skyborn Range is located?",
+   "relevant": {
+    "skyborn-range": 2,
+    "places": 2
    }
   },
   {
@@ -2873,6 +3497,22 @@
    }
   },
   {
+   "id": "hop:skyrim+red-year",
+   "text": "Which province did many Dunmer flee to for refuge after the Red Year, and what mountain range separates that province from Morrowind?",
+   "relevant": {
+    "skyrim": 2,
+    "red-year": 2
+   }
+  },
+  {
+   "id": "hop:skyrim+river-yorgrim",
+   "text": "Which deity did the Jurgald thanes, who ruled the region where the River Yorgrim joins the White River, openly worship?",
+   "relevant": {
+    "skyrim": 1,
+    "river-yorgrim": 2
+   }
+  },
+  {
    "id": "hop:skyrim+watcher-of-stones",
    "text": "Which city in Skyrim is home to the only sizable settlement that dominates its hold with expansive hot springs, a place where a Thane of Bjorin once claimed to have bested the local Companions in combat?",
    "relevant": {
@@ -2889,6 +3529,14 @@
    }
   },
   {
+   "id": "hop:snow-elf-empire+northpoint",
+   "text": "Who was the leader of the Snow Elf Empire when it was destroyed in the Battle of the Moesring?",
+   "relevant": {
+    "snow-elf-empire": 2,
+    "northpoint": 1
+   }
+  },
+  {
    "id": "hop:snow-elf-empire+shornhelm",
    "text": "What is the name of the city that serves as the seat of power for the Kingdom of Rivenspire?",
    "relevant": {
@@ -2902,6 +3550,14 @@
    "relevant": {
     "snow-elf-empire": 1,
     "ysgramor": 2
+   }
+  },
+  {
+   "id": "hop:snowhawk+fourth-era",
+   "text": "How many years after the Jarls of Skyrim decreed Refugees' Rest a monument did the Third Empire build Fort Snowhawk?",
+   "relevant": {
+    "snowhawk": 2,
+    "fourth-era": 2
    }
   },
   {
@@ -2929,11 +3585,35 @@
    }
   },
   {
+   "id": "hop:solitude+reman",
+   "text": "Which historical figure established the Imperial cultural influence that defines Solitude's status as the seat of power in Skyrim?",
+   "relevant": {
+    "solitude": 2,
+    "reman": 1
+   }
+  },
+  {
    "id": "hop:solstheim+solstheim-ashlands",
    "text": "In which specific region of Solstheim did the final stand between the Nords and the Snow Elves take place?",
    "relevant": {
     "solstheim": 2,
     "solstheim-ashlands": 1
+   }
+  },
+  {
+   "id": "hop:solstheim+thras",
+   "text": "Which island provided ships to Admiral Bendu Olo's fleet that was assembled to attack the Sload homeland?",
+   "relevant": {
+    "solstheim": 2,
+    "thras": 1
+   }
+  },
+  {
+   "id": "hop:solstice-island+summerset-isles",
+   "text": "How does the lineage of the Altmer settlers on Solstice relate to the ancient history of the Summerset Isles?",
+   "relevant": {
+    "solstice-island": 2,
+    "summerset-isles": 2
    }
   },
   {
@@ -2953,6 +3633,30 @@
    }
   },
   {
+   "id": "hop:stirk+blackbone-isle",
+   "text": "Who was the captain of the Dead Man's Dread in 3E 39, and what neutral island did the leaders of the Three Banners War use for their meeting in 2E 582?",
+   "relevant": {
+    "stirk": 2,
+    "blackbone-isle": 2
+   }
+  },
+  {
+   "id": "hop:stirk+systres",
+   "text": "What event led to the establishment of the Breton workers who are the ancestors of the Systreans on High Isle?",
+   "relevant": {
+    "stirk": 1,
+    "systres": 2
+   }
+  },
+  {
+   "id": "hop:stonehills+morthal",
+   "text": "Which town serves as the capital of the region where the mining community of Stonehills is located?",
+   "relevant": {
+    "stonehills": 2,
+    "morthal": 2
+   }
+  },
+  {
    "id": "hop:stormcloak-rebellion+reachmen",
    "text": "What name did the native inhabitants of the Reach adopt for their rebel forces after the Markarth Incident?",
    "relevant": {
@@ -2961,11 +3665,83 @@
    }
   },
   {
+   "id": "hop:summerset-isles+eltheric-ocean",
+   "text": "Which body of water did Captain Margaux sail into on her ship, the Golden Spriggan, that also washes the western shores of the Summerset archipelago?",
+   "relevant": {
+    "summerset-isles": 1,
+    "eltheric-ocean": 2
+   }
+  },
+  {
    "id": "hop:svargrim+jakolar-s-journal",
    "text": "Why did the people of Whiterun refuse to let Jakolar enter the town square with his wife's corpse?",
    "relevant": {
     "svargrim": 1,
     "jakolar-s-journal": 2
+   }
+  },
+  {
+   "id": "hop:svargrim+whiterun-hold",
+   "text": "Where did King Svargrim retreat to after revealing his vampiric nature, and what geographical feature dominates the center of the hold where that location is situated?",
+   "relevant": {
+    "svargrim": 2,
+    "whiterun-hold": 2
+   }
+  },
+  {
+   "id": "hop:systres+eltheric-ocean",
+   "text": "Which specific trade good, named after the vast body of water encompassing the seas west of Tamriel, washes ashore in the Systres Archipelago?",
+   "relevant": {
+    "systres": 2,
+    "eltheric-ocean": 2
+   }
+  },
+  {
+   "id": "hop:systres+glenumbra-banks",
+   "text": "How does the location of the Systres Archipelago compare to the position of the Glenumbra Banks relative to High Rock?",
+   "relevant": {
+    "systres": 2,
+    "glenumbra-banks": 2
+   }
+  },
+  {
+   "id": "hop:systres+stros-m-kai",
+   "text": "How does the location of the Systres Archipelago relate to the position of Stros M'Kai relative to Hammerfell?",
+   "relevant": {
+    "systres": 2,
+    "stros-m-kai": 2
+   }
+  },
+  {
+   "id": "hop:tamriel+druadach-mountains",
+   "text": "Which three provinces are separated by the Druadach Mountains?",
+   "relevant": {
+    "tamriel": 1,
+    "druadach-mountains": 2
+   }
+  },
+  {
+   "id": "hop:thalmor+imperial-geographical-society",
+   "text": "Who was the emperor who both dissolved the Thalmor in Valenwood and commissioned the first edition of the Pocket Guide to the Empire?",
+   "relevant": {
+    "thalmor": 2,
+    "imperial-geographical-society": 2
+   }
+  },
+  {
+   "id": "hop:the-annotated-anuad+dwemer",
+   "text": "In which specific region of the ruined Old Ehlnofey realm did the Dwemer establish their most prolific settlements?",
+   "relevant": {
+    "the-annotated-anuad": 1,
+    "dwemer": 2
+   }
+  },
+  {
+   "id": "hop:the-arcturian-heresy+tiber-septim",
+   "text": "Which specific location in High Rock was the site of the birth of the ruler prophesied in the fable about the ramparts?",
+   "relevant": {
+    "the-arcturian-heresy": 1,
+    "tiber-septim": 2
    }
   },
   {
@@ -2985,11 +3761,43 @@
    }
   },
   {
+   "id": "hop:the-improved-emperor-s-guide-to-tamriel-skyrim+ysgramor",
+   "text": "What specific location did Ysgramor sail back to after gathering the Five Hundred Companions to drive the Elves from Skyrim?",
+   "relevant": {
+    "the-improved-emperor-s-guide-to-tamriel-skyrim": 1,
+    "ysgramor": 2
+   }
+  },
+  {
+   "id": "hop:the-last-king-of-the-ayleids+skyrim",
+   "text": "Which province, located south beyond the Jerall Mountains, provided the intervention that Imperial historians traditionally credit for Alessia's victory during the siege of White Gold Tower?",
+   "relevant": {
+    "the-last-king-of-the-ayleids": 2,
+    "skyrim": 2
+   }
+  },
+  {
    "id": "hop:the-pale+river-yorgrim",
    "text": "What body of water does the River Yorgrim, where Anga built her lumbermill, connect to?",
    "relevant": {
     "the-pale": 1,
     "river-yorgrim": 2
+   }
+  },
+  {
+   "id": "hop:the-pale+tundra-plateau",
+   "text": "Which hold borders the Pale to the south and contains the Tundra Plateau in its westernmost area?",
+   "relevant": {
+    "the-pale": 2,
+    "tundra-plateau": 2
+   }
+  },
+  {
+   "id": "hop:the-pale+ulfric-stormcloak",
+   "text": "Which hold, which is bordered by the Pale to the north, was home to the Jarl who was at odds with Ulfric Stormcloak for many years?",
+   "relevant": {
+    "the-pale": 2,
+    "ulfric-stormcloak": 2
    }
   },
   {
@@ -3025,11 +3833,43 @@
    }
   },
   {
+   "id": "hop:third-era+third-empire",
+   "text": "In which city did the historian Destri Melarg begin his studies and adopt his surname during the early years of the Third Empire?",
+   "relevant": {
+    "third-era": 2,
+    "third-empire": 1
+   }
+  },
+  {
+   "id": "hop:thras+first-empire-of-the-nords",
+   "text": "Which two figures joined forces to drive the Nords from Morrowind in 1E 416, a region that some sources suggest was once part of the Sload kingdom of Thras?",
+   "relevant": {
+    "thras": 1,
+    "first-empire-of-the-nords": 2
+   }
+  },
+  {
+   "id": "hop:thras+kingdom-of-black-marsh",
+   "text": "What is the name of the city in the Deepmire where the Nisswo priest-kings performed the same type of ritual that the Sload conduct at the Pillar of Thras?",
+   "relevant": {
+    "thras": 2,
+    "kingdom-of-black-marsh": 2
+   }
+  },
+  {
    "id": "hop:thras+padomaic-ocean",
    "text": "Which Aldmeri explorer's fleet sent an unnamed ship northwest of Summerset towards Thras and Yokuda?",
    "relevant": {
     "thras": 2,
     "padomaic-ocean": 2
+   }
+  },
+  {
+   "id": "hop:three-banners-war+ebonheart-pact",
+   "text": "Which Ebonheart Pact Grand Warlord led the invasion from Morrowind via the Valus Mountains, and which Akaviri commander led the force that landed just north of Windhelm?",
+   "relevant": {
+    "three-banners-war": 2,
+    "ebonheart-pact": 2
    }
   },
   {
@@ -3049,11 +3889,35 @@
    }
   },
   {
+   "id": "hop:throat-of-the-world+the-improved-emperor-s-guide-to-tamriel-skyrim",
+   "text": "What specific magical ability is required to traverse the path to the summit of the Throat of the World, given that the constant gale there is so severe it can rip a traveler's tunic?",
+   "relevant": {
+    "throat-of-the-world": 2,
+    "the-improved-emperor-s-guide-to-tamriel-skyrim": 1
+   }
+  },
+  {
    "id": "hop:torygg+bards-college",
    "text": "Why did Jarl Elisif initially forbid the Bards College from holding the Burning of King Olaf?",
    "relevant": {
     "torygg": 2,
     "bards-college": 1
+   }
+  },
+  {
+   "id": "hop:tundra-plain+holdings-of-jarl-gjalund",
+   "text": "In which specific section of the Tundra Plain is the settlement known as Rorik's Steading located?",
+   "relevant": {
+    "tundra-plain": 1,
+    "holdings-of-jarl-gjalund": 2
+   }
+  },
+  {
+   "id": "hop:tundra-plateau+dunmeth-pass",
+   "text": "Which city serves as the headquarters for the Imperial Garrison that guards the Dunmeth Pass, given that Fort Sungard is located at the tri-hold area between The Reach, Whiterun, and Falkreath Hold?",
+   "relevant": {
+    "tundra-plateau": 1,
+    "dunmeth-pass": 2
    }
   },
   {
@@ -3065,11 +3929,27 @@
    }
   },
   {
+   "id": "hop:ulfric-stormcloak+ysgramor",
+   "text": "How do the modern-day Companions' views on Ysgramor as their only true leader contrast with the way Ulfric's detractors viewed him as a usurper?",
+   "relevant": {
+    "ulfric-stormcloak": 2,
+    "ysgramor": 2
+   }
+  },
+  {
    "id": "hop:valenwood+cyrodiil",
    "text": "What specific monument in the Imperial City did Anumaril attempt to recreate, resulting in the Elden Tree's connection to the Green-Sap Tower?",
    "relevant": {
     "valenwood": 2,
     "cyrodiil": 1
+   }
+  },
+  {
+   "id": "hop:valenwood+padomaic-ocean",
+   "text": "Which ocean borders the southern shores of Grahtwood?",
+   "relevant": {
+    "valenwood": 2,
+    "padomaic-ocean": 1
    }
   },
   {
@@ -3086,6 +3966,14 @@
    "relevant": {
     "varieties-of-faith": 1,
     "underking": 2
+   }
+  },
+  {
+   "id": "hop:varieties-of-faith+yokuda",
+   "text": "Which two deities from the Yokudan pantheon aided the Na-Totambu in winning the war against the Lefthanded Elves?",
+   "relevant": {
+    "varieties-of-faith": 1,
+    "yokuda": 2
    }
   },
   {
@@ -3113,11 +4001,51 @@
    }
   },
   {
+   "id": "hop:wayrest-kingdom+varieties-of-faith",
+   "text": "Which deities are listed in the Breton pantheon that governs the kingdom of Wayrest?",
+   "relevant": {
+    "wayrest-kingdom": 1,
+    "varieties-of-faith": 2
+   }
+  },
+  {
+   "id": "hop:western-skyrim+eastern-skyrim",
+   "text": "Why did High King Jorunn send aid to the western holds of Haafingar, Hjaalmarch, and Karthald in 2E 582?",
+   "relevant": {
+    "western-skyrim": 1,
+    "eastern-skyrim": 2
+   }
+  },
+  {
+   "id": "hop:western-skyrim+pyandonea",
+   "text": "Which specific provinces of Western Skyrim were under the rule of Svartr's successors during the same Second Era period when Pyandonea was regarded as unseen and uncharted?",
+   "relevant": {
+    "western-skyrim": 2,
+    "pyandonea": 1
+   }
+  },
+  {
    "id": "hop:western-skyrim+skyrim",
    "text": "Which of the traditional holds of Skyrim were specifically ruled by Svartr and his successors in the west?",
    "relevant": {
     "western-skyrim": 2,
     "skyrim": 1
+   }
+  },
+  {
+   "id": "hop:western-skyrim+third-empire",
+   "text": "What major conflict was the reunification of Western Skyrim with the rest of Skyrim a precursor to?",
+   "relevant": {
+    "western-skyrim": 2,
+    "third-empire": 1
+   }
+  },
+  {
+   "id": "hop:whiterun+nord",
+   "text": "Who formally created the Kingdom of Skyrim, the province in which Whiterun serves as the capital of Whiterun Hold?",
+   "relevant": {
+    "whiterun": 1,
+    "nord": 2
    }
   },
   {
@@ -3153,6 +4081,14 @@
    }
   },
   {
+   "id": "hop:wulfharth+the-second-akaviri-invasion",
+   "text": "Who was the mighty warrior that accompanied King Jorunn when he reappeared to rally the Eastern Nords?",
+   "relevant": {
+    "wulfharth": 1,
+    "the-second-akaviri-invasion": 2
+   }
+  },
+  {
    "id": "hop:yath+thras",
    "text": "What event caused the colonists from Yath to be driven out of the Ayleid ruins of Salas En?",
    "relevant": {
@@ -3169,11 +4105,35 @@
    }
   },
   {
+   "id": "hop:ysgramor+nord",
+   "text": "How did the formal creation of the Kingdom of Skyrim by High King Harald relate to the legacy of the first human ruler of that land?",
+   "relevant": {
+    "ysgramor": 2,
+    "nord": 2
+   }
+  },
+  {
    "id": "hop:ysgramor-dynasty+direnni-hegemony",
    "text": "How did the Direnni manage to maintain their dominance in High Rock despite the annexation of their lands by King Vrage's Skyrim Conquests?",
    "relevant": {
     "ysgramor-dynasty": 1,
     "direnni-hegemony": 2
+   }
+  },
+  {
+   "id": "hop:ysgramor-dynasty+high-rock",
+   "text": "Which mountain range separates the province that King Vrage invaded in 1E 240 from the kingdom of Skyrim?",
+   "relevant": {
+    "ysgramor-dynasty": 2,
+    "high-rock": 2
+   }
+  },
+  {
+   "id": "hop:ysgramor-dynasty+kingdom-of-alinor",
+   "text": "What specific artifact governed the decision-making of the Aldmeri monarchs who ruled the kingdom that existed before King Harald relinquished his holdings in Atmora?",
+   "relevant": {
+    "ysgramor-dynasty": 1,
+    "kingdom-of-alinor": 2
    }
   },
   {
