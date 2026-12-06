@@ -110,7 +110,7 @@ another retriever that ranks a different page first finds it ungraded,
 that is 0. Before comparing a change on a reviewed suite, judge the
 change's run too (`judge.py pool` with its run and evidence; only the
 new documents are asked), so both runs are scored on the same ground.
-On UESP the first review lifted the pooled run's MRR from 0.88 to 0.99,
+On UESP the first review lifted the pooled run's MRR from 0.88 to 0.98,
 0.93 counting only pages that answer (grade 2): the rest is pages graded
 1, which MRR and Hit Rate count as hits.
 

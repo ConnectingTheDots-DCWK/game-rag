@@ -591,9 +591,9 @@
    }
   },
   "grades": {
-   "third-empire": 1,
-   "empire": 1,
-   "fourth-era": 1,
+   "third-empire": 0,
+   "empire": 0,
+   "fourth-era": 0,
    "stormcloak-rebellion": 1,
    "ulfric-stormcloak": 1
   },
@@ -2318,7 +2318,7 @@
    }
   },
   "grades": {
-   "longhouse-emperors": 1
+   "longhouse-emperors": 0
   },
   "settled": {
    "by": "claude-sonnet-5-5",
@@ -2723,8 +2723,8 @@
    }
   },
   "grades": {
-   "eastern-skyrim": 1,
-   "the-rift": 1
+   "eastern-skyrim": 0,
+   "the-rift": 0
   }
  },
  "hop:karth-river+markarth": {
@@ -5073,7 +5073,7 @@
    }
   },
   "grades": {
-   "black-marsh": 1
+   "black-marsh": 0
   }
  },
  "lefthand-empire": {
@@ -6734,7 +6734,7 @@
    }
   },
   "grades": {
-   "septim-dynasty": 1,
+   "septim-dynasty": 0,
    "empire": 2,
    "third-empire": 2,
    "tiber-septim": 0,

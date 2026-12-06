@@ -336,9 +336,6 @@
    "text": "Dove fu catturato Ulfric Stormcloak dal generale Tullius nel 4E 201?",
    "relevant": {
     "darkwater-river": 2,
-    "third-empire": 1,
-    "empire": 1,
-    "fourth-era": 1,
     "stormcloak-rebellion": 1,
     "ulfric-stormcloak": 1
    }
@@ -1095,8 +1092,7 @@
    "id": "lady-clarisse-laurent-answers-your-questions",
    "text": "Chi ha fondato la città di Blackrose nella Black Marsh?",
    "relevant": {
-    "lady-clarisse-laurent-answers-your-questions": 2,
-    "black-marsh": 1
+    "lady-clarisse-laurent-answers-your-questions": 2
    }
   },
   {
@@ -1956,7 +1952,6 @@
    "text": "Chi fu il secondo imperatore Septim a governare l'Impero?",
    "relevant": {
     "the-wolf-queen-v8": 2,
-    "septim-dynasty": 1,
     "empire": 2,
     "third-empire": 2,
     "third-era": 1
@@ -2488,7 +2483,6 @@
    "relevant": {
     "empire-of-cyrodiil-interregnum": 1,
     "morrowind": 2,
-    "longhouse-emperors": 1,
     "cyrodiil": 1
    }
   },
@@ -2651,9 +2645,7 @@
    "text": "Quale ascia da battaglia leggendaria impugnava Jorunn quando guidò i Nords alla vittoria contro gli invasori Akaviri di Dir-Kamal?",
    "relevant": {
     "jorunn": 2,
-    "akavir": 1,
-    "eastern-skyrim": 1,
-    "the-rift": 1
+    "akavir": 1
    }
   },
   {
