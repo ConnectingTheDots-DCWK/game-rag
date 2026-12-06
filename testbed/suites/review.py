@@ -56,6 +56,7 @@ DEPTH = 5  # documents above the first relevant one shown for grading
 JUDGES = ("gemma4:31b", "qwen3.8:27b")
 POOL_AUDIT = 0.25  # share of pooled questions a person grades blind
 KAPPA = 0.6  # agreement the judges' consensus needs before it is applied
+MIN_AUDIT = 20  # audit documents a person must grade before it is measured
 JUDGE_CACHE = ROOT / ".cache" / "judge"
 STOP = set("what which where when who whom whose does have that this with from they them "
            "their there were been into about would could should after before other than "
@@ -122,6 +123,15 @@ def consensus(record, doc, judges=JUDGES):
     js = record.get("judged", {})
     grades = [js.get(m, {}).get("grades", {}).get(doc) for m in judges]
     return grades[0] if grades[0] in (0, 1, 2) and all(g == grades[0] for g in grades) else None
+
+
+def machine(record, doc):
+    """The grade the models give `doc`: the judges' consensus, or where
+    they dispute it, the grade a stronger model settled on; None if
+    neither."""
+    agreed = consensus(record, doc)
+    return agreed if agreed is not None else \
+        record.get("settled", {}).get("grades", {}).get(doc)
 
 
 def judged_docs(record):
@@ -193,36 +203,41 @@ def weighted_kappa(pairs, k=3):
 
 
 def audit_pairs(decisions, judge=None):
-    """(person's grade, judges' grade) over the audit's documents: the
-    consensus where there is one, or one judge's own grades."""
+    """(person's grade, models' grade) over the audit's documents: the
+    models' grade as applied (`machine`), or one judge's own grades."""
     pairs = []
     for qid, r in decisions.items():
         if not audited(qid) or "judged" not in r or r.get("verdict") == "reject":
             continue
         for d, g in r.get("grades", {}).items():
-            m = consensus(r, d) if judge is None else \
+            m = machine(r, d) if judge is None else \
                 r["judged"].get(judge, {}).get("grades", {}).get(d)
             if m in (0, 1, 2):
                 pairs.append((g, m))
     return pairs
 
 
-def gate(decisions):
-    """Whether the judges' pool grades may be applied, and why: only once
-    every audit document has a person's grade and the consensus agrees
-    with the person."""
+def gate(decisions, minimum=MIN_AUDIT):
+    """Whether the models' pool grades may be applied, and why: only once a
+    person has graded at least `minimum` audit documents and the models'
+    grades agree with theirs. Not the whole audit: reading lore one does
+    not know is slow, and a person stops long before; the reason says how
+    small the sample is."""
     audit = {q: r for q, r in decisions.items()
              if audited(q) and judged_docs(r) and r.get("verdict") != "reject"}
     if not audit:
         return False, "no judged question in the audit yet"
-    missing = sum(d not in r.get("grades", {}) for r in audit.values() for d in judged_docs(r))
-    if missing:
-        return False, f"{missing} audit documents still to grade"
+    total = sum(len(judged_docs(r)) for r in audit.values())
+    graded = sum(d in r.get("grades", {}) for r in audit.values() for d in judged_docs(r))
+    if graded < minimum:
+        return False, f"{graded} of the {minimum} audit documents needed are graded"
     pairs = audit_pairs(decisions)
     k = weighted_kappa(pairs)
+    said = (f"kappa {k:.2f} on {len(pairs)} audit documents a person graded, "
+            f"of {total} in the audit")
     if k < KAPPA:
-        return False, f"consensus kappa {k:.2f} on {len(pairs)} audit documents, below {KAPPA}"
-    return True, f"consensus kappa {k:.2f} on {len(pairs)} audit documents"
+        return False, f"{said}, below {KAPPA}"
+    return True, said
 
 
 def matches(record, text):
@@ -234,8 +249,8 @@ def matches(record, text):
 def apply(queries, decisions, judges=False):
     """The base questions with their decisions applied, in order: rejected
     ones dropped, rewritten ones rewritten, pooled grades added to their
-    judgements; with `judges`, the judges' consensus too, a person's grade
-    overriding it. A multi-hop question one page answers (`one_page`) keeps
+    judgements; with `judges`, the models' grades too (`machine`), a
+    person's grade overriding them. A multi-hop question one page answers (`one_page`) keeps
     that page at 2 and the other drops to 1: it no longer counts as
     multi-hop. Returns (queries, ids rewritten, applied, stale): a
     decision whose question is gone or was regenerated is stale and changes
@@ -253,7 +268,7 @@ def apply(queries, decisions, judges=False):
         if r.get("verdict") == "edit" and r.get("text"):
             q["text"] = r["text"]
             edited.add(q["id"])
-        grades = {d: g for d in judged_docs(r) if (g := consensus(r, d)) is not None} \
+        grades = {d: g for d in judged_docs(r) if (g := machine(r, d)) is not None} \
             if judges else {}
         grades.update(r.get("grades", {}))
         added = {d: g for d, g in grades.items() if g > 0 and d not in q["relevant"]}
@@ -303,7 +318,7 @@ def pool(queries, run, decisions, depth=DEPTH):
         human = r.get("grades", {})
         blind = "judged" in r and audited(q["id"])
         show = [d for d in docs if d not in human
-                and (blind or "judged" not in r or consensus(r, d) is None)]
+                and (blind or "judged" not in r or machine(r, d) is None)]
         if show:
             out.append((math.inf if rank is None else rank, q, show, blind))
     out.sort(key=lambda t: (-t[0], t[1]["id"]))
@@ -404,6 +419,11 @@ def stats(corpus, queries, decisions):
                      f"agreed on {agreed} ({agreed / len(docs):.0%}); applied: "
                      f"{'yes' if is_open else 'no'}, {why}")
         lines.append(f"Judges against the person on the audit (weighted kappa): {', '.join(kappas)}")
+        for m in sorted({r["settled"]["by"] for r in pool_judged.values() if "settled" in r}):
+            mine = [g for r in pool_judged.values() if r.get("settled", {}).get("by") == m
+                    for g in r["settled"]["grades"].values()]
+            lines.append(f"Pool disputes settled by {m}: {len(mine)} documents, "
+                         f"{', '.join(f'{mine.count(g)} graded {g}' for g in (2, 1, 0))}")
     qa_judged = {q: r for q, r in judged.items()
                  if any("answerable" in j for j in r["judged"].values())}
     if qa_judged:

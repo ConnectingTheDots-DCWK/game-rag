@@ -145,25 +145,48 @@ class Judges(unittest.TestCase):
         got = {item["id"]: b for _, item, _, b in review.pool(queries, run, {})}
         self.assertEqual(got, {free: False, audit: False})
 
-    def test_the_gate_opens_only_on_a_complete_agreeing_audit(self):
+    def test_the_gate_opens_on_enough_agreeing_audit_documents(self):
         audit = ids_where(True)[:4]
         grades = {A_JUDGE: {"x": 2, "y": 0}, B_JUDGE: {"x": 2, "y": 0}}
         decisions = {i: judged("t", **grades) for i in audit}
-        self.assertFalse(review.gate(decisions)[0])  # nobody has graded the audit
+        self.assertFalse(review.gate(decisions, 4)[0])  # nobody has graded the audit
         decisions[audit[0]]["grades"] = {"x": 2, "y": 0}
-        is_open, why = review.gate(decisions)  # agreeing so far, but not done
+        is_open, why = review.gate(decisions, 4)  # agreeing so far, but too few
         self.assertFalse(is_open)
-        self.assertIn("still to grade", why)
+        self.assertIn("2 of the 4", why)
+        decisions[audit[1]]["grades"] = {"x": 2, "y": 0}
+        is_open, why = review.gate(decisions, 4)  # half the audit is enough
+        self.assertTrue(is_open)
+        self.assertIn("on 4 audit documents a person graded, of 8", why)
         for i in audit:
             decisions[i]["grades"] = {"x": 2, "y": 0}
-        self.assertTrue(review.gate(decisions)[0])
         decisions[audit[0]]["grades"] = {"x": 0, "y": 2}  # the person disagrees once
-        is_open, why = review.gate(decisions)  # kappa 0.5: above chance, below the bar
+        is_open, why = review.gate(decisions, 4)  # kappa 0.5: above chance, below the bar
         self.assertFalse(is_open)
         self.assertIn("kappa 0.50", why)
         is_open, why = review.gate({ids_where(False)[0]: judged("t", **grades)})
         self.assertFalse(is_open)
         self.assertIn("no judged question", why)
+
+    def test_a_settled_grade_stands_where_the_judges_dispute(self):
+        r = judged("t", **{A_JUDGE: {"x": 2, "y": 0}, B_JUDGE: {"x": 2, "y": 1}})
+        r["settled"] = {"by": "m", "grades": {"x": 0, "y": 1}}
+        self.assertEqual([review.machine(r, d) for d in "xyz"], [2, 1, None])
+        audit = ids_where(True)[0]
+        r["grades"] = {"x": 2, "y": 0}
+        self.assertEqual(sorted(review.audit_pairs({audit: r})), [(0, 1), (2, 2)])
+        # Settled, a document leaves the person's queue.
+        free = ids_where(False)[0]
+        rec = judged(q(free)["text"], **{A_JUDGE: {"y": 0}, B_JUDGE: {"y": 1}})
+        run = {free: ["y", free]}
+        self.assertEqual(len(review.pool([q(free)], run, {free: rec})), 1)
+        rec["settled"] = {"by": "m", "grades": {"y": 1}}
+        self.assertEqual(review.pool([q(free)], run, {free: rec}), [])
+        self.assertEqual(review.apply([q(free)], {free: rec}, judges=True)[0][0]["relevant"],
+                         {free: 2, "y": 1})
+        lines = "\n".join(review.stats("t", [], {free: rec}))
+        self.assertIn("Pool disputes settled by m: 1 documents, 0 graded 2, 1 graded 1, 0 graded 0",
+                      lines)
 
     def test_judges_apply_only_through_the_gate_and_a_person_overrides_them(self):
         a = q("a")
@@ -286,6 +309,14 @@ class Settle(unittest.TestCase):
         self.assertIsNone(self.ruling(verdict="maybe", answers="a", quotes=both))
         self.assertEqual(self.ruling(verdict="reject", note="hinted")["verdict"], "reject")
 
+    def test_a_settled_pool_grade_holds_only_on_a_quote_from_its_page(self):
+        grade = lambda **kw: judge.settled_grade({"id": "q", **kw}, self.PAGES)
+        self.assertEqual(grade(doc="a", grade=2, quote="ruled the hold for forty years"), 2)
+        self.assertIsNone(grade(doc="a", grade=1, quote="His sister ruled after him"))
+        self.assertEqual(grade(doc="b", grade=0, quote=""), 0)
+        self.assertIsNone(grade(doc="c", grade=0, quote=""))
+        self.assertIsNone(grade(doc="a", grade=3, quote="ruled the hold for forty years"))
+
     def test_a_models_ruling_is_counted_apart_from_a_persons(self):
         decisions = {"p1": {"qa": True, "verdict": "reject"},
                      "hop:a+b": {"qa": True, "verdict": "reject", "by": "m"},
@@ -322,6 +353,10 @@ class Quotes(unittest.TestCase):
         self.assertIsNone(judge.pool_outcome({"quote": "ruled for fifty years", "grade": 1},
                                              passage))
         self.assertIsNone(judge.pool_outcome(None, passage))
+        # A 1 must say which part of the answer it supplies.
+        said = {"quote": "ruled the hold for forty years", "grade": 1}
+        self.assertIsNone(judge.pool_outcome({**said, "supplies": " "}, passage))
+        self.assertEqual(judge.pool_outcome({**said, "supplies": "how long"}, passage), 1)
         self.assertEqual(judge.qa_outcome({"quote": "nothing like it", "answerable": False},
                                           passage), {"answerable": False})
         self.assertEqual(judge.qa_outcome({"quote": "nothing like it", "answerable": True},

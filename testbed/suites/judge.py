@@ -23,12 +23,13 @@ review.py then shows a person what the judges dispute or flag, and the
 audit. Replies, quotes included, stay in .cache/judge/, because they quote
 the corpus; a rerun asks only what is new.
 
-What the two judges still dispute on a multi-hop question, a stronger
-model can settle in their place (`settle`): its rulings, a JSON list of
+What the two judges still dispute, a stronger model can settle in their
+place (`settle`), from a JSON list of rulings: on a multi-hop question
 {id, verdict keep|reject, answers <page>|both, quotes {page: sentence},
-note}, each quote checked against the whole page, become decisions marked
-`by` that model. A ruling whose quote is not on its page is left to a
-person.
+note}, which becomes a decision marked `by` that model; on a pooled
+document {id, doc, grade, quote}, which goes under the record's
+`settled`. Each quote is checked against the whole page, and a ruling
+whose quote is not there is left to a person.
 """
 
 import json
@@ -41,17 +42,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate  # noqa: E402  (beside this file; -I leaves it off the path)
 import review  # noqa: E402
 
-VERSION = 1  # of the prompts below; a change asks every question again
+VERSION = 2  # of the prompts below; a change asks every question again
 PASSAGE_WORDS = 1500
+# Grade 1 is where a person and the judges disagreed most: "useful context"
+# read as anything on the same topic to one judge and as nothing to the
+# other. So every grade is tied to one test, whether someone answering
+# would quote the page, and a 1 has to name the part of the answer it
+# supplies.
 POOL = ("You judge a search engine over a fantasy world's lore wiki. You get a question "
-        "and an excerpt of one wiki page. Grade the page for the question:\n"
-        "2 = the excerpt answers the question: it states the fact asked for.\n"
-        "1 = useful context: it is about the same people, places or events and helps "
-        "answer, but does not state the answer.\n"
-        "0 = not relevant, or only mentions the same names in passing.\n"
-        "First copy into `quote` the one sentence of the excerpt your grade rests on, "
-        "word for word; leave it empty for 0. Judge only by the excerpt, never by what "
-        "you know of the world.")
+        "and an excerpt of one wiki page. Grade the page by one test: would someone "
+        "writing the answer quote this excerpt?\n"
+        "2 = yes, and it is enough: one sentence states the whole answer, explicitly. A "
+        "hedged, implied or partial statement is not a 2.\n"
+        "1 = yes, but not alone: a sentence states a fact the answer needs and does not "
+        "give all of it, such as one part of a two-part answer, the date, place or name "
+        "that completes a fact found elsewhere, or the answer only hedged or implied. "
+        "Say in `supplies`, in a few words, which part of the answer it gives; if you "
+        "cannot name one, the grade is 0.\n"
+        "0 = no: it is about the same people, places or topic, but no sentence in it "
+        "would change or support the answer.\n"
+        "First copy into `quote` the one sentence your grade rests on, word for word; "
+        "leave `quote` and `supplies` empty for 0. Judge only by the excerpt, never by "
+        "what you know of the world.")
 QA = ("You check test questions written about a fantasy world's lore. You get a question "
       "and the page it was written from. Answer it using only the page. Copy into `quote` "
       "the sentence of the page that states the answer, word for word. Set `answerable` "
@@ -93,11 +105,14 @@ def pool_passage(chunk, page, question, words=PASSAGE_WORDS):
 
 
 def pool_outcome(reply, passage):
-    """A pool reply as a grade: null if the reply is broken, or a grade
-    above 0 rests on a quote that is not in the passage."""
+    """A pool reply as a grade: null if the reply is broken, a grade above
+    0 rests on a quote that is not in the passage, or a 1 does not say what
+    it supplies."""
     if not isinstance(reply, dict) or reply.get("grade") not in (0, 1, 2):
         return None
     if reply["grade"] > 0 and not verify_quote(reply.get("quote"), passage):
+        return None
+    if reply["grade"] == 1 and not str(reply.get("supplies") or "").strip():
         return None
     return reply["grade"]
 
@@ -170,11 +185,16 @@ def pool_items(suite, pages, run, evidence, decisions):
     sample_ids = {q["id"] for q in review.sample(suite["queries"], 100)}
     shots = review.examples(decisions, sample_ids, "pool")
     by_id = {q["id"]: q for q in suite["queries"]}
+    # Two a grade, from two questions: enough to show where 1 ends, few
+    # enough to leave the excerpt room.
     per_grade = {}
     for qid, doc, grade in shots:
-        per_grade.setdefault(grade, (qid, doc, grade))
+        picked = per_grade.setdefault(grade, [])
+        if len(picked) < 2 and qid in by_id and all(qid != t[0] for t in picked):
+            picked.append((qid, doc, grade))
     lines = []
-    for qid, doc, grade in sorted(per_grade.values(), key=lambda t: -t[2]):
+    for qid, doc, grade in sorted((t for ts in per_grade.values() for t in ts),
+                                  key=lambda t: -t[2]):
         chunk = next((p["text"] for p in evidence.get(qid, []) if p["doc"] == doc), "")
         excerpt = " ".join(pool_passage(chunk, pages[doc]["text"], by_id[qid]["text"])
                            .split(" ")[:250])
@@ -183,8 +203,9 @@ def pool_items(suite, pages, run, evidence, decisions):
     system = POOL + ("\n\nGrades a person gave, to calibrate yours:\n\n" + "\n\n".join(lines)
                      if lines else "")
     schema = {"type": "object", "properties": {"quote": {"type": "string"},
+                                               "supplies": {"type": "string"},
                                                "grade": {"type": "integer", "enum": [0, 1, 2]}},
-              "required": ["quote", "grade"]}
+              "required": ["quote", "supplies", "grade"]}
     items = []
     for q in suite["queries"]:
         if not review.is_base(q) or not any(g > 0 for g in q["relevant"].values()):
@@ -268,13 +289,35 @@ def settled(ruling, question, pages, by):
     return {"verdict": "keep", "qa": True, "answers": answers, "note": note, "by": by}
 
 
+def settled_grade(ruling, pages):
+    """A stronger model's grade for a pooled document the judges dispute;
+    None if malformed, or a grade above 0 whose quote is not on the page."""
+    grade, doc = ruling.get("grade"), ruling.get("doc")
+    if grade not in (0, 1, 2) or doc not in pages:
+        return None
+    if grade > 0 and not verify_quote(ruling.get("quote"), pages[doc]["text"]):
+        return None
+    return grade
+
+
 def settle(corpus, suite, pages, rulings, by):
-    """Writes `rulings` that hold as decisions; returns how many did not."""
+    """Writes `rulings` that hold as decisions; returns how many did not.
+    A ruling with a `doc` grades a pooled document; one without settles a
+    multi-hop question."""
     by_id = {q["id"]: q for q in suite["queries"]}
     decisions, refused = review.load(corpus), 0
     for ruling in rulings:
         q = by_id.get(ruling.get("id"))
         before = decisions.get(ruling.get("id"), {})
+        if "doc" in ruling:
+            grade = settled_grade(ruling, pages)
+            if (grade is None or not q or not review.matches(before, q["text"])
+                    or ruling["doc"] not in review.judged_docs(before)):
+                refused += 1
+                continue
+            mine = before.get("settled", {"by": by, "grades": {}})
+            before["settled"] = {"by": by, "grades": {**mine["grades"], ruling["doc"]: grade}}
+            continue
         record = settled(ruling, q, pages, by) if q and q["id"].startswith("hop:") else None
         if record is None or (before and not review.matches(before, q["text"])):
             refused += 1

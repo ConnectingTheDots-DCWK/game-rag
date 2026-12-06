@@ -76,7 +76,10 @@ through Ollama): gemma4:31b, a different family from the questions' writer,
 and qwen3.8:27b, each grading every pooled document and answering every
 question from its page. A judge has to copy the sentence its grade or
 answer rests on, and a copy not found in the text makes the judgement
-invalid. Then the person sees only:
+invalid. Pool grades follow one test, whether someone answering would
+quote the page: 2 if one sentence states the whole answer, 1 if it
+states a part the answer needs (the judge must name which part), 0
+otherwise. Then the person sees only:
 
 - the documents the judges disagree on, or judged invalidly, with both
   judges' grades and quotes;
@@ -93,17 +96,32 @@ pages graded 2. In `qa`, a person keeps a multi-hop question with `y`
 (both pages needed) or `1`/`2` (that page alone answers), and their call
 overrides the judges'; on a rewritten question only theirs counts.
 
-What the two judges still dispute on a multi-hop question can be settled
-by a stronger model instead (`judge.py settle`): on UESP, Claude Sonnet
-read both pages in full and ruled keep or reject, and which page answers.
-A ruling stands only if its quotes are on their pages; it is recorded
-`by` the model, counted apart from a person's decisions in `stats` and
-left out of the noise rate, and a person's verdict replaces it.
+What the two judges still dispute can be settled by a stronger model
+instead (`judge.py settle`). On UESP, Claude Sonnet read the pages in full
+and ruled on each disputed multi-hop question (keep or reject, and which
+page answers) and graded each disputed pool document. A ruling stands
+only if its quotes are on their pages. It is recorded as the model's
+(`by`, or a record's `settled`), counted apart from a person's decisions
+in `stats` and left out of the noise rate, and a person's decision
+replaces it.
+
+Pooling grades what one run ranked, so a reviewed suite favours that run:
+another retriever that ranks a different page first finds it ungraded,
+that is 0. Before comparing a change on a reviewed suite, judge the
+change's run too (`judge.py pool` with its run and evidence; only the
+new documents are asked), so both runs are scored on the same ground.
+On UESP the first review lifted the pooled run's MRR from 0.88 to 0.99,
+0.93 counting only pages that answer (grade 2): the rest is pages graded
+1, which MRR and Hit Rate count as hits.
 
 The judges never reject a question; they only flag one. Their pool grades
-reach a suite only once the audit is complete and their consensus agrees
-with the person: linear-weighted Cohen's kappa of at least 0.6
-(`review.gate`, which `generate.py` consults and reports). Until then a
+reach a suite only once a person has graded at least 20 of the audit's
+documents and the models' grades as applied (the consensus, or the
+settled grade where the judges dispute) agree with theirs:
+linear-weighted Cohen's kappa of at least 0.6 (`review.gate`, which
+`generate.py` consults and reports). Not the whole audit: grading lore
+one does not know is slow, and the person stops well before the end; the
+gate's reason says how few documents the kappa rests on. Until then a
 suite has only the person's decisions. `stats` gives each judge's
 agreement with the person, how many documents they agreed on, and how
 many of the person's rejects they had flagged.

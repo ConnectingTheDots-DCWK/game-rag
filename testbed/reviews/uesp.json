@@ -326,9 +326,15 @@
    },
    "qwen3.8:27b": {
     "grades": {
-     "solitude": 2
+     "solitude": 1
     },
     "answerable": true
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "solitude": 2
    }
   }
  },
@@ -565,8 +571,8 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "third-empire": 1,
-     "empire": 1,
+     "third-empire": 0,
+     "empire": 0,
      "fourth-era": 0,
      "stormcloak-rebellion": 2,
      "ulfric-stormcloak": 2
@@ -575,13 +581,27 @@
    },
    "qwen3.8:27b": {
     "grades": {
-     "third-empire": 1,
-     "empire": 1,
-     "fourth-era": 1,
-     "stormcloak-rebellion": 2,
-     "ulfric-stormcloak": 2
+     "third-empire": 0,
+     "empire": 0,
+     "fourth-era": 0,
+     "stormcloak-rebellion": 1,
+     "ulfric-stormcloak": 1
     },
     "answerable": true
+   }
+  },
+  "grades": {
+   "third-empire": 1,
+   "empire": 1,
+   "fourth-era": 1,
+   "stormcloak-rebellion": 1,
+   "ulfric-stormcloak": 1
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "ulfric-stormcloak": 2,
+    "stormcloak-rebellion": 2
    }
   }
  },
@@ -1101,6 +1121,13 @@
     },
     "answerable": true
    }
+  },
+  "grades": {
+   "high-rock": 2,
+   "kingdoms-of-high-rock": 2,
+   "a-history-of-daggerfall": 0,
+   "akavir": 0,
+   "akaviri-potentate": 0
   }
  },
  "first-empire-of-the-nords": {
@@ -1152,13 +1179,13 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "red-year": 2
+     "red-year": 1
     },
     "answerable": true
    },
    "qwen3.8:27b": {
     "grades": {
-     "red-year": 2
+     "red-year": 1
     },
     "answerable": true
    }
@@ -1419,7 +1446,7 @@
    },
    "qwen3.8:27b": {
     "grades": {
-     "eyevea": 1
+     "eyevea": 0
     },
     "answerable": true
    }
@@ -1564,7 +1591,7 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "aldmer": 2
+     "aldmer": 1
     },
     "answerable": true,
     "answers": "both"
@@ -2152,7 +2179,7 @@
     "grades": {
      "tiber-septim": 0,
      "septim-dynasty": 1,
-     "elsweyr-confederacy": 0
+     "elsweyr-confederacy": 1
     },
     "answerable": false,
     "answers": "both"
@@ -2171,7 +2198,17 @@
   "qa": true,
   "answers": "both",
   "note": "Uriel V led the invasion in the Third Era and the Confederacy formed in 2E 309, so no.",
-  "by": "claude-sonnet-5-5"
+  "by": "claude-sonnet-5-5",
+  "grades": {
+   "tiber-septim": 2,
+   "elsweyr-confederacy": 1
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "tiber-septim": 0
+   }
+  }
  },
  "hop:elsweyr+thras": {
   "sha": "900b68671429",
@@ -2262,7 +2299,7 @@
      "empire": 0,
      "longhouse-emperors": 0,
      "imperial": 0,
-     "cyrodiil": 2,
+     "cyrodiil": 1,
      "interregnum": 0
     },
     "answerable": true,
@@ -2273,11 +2310,20 @@
      "empire": 0,
      "longhouse-emperors": 1,
      "imperial": 0,
-     "cyrodiil": 2,
+     "cyrodiil": 1,
      "interregnum": 0
     },
     "answerable": true,
     "answers": "morrowind"
+   }
+  },
+  "grades": {
+   "longhouse-emperors": 1
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "longhouse-emperors": 0
    }
   }
  },
@@ -2662,19 +2708,23 @@
    "gemma4:31b": {
     "grades": {
      "eastern-skyrim": 0,
-     "the-rift": null
+     "the-rift": 0
     },
     "answerable": true,
     "answers": "jorunn"
    },
    "qwen3.8:27b": {
     "grades": {
-     "eastern-skyrim": 1,
+     "eastern-skyrim": 0,
      "the-rift": 0
     },
     "answerable": true,
     "answers": "jorunn"
    }
+  },
+  "grades": {
+   "eastern-skyrim": 1,
+   "the-rift": 1
   }
  },
  "hop:karth-river+markarth": {
@@ -2731,19 +2781,25 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "elsweyr-confederacy": 2,
-     "pellitine": 2
+     "elsweyr-confederacy": 1,
+     "pellitine": 1
     },
     "answerable": true,
     "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
-     "elsweyr-confederacy": 1,
+     "elsweyr-confederacy": 0,
      "pellitine": 1
     },
     "answerable": true,
     "answers": "both"
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "elsweyr-confederacy": 1
    }
   }
  },
@@ -2902,7 +2958,7 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "akavir": null
+     "akavir": 0
     },
     "answerable": true,
     "answers": "both"
@@ -3075,8 +3131,8 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "mabjaarn-flame-hair": 2,
-     "eastern-skyrim": 2
+     "mabjaarn-flame-hair": 1,
+     "eastern-skyrim": 1
     },
     "answerable": true,
     "answers": "nurnhilde"
@@ -3089,6 +3145,13 @@
     "answerable": true,
     "answers": "nurnhilde"
    }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "mabjaarn-flame-hair": 2,
+    "eastern-skyrim": 1
+   }
   }
  },
  "hop:of-crossed-daggers+morrowind": {
@@ -3096,9 +3159,9 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "riften": 0,
-     "the-rift": 0,
-     "fourth-era": 0
+     "riften": 1,
+     "the-rift": 1,
+     "fourth-era": 1
     },
     "answerable": true,
     "answers": "both"
@@ -3112,6 +3175,11 @@
     "answerable": true,
     "answers": "both"
    }
+  },
+  "grades": {
+   "riften": 2,
+   "the-rift": 1,
+   "fourth-era": 1
   }
  },
  "hop:olaf-one-eye+nord": {
@@ -3210,8 +3278,8 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "nord": 0,
-     "aldmer": 0,
+     "nord": 1,
+     "aldmer": 1,
      "before-the-ages-of-man": 0
     },
     "answerable": true,
@@ -3221,7 +3289,7 @@
     "grades": {
      "nord": 1,
      "aldmer": 0,
-     "before-the-ages-of-man": 1
+     "before-the-ages-of-man": 0
     },
     "answerable": true,
     "answers": "tamriel"
@@ -3231,7 +3299,17 @@
   "qa": true,
   "answers": "both",
   "note": "Pocket Guide ties Mereth to Tamriel; Tamriel page gives the meaning.",
-  "by": "claude-sonnet-5-5"
+  "by": "claude-sonnet-5-5",
+  "grades": {
+   "nord": 2,
+   "before-the-ages-of-man": 0
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "aldmer": 0
+   }
+  }
  },
  "hop:provinces-of-tamriel+western-reach": {
   "sha": "a853f51b241e",
@@ -3346,9 +3424,9 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "akaviri-potentate": 0,
+     "akaviri-potentate": 1,
      "second-empire": 0,
-     "elsweyr": 2
+     "elsweyr": 1
     },
     "answerable": true,
     "answers": "both"
@@ -3356,11 +3434,21 @@
    "qwen3.8:27b": {
     "grades": {
      "akaviri-potentate": 1,
-     "second-empire": 0,
+     "second-empire": 1,
      "elsweyr": 1
     },
     "answerable": true,
     "answers": "both"
+   }
+  },
+  "grades": {
+   "akaviri-potentate": 1,
+   "elsweyr": 1
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "second-empire": 1
    }
   }
  },
@@ -3412,23 +3500,31 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "snow-elf": 2,
+     "snow-elf": 1,
      "night-of-tears": 1,
-     "eye-of-magnus": 2,
-     "snow-elf-empire": 1
+     "eye-of-magnus": 1,
+     "snow-elf-empire": 0
     },
     "answerable": true,
     "answers": "saarthal"
    },
    "qwen3.8:27b": {
     "grades": {
-     "snow-elf": 2,
+     "snow-elf": null,
      "night-of-tears": 1,
      "eye-of-magnus": 2,
      "snow-elf-empire": 1
     },
     "answerable": true,
     "answers": "saarthal"
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "snow-elf": 1,
+    "eye-of-magnus": 2,
+    "snow-elf-empire": 1
    }
   }
  },
@@ -3800,10 +3896,16 @@
    },
    "qwen3.8:27b": {
     "grades": {
-     "three-banners-war": 1
+     "three-banners-war": 0
     },
     "answerable": true,
     "answers": "stirk"
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "three-banners-war": 1
    }
   }
  },
@@ -4119,7 +4221,7 @@
    },
    "qwen3.8:27b": {
     "grades": {
-     "jerall-mountains": 1
+     "jerall-mountains": 0
     },
     "answerable": true,
     "answers": "three-banners-war"
@@ -4300,14 +4402,14 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "tiber-septim": 2
+     "tiber-septim": 1
     },
     "answerable": true,
     "answers": "both"
    },
    "qwen3.8:27b": {
     "grades": {
-     "tiber-septim": 2
+     "tiber-septim": 1
     },
     "answerable": true,
     "answers": "both"
@@ -4677,7 +4779,7 @@
    "qwen3.8:27b": {
     "grades": {
      "longhouse-emperors": 1,
-     "imperial": 2
+     "imperial": 1
     },
     "answerable": true
    }
@@ -4773,7 +4875,7 @@
     "grades": {
      "the-rift": 2,
      "jorunn": 2,
-     "wulfharth": 2,
+     "wulfharth": 1,
      "the-second-akaviri-invasion": 2
     },
     "answerable": true
@@ -4782,7 +4884,7 @@
     "grades": {
      "the-rift": 2,
      "jorunn": 2,
-     "wulfharth": 2,
+     "wulfharth": 1,
      "the-second-akaviri-invasion": 2
     },
     "answerable": true
@@ -4961,7 +5063,7 @@
    },
    "qwen3.8:27b": {
     "grades": {
-     "black-marsh": 1,
+     "black-marsh": 0,
      "kingdom-of-black-marsh": 0,
      "akavir": 0,
      "akos-kasaz": 0,
@@ -4969,6 +5071,9 @@
     },
     "answerable": true
    }
+  },
+  "grades": {
+   "black-marsh": 1
   }
  },
  "lefthand-empire": {
@@ -5043,7 +5148,7 @@
    "gemma4:31b": {
     "grades": {
      "provinces-of-tamriel": 2,
-     "tamriel": null,
+     "tamriel": 0,
      "nirn": 2,
      "places": 2
     },
@@ -5052,12 +5157,15 @@
    "qwen3.8:27b": {
     "grades": {
      "provinces-of-tamriel": 2,
-     "tamriel": 1,
+     "tamriel": 0,
      "nirn": 2,
      "places": 2
     },
     "answerable": true
    }
+  },
+  "grades": {
+   "tamriel": 1
   }
  },
  "mannimarco": {
@@ -5227,7 +5335,7 @@
    "gemma4:31b": {
     "grades": {
      "atmora": 2,
-     "saarthal": 2,
+     "saarthal": 1,
      "snow-elf": 2,
      "pocket-guide-to-the-empire-1st-edition-skyrim": 2,
      "ysgramor": 2
@@ -5237,12 +5345,22 @@
    "qwen3.8:27b": {
     "grades": {
      "atmora": 2,
-     "saarthal": 1,
-     "snow-elf": 2,
+     "saarthal": 2,
+     "snow-elf": 1,
      "pocket-guide-to-the-empire-1st-edition-skyrim": 2,
      "ysgramor": 2
     },
     "answerable": true
+   }
+  },
+  "grades": {
+   "saarthal": 1
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "saarthal": 2,
+    "snow-elf": 1
    }
   }
  },
@@ -5320,9 +5438,9 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "the-rift": 2,
-     "riften": 2,
-     "fourth-era": 2,
+     "the-rift": 1,
+     "riften": 1,
+     "fourth-era": 1,
      "aetherium": 0,
      "akavir": 0
     },
@@ -5337,6 +5455,14 @@
      "akavir": 0
     },
     "answerable": true
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "riften": 2,
+    "the-rift": 2,
+    "fourth-era": 2
    }
   }
  },
@@ -5478,21 +5604,31 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "morrowind": 2,
+     "morrowind": 1,
      "solstheim": 0,
      "sea-of-ghosts": 2,
-     "tamriel": 2
+     "tamriel": 1
     },
     "answerable": true
    },
    "qwen3.8:27b": {
     "grades": {
      "morrowind": 2,
-     "solstheim": 1,
+     "solstheim": 0,
      "sea-of-ghosts": 2,
      "tamriel": 2
     },
     "answerable": true
+   }
+  },
+  "grades": {
+   "solstheim": 0
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "tamriel": 2,
+    "morrowind": 2
    }
   }
  },
@@ -5523,20 +5659,25 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "pocket-guide-to-the-empire-1st-edition-skyrim": 2,
-     "borgas": 0,
+     "pocket-guide-to-the-empire-1st-edition-skyrim": 1,
+     "borgas": 1,
      "ysgramor": 2
     },
     "answerable": true
    },
    "qwen3.8:27b": {
     "grades": {
-     "pocket-guide-to-the-empire-1st-edition-skyrim": 2,
+     "pocket-guide-to-the-empire-1st-edition-skyrim": 1,
      "borgas": 1,
      "ysgramor": 2
     },
     "answerable": true
    }
+  },
+  "grades": {
+   "pocket-guide-to-the-empire-1st-edition-skyrim": 1,
+   "borgas": 0,
+   "ysgramor": 2
   }
  },
  "provinces-of-tamriel": {
@@ -5627,13 +5768,13 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "the-rift": 2
+     "the-rift": 1
     },
     "answerable": false
    },
    "qwen3.8:27b": {
     "grades": {
-     "the-rift": 2
+     "the-rift": 1
     },
     "answerable": false
    }
@@ -5767,7 +5908,7 @@
    },
    "qwen3.8:27b": {
     "grades": {
-     "akaviri-potentate": 1,
+     "akaviri-potentate": 0,
      "reman-dynasty": 2,
      "aldmeri-dominion": 0,
      "alessian-empire": 0,
@@ -5775,6 +5916,9 @@
     },
     "answerable": true
    }
+  },
+  "grades": {
+   "akaviri-potentate": 1
   }
  },
  "second-invasion-reports": {
@@ -5800,7 +5944,10 @@
     },
     "answerable": true
    }
-  }
+  },
+  "verdict": "reject",
+  "note": "the queen had two sons so the successor had to become king",
+  "grades": {}
  },
  "septim-dynasty": {
   "sha": "55c5e58bc863",
@@ -5923,9 +6070,15 @@
    },
    "qwen3.8:27b": {
     "grades": {
-     "tamriel": 2
+     "tamriel": 1
     },
     "answerable": true
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "tamriel": 2
    }
   }
  },
@@ -5995,7 +6148,7 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "erling": 2
+     "erling": 1
     },
     "answerable": true
    },
@@ -6004,6 +6157,12 @@
      "erling": 2
     },
     "answerable": true
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "erling": 2
    }
   }
  },
@@ -6041,6 +6200,13 @@
     },
     "answerable": true
    }
+  },
+  "grades": {
+   "solstheim": 2,
+   "akavir": 0,
+   "akos-kasaz": 0,
+   "aldmeris": 0,
+   "alduin": 0
   }
  },
  "solstice-island": {
@@ -6048,15 +6214,21 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "guide-to-western-skyrim-haafingar": 2
+     "guide-to-western-skyrim-haafingar": 1
     },
     "answerable": true
    },
    "qwen3.8:27b": {
     "grades": {
-     "guide-to-western-skyrim-haafingar": 1
+     "guide-to-western-skyrim-haafingar": 2
     },
     "answerable": true
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "guide-to-western-skyrim-haafingar": 0
    }
   }
  },
@@ -6082,7 +6254,7 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "ysgramor": 2
+     "ysgramor": 1
     },
     "answerable": true
    },
@@ -6091,6 +6263,12 @@
      "ysgramor": 2
     },
     "answerable": true
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "ysgramor": 1
    }
   }
  },
@@ -6100,9 +6278,9 @@
    "gemma4:31b": {
     "grades": {
      "great-harbingers": 2,
-     "skyforge": null,
+     "skyforge": 0,
      "whiterun": 2,
-     "ysgramor": 2,
+     "ysgramor": 1,
      "windhelm": 0
     },
     "answerable": true
@@ -6110,13 +6288,17 @@
    "qwen3.8:27b": {
     "grades": {
      "great-harbingers": 2,
-     "skyforge": 1,
+     "skyforge": 0,
      "whiterun": 2,
      "ysgramor": 1,
      "windhelm": 0
     },
     "answerable": true
    }
+  },
+  "grades": {
+   "skyforge": 2,
+   "ysgramor": 1
   }
  },
  "stirk": {
@@ -6218,7 +6400,7 @@
   "judged": {
    "gemma4:31b": {
     "grades": {
-     "svargrim": 1
+     "svargrim": 0
     },
     "answerable": true
    },
@@ -6227,6 +6409,12 @@
      "svargrim": 2
     },
     "answerable": true
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "svargrim": 1
    }
   }
  },
@@ -6292,7 +6480,7 @@
     "grades": {
      "dwemer": 2,
      "skyrim": 2,
-     "the-pale": 2,
+     "the-pale": 1,
      "aetherium": 2
     },
     "answerable": true
@@ -6301,7 +6489,7 @@
     "grades": {
      "dwemer": 2,
      "skyrim": 2,
-     "the-pale": 2,
+     "the-pale": 1,
      "aetherium": 2
     },
     "answerable": true
@@ -6353,10 +6541,16 @@
    },
    "qwen3.8:27b": {
     "grades": {
-     "jorunn": 2,
+     "jorunn": 1,
      "eastern-skyrim": 2
     },
     "answerable": true
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "jorunn": 2
    }
   }
  },
@@ -6524,7 +6718,7 @@
      "empire": 2,
      "third-empire": 2,
      "tiber-septim": 0,
-     "third-era": 0
+     "third-era": 1
     },
     "answerable": false
    },
@@ -6533,11 +6727,18 @@
      "septim-dynasty": 0,
      "empire": 2,
      "third-empire": 2,
-     "tiber-septim": 1,
-     "third-era": 2
+     "tiber-septim": 0,
+     "third-era": 1
     },
     "answerable": true
    }
+  },
+  "grades": {
+   "septim-dynasty": 1,
+   "empire": 2,
+   "third-empire": 2,
+   "tiber-septim": 0,
+   "third-era": 1
   }
  },
  "third-empire": {
@@ -6690,14 +6891,14 @@
    "gemma4:31b": {
     "grades": {
      "tiber-septim": 1,
-     "tiber-war": 2
+     "tiber-war": 1
     },
     "answerable": true
    },
    "qwen3.8:27b": {
     "grades": {
-     "tiber-septim": 2,
-     "tiber-war": 2
+     "tiber-septim": 1,
+     "tiber-war": 1
     },
     "answerable": true
    }
@@ -6898,9 +7099,15 @@
    },
    "qwen3.8:27b": {
     "grades": {
-     "skyrim": 2
+     "skyrim": 1
     },
     "answerable": true
+   }
+  },
+  "settled": {
+   "by": "claude-sonnet-5-5",
+   "grades": {
+    "skyrim": 2
    }
   }
  },
