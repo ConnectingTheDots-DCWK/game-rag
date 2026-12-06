@@ -53,7 +53,10 @@ version may break the API.
   grade 2 and the other at 1, and no longer counts as multi-hop.
   `judge.py settle` writes a stronger model's rulings on what the judges
   dispute (multi-hop questions and pooled documents), each quote checked
-  against its page, marked as the model's.
+  against its page, marked as the model's. UESP's multi-hop questions are
+  written from a sentence the writer quotes from each page, checked
+  against the pages; a pair without one gets no question, and none is
+  answered yes or no.
 - The `uesp.en` and `uesp.it-en` suites: 309 lore pages of the Unofficial
   Elder Scrolls Pages around Skyrim, fetched at pinned revisions into
   `.cache/` by `testbed/corpora/uesp/fetch.py` (CC BY-SA, never committed),

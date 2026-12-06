@@ -5,10 +5,12 @@ writes the suites.
     python3 -I testbed/suites/generate.py scp    # scp.en (needs corpora/scp/fetch.py first)
     python3 -I testbed/suites/generate.py uesp   # uesp.en, uesp.it-en (corpora/uesp/fetch.py)
 
-Needs Ollama with qwen3:4b, and qwen3.6-27b for UESP: lore questions and
-their Italian need more than the 4B model's translations gave SRD. Answers are cached in .cache/questions/, so a
-rerun only asks for what is missing, and the same model, seed and prompt
-give the same questions.
+Needs Ollama with qwen3:4b, and qwen3.8:27b for UESP: lore questions and
+their Italian need more than the 4B model's translations gave SRD. UESP's
+single-page questions and their Italian were written by qwen3.6-27b, no
+longer installed; the multi-hop ones by qwen3.8:27b. Answers are cached in
+.cache/questions/, so a rerun only asks for what is missing, and the same
+model, seed and prompt give the same questions.
 
 What is generated, per corpus:
 
@@ -55,7 +57,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "testbed" / "suites"
 CACHE = ROOT / ".cache" / "questions"
 MODEL = "qwen3:4b"
-LORE_MODEL = "qwen3.6-27b-32k:latest"
+LORE_MODEL = "qwen3.8:27b"
 SEED = 7
 WORDS = 900  # of a document shown to the model; enough to find a fact
 
@@ -348,15 +350,36 @@ def scp():
 
 
 LORE_HOP = ("You write test questions for a search engine over a fantasy world's lore. "
-            "Read both pages. Write ONE question a player might ask a character in the "
-            "world that can only be answered by combining a fact from the FIRST page with a "
-            "fact from the SECOND. You may name people and places. Do not mention the "
-            "pages. One sentence.")
+            "Read both pages. Find a fact on the FIRST page and a fact on the SECOND that "
+            "connect: they share a person, place, group or event, and together answer "
+            "something neither answers alone. Copy each fact word for word, one sentence "
+            "each, into `first` and `second`. Then write ONE question a player might ask a "
+            "character in the world whose answer needs both facts, for example by asking "
+            "about something in one fact while naming it only through the other. The "
+            "question must rest on nothing the two facts do not state, must not be answered "
+            "yes or no, and must not mention the pages. You may name people and places. "
+            "One sentence. If the pages share no such facts, leave all three fields empty.")
+HOP_FIELDS = ("first", "second", "question")
 # Who may know what, by the kind of page: a scholar reads histories, books,
 # gods and magic; a traveller knows places, people, factions and creatures.
 # Races and everything else are common knowledge, known to both.
 LORE_ROLES = {"scholar": {"history", "book", "god", "magic", "race", "other"},
               "traveller": {"place", "person", "faction", "creature", "item", "race", "other"}}
+
+
+def hop_question(reply, first, second):
+    """The question of a multi-hop reply, or None: unless it quotes a fact
+    from each page as written, it is the invented link or false premise
+    that sank most of the first set, and a yes-or-no question is answered
+    by a guess as well as by the pages."""
+    if not isinstance(reply, dict):
+        return None
+    q = reply.get("question", "").strip()
+    if not (review.verify_quote(reply.get("first"), first)
+            and review.verify_quote(reply.get("second"), second)) \
+            or re.match(r"(did|does|do|is|was|were|are|has|have|had|can|could|will)\b", q, re.I):
+        return None
+    return clean(q, "", may_name=True)
 
 
 def uesp():
@@ -365,7 +388,7 @@ def uesp():
         sys.exit("run testbed/corpora/uesp/fetch.py first")
     docs = manifest(corpus / "manifest.en-US.json")
     by_id = {d["id"]: d for d in docs}
-    cache, cache_it = Cache("uesp"), Cache("uesp.it")
+    cache, cache_it, hop_cache = Cache("uesp"), Cache("uesp.it"), Cache("uesp.hop")
     queries = []
     for n, d in enumerate(docs):
         q = question(cache, "uesp", d["key"], d["title"], d["text"])
@@ -380,11 +403,16 @@ def uesp():
             key = f"{d['key']}+{other['key']}"
             if not pick(key, "uesp-hop", 0.02):
                 continue
-            q = cache.get(key, lambda: chat(
-                LORE_HOP, f"FIRST: {d['title']}\n{head(d['text'], 600)}\n\n"
-                          f"SECOND: {other['title']}\n{head(other['text'], 600)}",
-                model=LORE_MODEL))
-            if q and clean(q, "", may_name=True):
+            first, second = head(d["text"], 600), head(other["text"], 600)
+            reply = hop_cache.get(key, lambda: ask(
+                [{"role": "system", "content": LORE_HOP},
+                 {"role": "user", "content": f"FIRST: {d['title']}\n{first}\n\n"
+                                             f"SECOND: {other['title']}\n{second}"}],
+                {"type": "object", "properties": {f: {"type": "string"} for f in HOP_FIELDS},
+                 "required": list(HOP_FIELDS)},
+                LORE_MODEL, num_predict=400))
+            q = hop_question(reply, first, second)
+            if q:
                 hops.append({"id": f"hop:{key}", "text": q,
                              "relevant": {d["key"]: 2, other["key"]: 2}})
     both, edited = reviewed("uesp", queries + hops)

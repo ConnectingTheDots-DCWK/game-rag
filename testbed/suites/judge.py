@@ -75,21 +75,7 @@ QA_HOP = (" This question was written from two pages, FIRST and SECOND. Set `pag
           "BOTH only if answering takes a fact from each page.")
 
 
-def norm(text):
-    """Text as a quote is compared: no markup, one kind of quote mark and
-    of space, lower case."""
-    text = re.sub(r"[*_#>`]", "", text)
-    text = text.translate(str.maketrans("‘’“”", "''\"\""))
-    return re.sub(r"\s+", " ", text).strip().lower()
-
-
-def verify_quote(quote, text):
-    """Whether `quote` is in `text`: whole, or each part around an ellipsis,
-    and long enough to mean something."""
-    parts = [norm(p) for p in re.split(r"\.\.\.|…", quote or "")]
-    parts = [p for p in parts if p]
-    body = norm(text)
-    return bool(parts) and sum(map(len, parts)) >= 12 and all(p in body for p in parts)
+norm, verify_quote = review.norm, review.verify_quote
 
 
 def pool_passage(chunk, page, question, words=PASSAGE_WORDS):

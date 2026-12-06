@@ -375,6 +375,23 @@ def wilson(k, n, z=1.96):
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
+def norm(text):
+    """Text as a quote is compared: no markup, one kind of quote mark and
+    of space, lower case."""
+    text = re.sub(r"[*_#>`]", "", text)
+    text = text.translate(str.maketrans("‘’“”", "''\"\""))
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def verify_quote(quote, text):
+    """Whether `quote` is in `text`: whole, or each part around an ellipsis,
+    and long enough to mean something."""
+    parts = [norm(p) for p in re.split(r"\.\.\.|…", quote or "")]
+    parts = [p for p in parts if p]
+    body = norm(text)
+    return bool(parts) and sum(map(len, parts)) >= 12 and all(p in body for p in parts)
+
+
 def words(text):
     return {w for w in re.findall(r"\w+", text.lower()) if len(w) > 3 and w not in STOP}
 

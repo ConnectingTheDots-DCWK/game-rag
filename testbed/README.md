@@ -26,7 +26,7 @@ cargo run -p game-rag-testbed -- score testbed/suites/sample.json testbed/runs/s
 | `elsenmar.{en,it,it-en}` | 17 Elsenmar passages | 27, hand-written |
 | `srd.{en,it,it-en}` | 318 D&D SRD 5.1 spells, English and Italian, committed (CC BY 4.0) | about 360, generated, some asked by a class that may or may not know the spell |
 | `scp.en` | 200 SCP wiki articles, downloaded by `corpora/scp/fetch.py` into `.cache/` (CC BY-SA, never committed) | about 300, generated: single-article, multi-hop across linked articles, and asked at a clearance level |
-| `uesp.{en,it-en}` | 309 pages of UESP's Lore namespace around Skyrim: places, people, factions, history, gods and in-world books. Downloaded by `corpora/uesp/fetch.py` into `.cache/` at pinned revisions (CC BY-SA, never committed) | 682, generated: single-page, 186 multi-hop, and asked by a scholar or a traveller; Italian questions over the English pages |
+| `uesp.{en,it-en}` | 309 pages of UESP's Lore namespace around Skyrim: places, people, factions, history, gods and in-world books. Downloaded by `corpora/uesp/fetch.py` into `.cache/` at pinned revisions (CC BY-SA, never committed) | 603, generated: single-page, 32 multi-hop (each written from a sentence quoted from each page, and found to need both), and asked by a scholar or a traveller; Italian questions over the English pages |
 
 **What each suite is for.** game-rag's realistic use is lore and world
 knowledge. A catalogue of items that share a category and properties
@@ -44,7 +44,8 @@ exactly, for example through tool calling. So:
 
 The SRD, SCP and UESP questions come from `suites/generate.py`, which uses
 local models through Ollama: qwen3:4b for SRD and SCP, qwen3.6-27b for
-UESP. It writes a question per
+UESP's single-page questions and qwen3.8:27b for its multi-hop ones, each
+written from a sentence it quotes from each page. It writes a question per
 document without naming the document, translates the SRD questions into
 Italian, and adds scoped copies. A scoped copy is asked by someone who may
 know only part of the corpus: a class's spells, or a clearance level's

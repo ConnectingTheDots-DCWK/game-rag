@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import generate  # noqa: E402
 import judge  # noqa: E402
 import review  # noqa: E402
 
@@ -392,6 +393,30 @@ class Ids(unittest.TestCase):
         self.assertEqual(review.base_id("scholar-cannot:whiterun"), "whiterun")
         self.assertEqual(review.base_id("hop:a+b"), "hop:a+b")
         self.assertEqual(review.base_id("whiterun"), "whiterun")
+
+
+class Hops(unittest.TestCase):
+    FIRST = "Jorunn the Skald-King led the Nords against the Akaviri invaders."
+    SECOND = "The Akaviri landed at Dir-Kamal in 1E 2703 and were driven back."
+
+    def reply(self, **change):
+        return {"first": "Jorunn the Skald-King led the Nords",
+                "second": "The Akaviri landed at Dir-Kamal",
+                "question": "Where did the invaders Jorunn led the Nords against land?",
+                **change}
+
+    def test_a_multi_hop_question_stands_only_on_a_fact_quoted_from_each_page(self):
+        ok = generate.hop_question(self.reply(), self.FIRST, self.SECOND)
+        self.assertEqual(ok, "Where did the invaders Jorunn led the Nords against land?")
+        for bad in ({"first": "Jorunn the Skald-King won at Red Mountain"},
+                    {"second": "The Akaviri landed at Solitude"},
+                    {"second": "Jorunn the Skald-King led the Nords"},  # the wrong page
+                    {"question": "What does the article say Jorunn led against the Akaviri?"},
+                    {"question": "Did Jorunn lead the Nords against the Akaviri invaders?"},
+                    {"question": ""}):
+            self.assertIsNone(generate.hop_question(self.reply(**bad), self.FIRST, self.SECOND),
+                              bad)
+        self.assertIsNone(generate.hop_question(None, self.FIRST, self.SECOND))
 
 
 if __name__ == "__main__":
