@@ -1,0 +1,23 @@
+# Whether the embedder can load its model without holding the bytes, and
+# what that does to memory, speed and the vectors (README.md). Its own
+# workspace, as the other spikes are.
+[workspace]
+
+[package]
+name = "model-loading-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+game-rag = { path = "../../../crates/game-rag", features = ["onnx"] }
+# Converting at levels 1 and 3 too, which game-rag does not, for comparison;
+# the same ONNX Runtime as game-rag's.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "copy-dylibs", "tls-rustls"] }
+sha2 = "0.10"
+libc = "0.2"
+memmap2 = "0.9"
+serde_json = "1"
+
+[profile.release]
+debug = false

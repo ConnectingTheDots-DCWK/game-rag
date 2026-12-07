@@ -9,6 +9,18 @@ version may break the API.
 
 ### Changed
 
+- `game-rag`: `OnnxEmbedder::from_file` loads an ONNX model that ONNX
+  Runtime reads itself, and `OnnxEmbedder::from_ort` an ORT-format model it
+  reads in place, from `&'static` bytes a game keeps mapped;
+  `convert_to_ort` converts once, at optimisation level 2, and returns the
+  `Converted` record to keep beside it (ADR
+  *a-game-ships-its-model-converted-and-reads-it-in-place*). With
+  e5-small, the same vectors and latency, the peak 213 MB instead of 367 MB
+  and the process's own memory 47 MB instead of 155 MB.
+- `game-rag-bake`: `load_model` reads the model through `from_file`;
+  `convert_model` and `game-rag-bake convert --model <dir>` write
+  `model.ort` and `model.ort.json`, keeping a conversion that still
+  matches; `read_spec` reads `model.json`.
 - `game-rag`: `OnnxEmbedder` holds a Unigram tokenizer's vocabulary
   compactly, in a double-array trie (ADR
   *a-unigram-vocabulary-is-held-compactly*): e5's tokenizer takes 12 MB

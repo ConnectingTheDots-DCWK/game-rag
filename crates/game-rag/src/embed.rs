@@ -31,14 +31,17 @@ pub trait Embedder {
 }
 
 #[cfg(feature = "onnx")]
-pub use onnx::{ModelSpec, OnnxEmbedder};
+pub use onnx::{Converted, ModelSpec, OnnxEmbedder, convert_to_ort};
 
 #[cfg(feature = "onnx")]
 mod onnx {
     use std::fmt::{self, Write};
+    use std::io::Read;
+    use std::path::Path;
     use std::sync::OnceLock;
 
     use ort::session::Session;
+    use ort::session::builder::{GraphOptimizationLevel, SessionBuilder};
     use ort::value::TensorRef;
     use sha2::{Digest, Sha256};
     use tokenizers::{Encoding, PaddingParams, Tokenizer, TruncationParams};
@@ -141,6 +144,92 @@ mod onnx {
         Error::Embedding(e.to_string())
     }
 
+    fn hex(digest: &[u8]) -> String {
+        digest.iter().fold(String::with_capacity(64), |mut s, b| {
+            let _ = write!(s, "{b:02x}");
+            s
+        })
+    }
+
+    /// The SHA-256 of the file at `path`, read in pieces rather than held.
+    fn file_digest(path: &Path) -> Result<String, Error> {
+        let open = |e: std::io::Error| Error::Embedding(format!("{}: {e}", path.display()));
+        let mut hasher = Sha256::new();
+        std::io::copy(&mut std::fs::File::open(path).map_err(open)?, &mut hasher).map_err(open)?;
+        Ok(hex(&hasher.finalize()))
+    }
+
+    /// ONNX Runtime's own format names itself at bytes 4 to 8.
+    fn is_ort_format(head: &[u8]) -> bool {
+        head.get(4..8) == Some(b"ORTM")
+    }
+
+    /// What [`convert_to_ort`] records about the model it writes, to be kept
+    /// beside it and given to [`OnnxEmbedder::from_ort`].
+    ///
+    /// A conversion is not byte-for-byte repeatable: converting one model
+    /// twice can give different bytes, with the same vectors. So an
+    /// ORT-format model is known by the ONNX model it came from, whose
+    /// digest packs record, and checked against its own.
+    #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+    pub struct Converted {
+        /// SHA-256 of the ONNX model it was converted from, in hex.
+        pub source: String,
+        /// SHA-256 of the ORT-format model, in hex.
+        pub digest: String,
+    }
+
+    impl Converted {
+        /// Reads the record from the JSON [`Converted::to_json`] writes.
+        pub fn parse(json: &[u8]) -> Result<Self, Error> {
+            serde_json::from_slice(json).map_err(failed)
+        }
+
+        /// The record as JSON, to keep beside the model.
+        #[must_use]
+        pub fn to_json(&self) -> String {
+            serde_json::to_string_pretty(self).expect("two strings serialise")
+        }
+    }
+
+    /// Converts the ONNX model at `onnx` to ONNX Runtime's own format at
+    /// `out`, for [`OnnxEmbedder::from_ort`], and returns what to keep
+    /// beside it.
+    ///
+    /// Converted once, at optimisation level 2 (extended): level 1 changes
+    /// the vectors, and level 3's layout changes may suit only the machine
+    /// that converts, while level 2's vectors are bit-identical to those of
+    /// the ONNX model itself (`docs/research/model-loading/`). An
+    /// ORT-format model is refused as input: converting a conversion
+    /// optimises twice. An ONNX Runtime upgrade may need models converted
+    /// again from their ONNX source.
+    pub fn convert_to_ort(onnx: &Path, out: &Path) -> Result<Converted, Error> {
+        let mut head = [0u8; 8];
+        let n = std::fs::File::open(onnx)
+            .and_then(|mut f| f.read(&mut head))
+            .map_err(|e| Error::Embedding(format!("{}: {e}", onnx.display())))?;
+        if is_ort_format(&head[..n]) {
+            return Err(Error::Embedding(format!(
+                "{} is already in ORT format: convert the ONNX model it came from",
+                onnx.display()
+            )));
+        }
+        Session::builder(environment()?)
+            .map_err(failed)?
+            .with_optimization_level(GraphOptimizationLevel::Level2)
+            .map_err(failed)?
+            .with_config_entry("session.save_model_format", "ORT")
+            .map_err(failed)?
+            .with_optimized_model_path(out)
+            .map_err(failed)?
+            .commit_from_file(onnx)
+            .map_err(failed)?;
+        Ok(Converted {
+            source: file_digest(onnx)?,
+            digest: file_digest(out)?,
+        })
+    }
+
     /// ONNX Runtime allows one environment per process, ever: `ort` refuses
     /// a second even after the first is dropped. So every embedder shares
     /// this one, built on first use and kept for the life of the process.
@@ -157,6 +246,9 @@ mod onnx {
 
     impl OnnxEmbedder {
         /// Loads a model from its ONNX bytes and its `tokenizer.json` bytes.
+        /// ONNX Runtime copies the model, so the caller's bytes can go once
+        /// this returns; until then the process holds both
+        /// ([`OnnxEmbedder::from_file`] does not).
         ///
         /// `threads` caps the threads ONNX Runtime may use for one
         /// embedding; 0 lets it choose (all cores). A game embedding a
@@ -167,24 +259,78 @@ mod onnx {
             spec: ModelSpec,
             threads: usize,
         ) -> Result<Self, Error> {
-            let digest =
-                Sha256::digest(model)
-                    .iter()
-                    .fold(String::with_capacity(64), |mut s, b| {
-                        let _ = write!(s, "{b:02x}");
-                        s
-                    });
+            let digest = hex(&Sha256::digest(model));
+            Self::build(tokenizer, spec, threads, digest, |mut b| {
+                b.commit_from_memory(model)
+            })
+        }
+
+        /// Loads the ONNX model at `path`, which ONNX Runtime reads itself:
+        /// the same embedder as [`OnnxEmbedder::new`], without the caller's
+        /// copy of the model beside ONNX Runtime's while it loads (113 MB
+        /// less at the peak with e5-small, 535 MB with e5-large).
+        pub fn from_file(
+            path: &Path,
+            tokenizer: &[u8],
+            spec: ModelSpec,
+            threads: usize,
+        ) -> Result<Self, Error> {
+            let digest = file_digest(path)?;
+            Self::build(tokenizer, spec, threads, digest, |mut b| {
+                b.commit_from_file(path)
+            })
+        }
+
+        /// Loads an ORT-format model (from [`convert_to_ort`]) that ONNX
+        /// Runtime reads in place: its weights are never copied, so from a
+        /// memory-mapped file they are pages the system can drop and read
+        /// again, and a query brings back only the few it reads. With
+        /// e5-small the process's own memory falls from 155 MB to 47 MB,
+        /// with the same vectors and latency (`docs/research/model-loading/`).
+        ///
+        /// The session reads `model` for as long as the embedder lives,
+        /// hence `'static`: a game maps the file once and keeps the mapping
+        /// (leaking it is fine), or includes the bytes in its binary.
+        /// `converted` is the record written with it; the embedder reports
+        /// the ONNX source's digest, which packs check, once `model` is
+        /// shown to be the conversion it describes.
+        pub fn from_ort(
+            model: &'static [u8],
+            converted: &Converted,
+            tokenizer: &[u8],
+            spec: ModelSpec,
+            threads: usize,
+        ) -> Result<Self, Error> {
+            if hex(&Sha256::digest(model)) != converted.digest {
+                return Err(Error::Embedding(format!(
+                    "the ORT-format model is not the one converted from {}",
+                    converted.source
+                )));
+            }
+            Self::build(tokenizer, spec, threads, converted.source.clone(), |b| {
+                b.with_config_entry("session.use_ort_model_bytes_directly", "1")?
+                    .with_config_entry("session.use_ort_model_bytes_for_initializers", "1")?
+                    .commit_from_memory(model)
+            })
+        }
+
+        fn build(
+            tokenizer: &[u8],
+            spec: ModelSpec,
+            threads: usize,
+            digest: String,
+            commit: impl FnOnce(SessionBuilder) -> ort::Result<Session>,
+        ) -> Result<Self, Error> {
             // The session first: building the tokenizer frees buffers of a
             // few megabytes, which raises glibc's mmap threshold, and ONNX
             // Runtime's large allocations made after that come from the
             // heap and are not returned when freed. With e5-large the other
             // order held 110 MB more (docs/research/memory/).
-            let session = Session::builder(environment()?)
+            let builder = Session::builder(environment()?)
                 .map_err(failed)?
                 .with_intra_threads(threads)
-                .map_err(failed)?
-                .commit_from_memory(model)
                 .map_err(failed)?;
+            let session = commit(builder).map_err(failed)?;
             let mut tokenizer = Tokens::read(tokenizer)?;
             tokenizer.configure(
                 TruncationParams {
