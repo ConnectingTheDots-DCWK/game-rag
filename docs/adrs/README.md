@@ -23,3 +23,4 @@ mark it **Superseded by** another; the reasoning at the time stays readable.
 | [A question its asker cannot answer is judged on leaks, not accuracy](a-question-its-asker-cannot-answer-is-judged-on-leaks.md) | Accepted |
 | [Retrieval is reported as Hit Rate, MRR, nDCG, Recall and Leak Rate](retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks.md) | Accepted |
 | [Labels are the host's, and the names a document goes by are baked with it](labels-are-the-hosts-and-aliases-are-baked.md) | Proposed |
+| [A Unigram vocabulary is held compactly, by game-rag, and checked against `tokenizers`](a-unigram-vocabulary-is-held-compactly.md) | Accepted |

@@ -71,7 +71,7 @@ jobs:
           path: .cache/models
           key: model-${{ hashFiles('tool/fetch_model.sh') }}
       - run: bash tool/fetch_model.sh
-      - run: cargo test --locked -p game-rag-bake -p game-rag-testbed -- --ignored
+      - run: cargo test --locked -p game-rag --features game-rag/onnx -p game-rag-bake -p game-rag-testbed -- --ignored
 
   wasm:
     name: wasm32 build

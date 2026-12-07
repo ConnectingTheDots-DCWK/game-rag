@@ -52,6 +52,8 @@ mod pool;
 mod rag;
 mod score;
 mod tokens;
+#[cfg(feature = "onnx")]
+mod unigram;
 
 pub use embed::{Embedder, Kind};
 #[cfg(feature = "onnx")]

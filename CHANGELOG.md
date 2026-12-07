@@ -9,6 +9,14 @@ version may break the API.
 
 ### Changed
 
+- `game-rag`: `OnnxEmbedder` holds a Unigram tokenizer's vocabulary
+  compactly, in a double-array trie (ADR
+  *a-unigram-vocabulary-is-held-compactly*): e5's tokenizer takes 12 MB
+  instead of 235 MB, and an e5-small runtime with all of UESP loaded
+  203 MB instead of 460 MB, with the same tokens, checked against
+  `tokenizers` on every corpus and suite, and slightly faster. Creating an
+  embedder takes about 0.35 s more. Other tokenizer types are read by
+  `tokenizers` as before.
 - `game-rag-eval`: a report shows Hit Rate@k, MRR with its 95% interval,
   nDCG@k, Recall@k and Leak Rate (ADR
   *retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks*).

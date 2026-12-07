@@ -37,6 +37,7 @@ ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "
 # The pure-Rust regex engine instead of Oniguruma: a game linking us should
 # not need a C toolchain for a tokenizer.
 tokenizers = { version = "0.23.2", default-features = false, features = ["fancy-regex"] }
+yada = "0.7.0"
 sha2 = "0.10"
 # Prompt templates. No default features: no serde (results become template
 # values directly) and no debug info in release builds of a game.
