@@ -1,0 +1,18 @@
+# Where game-rag's runtime memory goes (README.md). Its own workspace, as
+# the other spikes are, so its allocator and its lockfile stay out of the
+# library's.
+[workspace]
+
+[package]
+name = "memory-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+game-rag = { path = "../../../crates/game-rag", features = ["onnx"] }
+serde_json = "1"
+tokenizers = { version = "=0.23.2", default-features = false, features = ["fancy-regex"] }
+
+[profile.release]
+debug = false
