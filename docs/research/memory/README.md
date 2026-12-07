@@ -7,8 +7,9 @@ UESP baseline peaked at 662 MB with e5-small and 1,687 MB with e5-large
 and so which levers are worth pulling?
 
 **Answer.** Not the vectors. With e5-small and the whole UESP corpus
-loaded, the process holds about 460 MB: the **tokenizer 235 MB**, **ONNX
-Runtime and the model about 180 MB**, the **pool 20 MB**, of which BM25's
+loaded, the process held about 460 MB (203 MB since the compact
+tokenizer, [below](#after-the-compact-tokenizer)): the **tokenizer
+235 MB**, **ONNX Runtime and the model about 180 MB**, the **pool 20 MB**, of which BM25's
 postings are four fifths. Per chunk, BM25 costs ten times what the i8
 vector does. The vectors, which an HNSW-or-IVF choice would change, are
 1.5 MB.
@@ -80,12 +81,53 @@ top of the 415 MB fixed cost. So, in order of what they would save:
 
 | Lever | Saves (e5-small) | Cost |
 | --- | --- | --- |
-| A compact Unigram tokenizer: the same pieces in a sorted array or a double-array trie, checked token for token against `tokenizers` | ≈ 200 MB, fixed | Our own tokenizer for one model family, and a parity test |
+| ~~A compact Unigram tokenizer: the same pieces in a sorted array or a double-array trie, checked token for token against `tokenizers`~~ Done: see below | 223 MB of heap, 257 MB resident | Our own tokenizer for one model family, and a parity test |
 | Vocabulary trimming: keep the pieces the shipped languages use, in both the tokenizer and the model's embedding table | most of the tokenizer and ≈ 75 MB of weights; would make large affordable | A model per language set, and a check that recall holds |
+| A fixed mmap threshold in the host (`mallopt(M_MMAP_THRESHOLD)`, or an allocator that returns freed memory), see below | ≈ 190 MB resident with e5-large; little with small | The host's setting, not the library's; measure ONNX Runtime's speed with it |
 | Load the model without holding its bytes (from a path, or memory-mapped, and ONNX Runtime's options for using them in place) | 113–536 MB of peak, maybe some steady state | Measure; ONNX Runtime's options differ by model format |
 | Compact postings: one term dictionary for the pool, term ids, delta-encoded postings, possibly baked into the pack | most of 4.2 KB a chunk; ≈ 180 MB at 50,000 | Build and measure against today's BM25 latency |
 | Chunk text out of the pool, read from the pack like the f32 vectors | ≈ 600 bytes a chunk | A pack read per result |
 | Vector compression (binary codes) or an index (IVF, HNSW) | at most 388 bytes a chunk | Not worth it at these sizes |
+
+## After the compact tokenizer
+
+The first lever is taken (ADR
+[*a-unigram-vocabulary-is-held-compactly*](../../adrs/a-unigram-vocabulary-is-held-compactly.md)):
+game-rag holds a Unigram vocabulary itself, every piece in one byte
+buffer and a double-array trie (`yada`), with the same tokens as
+`tokenizers` on every corpus and suite. The same runs
+([raw](results/2026-12-07-ryzen-7800x3d-compact-unigram.md)):
+
+| e5-small, UESP loaded, 300 queries | before | after |
+| --- | ---: | ---: |
+| Rust heap the embedder adds | 234.5 MB | 11.6 MB |
+| resident, everything loaded and searched | 460 MB | 203 MB |
+| peak resident | 641 MB | 367 MB |
+| a query, end to end | 3.9 ms | 3.8 ms |
+| creating the embedder | — | 0.69 s |
+
+e5-large falls from about 1,060 MB to 836 MB resident, peaking at
+1,376 MB.
+
+**Speed.** Tokenizing UESP's 309 pages, each normalised whole and cut at
+512 tokens as the embedder does, takes 0.28 s against `tokenizers`'
+0.29–0.34 s. A first version found pieces by binary search over them
+sorted by bytes: 3 MB less, no dependency, but 0.59 s. Building the
+trie costs about 0.35 s each time an embedder is created.
+
+**Order matters under glibc.** Built before the ONNX Runtime session,
+the trie left e5-large at 951 MB instead of 836 MB, with the Rust heap
+3 MB apart. Freeing the builder's buffers of a few megabytes raises
+glibc's mmap threshold, so ONNX Runtime's large allocations made after
+it come from the heap and are not returned when freed. The embedder now
+builds the session first.
+
+**A new lever.** Even so, much of e5-large's resident memory is freed
+memory glibc keeps: with its mmap threshold pinned
+(`MALLOC_MMAP_THRESHOLD_=131072`), the same run holds 648 MB instead of
+836 MB. That is the host's to set (`mallopt`, or another allocator), not
+a library's; game-rag can document it, and loading the model without
+holding its bytes may remove the cause.
 
 ## Caveats
 

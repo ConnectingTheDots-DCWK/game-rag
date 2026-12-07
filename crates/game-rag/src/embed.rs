@@ -41,10 +41,65 @@ mod onnx {
     use ort::session::Session;
     use ort::value::TensorRef;
     use sha2::{Digest, Sha256};
-    use tokenizers::{PaddingParams, Tokenizer, TruncationParams};
+    use tokenizers::{Encoding, PaddingParams, Tokenizer, TruncationParams};
 
     use super::{Embedder, Kind};
+    use crate::unigram::{self, Compact};
     use crate::{Error, ModelInfo};
+
+    /// The model's tokenizer: a Unigram one (e5's) in game-rag's compact
+    /// form, anything else as `tokenizers` reads it.
+    #[expect(
+        clippy::large_enum_variant,
+        reason = "one per embedder, so a few hundred bytes either way cost nothing"
+    )]
+    enum Tokens {
+        Compact(Compact),
+        Other(Tokenizer),
+    }
+
+    impl Tokens {
+        fn read(json: &[u8]) -> Result<Self, Error> {
+            match unigram::read(json).map_err(failed)? {
+                Some(t) => Ok(Self::Compact(t)),
+                None => Ok(Self::Other(Tokenizer::from_bytes(json).map_err(failed)?)),
+            }
+        }
+
+        fn configure(
+            &mut self,
+            truncation: TruncationParams,
+            padding: PaddingParams,
+        ) -> Result<(), Error> {
+            match self {
+                Self::Compact(t) => {
+                    t.with_truncation(Some(truncation)).map_err(failed)?;
+                    t.with_padding(Some(padding));
+                }
+                Self::Other(t) => {
+                    t.with_truncation(Some(truncation)).map_err(failed)?;
+                    t.with_padding(Some(padding));
+                }
+            }
+            Ok(())
+        }
+
+        fn encode(&self, text: &str, special: bool) -> Result<Encoding, Error> {
+            match self {
+                Self::Compact(t) => t.encode_fast(text, special),
+                Self::Other(t) => t.encode_fast(text, special),
+            }
+            .map_err(failed)
+        }
+
+        fn encode_batch(&self, texts: Vec<String>, special: bool) -> Result<Vec<Encoding>, Error> {
+            match self {
+                Self::Compact(t) => t.encode_batch_fast(texts, special),
+                Self::Other(t) => t.encode_batch_fast(texts, special),
+            }
+            .map_err(failed)
+        }
+    }
 
     /// What an embedder needs to know about a model that its files do not
     /// say.
@@ -68,7 +123,7 @@ mod onnx {
     /// sentence-transformers models are pooled.
     pub struct OnnxEmbedder {
         session: Session,
-        tokenizer: Tokenizer,
+        tokenizer: Tokens,
         info: ModelInfo,
         max_tokens: usize,
         token_type_ids: bool,
@@ -119,20 +174,25 @@ mod onnx {
                         let _ = write!(s, "{b:02x}");
                         s
                     });
-            let mut tokenizer = Tokenizer::from_bytes(tokenizer).map_err(failed)?;
-            tokenizer
-                .with_truncation(Some(TruncationParams {
-                    max_length: spec.max_tokens,
-                    ..TruncationParams::default()
-                }))
-                .map_err(failed)?;
-            tokenizer.with_padding(Some(PaddingParams::default()));
+            // The session first: building the tokenizer frees buffers of a
+            // few megabytes, which raises glibc's mmap threshold, and ONNX
+            // Runtime's large allocations made after that come from the
+            // heap and are not returned when freed. With e5-large the other
+            // order held 110 MB more (docs/research/memory/).
             let session = Session::builder(environment()?)
                 .map_err(failed)?
                 .with_intra_threads(threads)
                 .map_err(failed)?
                 .commit_from_memory(model)
                 .map_err(failed)?;
+            let mut tokenizer = Tokens::read(tokenizer)?;
+            tokenizer.configure(
+                TruncationParams {
+                    max_length: spec.max_tokens,
+                    ..TruncationParams::default()
+                },
+                PaddingParams::default(),
+            )?;
             let token_type_ids = session
                 .inputs()
                 .iter()
@@ -161,11 +221,7 @@ mod onnx {
         /// Tokens in `text` as the model sees it, without special tokens or
         /// prefix: what a chunker budgets against.
         pub fn count_tokens(&self, text: &str) -> Result<usize, Error> {
-            Ok(self
-                .tokenizer
-                .encode_fast(text, false)
-                .map_err(failed)?
-                .len())
+            Ok(self.tokenizer.encode(text, false)?.len())
         }
     }
 
@@ -183,10 +239,7 @@ mod onnx {
                 Kind::Passage => &self.info.passage_prefix,
             };
             let prefixed: Vec<String> = texts.iter().map(|t| format!("{prefix}{t}")).collect();
-            let encodings = self
-                .tokenizer
-                .encode_batch_fast(prefixed, true)
-                .map_err(failed)?;
+            let encodings = self.tokenizer.encode_batch(prefixed, true)?;
             let (batch, len) = (encodings.len(), encodings[0].len());
             let mut ids = Vec::with_capacity(batch * len);
             let mut mask = Vec::with_capacity(batch * len);

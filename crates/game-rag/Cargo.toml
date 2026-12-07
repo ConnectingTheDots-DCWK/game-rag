@@ -14,7 +14,7 @@ readme = "../../README.md"
 # The ONNX query embedder, the same one the bake uses. Opt-in rather than
 # default, because Cargo defaults cannot depend on the target and the core
 # must build for wasm32-unknown-unknown with no flags.
-onnx = ["dep:ort", "tokenizer", "dep:sha2"]
+onnx = ["dep:ort", "tokenizer", "dep:sha2", "dep:serde", "dep:serde_json", "dep:yada"]
 # Exact token counts for a prompt budget, from the generating model's own
 # tokenizer.json.
 tokenizer = ["dep:tokenizers"]
@@ -27,6 +27,11 @@ ort = { workspace = true, optional = true }
 tokenizers = { workspace = true, optional = true }
 sha2 = { workspace = true, optional = true }
 minijinja = { workspace = true, optional = true }
+# Read a Unigram tokenizer.json into our compact model; `tokenizers` already
+# depends on both, so they add nothing to the build.
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+yada = { workspace = true, optional = true }
 
 [dev-dependencies]
 criterion = { workspace = true }

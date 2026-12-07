@@ -158,8 +158,46 @@ fn main() {
         r.step("its Unigram model built from the list");
         drop(unigram);
     }
+    let built = std::time::Instant::now();
     let mut embedder = OnnxEmbedder::new(&model, &tokenizer, spec, threads).expect("model loads");
-    r.step("embedder built");
+    let built = built.elapsed();
+    if let Some(dir) = std::env::var_os("TOKEN_SPEED") {
+        // Every Markdown file under `dir`, counted by the embedder's
+        // tokenizer and by tokenizers' own, timed.
+        let mut texts = Vec::new();
+        for e in std::fs::read_dir(dir).expect("a corpus folder").flatten() {
+            if e.path().extension().is_some_and(|x| x == "md") {
+                texts.push(std::fs::read_to_string(e.path()).expect("text"));
+            }
+        }
+        let mut hf = tokenizers::Tokenizer::from_bytes(&tokenizer).expect("tokenizer");
+        // The embedder's truncation, so both tokenize the same text.
+        hf.with_truncation(Some(tokenizers::TruncationParams {
+            max_length: embedder.max_tokens(),
+            ..tokenizers::TruncationParams::default()
+        }))
+        .expect("truncation");
+        for round in 0..2 {
+            let t = std::time::Instant::now();
+            let ours: usize = texts
+                .iter()
+                .map(|x| embedder.count_tokens(x).expect("counts"))
+                .sum();
+            let a = t.elapsed();
+            let t = std::time::Instant::now();
+            let theirs: usize = texts
+                .iter()
+                .map(|x| hf.encode_fast(x.as_str(), false).expect("encodes").len())
+                .sum();
+            let b = t.elapsed();
+            println!(
+                "round {round}: {} texts, {ours} / {theirs} tokens: embedder {a:.2?}, tokenizers {b:.2?}",
+                texts.len()
+            );
+        }
+        std::process::exit(0);
+    }
+    r.step(&format!("embedder built (in {} ms)", built.as_millis()));
     drop(model);
     drop(tokenizer);
     r.step("model files dropped");
