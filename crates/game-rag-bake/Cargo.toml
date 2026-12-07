@@ -14,6 +14,7 @@ readme = "../../README.md"
 game-rag = { workspace = true, features = ["onnx"] }
 serde = { workspace = true }
 serde_json = { workspace = true }
+sha2 = { workspace = true }
 uuid = { workspace = true, features = ["serde"] }
 # Markdown → DoclingDocument (no PDF, OCR, ASR or network: the bake reads
 # Markdown the game's tools wrote) and docling's HybridChunker.

@@ -15,7 +15,8 @@ use std::path::{Path, PathBuf};
 use docling::chunker::{ChunkTokenizer, HybridChunker, contextualize};
 use docling::{DocumentConverter, InputFormat, SourceDocument};
 use game_rag::{
-    ChunkInput, DocId, DocumentMeta, Embedder, Kind, ModelSpec, OnnxEmbedder, PackWriter,
+    ChunkInput, Converted, DocId, DocumentMeta, Embedder, Kind, ModelSpec, OnnxEmbedder,
+    PackWriter, convert_to_ort,
 };
 use serde::Deserialize;
 
@@ -125,8 +126,21 @@ impl Model for OnnxEmbedder {
 }
 
 /// A model directory as `tool/fetch_model.sh` writes it: `model.onnx`,
-/// `tokenizer.json`, and `model.json` with the [`ModelSpec`] fields.
+/// `tokenizer.json`, and `model.json` ([`read_spec`]). ONNX Runtime reads
+/// `model.onnx` itself, so its bytes are not held twice.
 pub fn load_model(dir: &Path, threads: usize) -> Result<OnnxModel, BakeError> {
+    let spec = read_spec(dir)?;
+    let tokenizer = dir.join("tokenizer.json");
+    let tokenizer = std::fs::read(&tokenizer).map_err(|e| BakeError::Io(tokenizer, e))?;
+    let model = dir.join("model.onnx");
+    // ONNX Runtime's own error for a missing file names no path.
+    std::fs::metadata(&model).map_err(|e| BakeError::Io(model.clone(), e))?;
+    Ok(OnnxEmbedder::from_file(&model, &tokenizer, spec, threads)?)
+}
+
+/// A model directory's `model.json`: the [`ModelSpec`] fields, which say
+/// what the model's files do not (its name, prefixes and window).
+pub fn read_spec(dir: &Path) -> Result<ModelSpec, BakeError> {
     #[derive(Deserialize)]
     struct Spec {
         id: String,
@@ -135,26 +149,65 @@ pub fn load_model(dir: &Path, threads: usize) -> Result<OnnxModel, BakeError> {
         query_prefix: String,
         passage_prefix: String,
     }
-    let read = |name: &str| {
-        let p = dir.join(name);
-        std::fs::read(&p).map_err(|e| BakeError::Io(p, e))
-    };
-    let spec_path = dir.join("model.json");
-    let spec: Spec =
-        serde_json::from_slice(&read("model.json")?).map_err(|e| BakeError::Json(spec_path, e))?;
-    let spec = ModelSpec {
+    let path = dir.join("model.json");
+    let bytes = std::fs::read(&path).map_err(|e| BakeError::Io(path.clone(), e))?;
+    let spec: Spec = serde_json::from_slice(&bytes).map_err(|e| BakeError::Json(path, e))?;
+    Ok(ModelSpec {
         id: spec.id,
         dim: spec.dim,
         max_tokens: spec.max_tokens,
         query_prefix: spec.query_prefix,
         passage_prefix: spec.passage_prefix,
-    };
-    Ok(OnnxEmbedder::new(
-        &read("model.onnx")?,
-        &read("tokenizer.json")?,
-        spec,
-        threads,
-    )?)
+    })
+}
+
+/// Converts a model directory's `model.onnx` to `model.ort`, for a game to
+/// load in place with [`OnnxEmbedder::from_ort`], and records where it
+/// came from in `model.ort.json` ([`Converted`]). A game ships
+/// `model.ort`, `model.ort.json`, `tokenizer.json` and `model.json`.
+///
+/// Converted once: if `model.ort.json` already records a conversion of
+/// this `model.onnx`, and `model.ort` is still that conversion, it is
+/// returned as it is. A conversion is not repeatable byte for byte, so
+/// converting again would give the game a new file for the same model.
+pub fn convert_model(dir: &Path) -> Result<Converted, BakeError> {
+    let (onnx, ort, record) = (
+        dir.join("model.onnx"),
+        dir.join("model.ort"),
+        dir.join("model.ort.json"),
+    );
+    std::fs::metadata(&onnx).map_err(|e| BakeError::Io(onnx.clone(), e))?;
+    if let Ok(json) = std::fs::read(&record)
+        && let Ok(done) = Converted::parse(&json)
+        && done.source == digest(&onnx)?
+        && ort.exists()
+        && done.digest == digest(&ort)?
+    {
+        return Ok(done);
+    }
+    let converted = convert_to_ort(&onnx, &ort)?;
+    std::fs::write(&record, converted.to_json() + "\n").map_err(|e| BakeError::Io(record, e))?;
+    Ok(converted)
+}
+
+/// The SHA-256 of a file, in hex.
+fn digest(path: &Path) -> Result<String, BakeError> {
+    use std::fmt::Write;
+
+    use sha2::{Digest, Sha256};
+    let mut hasher = Sha256::new();
+    std::io::copy(
+        &mut std::fs::File::open(path).map_err(|e| BakeError::Io(path.to_owned(), e))?,
+        &mut hasher,
+    )
+    .map_err(|e| BakeError::Io(path.to_owned(), e))?;
+    Ok(hasher
+        .finalize()
+        .iter()
+        .fold(String::with_capacity(64), |mut s, b| {
+            let _ = write!(s, "{b:02x}");
+            s
+        }))
 }
 
 /// Reads a manifest from a file.

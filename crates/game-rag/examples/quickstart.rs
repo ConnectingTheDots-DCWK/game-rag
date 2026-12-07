@@ -75,8 +75,11 @@ fn main() -> Result<(), Box<dyn Error>> {
             )
         })
     };
-    let mut embedder = OnnxEmbedder::new(
-        &read("model.onnx")?,
+    // ONNX Runtime reads the model file itself. A shipped game would load
+    // `model.ort` in place instead (`game-rag-bake convert`, then
+    // `OnnxEmbedder::from_ort`), holding even less.
+    let mut embedder = OnnxEmbedder::from_file(
+        &dir.join("model.onnx"),
         &read("tokenizer.json")?,
         ModelSpec {
             id: "intfloat/multilingual-e5-small/int8".into(),

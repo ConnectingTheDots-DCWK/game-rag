@@ -55,9 +55,9 @@ mod tokens;
 #[cfg(feature = "onnx")]
 mod unigram;
 
-pub use embed::{Embedder, Kind};
 #[cfg(feature = "onnx")]
-pub use embed::{ModelSpec, OnnxEmbedder};
+pub use embed::{Converted, ModelSpec, OnnxEmbedder, convert_to_ort};
+pub use embed::{Embedder, Kind};
 pub use error::Error;
 #[cfg(feature = "templates")]
 pub use format::{DEFAULT_REMEMBERING, DEFAULT_TEMPLATE, Format, Prompt};

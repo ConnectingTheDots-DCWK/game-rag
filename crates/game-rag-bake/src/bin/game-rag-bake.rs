@@ -5,6 +5,10 @@
 //! cargo run --release -p game-rag-bake -- testbed/corpora/sample/manifest.json \
 //!     --model .cache/models/multilingual-e5-small-int8 -o sample.pack
 //! ```
+//!
+//! `convert --model <dir>` writes the model in ONNX Runtime's own format
+//! beside it, `model.ort` and `model.ort.json`, for a game to load in
+//! place (`OnnxEmbedder::from_ort`).
 // A command-line tool reports to its terminal and sets its exit status.
 #![allow(clippy::print_stdout, clippy::print_stderr)]
 
@@ -12,10 +16,11 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::Instant;
 
-use game_rag_bake::{Options, bake, load_model, read_manifest};
+use game_rag_bake::{Options, bake, convert_model, load_model, read_manifest};
 
 const USAGE: &str = "usage: game-rag-bake <manifest.json> --model <dir> -o <out.pack> \
-                     [--chunk-tokens N] [--threads N]";
+                     [--chunk-tokens N] [--threads N]\n       \
+                     game-rag-bake convert --model <dir>";
 
 struct Args {
     manifest: PathBuf,
@@ -51,6 +56,24 @@ fn parse(args: &[String]) -> Option<Args> {
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if let [command, flag, dir] = args.as_slice()
+        && command == "convert"
+        && flag == "--model"
+    {
+        return match convert_model(Path::new(dir)) {
+            Ok(c) => {
+                println!(
+                    "{dir}/model.ort: converted from the ONNX model {}",
+                    c.source
+                );
+                ExitCode::SUCCESS
+            }
+            Err(e) => {
+                eprintln!("error: {e}");
+                ExitCode::FAILURE
+            }
+        };
+    }
     let Some(args) = parse(&args) else {
         eprintln!("{USAGE}");
         return ExitCode::from(2);

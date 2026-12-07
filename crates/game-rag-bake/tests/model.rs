@@ -4,8 +4,13 @@
 
 use std::path::{Path, PathBuf};
 
-use game_rag::{DocId, Embedder, Kind, Pack, Rag, TokenCounter, TokenizerCounter};
-use game_rag_bake::{OnnxModel, Options, Source, bake, load_model, read_manifest};
+use game_rag::{
+    Converted, DocId, Embedder, Kind, OnnxEmbedder, Pack, Rag, TokenCounter, TokenizerCounter,
+    convert_to_ort,
+};
+use game_rag_bake::{
+    OnnxModel, Options, Source, bake, convert_model, load_model, read_manifest, read_spec,
+};
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -208,4 +213,96 @@ fn a_tokenizer_counts_text_without_special_tokens() {
             .unwrap()
             >= 8
     );
+}
+
+/// A model directory of its own, with e5-small's files copied in: a
+/// conversion writes beside the model, and the shared one stays as fetched.
+struct Scratch(PathBuf);
+
+impl Scratch {
+    fn new(name: &str) -> Self {
+        let dir = std::env::temp_dir().join(format!("game-rag-{name}-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let from = root().join(".cache/models/multilingual-e5-small-int8");
+        for f in ["model.onnx", "tokenizer.json", "model.json"] {
+            std::fs::copy(from.join(f), dir.join(f)).expect("bash tool/fetch_model.sh");
+        }
+        Self(dir)
+    }
+}
+
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+/// The ORT-format conversion, read in place, is the same model: the same
+/// digest for packs to check, and the same vectors bit for bit.
+#[test]
+#[ignore = "needs the model: bash tool/fetch_model.sh"]
+fn a_model_converted_to_ort_embeds_as_its_onnx_source_does() {
+    let dir = Scratch::new("ort");
+    let converted = convert_model(&dir.0).unwrap();
+    let ort: &'static [u8] = Vec::leak(std::fs::read(dir.0.join("model.ort")).unwrap());
+    let tokenizer = std::fs::read(dir.0.join("tokenizer.json")).unwrap();
+    let mut onnx = load_model(&dir.0, 1).unwrap();
+    let mut in_place =
+        OnnxEmbedder::from_ort(ort, &converted, &tokenizer, read_spec(&dir.0).unwrap(), 1).unwrap();
+    assert_eq!(in_place.model(), onnx.model());
+    let texts = [
+        "Who forged the Staff of Magnus?",
+        "Ulfric Stormcloak used the Thu'um to kill the High King of Skyrim.",
+        "Chi ha forgiato il Bastone di Magnus?",
+    ];
+    for kind in [Kind::Query, Kind::Passage] {
+        assert_eq!(
+            in_place.embed(kind, &texts).unwrap(),
+            onnx.embed(kind, &texts).unwrap()
+        );
+    }
+
+    let wrong = Converted {
+        digest: "0".repeat(64),
+        ..converted
+    };
+    assert!(
+        OnnxEmbedder::from_ort(ort, &wrong, &tokenizer, read_spec(&dir.0).unwrap(), 1).is_err()
+    );
+    assert!(
+        convert_to_ort(&dir.0.join("model.ort"), &dir.0.join("twice.ort")).is_err(),
+        "a conversion is never converted again"
+    );
+}
+
+/// A model is converted once: asked again, the bake keeps the conversion
+/// it has, and redoes it only when the record no longer describes the
+/// model beside it.
+#[test]
+#[ignore = "needs the model: bash tool/fetch_model.sh"]
+fn a_model_is_converted_once() {
+    let dir = Scratch::new("ort-once");
+    let first = convert_model(&dir.0).unwrap();
+    let bytes = std::fs::read(dir.0.join("model.ort")).unwrap();
+    assert_eq!(convert_model(&dir.0).unwrap(), first);
+    assert_eq!(std::fs::read(dir.0.join("model.ort")).unwrap(), bytes);
+
+    let stale = Converted {
+        source: "0".repeat(64),
+        ..first.clone()
+    };
+    std::fs::write(dir.0.join("model.ort.json"), stale.to_json()).unwrap();
+    assert_eq!(convert_model(&dir.0).unwrap().source, first.source);
+    let record = Converted::parse(&std::fs::read(dir.0.join("model.ort.json")).unwrap()).unwrap();
+    assert_eq!(record.source, first.source, "the record is rewritten");
+
+    std::fs::write(dir.0.join("model.ort"), b"not the conversion").unwrap();
+    let again = convert_model(&dir.0).unwrap();
+    let ort = std::fs::read(dir.0.join("model.ort")).unwrap();
+    assert_ne!(
+        ort, b"not the conversion",
+        "a changed model.ort is converted again"
+    );
+    let record = Converted::parse(&std::fs::read(dir.0.join("model.ort.json")).unwrap()).unwrap();
+    assert_eq!(record, again);
 }
