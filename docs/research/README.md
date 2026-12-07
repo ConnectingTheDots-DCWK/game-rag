@@ -16,4 +16,5 @@ our conclusions.
 | [`uesp-baseline/`](uesp-baseline/) | First numbers on lore (UESP, 309 pages): small equals large in English, large +0.04 across languages; multi-hop is the weak point. |
 | [`int8-without-vnni/`](int8-without-vnni/) | Whether the VNNI-quantised int8 model ranks as well on an AVX2-only CPU, under QEMU: it does. |
 | [`steam-hardware-survey/`](steam-hardware-survey/) | How much of Steam meets the hardware floor (16 GB RAM, 8 GB VRAM). |
+| [`memory/`](memory/) | Where the runtime's memory goes: the tokenizer (235 MB) and ONNX Runtime (180 MB) before any lore; in the pool, BM25's postings, not the vectors. A Rust crate with its own workspace. |
 | [`vector-search/`](vector-search/) | Exact scan against USearch, sqlite-vec and LanceDB for masked search over the loaded set. A Rust crate with its own workspace. |
