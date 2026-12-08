@@ -262,6 +262,51 @@ fn a_hit_pulls_in_what_it_links_to_but_only_if_loaded() {
 }
 
 #[test]
+fn a_hit_brings_only_its_link_most_similar_to_the_query() {
+    // On their own, 5, 6 and 7 rank after 1 and fill the top 4, with 3 the
+    // closest of the rest.
+    let mut docs = vec![
+        doc(1, "x", axis(0)),
+        doc(2, "x", axis(1)),
+        doc(3, "x", mix(&axis(0), &axis(1), 0.7)),
+        doc(4, "x", axis(2)),
+        doc(5, "x", mix(&axis(0), &axis(2), 0.5)),
+        doc(6, "x", mix(&axis(0), &axis(2), 0.6)),
+        doc(7, "x", mix(&axis(0), &axis(2), 0.65)),
+    ];
+    // 1's links would all join at 0.9 of its score, above 5, 6 and 7.
+    docs[0].meta.links = vec![id(2), id(3), id(4)];
+    docs[4].meta.links = vec![id(3), id(2)];
+    let all = [1, 2, 3, 4, 5, 6, 7];
+    let (rag, s) = setup(docs, &all, &all);
+    let q = axis(0);
+    let w = only(|w| {
+        w.dense = 1.0;
+        w.link = 0.9;
+    });
+    let ask = Query {
+        embedding: &q,
+        k: 4,
+        weights: Some(&w),
+        ..Query::default()
+    };
+    let hits = rag.retrieve(s, &ask).unwrap().hits;
+    // 1 brings 3, its most similar link, not 2, its first; 5 then brings
+    // 2, which 1 left free, since 3 is already in.
+    assert_eq!(
+        hits.iter()
+            .map(|h| (h.doc, h.explanation.linked_from))
+            .collect::<Vec<_>>(),
+        vec![
+            (id(1), None),
+            (id(3), Some(id(1))),
+            (id(5), None),
+            (id(2), Some(id(5))),
+        ]
+    );
+}
+
+#[test]
 fn a_hit_pulls_in_what_links_to_it_when_backlinks_are_on() {
     let mut docs = vec![
         doc(1, "x", axis(1)),
