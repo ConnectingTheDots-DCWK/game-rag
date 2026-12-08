@@ -588,10 +588,23 @@ class Timeline(unittest.TestCase):
         self.assertEqual([d.get("story_time") for d in got], [3816, None, None])
         self.assertNotIn("story_time", got[2])
         self.assertNotIn("valid", got[0])
-        got = timeline.derived(docs, decisions, valid=True)
+        texts = {"septim": "# Septim\n\n## History\n\n### Bloodline\n\nText.\n\n## Bloodline? No"}
+        got = timeline.derived(docs, decisions, valid=True, texts=texts)
         self.assertEqual(got[0]["valid"], {"from": 3816, "to": 4249})
-        self.assertEqual(got[0]["periods"], [{"heading": ["Bloodline"], "valid": {"from": 3816}}])
+        self.assertEqual(got[0]["periods"], [{"heading": ["Septim", "History", "Bloodline"],
+                                              "valid": {"from": 3816}}])
         self.assertEqual(got[2]["valid"], {})
+
+    def test_a_period_is_named_by_its_whole_heading_path_from_the_title(self):
+        text = "# T\n\n## A\n\n### B ##\n\n#### C\n\n## D\n\n### C2\n\n#### E"
+        self.assertEqual(timeline.path(text, "C"), ["T", "A", "B", "C"])
+        self.assertEqual(timeline.path(text, "E"), ["T", "D", "C2", "E"])
+        self.assertEqual(timeline.path(text, "D"), ["T", "D"])
+
+    def test_a_heading_the_page_has_twice_or_not_at_all_is_refused(self):
+        for text in ("# T\n\n## A\n\n## A", "# T\n\n## B", "# A\n\n## B"):
+            with self.assertRaises(ValueError, msg=text):
+                timeline.path(text, "A")
 
 
 def chose(f, t, periods=()):

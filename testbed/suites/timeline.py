@@ -383,9 +383,27 @@ def stats(decisions, keys, judges=review.JUDGES):
     return lines
 
 
-def derived(documents, decisions, valid=False):
+def path(text, heading):
+    """The heading path the bake matches a period by, as docling reads the
+    page: its title, then each enclosing heading, down to `heading`. A
+    heading the page has twice cannot be told apart, so it is refused."""
+    stack, found = [], []
+    for m in re.finditer(r"^(#{1,6})\s+(.+?)\s*#*$", text, re.M):
+        level = len(m.group(1))
+        while stack and stack[-1][0] >= level:
+            stack.pop()
+        stack.append((level, m.group(2).strip()))
+        if level > 1 and stack[-1][1] == heading:
+            found.append([t for _, t in stack])
+    if len(found) != 1:
+        raise ValueError(f"the page has {len(found)} sections headed `{heading}`")
+    return found[0]
+
+
+def derived(documents, decisions, valid=False, texts=None):
     """`documents` (a bake manifest's) with each decided interval's start as
-    `story_time`, and with `valid` its interval and periods too."""
+    `story_time`, and with `valid` its interval and periods too, each period
+    named by its heading path in `texts`, the pages' Markdown by key."""
     out = []
     for d in documents:
         d = dict(d)
@@ -396,7 +414,7 @@ def derived(documents, decisions, valid=False):
                 d["story_time"] = start
             if valid:
                 d["valid"] = {k: v for k, v in chosen["valid"].items() if v is not None}
-                d["periods"] = [{"heading": [p["heading"]],
+                d["periods"] = [{"heading": path(texts[d["key"]], p["heading"]),
                                  "valid": {k: v for k, v in p["valid"].items() if v is not None}}
                                 for p in chosen["periods"]]
         out.append(d)
@@ -405,7 +423,8 @@ def derived(documents, decisions, valid=False):
 
 def write_manifest(valid):
     m = json.loads(SOURCE.read_text(encoding="utf-8"))
-    m["documents"] = derived(m["documents"], review.load(NAME), valid)
+    texts = {k: d["text"] for k, d in pages().items()}
+    m["documents"] = derived(m["documents"], review.load(NAME), valid, texts)
     DERIVED.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {DERIVED}", file=sys.stderr)
 
