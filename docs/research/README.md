@@ -18,4 +18,5 @@ our conclusions.
 | [`steam-hardware-survey/`](steam-hardware-survey/) | How much of Steam meets the hardware floor (16 GB RAM, 8 GB VRAM). |
 | [`memory/`](memory/) | Where the runtime's memory goes: the tokenizer (235 MB) and ONNX Runtime (180 MB) before any lore; in the pool, BM25's postings, not the vectors. A Rust crate with its own workspace. |
 | [`model-loading/`](model-loading/) | Loading the model from a file, or as an ORT-format model read in place: 113–535 MB less at the peak, and anonymous memory from 152 to 47 MB (e5-small), with bit-identical vectors and the same latency. A Rust crate with its own workspace. |
+| [`temporal/`](temporal/) | Retrieval asked at a moment of the story: today 13% of what it lists hasn't happened yet, 12% with the story term, which finds the current holder of a role better (MRR +0.07). Decides ADR *what-has-not-happened-is-not-retrieved*; run 3 waits for its runtime. |
 | [`vector-search/`](vector-search/) | Exact scan against USearch, sqlite-vec and LanceDB for masked search over the loaded set. A Rust crate with its own workspace. |

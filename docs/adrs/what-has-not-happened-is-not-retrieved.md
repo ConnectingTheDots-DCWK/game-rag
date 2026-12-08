@@ -82,20 +82,27 @@ Ripple's ADR *a-world-page-is-a-bundle* says how a page writes them.
 reviewed like the others (`testbed/suites/generate.py`, `judge.py`,
 `review.py`):
 
-- **Intervals.** The corpus's pages that hold a succession get intervals:
-  rulers of Skyrim and its holds, Emperors, guild and college heads. The
-  holder's page, or a role page's per-holder sections, get the tenure
-  UESP dates, in years counted across eras. Each interval comes from a
-  sentence the judge quotes and that is checked against the page. A
-  person reviews them, and the annotations are committed beside
-  `testbed/reviews/uesp.json`; the prose, CC BY-SA, stays in `.cache/`.
+- **Intervals.** Every page that writes a date gets the span its
+  subject holds: a ruler's reign, a war, a dynasty's rule, a section of a
+  hold's history. Years are counted across eras (3E 433 is year 4249).
+  Both judges propose each interval from sentences they quote, and every
+  date must be written in its quote, which is checked against the page.
+  Each page is then decided against written criteria (in
+  `testbed/README.md`), by a person or by Claude Sonnet reading the whole
+  page, and marked with who decided it. The decisions are committed in
+  `testbed/reviews/uesp.time.json`; the prose, CC BY-SA, stays in
+  `.cache/`.
 - **Questions, each with a `now`:**
-  - **Current-holder questions.** "Who rules Whiterun?", asked at two or
-    three moments of different answers. The holder at `now` is grade 2;
-    a holder before is grade 0; a holder after is *future*.
-  - **History questions** about what has ended by `now` ("Who ruled
-    before…?", "What happened at…?"), so the filter is seen not to hide
-    the past.
+  - **Current-holder questions** (`now:`), from curated groups of pages
+    that answer one question at different times: "Which dynasty holds
+    the throne?" (Reman, Septim, Mede…), "Who is High King?", "Which war
+    is the land caught up in?". Each is asked at two moments inside each
+    member's interval, worded without a name or a date. The member that
+    holds at `now` is grade 2, one that has ended is grade 0, and every
+    page that hasn't begun is *future*.
+  - **History questions** (`past:`): `uesp.en`'s reviewed questions
+    about a page that has ended, asked at a moment after its end, so the
+    filter is seen not to hide the past.
   - About 150 answerable questions: two thirds current-holder, one third
     history.
 - **Suite format.** A query gains an optional `now` (an i64) and an
