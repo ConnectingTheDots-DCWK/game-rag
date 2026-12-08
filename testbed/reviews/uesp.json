@@ -1704,19 +1704,6 @@
    }
   }
  },
- "hop:amongst-the-draugr+main-page": {
-  "sha": "e2a4118793fc",
-  "judged": {
-   "gemma4:31b": {
-    "answerable": true,
-    "answers": "both"
-   },
-   "qwen3.8:27b": {
-    "answerable": true,
-    "answers": "both"
-   }
-  }
- },
  "hop:anequina+shornhelm": {
   "sha": "596e00bc08cd",
   "judged": {
@@ -1962,19 +1949,6 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "kingdom-of-hammerfell"
-   }
-  }
- },
- "hop:cats-of-skyrim+main-page": {
-  "sha": "f1f6d1e51e90",
-  "judged": {
-   "gemma4:31b": {
-    "answerable": true,
-    "answers": "cats-of-skyrim"
-   },
-   "qwen3.8:27b": {
-    "answerable": true,
-    "answers": "cats-of-skyrim"
    }
   }
  },
@@ -2339,24 +2313,6 @@
    }
   }
  },
- "hop:eastern-skyrim+main-page": {
-  "sha": "2d3a9804247b",
-  "judged": {
-   "gemma4:31b": {
-    "answerable": true,
-    "answers": "both"
-   },
-   "qwen3.8:27b": {
-    "answerable": true,
-    "answers": "eastern-skyrim"
-   }
-  },
-  "verdict": "keep",
-  "qa": true,
-  "answers": "eastern-skyrim",
-  "note": "Eastern Skyrim page alone places the Old Holds in Skyrim.",
-  "by": "claude-sonnet-5-5"
- },
  "hop:eastern-skyrim+the-reach": {
   "sha": "b39c31f3cbe5",
   "judged": {
@@ -2393,19 +2349,6 @@
    "qwen3.8:27b": {
     "answerable": true,
     "answers": "darkwater-river"
-   }
-  }
- },
- "hop:eastmarch+main-page": {
-  "sha": "84f4323af8fc",
-  "judged": {
-   "gemma4:31b": {
-    "answerable": true,
-    "answers": "eastmarch"
-   },
-   "qwen3.8:27b": {
-    "answerable": true,
-    "answers": "eastmarch"
    }
   }
  },
@@ -3138,19 +3081,6 @@
    }
   }
  },
- "hop:heljarchen+main-page": {
-  "sha": "8995a902ffee",
-  "judged": {
-   "gemma4:31b": {
-    "answerable": true,
-    "answers": "heljarchen"
-   },
-   "qwen3.8:27b": {
-    "answerable": true,
-    "answers": "heljarchen"
-   }
-  }
- },
  "hop:herbalist-s-guide-to-skyrim+hagraven": {
   "sha": "a2e91bb2ab76",
   "judged": {
@@ -3408,19 +3338,6 @@
    }
   }
  },
- "hop:karth-river+main-page": {
-  "sha": "2bf84faf9f0f",
-  "judged": {
-   "gemma4:31b": {
-    "answerable": true,
-    "answers": "both"
-   },
-   "qwen3.8:27b": {
-    "answerable": true,
-    "answers": "both"
-   }
-  }
- },
  "hop:karth-river+markarth": {
   "sha": "79ccd941f2cd",
   "judged": {
@@ -3515,24 +3432,6 @@
   "verdict": "reject",
   "qa": true,
   "note": "Society page says nothing of naval expeditions; the link between the two is not stated.",
-  "by": "claude-sonnet-5-5"
- },
- "hop:kingdom-of-alinor+main-page": {
-  "sha": "a6571a78ad83",
-  "judged": {
-   "gemma4:31b": {
-    "answerable": true,
-    "answers": "main-page"
-   },
-   "qwen3.8:27b": {
-    "answerable": true,
-    "answers": "kingdom-of-alinor"
-   }
-  },
-  "verdict": "keep",
-  "qa": true,
-  "answers": "main-page",
-  "note": "Main page states Tamriel is on Nirn; Alinor's page only repeats Nirn.",
   "by": "claude-sonnet-5-5"
  },
  "hop:kingdom-of-alinor+tamriel": {
@@ -3811,19 +3710,6 @@
   "qa": true,
   "note": "Ill-posed: Markarth was founded on Nchuand-Zel, which Flaccus entered after Markarth, so the 'city before' is ambiguous and not stated.",
   "by": "claude-sonnet-5-5"
- },
- "hop:markarth+main-page": {
-  "sha": "14c6a8481f35",
-  "judged": {
-   "gemma4:31b": {
-    "answerable": true,
-    "answers": "markarth"
-   },
-   "qwen3.8:27b": {
-    "answerable": true,
-    "answers": "markarth"
-   }
-  }
  },
  "hop:mede-dynasty+evermore": {
   "sha": "80c5bb2d47eb",
@@ -4909,19 +4795,6 @@
   "note": "Settlers descend from Corelanya clan, one of the early Altmer clans of Summerset; open question, loose fit.",
   "by": "claude-sonnet-5-5"
  },
- "hop:songs-of-skyrim-revised+main-page": {
-  "sha": "31eaba802959",
-  "judged": {
-   "gemma4:31b": {
-    "answerable": true,
-    "answers": "songs-of-skyrim-revised"
-   },
-   "qwen3.8:27b": {
-    "answerable": true,
-    "answers": "songs-of-skyrim-revised"
-   }
-  }
- },
  "hop:stirk+black-marsh": {
   "sha": "b2ba37dbe93c",
   "judged": {
@@ -5020,23 +4893,6 @@
   "qa": true,
   "answers": "eltheric-ocean",
   "note": "Eltheric states Margaux sailed into the Sea of Pearls; summerset only confirms it washes the west.",
-  "by": "claude-sonnet-5-5"
- },
- "hop:sundered-hills+main-page": {
-  "sha": "8b12ae1c8a34",
-  "judged": {
-   "gemma4:31b": {
-    "answerable": false,
-    "answers": "both"
-   },
-   "qwen3.8:27b": {
-    "answerable": false,
-    "answers": "both"
-   }
-  },
-  "verdict": "reject",
-  "qa": true,
-  "note": "No comparison of ten Reach kingdoms to nine provinces is stated; open-ended synthesis.",
   "by": "claude-sonnet-5-5"
  },
  "hop:sundered-hills+tamriel": {
@@ -6633,32 +6489,6 @@
    "qwen3.8:27b": {
     "answerable": true
    }
-  }
- },
- "main-page": {
-  "sha": "3de849901382",
-  "judged": {
-   "gemma4:31b": {
-    "grades": {
-     "provinces-of-tamriel": 2,
-     "tamriel": 0,
-     "nirn": 2,
-     "places": 2
-    },
-    "answerable": true
-   },
-   "qwen3.8:27b": {
-    "grades": {
-     "provinces-of-tamriel": 2,
-     "tamriel": 0,
-     "nirn": 2,
-     "places": 2
-    },
-    "answerable": true
-   }
-  },
-  "grades": {
-   "tamriel": 1
   }
  },
  "mannimarco": {
