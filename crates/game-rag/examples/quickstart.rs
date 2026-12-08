@@ -18,7 +18,7 @@ use std::path::PathBuf;
 
 use game_rag::{
     ChunkInput, DocId, DocumentMeta, Embedder, Estimate, Format, Kind, ModelSpec, OnnxEmbedder,
-    Pack, PackWriter, Rag,
+    Pack, PackWriter, Rag, Valid,
 };
 
 /// The world: a marsh town, its smith, a guild, and a way into a mine
@@ -103,6 +103,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             .map(|(p, vector)| ChunkInput {
                 text: (*p).to_owned(),
                 vector,
+                valid: Valid::default(),
             })
             .collect();
         let meta = DocumentMeta {

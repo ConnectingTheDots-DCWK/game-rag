@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 7247eba75ef941f0dd4a811b2843cb7457a3f68c852d67666947f6485a45af64 # shrinks to docs = [([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: Some(8), to: None })], []), ([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: None, to: None })], [])], loaded = [false, false, false, false, false, false], now = 0, q = 0
+cc 47ead0893e2fe59125cca91808a6a71637655c043a84c3895c5399f1388b2994 # shrinks to docs = [([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: Some(3), to: None })], []), ([(0, Valid { from: None, to: None })], [5])], loaded = [false, false, false, false, true, true], now = 0, q = 0
+cc d30deb2b7270cc298a53df78eeb4fbebb0881e0305fe917c5442a9618dc68cf4 # shrinks to docs = [([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: None, to: None })], []), ([(0, Valid { from: Some(3), to: None })], []), ([(0, Valid { from: None, to: None })], [])], loaded = [false, false, false, false, false, false], now = 0, q = 0

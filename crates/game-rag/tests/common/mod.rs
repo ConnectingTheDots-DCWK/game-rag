@@ -3,7 +3,7 @@
 // dims it builds are far under any cast's limit.
 #![allow(dead_code, unreachable_pub, clippy::cast_possible_truncation)]
 
-use game_rag::{ChunkInput, DocId, DocumentMeta, ModelInfo, PackWriter};
+use game_rag::{ChunkInput, DocId, DocumentMeta, ModelInfo, PackWriter, Valid};
 
 pub fn model(dim: u32) -> ModelInfo {
     ModelInfo {
@@ -51,6 +51,7 @@ pub fn pack(dim: u32, docs: u128, chunks: impl Fn(u128) -> usize) -> Vec<u8> {
             .map(|c| ChunkInput {
                 text: format!("doc {d} chunk {c}"),
                 vector: vector((d as u64) << 16 | c as u64, dim as usize),
+                valid: Valid::default(),
             })
             .collect();
         w.add(meta(d), chunks).unwrap();

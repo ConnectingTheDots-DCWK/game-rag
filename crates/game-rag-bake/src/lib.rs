@@ -16,7 +16,7 @@ use docling::chunker::{ChunkTokenizer, HybridChunker, contextualize};
 use docling::{DocumentConverter, InputFormat, SourceDocument};
 use game_rag::{
     ChunkInput, Converted, DocId, DocumentMeta, Embedder, Kind, ModelSpec, OnnxEmbedder,
-    PackWriter, convert_to_ort,
+    PackWriter, Valid, convert_to_ort,
 };
 use serde::Deserialize;
 
@@ -335,6 +335,7 @@ pub fn bake<M: Model>(
                     .map(|((text, _), vector)| ChunkInput {
                         text: text.clone(),
                         vector,
+                        valid: Valid::default(),
                     }),
             );
         }

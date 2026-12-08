@@ -12,7 +12,7 @@
 //! ones it has loaded. A search sees only what its scope has loaded.
 //!
 //! ```
-//! use game_rag::{ChunkInput, DocId, DocumentMeta, ModelInfo, Pack, PackWriter, Rag};
+//! use game_rag::{ChunkInput, DocId, DocumentMeta, ModelInfo, Pack, PackWriter, Rag, Valid};
 //!
 //! let model = ModelInfo {
 //!     id: "toy".into(), digest: "0".into(), dim: 4,
@@ -24,7 +24,7 @@
 //! for (id, title, v) in [(forge, "The forge", [1.0, 0.0, 0.0, 0.0]),
 //!                        (crypt, "The crypt", [0.0, 1.0, 0.0, 0.0])] {
 //!     let meta = DocumentMeta { id, title: title.into(), importance: 0.0, story_time: None, links: vec![] };
-//!     writer.add(meta, vec![ChunkInput { text: title.into(), vector: v.to_vec() }])?;
+//!     writer.add(meta, vec![ChunkInput { text: title.into(), vector: v.to_vec(), valid: Valid::default() }])?;
 //! }
 //!
 //! let mut rag = Rag::new();
@@ -61,7 +61,7 @@ pub use embed::{Embedder, Kind};
 pub use error::Error;
 #[cfg(feature = "templates")]
 pub use format::{DEFAULT_REMEMBERING, DEFAULT_TEMPLATE, Format, Prompt};
-pub use pack::{ChunkInput, DocumentMeta, FORMAT_VERSION, ModelInfo, Pack, PackWriter};
+pub use pack::{ChunkInput, DocumentMeta, FORMAT_VERSION, ModelInfo, Pack, PackWriter, Valid};
 pub use rag::{DEFAULT_BUDGET, Hit, Memory, NOVELTY_MEMORY, Rag, ScopeId};
 pub use score::{Explanation, Query, Retrieval, Scored, Scorer, Unreached, Weights};
 #[cfg(feature = "tokenizer")]

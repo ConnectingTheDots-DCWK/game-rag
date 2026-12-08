@@ -36,6 +36,8 @@ pub enum Error {
     },
     /// A vector holds a NaN or an infinity, or is all zeros.
     InvalidVector(DocId),
+    /// A chunk's interval does not begin before it ends.
+    InvalidInterval(DocId),
     /// A query vector holds a NaN or an infinity, or is all zeros.
     InvalidQuery,
     /// A document with no chunks: there would be nothing to retrieve.
@@ -97,6 +99,10 @@ impl fmt::Display for Error {
             Self::InvalidVector(id) => write!(
                 f,
                 "document {id} has a vector that is not finite, or is zero"
+            ),
+            Self::InvalidInterval(id) => write!(
+                f,
+                "document {id} has a chunk whose interval does not begin before it ends"
             ),
             Self::InvalidQuery => write!(f, "the query vector is not finite, or is zero"),
             Self::EmptyDocument(id) => write!(f, "document {id} has no chunks"),

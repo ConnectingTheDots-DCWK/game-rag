@@ -6,11 +6,18 @@
 //! all of them and by one that loaded 5%. A regression shows as a departure
 //! from the spike's exact-i8 numbers on the same machine; re-scoring in f32
 //! adds a little on top of them.
+//!
+//! Each document begins at a story time from 0 to 99, and `retrieve` is
+//! also asked at 99, when all have begun, which is the time filter's own
+//! cost, and at 50, when half have (ADR
+//! *what-has-not-happened-is-not-retrieved*).
 
 use std::hint::black_box;
 
 use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
-use game_rag::{ChunkInput, DocId, DocumentMeta, ModelInfo, Pack, PackWriter, Query, Rag, ScopeId};
+use game_rag::{
+    ChunkInput, DocId, DocumentMeta, ModelInfo, Pack, PackWriter, Query, Rag, ScopeId, Valid,
+};
 
 const DIM: usize = 384;
 const DIM_U32: u32 = 384;
@@ -64,10 +71,15 @@ fn setup(chunks: usize) -> (Rag, ScopeId, ScopeId) {
             story_time: None,
             links: vec![],
         };
+        let valid = Valid {
+            from: Some(i64::try_from(d % 100).unwrap()),
+            to: None,
+        };
         let cs = (0..CHUNKS_PER_DOC)
             .map(|c| ChunkInput {
                 text: words((d * CHUNKS_PER_DOC + c) as u64, 60),
                 vector: vector((d * CHUNKS_PER_DOC + c) as u64),
+                valid,
             })
             .collect();
         w.add(meta, cs).unwrap();
@@ -113,7 +125,17 @@ fn retrieve(c: &mut Criterion) {
         .collect();
     for chunks in [10_000, 100_000] {
         let (rag, all, few) = setup(chunks);
-        for (label, scope) in [("100%", all), ("5%, 95% unreached", few)] {
+        for (label, scope, now) in [
+            ("100%", all, None),
+            ("100%, at a now all has reached", all, Some(99)),
+            ("100%, at a now half has reached", all, Some(50)),
+            ("5%, 95% unreached", few, None),
+            (
+                "5%, 95% unreached, at a now half has reached",
+                few,
+                Some(50),
+            ),
+        ] {
             group.bench_with_input(BenchmarkId::new(label, chunks), &scope, |b, &scope| {
                 let mut i = 0;
                 b.iter(|| {
@@ -123,6 +145,7 @@ fn retrieve(c: &mut Criterion) {
                         text,
                         embedding,
                         k: 10,
+                        now,
                         unreached: 3,
                         ..Query::default()
                     };
