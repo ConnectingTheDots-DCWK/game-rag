@@ -6,9 +6,11 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import eras  # noqa: E402
 import generate  # noqa: E402
 import judge  # noqa: E402
 import review  # noqa: E402
+import timeline  # noqa: E402
 
 
 def q(qid, text="Where does the Jarl of Whiterun hold court?", relevant=None, **extra):
@@ -418,6 +420,256 @@ class Hops(unittest.TestCase):
                               bad)
         self.assertIsNone(generate.hop_question(None, self.FIRST, self.SECOND))
 
+
+
+class Eras(unittest.TestCase):
+    def test_a_date_is_years_since_the_first_era_began(self):
+        self.assertEqual([eras.parse(d) for d in ("1E 1", "1E 2920", "2E 1", "3E 433", "4E 201",
+                                                  "3E433", "ME 2500")],
+                         [1, 2920, 2921, 4249, 4450, 4249, -2500])
+
+    def test_a_year_its_era_did_not_have_or_anything_else_is_not_a_date(self):
+        for text in ("3E 434", "2E 897", "1E 0", "ME 0", "5E 1", "3E 433 onwards", "", None):
+            self.assertIsNone(eras.parse(text), text)
+
+    def test_format_writes_back_what_parse_reads(self):
+        for d in ("ME 2500", "1E 1", "1E 2920", "2E 1", "2E 896", "3E 1", "3E 433", "4E 201"):
+            self.assertEqual(eras.format(eras.parse(d)), d)
+        # The year between ME 1 and 1E 1, which no date names.
+        self.assertEqual(eras.format(0), "ME 0")
+
+    def test_written_finds_the_year_in_either_spacing(self):
+        self.assertTrue(eras.written(4249, "ended in 3E433 with Martin"))
+        self.assertFalse(eras.written(4249, "ended in 3E 43 with Martin"))
+
+    def test_a_range_writes_its_era_once(self):
+        self.assertTrue(eras.written(4249 + 175, "a war fought from 4E 171 to 175 between"))
+        self.assertTrue(eras.written(4249 + 175, "4E 171–175"))
+        self.assertFalse(eras.written(4249 + 175, "in 4E 171, and 175 soldiers"))
+        self.assertFalse(eras.written(4249 + 175, "in 4E 171, 175 soldiers fell"))
+
+
+PAGE = ("# Septim Dynasty\n\nThe Septim Dynasty was founded by Tiber Septim in 2E 896.\n\n"
+        "It ended with the death of Martin Septim in 3E 433.\n\n## Septim Bloodline\n\n"
+        "Tiber Septim reigned from 2E 896 until 3E 38.")
+
+
+def reply(**kw):
+    return {"dated": True, "from": "2E 896",
+            "from_quote": "The Septim Dynasty was founded by Tiber Septim in 2E 896.",
+            "to": "3E 433", "to_quote": "It ended with the death of Martin Septim in 3E 433.",
+            "periods": [], **kw}
+
+
+class Timeline(unittest.TestCase):
+    def test_a_proposal_stands_on_dates_quoted_from_the_page(self):
+        self.assertEqual(timeline.outcome(reply(), PAGE),
+                         {"valid": {"from": 3816, "to": 4249}, "periods": []})
+
+    def test_a_date_not_in_its_quote_or_a_quote_not_on_the_page_is_invalid(self):
+        self.assertIsNone(timeline.outcome(reply(to="3E 432"), PAGE))
+        self.assertIsNone(timeline.outcome(reply(to_quote="It ended in 3E 433, with Martin."),
+                                           PAGE))
+        self.assertIsNone(timeline.outcome(reply(to="the end of the Third Era"), PAGE))
+
+    def test_a_span_that_ends_before_it_begins_is_invalid(self):
+        self.assertIsNone(timeline.outcome(reply(from_quote=reply()["to_quote"], **{"from": "3E 433"}),
+                                           PAGE))
+
+    def test_an_open_end_needs_no_quote_and_a_timeless_page_is_always_valid(self):
+        self.assertEqual(timeline.outcome(reply(to=None, to_quote=None), PAGE)["valid"],
+                         {"from": 3816, "to": None})
+        self.assertEqual(timeline.outcome({"dated": False}, PAGE),
+                         {"valid": {"from": None, "to": None}, "periods": []})
+        period = {"heading": "Septim Bloodline", "from": "2E 896",
+                  "from_quote": "Tiber Septim reigned from 2E 896 until 3E 38.", "to": None,
+                  "to_quote": None}
+        self.assertEqual(timeline.outcome({"dated": False, "periods": [period]}, PAGE)["periods"],
+                         [{"heading": "Septim Bloodline", "valid": {"from": 3816, "to": None}}])
+        self.assertIsNone(timeline.outcome(None, PAGE))
+        # A judge that calls the page undated is taken at its word.
+        self.assertEqual(timeline.outcome(reply(dated=False), PAGE)["valid"],
+                         {"from": None, "to": None})
+
+    def test_a_page_title_is_not_a_section(self):
+        self.assertEqual(timeline.headings(PAGE), ["Septim Bloodline"])
+
+    def test_a_period_names_a_heading_of_the_page_once(self):
+        period = {"heading": "Septim Bloodline", "from": "2E 896",
+                  "from_quote": "Tiber Septim reigned from 2E 896 until 3E 38.", "to": "3E 38",
+                  "to_quote": "Tiber Septim reigned from 2E 896 until 3E 38."}
+        got = timeline.outcome(reply(periods=[period]), PAGE)
+        self.assertEqual(got["periods"], [{"heading": "Septim Bloodline",
+                                           "valid": {"from": 3816, "to": 3854}}])
+        self.assertIsNone(timeline.outcome(reply(periods=[{**period, "heading": "Bloodline"}]),
+                                           PAGE))
+        self.assertIsNone(timeline.outcome(reply(periods=[period, period]), PAGE))
+
+    def test_what_is_shown_reads_back_as_the_same_proposal(self):
+        proposal = {"valid": {"from": 3816, "to": None},
+                    "periods": [{"heading": "Septim Bloodline", "valid": {"from": 3816, "to": 3854}}]}
+        line = timeline.show(proposal)
+        self.assertEqual(line, "2E 896 - ...; Septim Bloodline = 2E 896 - 3E 38")
+        self.assertEqual(timeline.read(line, ["Septim Bloodline"]), proposal)
+        self.assertEqual(timeline.read("... - 3E 433", [])["valid"], {"from": None, "to": 4249})
+        self.assertEqual(timeline.show(None), "invalid")
+
+    def test_a_typed_interval_that_is_not_one_says_why(self):
+        for line in ("2E 896", "2E 896 – 3E 999", "3E 433 – 2E 896", "2E 896 – …; Nope = … – …"):
+            self.assertIsInstance(timeline.read(line, ["Septim Bloodline"]), str, line)
+
+    def test_a_period_typed_where_the_page_interval_goes_says_so(self):
+        said = timeline.read("Septim Bloodline = 2E 896 – …; … – …", ["Septim Bloodline"])
+        self.assertIn("page's own interval comes first", said)
+        said = timeline.read("… – …; Septim = 2E 896 – …", ["Septim Bloodline", "Reign"])
+        self.assertIn("its sections: Septim Bloodline, Reign", said)
+        self.assertIn("its sections: none", timeline.read("… – …; Septim = … – …", []))
+
+    def test_plain_ascii_and_the_typographic_forms_read_alike(self):
+        self.assertEqual(timeline.read("2E 896 - ...", []), timeline.read("2E 896 — …", []))
+        self.assertEqual(timeline.read("2E 896 - ...", [])["valid"], {"from": 3816, "to": None})
+
+    def test_a_batch_decides_only_pages_nobody_has_and_says_what_it_did_not(self):
+        docs = {k: {"title": k, "text": PAGE, "path": f"en-US/{k}.md"} for k in "abcdef"}
+        person = {"valid": {"from": 1, "to": None}, "periods": []}
+        decisions = {"a": {"decided": person}, "b": {"judged": {"m": None}}}
+        made, problems = timeline.apply(
+            [{"key": "a", "interval": "timeless"},
+             {"key": "b", "interval": "2E 896 - 3E 433; Septim Bloodline = 2E 896 - 3E 38"},
+             {"key": "c", "interval": "timeless"},
+             {"key": "d", "interval": "Septim Bloodline = 2E 896 - 3E 38"},
+             {"key": "z", "interval": "timeless"}],
+            decisions, list("abcd"), docs, "claude")
+        self.assertEqual(set(made), {"b", "c"})
+        self.assertEqual(made["b"]["judged"], {"m": None})
+        self.assertEqual(made["b"]["by"], "claude")
+        self.assertEqual(made["b"]["decided"]["periods"],
+                         [{"heading": "Septim Bloodline", "valid": {"from": 3816, "to": 3854}}])
+        self.assertEqual(made["c"]["decided"], {"valid": {"from": None, "to": None}, "periods": []})
+        self.assertEqual([p.split(":")[0] for p in problems], ["a", "d", "z"])
+        self.assertIn("already decided", problems[0])
+        self.assertIn("comes first", problems[1])
+
+        decisions.update(made)
+        self.assertEqual(timeline.stats(decisions, list("abc"), judges=())[-2:],
+                         ["  by a person: 1", "  by claude: 2"])
+        shown = timeline.describe("b", docs, decisions, {"b": {"gemma4:31b": reply()}})
+        self.assertIn("sections: Septim Bloodline", shown)
+        self.assertTrue(shown[1].endswith("en-US/b.md"))
+        self.assertIn(f"{review.JUDGES[0]}: {timeline.NOT_ASKED}", shown)
+        self.assertIn("  from 2E 896: The Septim Dynasty was founded by Tiber Septim in 2E 896.",
+                      shown)
+        self.assertIn("  to 3E 433: It ended with the death of Martin Septim in 3E 433.", shown)
+        docs["c"]["text"] = "# Bare\n\nNo sections."
+        self.assertIn("sections: none", timeline.describe("c", docs, decisions, {}))
+        self.assertEqual(shown[-1], "decided by claude: 2E 896 - 3E 433; "
+                                    "Septim Bloodline = 2E 896 - 3E 38")
+        self.assertEqual(timeline.describe("a", docs, decisions, {})[-1],
+                         "decided by a person: 1E 1 - ...")
+
+    def test_agreed_pages_come_first_and_decided_ones_not_at_all(self):
+        a = {"valid": {"from": 1, "to": None}, "periods": []}
+        b = {"valid": {"from": 2, "to": None}, "periods": []}
+        two = lambda x, y: {"judged": dict(zip(review.JUDGES, (x, y)))}  # noqa: E731
+        decisions = {"p": two(a, b), "q": two(a, a), "r": {**two(a, a), "decided": a},
+                     "s": two(None, None)}
+        self.assertEqual(timeline.queue(decisions, ["p", "q", "r", "s", "t"]), ["q", "p", "s", "t"])
+        self.assertIsNone(timeline.agreed(decisions["s"]))
+
+    def test_the_derived_manifest_dates_only_decided_pages(self):
+        docs = [{"key": "septim", "title": "S"}, {"key": "skyrim", "title": "K"},
+                {"key": "open", "title": "O"}]
+        chosen = {"valid": {"from": 3816, "to": 4249},
+                  "periods": [{"heading": "Bloodline", "valid": {"from": 3816, "to": None}}]}
+        decisions = {"septim": {"decided": chosen},
+                     "skyrim": {"judged": {"m": chosen}},
+                     "open": {"decided": {"valid": {"from": None, "to": None}, "periods": []}}}
+        got = timeline.derived(docs, decisions)
+        self.assertEqual([d.get("story_time") for d in got], [3816, None, None])
+        self.assertNotIn("story_time", got[2])
+        self.assertNotIn("valid", got[0])
+        got = timeline.derived(docs, decisions, valid=True)
+        self.assertEqual(got[0]["valid"], {"from": 3816, "to": 4249})
+        self.assertEqual(got[0]["periods"], [{"heading": ["Bloodline"], "valid": {"from": 3816}}])
+        self.assertEqual(got[2]["valid"], {})
+
+
+def chose(f, t, periods=()):
+    return {"decided": {"valid": {"from": f, "to": t},
+                        "periods": [{"heading": h, "valid": {"from": a, "to": b}}
+                                    for h, a, b in periods]}}
+
+
+class Suite(unittest.TestCase):
+    def test_a_question_two_members_answer_is_named(self):
+        qs = [{"id": "one", "relevant": {"a": 2, "b": 0}},
+              {"id": "two", "relevant": {"a": 2, "b": 2, "c": 0}}]
+        self.assertEqual(timeline.shared(qs), ["two"])
+
+    DECISIONS = {"reman": chose(100, 400), "septim": chose(400, 700), "mede": chose(700, None),
+                 "war": chose(650, 660), "always": chose(None, None),
+                 "city": chose(None, None, [("Reign", 690, None)]),
+                 "later-only": chose(None, None, [("Reign", 690, None)]) | {"decided": {
+                     "valid": {"from": 800, "to": None},
+                     "periods": [{"heading": "Reign", "valid": {"from": 690, "to": None}}]}},
+                 "long": chose(100, 2000),
+                 "unreviewed": {"judged": {"m": {"valid": {"from": 1, "to": None}, "periods": []}}}}
+
+    def test_a_page_begins_with_its_earliest_text(self):
+        self.assertEqual(timeline.earliest(self.DECISIONS["later-only"]["decided"]), 690)
+        self.assertIsNone(timeline.earliest(self.DECISIONS["city"]["decided"]))
+        self.assertEqual(timeline.future(680, self.DECISIONS), ["later-only", "mede"])
+        self.assertEqual(timeline.future(690, self.DECISIONS), ["mede"])
+
+    def test_a_member_holds_until_the_year_it_ends_not_through_it(self):
+        self.assertTrue(timeline.holds({"from": 100, "to": 400}, 100))
+        self.assertTrue(timeline.holds({"from": 100, "to": 400}, 399))
+        self.assertFalse(timeline.holds({"from": 100, "to": 400}, 400))
+        self.assertFalse(timeline.holds({"from": 100, "to": 400}, 99))
+
+    def test_moments_stay_inside_and_away_from_the_ends(self):
+        self.assertEqual(timeline.moments({"from": 100, "to": 400}), [200, 300])
+        self.assertEqual(timeline.moments({"from": 10, "to": 12}), [11])
+        self.assertEqual(timeline.moments({"from": None, "to": 400}), [333, 366])
+        self.assertEqual(timeline.moments({"from": 700, "to": None}, present=1000), [800, 900])
+        self.assertEqual(timeline.moments({"from": 700, "to": 4000}, present=1000), [800, 900])
+        self.assertEqual(timeline.moments({"from": None, "to": None}), [])
+        self.assertEqual(timeline.moments({"from": 1100, "to": None}, present=1000), [])
+
+    def test_the_member_true_at_now_is_the_answer_and_later_ones_are_future(self):
+        group = {"id": "dynasty", "members": ["reman", "septim", "mede", "nobody"]}
+        qs, missing = timeline.current([group], self.DECISIONS, lambda g: ["a", "b", "c"])
+        self.assertEqual(missing, ["nobody"])
+        at = {q["now"]: q for q in qs}
+        self.assertEqual(sorted(at)[:2], [200, 300])
+        self.assertEqual(at[200]["relevant"], {"reman": 2})
+        self.assertEqual(at[200]["future"], ["later-only", "mede", "septim", "war"])
+        self.assertEqual(at[500]["relevant"], {"reman": 0, "septim": 2})
+        self.assertEqual(at[500]["id"], "now:dynasty@1E 500")
+        self.assertEqual([q["text"] for q in qs][:4], ["a", "b", "c", "a"])
+        self.assertEqual(timeline.current([group], self.DECISIONS, lambda g: [])[0], [])
+
+    def test_a_past_question_is_asked_after_its_page_ended_and_before_the_present(self):
+        base = [q("reman", "Who founded the Reman line?"), q("mede"), q("septim"), q("long"),
+                q("scholar:septim", relevant={"septim": 2}),
+                q("hop:reman+war", relevant={"reman": 2, "war": 2}),
+                q("reman-war", relevant={"reman": 2, "war": 2})]
+        got = timeline.past(base, self.DECISIONS, present=1000)
+        self.assertEqual([g["id"] for g in got], ["past:reman", "past:septim"])
+        for g in got:
+            end = self.DECISIONS[g["id"][5:]]["decided"]["valid"]["to"]
+            self.assertTrue(end <= g["now"] < 1000)
+            self.assertEqual(g["future"], timeline.future(g["now"], self.DECISIONS))
+
+    def test_a_wording_naming_a_member_or_a_date_is_dropped(self):
+        self.assertEqual(timeline.worded(["Who sits on the Ruby Throne these days?",
+                                          "Does the Septim line still rule us?",
+                                          "Who has ruled since 3E 433, then?", "Who rules?",
+                                          "Which dynasty holds the throne right now?"],
+                                         {"intent": "which dynasty holds the throne",
+                                          "members": ["septim-dynasty"]}),
+                         ["Who sits on the Ruby Throne these days?",
+                          "Which dynasty holds the throne right now?"])
 
 if __name__ == "__main__":
     unittest.main()

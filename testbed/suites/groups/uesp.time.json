@@ -1,0 +1,104 @@
+[
+ {
+  "id": "empire-dynasty",
+  "intent": "which dynasty or line of rulers holds the throne of the empire in Cyrodiil",
+  "members": [
+   "reman-dynasty",
+   "akaviri-potentate",
+   "longhouse-emperors",
+   "septim-dynasty",
+   "mede-dynasty"
+  ]
+ },
+ {
+  "id": "cyrodiil-power",
+  "intent": "which empire rules Cyrodiil and the lands around it",
+  "members": [
+   "ayleid-empire",
+   "alessian-empire",
+   "second-empire",
+   "empire-of-cyrodiil-interregnum",
+   "third-empire"
+  ]
+ },
+ {
+  "id": "era",
+  "intent": "which era of the world's history it is",
+  "members": [
+   "dawn-era",
+   "merethic-era",
+   "third-era",
+   "fourth-era"
+  ]
+ },
+ {
+  "id": "skyrim-king",
+  "intent": "who is the High King or High Queen of Skyrim",
+  "members": [
+   "harald",
+   "wulfharth",
+   "olaf-one-eye",
+   "kjoric-the-white",
+   "torygg",
+   "elisif-the-fair"
+  ]
+ },
+ {
+  "id": "skyrim-power",
+  "intent": "what power or dynasty rules the Nords of Skyrim",
+  "members": [
+   "dragon-cult",
+   "first-empire-of-the-nords",
+   "skyrim-s-rule"
+  ]
+ },
+ {
+  "id": "war",
+  "intent": "which great war or conflict the land is caught up in",
+  "members": [
+   "the-dragon-war",
+   "war-of-succession",
+   "war-of-the-bend-r-mahk",
+   "three-banners-war",
+   "tiber-war",
+   "the-brothers-war",
+   "great-war",
+   "stormcloak-rebellion",
+   "the-aetherium-wars"
+  ]
+ },
+ {
+  "id": "summerset",
+  "intent": "what power governs the High Elves of the Summerset Isles",
+  "members": [
+   "kingdom-of-alinor",
+   "thalmor"
+  ]
+ },
+ {
+  "id": "elsweyr",
+  "intent": "what realm the Khajiit of Elsweyr live under",
+  "members": [
+   "anequina",
+   "pellitine",
+   "elsweyr-confederacy"
+  ]
+ },
+ {
+  "id": "high-rock",
+  "intent": "what power rules High Rock",
+  "members": [
+   "direnni-hegemony",
+   "kingdoms-of-high-rock",
+   "daggerfall-covenant"
+  ]
+ },
+ {
+  "id": "redguard-realm",
+  "intent": "what realm the Redguards and their ancestors live under",
+  "members": [
+   "yokudan-empire",
+   "kingdom-of-hammerfell"
+  ]
+ }
+]

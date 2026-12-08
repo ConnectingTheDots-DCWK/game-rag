@@ -1,0 +1,9112 @@
+{
+ "a-history-of-daggerfall": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4219,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "aetherium": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  }
+ },
+ "akavir": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  }
+ },
+ "akaviri-potentate": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 2920,
+     "to": 3350
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 2920,
+     "to": 3351
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": 2920,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": null,
+       "to": 3351
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 2920,
+    "to": 3350
+   },
+   "periods": [
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "aldmeri-dominion": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3500,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Aldmeri Dominion",
+      "valid": {
+       "from": 3500,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Aldmeri Dominion",
+      "valid": {
+       "from": 3750,
+       "to": 3816
+      }
+     },
+     {
+      "heading": "Third Aldmeri Dominion",
+      "valid": {
+       "from": 4271,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3500,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Aldmeri Dominion",
+      "valid": {
+       "from": 3500,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Aldmeri Dominion",
+      "valid": {
+       "from": 3750,
+       "to": 3816
+      }
+     },
+     {
+      "heading": "Third Aldmeri Dominion",
+      "valid": {
+       "from": 4271,
+       "to": null
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3500,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Aldmeri Dominion",
+     "valid": {
+      "from": 3500,
+      "to": null
+     }
+    },
+    {
+     "heading": "Second Aldmeri Dominion",
+     "valid": {
+      "from": 3750,
+      "to": 3816
+     }
+    },
+    {
+     "heading": "Third Aldmeri Dominion",
+     "valid": {
+      "from": 4271,
+      "to": null
+     }
+    }
+   ]
+  }
+ },
+ "alduin": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Return",
+     "valid": {
+      "from": 4450,
+      "to": null
+     }
+    }
+   ]
+  }
+ },
+ "alessian-empire": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 243,
+     "to": 2331
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 243,
+     "to": 2331
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 243,
+    "to": 2331
+   },
+   "periods": []
+  }
+ },
+ "alldimar": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 3502
+   },
+   "periods": []
+  }
+ },
+ "anequina": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 3229
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "annals-of-the-dragonguard": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 3488,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "arkngthamz": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 420,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "atlas-of-dragons": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3293,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3293,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3293,
+    "to": null
+   },
+   "periods": []
+  }
+ },
+ "atmora": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  }
+ },
+ "ayleid-empire": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 242
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": -900,
+     "to": 242
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 243
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "bards-college": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": null,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "before-the-ages-of-man": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": -2500,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "The Dawn Era",
+      "valid": {
+       "from": null,
+       "to": -2500
+      }
+     },
+     {
+      "heading": "The Merethic Era",
+      "valid": {
+       "from": -2500,
+       "to": -1
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": -2500,
+     "to": -1
+    },
+    "periods": [
+     {
+      "heading": "The Dawn Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Merethic Era",
+      "valid": {
+       "from": -2500,
+       "to": -1
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "The Dawn Era",
+     "valid": {
+      "from": null,
+      "to": -2500
+     }
+    },
+    {
+     "heading": "The Merethic Era",
+     "valid": {
+      "from": -2500,
+      "to": 1
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "bestiary": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  }
+ },
+ "biography-of-the-wolf-queen": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 3953,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "bjora": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3497,
+     "to": 3502
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "black-marsh": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Merethic Era",
+     "valid": {
+      "from": null,
+      "to": 1
+     }
+    },
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  }
+ },
+ "blackbone-isle": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "blacklight": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "blackreach": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early Eras",
+      "valid": {
+       "from": null,
+       "to": 700
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": null,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4307,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early Eras",
+     "valid": {
+      "from": null,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "bleakrock-isle": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "bloodfall": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4429,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "borgas": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 369
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 369,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 369
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "brief-history-of-the-empire": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 4215,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "bruma": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "caddach": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3479,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Governor of Markarth",
+      "valid": {
+       "from": 3479,
+       "to": 3497
+      }
+     },
+     {
+      "heading": "Ard of Markarth",
+      "valid": {
+       "from": 3497,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 3479,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Governor of Markarth",
+     "valid": {
+      "from": 3479,
+      "to": 3497
+     }
+    },
+    {
+     "heading": "Ard of Markarth",
+     "valid": {
+      "from": 3497,
+      "to": 3502
+     }
+    },
+    {
+     "heading": "The Gray Host",
+     "valid": {
+      "from": 3502,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "camlorn": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": 484,
+       "to": 3461
+      }
+     },
+     {
+      "heading": "Camlorn in the Daggerfall Covenant",
+      "valid": {
+       "from": 3461,
+       "to": 3502
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": null,
+      "to": 3461
+     }
+    },
+    {
+     "heading": "Camlorn in the Daggerfall Covenant",
+     "valid": {
+      "from": 3461,
+      "to": 3816
+     }
+    },
+    {
+     "heading": "Camlorn in the Third Empire",
+     "valid": {
+      "from": 3816,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "camorian-empire": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 2714
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "college-of-winterhold": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "coterie-of-organized-scholars": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "crafting-motif-4-nord-style": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3338,
+     "to": 3351
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3338,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "cyrodiil": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Merethic and First Eras",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Third Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Merethic and First Eras",
+     "valid": {
+      "from": null,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "daggerfall-covenant": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 3462,
+    "to": 3774
+   },
+   "periods": [
+    {
+     "heading": "First Daggerfall Covenant",
+     "valid": {
+      "from": 3462,
+      "to": 3486
+     }
+    },
+    {
+     "heading": "Greater Daggerfall Covenant",
+     "valid": {
+      "from": 3486,
+      "to": 3774
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "daggerfall-kingdom": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "darkwater-river": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dawnstar": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First and Second Era",
+      "valid": {
+       "from": 2920,
+       "to": null
+      }
+     },
+     {
+      "heading": "Third Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4415,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First and Second Era",
+      "valid": {
+       "from": 2920,
+       "to": 3452
+      }
+     },
+     {
+      "heading": "Third Era",
+      "valid": {
+       "from": null,
+       "to": 4243
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4415,
+       "to": 4450
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First and Second Era",
+     "valid": {
+      "from": 1,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "direnni-hegemony": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 355,
+     "to": 498
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 355,
+     "to": 498
+    },
+    "periods": [
+     {
+      "heading": "Rise to Power",
+      "valid": {
+       "from": 355,
+       "to": 477
+      }
+     },
+     {
+      "heading": "The Fall",
+      "valid": {
+       "from": 478,
+       "to": 498
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 355,
+    "to": 498
+   },
+   "periods": [
+    {
+     "heading": "Rise to Power",
+     "valid": {
+      "from": 355,
+      "to": 478
+     }
+    },
+    {
+     "heading": "The Fall",
+     "valid": {
+      "from": 478,
+      "to": 498
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dragon": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "There Be Dragons",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Prelude to Return",
+     "valid": {
+      "from": 4250,
+      "to": 4450
+     }
+    },
+    {
+     "heading": "The World-Eater Wakes",
+     "valid": {
+      "from": 4450,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dragon-bridge": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": 3502,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dragon-cult": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 140
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 140
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dragon-priest": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dragonguard": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 2703,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Origins and Early History",
+     "valid": {
+      "from": 2703,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "During the Interregnum",
+     "valid": {
+      "from": 2921,
+      "to": 3502
+     }
+    },
+    {
+     "heading": "Resurgence",
+     "valid": {
+      "from": 3502,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dragonstar": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "draugr": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dunmeth-pass": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dunstad-grove": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": null,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dwemer": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 700
+    },
+    "periods": [
+     {
+      "heading": "Dwemereth and Resdayn",
+      "valid": {
+       "from": null,
+       "to": 416
+      }
+     },
+     {
+      "heading": "Westward Migrations",
+      "valid": {
+       "from": 221,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 240,
+     "to": 700
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 700
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "dwemer-inquiries": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "eastern-skyrim": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3351,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3351,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3351,
+    "to": 3816
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "eastmarch": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "ebonheart-pact": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3492,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3492,
+     "to": 3502
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3492,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "eldergleam": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "elinhir": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "elisif-the-fair": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4450,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4450,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "elsweyr": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "The Sixteen Kingdoms",
+     "valid": {
+      "from": null,
+      "to": 2260
+     }
+    },
+    {
+     "heading": "The Two Kingdoms",
+     "valid": {
+      "from": 2260,
+      "to": 3229
+     }
+    },
+    {
+     "heading": "In the Second Empire",
+     "valid": {
+      "from": 2703,
+      "to": 3229
+     }
+    },
+    {
+     "heading": "The Formation of the Elsweyr Confederacy",
+     "valid": {
+      "from": 3229,
+      "to": 3480
+     }
+    },
+    {
+     "heading": "Outbreak of the Knahaten Flu",
+     "valid": {
+      "from": 3480,
+      "to": 3500
+     }
+    },
+    {
+     "heading": "In the First Aldmeri Dominion",
+     "valid": {
+      "from": 3500,
+      "to": 3816
+     }
+    },
+    {
+     "heading": "In the Third Empire",
+     "valid": {
+      "from": 3816,
+      "to": 4249
+     }
+    },
+    {
+     "heading": "After the Oblivion Crisis",
+     "valid": {
+      "from": 4249,
+      "to": 4347
+     }
+    },
+    {
+     "heading": "Void Nights and Great War",
+     "valid": {
+      "from": 4347,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "elsweyr-confederacy": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3229,
+     "to": 4364
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3229,
+     "to": 4364
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3229,
+    "to": 4364
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "eltheric-ocean": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "empire": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 243,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Alessian Empire",
+     "valid": {
+      "from": 243,
+      "to": 2331
+     }
+    },
+    {
+     "heading": "Second Empire",
+     "valid": {
+      "from": 2703,
+      "to": 3351
+     }
+    },
+    {
+     "heading": "Empire of Cyrodiil",
+     "valid": {
+      "from": 3351,
+      "to": 3774
+     }
+    },
+    {
+     "heading": "Third Empire",
+     "valid": {
+      "from": 3774,
+      "to": null
+     }
+    },
+    {
+     "heading": "Septim Dynasty",
+     "valid": {
+      "from": 3816,
+      "to": 4249
+     }
+    },
+    {
+     "heading": "Mede Dynasty",
+     "valid": {
+      "from": 4271,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "empire-of-cyrodiil-interregnum": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3350,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3350,
+     "to": 3502
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3350,
+    "to": 3503
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "evermore": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": 983,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 983,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 983,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "eye-of-magnus": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Merethic Era",
+     "valid": {
+      "from": null,
+      "to": 1
+     }
+    },
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4450,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "eyevea": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Restoration to Tamriel",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Creation",
+      "valid": {
+       "from": 2150,
+       "to": null
+      }
+     },
+     {
+      "heading": "Rediscovery of Scribing",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Restoration to Tamriel",
+     "valid": {
+      "from": 3502,
+      "to": null
+     }
+    },
+    {
+     "heading": "Rediscovery of Scribing",
+     "valid": {
+      "from": 3502,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "falkreath": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Foundation and Early Nordic History",
+      "valid": {
+       "from": null,
+       "to": 808
+      }
+     },
+     {
+      "heading": "Falkreath in the Second Era",
+      "valid": {
+       "from": 3351,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Falkreath in the Age of the Septims",
+      "valid": {
+       "from": null,
+       "to": 4249
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Falkreath in the Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3774
+     }
+    },
+    {
+     "heading": "Falkreath in the Age of the Septims",
+     "valid": {
+      "from": 3774,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "falkreath-hold": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": 478,
+       "to": 2703
+      }
+     },
+     {
+      "heading": "The Kingdom of Western Skyrim",
+      "valid": {
+       "from": 3351,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "The Siege of Falkreath Hold",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Falkreath in the Third Empire",
+      "valid": {
+       "from": 4249,
+       "to": null
+      }
+     },
+     {
+      "heading": "Falkreath in the Skyrim Civil War",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": 1,
+      "to": 3351
+     }
+    },
+    {
+     "heading": "The Kingdom of Western Skyrim",
+     "valid": {
+      "from": 3351,
+      "to": 3502
+     }
+    },
+    {
+     "heading": "The Siege of Falkreath Hold",
+     "valid": {
+      "from": 3502,
+      "to": 3774
+     }
+    },
+    {
+     "heading": "Falkreath in the Third Empire",
+     "valid": {
+      "from": 3774,
+      "to": 4450
+     }
+    },
+    {
+     "heading": "Falkreath in the Skyrim Civil War",
+     "valid": {
+      "from": 4450,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "falmer": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": null,
+       "to": 700
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": null,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "fang-lair": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "farrun": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "first-empire-of-the-nords": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 240,
+     "to": 420
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 240,
+     "to": 420
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 240,
+    "to": 420
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "five-songs-of-king-wulfharth": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 500,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 500,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "flaccus-terentius": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3498,
+     "to": 3501
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3498,
+     "to": 3501
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3498,
+    "to": 3501
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "forgotten-vale": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "fortress-of-ice": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": null,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "fourth-era": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4250,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Century",
+      "valid": {
+       "from": 4250,
+       "to": 4347
+      }
+     },
+     {
+      "heading": "Second Century",
+      "valid": {
+       "from": 4349,
+       "to": 4444
+      }
+     },
+     {
+      "heading": "Third Century",
+      "valid": {
+       "from": 4449,
+       "to": 4455
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4250,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Century",
+      "valid": {
+       "from": 4250,
+       "to": 4347
+      }
+     },
+     {
+      "heading": "Second Century",
+      "valid": {
+       "from": 4349,
+       "to": 4444
+      }
+     },
+     {
+      "heading": "Third Century",
+      "valid": {
+       "from": 4449,
+       "to": 4455
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4250,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Century",
+     "valid": {
+      "from": 4250,
+      "to": 4349
+     }
+    },
+    {
+     "heading": "Second Century",
+     "valid": {
+      "from": 4349,
+      "to": 4449
+     }
+    },
+    {
+     "heading": "Third Century",
+     "valid": {
+      "from": 4449,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "freydis": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3351,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3351,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3351,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "frontier-conquest": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4160,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4160,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4160,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "frozen-coast": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "giant": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "giant-s-tooth": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "gray-host": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": null,
+       "to": 1029
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 1029,
+     "to": 3502
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": 1029,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "grayhome": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": null,
+       "to": 1029
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": null,
+       "to": 3502
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 1029,
+     "to": 3502
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": 1029,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": null,
+       "to": 3502
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "great-war": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4420,
+     "to": 4424
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4420,
+     "to": 4424
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4420,
+    "to": 4424
+   },
+   "periods": [
+    {
+     "heading": "The War",
+     "valid": {
+      "from": 4420,
+      "to": 4424
+     }
+    },
+    {
+     "heading": "The White-Gold Concordat",
+     "valid": {
+      "from": 4424,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "haafingar": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "hagraven": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "harald": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 143,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 143,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": 113,
+       "to": 140
+      }
+     },
+     {
+      "heading": "The Consolidation of Skyrim",
+      "valid": {
+       "from": 143,
+       "to": 184
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 143,
+    "to": 221
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "heljarchen": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 4450
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 4450
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "herne-island": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "hero": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "high-rock": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "hjaalmarch": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "hoag-merkiller": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 482
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 461,
+     "to": 482
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 478,
+    "to": 482
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "icereach": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": null,
+       "to": 3502
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "icereach-coven": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Ancient Past",
+      "valid": {
+       "from": null,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Dark Heart of Skyrim",
+      "valid": {
+       "from": 3497,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3497,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Ancient Past",
+      "valid": {
+       "from": null,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Longhouse Emperors",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Dark Heart of Skyrim",
+      "valid": {
+       "from": 3497,
+       "to": null
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Dark Heart of Skyrim",
+     "valid": {
+      "from": 3497,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "imperial": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "imperial-geographical-society": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3493,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "interregnum": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3350,
+     "to": 3774
+    },
+    "periods": [
+     {
+      "heading": "Age of Heroes",
+      "valid": {
+       "from": 3461,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Rise of the Third Empire",
+      "valid": {
+       "from": 3772,
+       "to": 3774
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3350,
+     "to": 3774
+    },
+    "periods": [
+     {
+      "heading": "Age of Heroes",
+      "valid": {
+       "from": 3461,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Rise of the Third Empire",
+      "valid": {
+       "from": 3772,
+       "to": 3774
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3350,
+    "to": 3774
+   },
+   "periods": [
+    {
+     "heading": "Age of Heroes",
+     "valid": {
+      "from": 3421,
+      "to": 3772
+     }
+    },
+    {
+     "heading": "Rise of the Third Empire",
+     "valid": {
+      "from": 3772,
+      "to": 3774
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "irthvyd": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 3502
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "ivarstead": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "jagged-crown": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 143,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "jehanna": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3784,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "jerall-mountains": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "jorunn": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3466,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Before Three Banners War",
+      "valid": {
+       "from": 3466,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Three Banners War",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Dark Heart of Skyrim",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Ascendant Order",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3466,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Before Three Banners War",
+      "valid": {
+       "from": 3492,
+       "to": null
+      }
+     },
+     {
+      "heading": "Three Banners War",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Dark Heart of Skyrim",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Ascendant Order",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3492,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "jorunn-the-skald-king-book": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3466,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3466,
+     "to": 3492
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3492,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "karthald": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3497,
+     "to": 3502
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3497,
+     "to": 3502
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3497,
+    "to": 3502
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "karthwasten": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3410,
+       "to": 3502
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "karthwatch": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3497,
+     "to": 3502
+    },
+    "periods": [
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3497,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3497,
+     "to": 3502
+    },
+    "periods": [
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3497,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3497,
+    "to": 3502
+   },
+   "periods": [
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 3497,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "kingdom-of-alinor": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 4271
+   },
+   "periods": []
+  },
+  "by": "claude-opus-5-5"
+ },
+ "kingdom-of-black-marsh": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": null,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "kingdom-of-hammerfell": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3350,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Interregnum",
+      "valid": {
+       "from": 3350,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Tiber War",
+      "valid": {
+       "from": null,
+       "to": 3784
+      }
+     },
+     {
+      "heading": "Third and Fourth Eras",
+      "valid": {
+       "from": 4212,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3350,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Interregnum",
+      "valid": {
+       "from": 3350,
+       "to": 3784
+      }
+     },
+     {
+      "heading": "The Tiber War",
+      "valid": {
+       "from": 3782,
+       "to": 3784
+      }
+     },
+     {
+      "heading": "Third and Fourth Eras",
+      "valid": {
+       "from": 4212,
+       "to": 4429
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3350,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Interregnum",
+     "valid": {
+      "from": 3350,
+      "to": 3782
+     }
+    },
+    {
+     "heading": "The Tiber War",
+     "valid": {
+      "from": 3782,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third and Fourth Eras",
+     "valid": {
+      "from": 3817,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "kingdoms-of-high-rock": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": 500,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3221,
+       "to": null
+      }
+     },
+     {
+      "heading": "Third Era",
+      "valid": {
+       "from": 4063,
+       "to": null
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 498,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 498,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "kjoric-the-white": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 461,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 452,
+    "to": 478
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "kragen": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 700
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 416,
+     "to": 700
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 700
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "labyrinthian": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Merethic Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Third Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Merethic Era",
+     "valid": {
+      "from": null,
+      "to": 1
+     }
+    },
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "lefthand-empire": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 785
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 1
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "logrolf": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 3351
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3351,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 3351
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "longhouse-emperors": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3453,
+     "to": 3497
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3453,
+     "to": 3497
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3453,
+    "to": 3497
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "lyg": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "mabjaarn-flame-hair": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 3492
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3466,
+     "to": 3492
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 3492
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "mannimarco": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3150,
+     "to": 4249
+    },
+    "periods": [
+     {
+      "heading": "The Soulburst",
+      "valid": {
+       "from": 3496,
+       "to": 3500
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3150,
+     "to": 4249
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "The Attack on the Mages Guild",
+     "valid": {
+      "from": 4249,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "markarth": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": null,
+       "to": 700
+      }
+     },
+     {
+      "heading": "Markarth & the Empires of Cyrodiil",
+      "valid": {
+       "from": 1033,
+       "to": 2331
+      }
+     },
+     {
+      "heading": "The Black Drakes of the Reach & the Ard of Markarth",
+      "valid": {
+       "from": 3453,
+       "to": null
+      }
+     },
+     {
+      "heading": "Markarth and the Dark Heart Prophecy",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Markarth in the Third Empire",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Forsworn Uprising & the Great War Aftermath",
+      "valid": {
+       "from": 4423,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Forsworn Conspiracy",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": 1,
+      "to": 1033
+     }
+    },
+    {
+     "heading": "Markarth & the Empires of Cyrodiil",
+     "valid": {
+      "from": 1033,
+      "to": 3453
+     }
+    },
+    {
+     "heading": "The Black Drakes of the Reach & the Ard of Markarth",
+     "valid": {
+      "from": 3453,
+      "to": 3502
+     }
+    },
+    {
+     "heading": "Markarth and the Dark Heart Prophecy",
+     "valid": {
+      "from": 3502,
+      "to": 3784
+     }
+    },
+    {
+     "heading": "Markarth in the Third Empire",
+     "valid": {
+      "from": 3784,
+      "to": 4423
+     }
+    },
+    {
+     "heading": "The Forsworn Uprising & the Great War Aftermath",
+     "valid": {
+      "from": 4423,
+      "to": 4450
+     }
+    },
+    {
+     "heading": "The Forsworn Conspiracy",
+     "valid": {
+      "from": 4450,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "mede-dynasty": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4271,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4271,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4271,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "merethic-era": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": -2500,
+     "to": -1
+    },
+    "periods": [
+     {
+      "heading": "Early Merethic Era",
+      "valid": {
+       "from": -2500,
+       "to": null
+      }
+     },
+     {
+      "heading": "Late Merethic Era",
+      "valid": {
+       "from": -1000,
+       "to": -1
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": -2500,
+     "to": -1
+    },
+    "periods": [
+     {
+      "heading": "Early Merethic Era",
+      "valid": {
+       "from": -2500,
+       "to": null
+      }
+     },
+     {
+      "heading": "Middle Merethic Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Late Middle Merethic Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "Late Merethic Era",
+      "valid": {
+       "from": -1000,
+       "to": -1
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": -2500,
+    "to": 1
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "moot": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 184,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "The Great Moot",
+      "valid": {
+       "from": 3492,
+       "to": 3502
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 184,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": 184,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Great Moot",
+      "valid": {
+       "from": 3492,
+       "to": null
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "The Great Moot",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "mor-khazgur": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "morrowind": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Resdayn",
+     "valid": {
+      "from": null,
+      "to": 668
+     }
+    },
+    {
+     "heading": "Tribunal Morrowind",
+     "valid": {
+      "from": 668,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "The Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "nord": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Under the Third Empire",
+     "valid": {
+      "from": 3816,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "The Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "northpoint": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": 1029,
+       "to": null
+      }
+     },
+     {
+      "heading": "Northpoint in the Interregnum",
+      "valid": {
+       "from": null,
+       "to": 3502
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": null,
+      "to": 3350
+     }
+    },
+    {
+     "heading": "Northpoint in the Interregnum",
+     "valid": {
+      "from": 3350,
+      "to": 3816
+     }
+    },
+    {
+     "heading": "Northpoint in the Third Empire",
+     "valid": {
+      "from": 3816,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "nurnhilde": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3492,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 3492,
+    "to": 3493
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "of-crossed-daggers": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4347,
+     "to": 4378
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4429,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "olaf-one-eye": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 420,
+     "to": 452
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 420,
+     "to": 452
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 420,
+    "to": 452
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "old-hroldan": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": null,
+       "to": 3502
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": 1,
+      "to": 3729
+     }
+    },
+    {
+     "heading": "The Sack of Old Hroldan and onward",
+     "valid": {
+      "from": 3729,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "olenveld": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "orsinium": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "The First Orsinium",
+      "valid": {
+       "from": null,
+       "to": 980
+      }
+     },
+     {
+      "heading": "The Siege of Orsinium",
+      "valid": {
+       "from": 950,
+       "to": 980
+      }
+     },
+     {
+      "heading": "From Imperial Recognition to Dispersal",
+      "valid": {
+       "from": null,
+       "to": 3351
+      }
+     },
+     {
+      "heading": "King Kurog's Orsinium",
+      "valid": {
+       "from": 3486,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Nova Orsinium",
+      "valid": {
+       "from": 4215,
+       "to": null
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": null,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "The First Orsinium",
+     "valid": {
+      "from": null,
+      "to": 950
+     }
+    },
+    {
+     "heading": "The Siege of Orsinium",
+     "valid": {
+      "from": 950,
+      "to": 980
+     }
+    },
+    {
+     "heading": "From Imperial Recognition to Dispersal",
+     "valid": {
+      "from": 980,
+      "to": 3486
+     }
+    },
+    {
+     "heading": "King Kurog's Orsinium",
+     "valid": {
+      "from": 3486,
+      "to": 4215
+     }
+    },
+    {
+     "heading": "Nova Orsinium",
+     "valid": {
+      "from": 4215,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "padomaic-ocean": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "pale-pass": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Battle of Pale Pass",
+      "valid": {
+       "from": 2703,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": null,
+       "to": 3498
+      }
+     },
+     {
+      "heading": "Third Era",
+      "valid": {
+       "from": 4178,
+       "to": 4249
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4431,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Battle of Pale Pass",
+     "valid": {
+      "from": 2703,
+      "to": 2921
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "pellitine": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 3229
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 2260,
+     "to": 4364
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 2260,
+    "to": 3229
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "pocket-guide-to-the-empire-1st-edition-high-rock": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "pocket-guide-to-the-empire-1st-edition-skyrim": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "pyandonea": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "reachmen": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early Society",
+     "valid": {
+      "from": null,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "The Longhouse Emperors",
+     "valid": {
+      "from": 2921,
+      "to": 3721
+     }
+    },
+    {
+     "heading": "Battle of Old Hrol'dan",
+     "valid": {
+      "from": 3721,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "The Forsworn Uprising",
+     "valid": {
+      "from": 4423,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "red-mountain": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Battle of Red Mountain",
+      "valid": {
+       "from": 700,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3802,
+       "to": null
+      }
+     },
+     {
+      "heading": "Third Era",
+      "valid": {
+       "from": null,
+       "to": 4243
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4254,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Battle of Red Mountain",
+     "valid": {
+      "from": null,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "red-year": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4254,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4254,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4254,
+    "to": 4255
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "reman": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 2703,
+     "to": 2762
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 2703,
+     "to": 2762
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 2703,
+    "to": 2762
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "reman-dynasty": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 2703,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 2703,
+     "to": 2920
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 2703,
+    "to": 2920
+   },
+   "periods": []
+  },
+  "by": "claude-opus-5-5"
+ },
+ "riften": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3492,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4347,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "rislav-the-righteous": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 478,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "roleke": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 3502
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "rourken": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 420,
+     "to": 700
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 420,
+     "to": 700
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": 420,
+       "to": 700
+      }
+     },
+     {
+      "heading": "Post-Disappearance and Legacy",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 700
+   },
+   "periods": [
+    {
+     "heading": "Post-Disappearance and Legacy",
+     "valid": {
+      "from": 700,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "sea-of-ghosts": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "second-empire": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 2703,
+     "to": 3351
+    },
+    "periods": [
+     {
+      "heading": "Reman Dynasty",
+      "valid": {
+       "from": 2703,
+       "to": 2920
+      }
+     },
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": null,
+       "to": 2920
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3203,
+       "to": 3351
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 2703,
+     "to": 3351
+    },
+    "periods": [
+     {
+      "heading": "Reman Dynasty",
+      "valid": {
+       "from": 2703,
+       "to": 2920
+      }
+     },
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": 2920,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3203,
+       "to": 3351
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 2703,
+    "to": 3351
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "septim-dynasty": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3816,
+     "to": 4249
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3816,
+     "to": 4249
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3816,
+    "to": 4249
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "shalidor": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 68,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "shornhelm": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Shornhelm's Early History",
+      "valid": {
+       "from": 668,
+       "to": 3351
+      }
+     },
+     {
+      "heading": "Shornhelm in the Post-Reman Era",
+      "valid": {
+       "from": 3442,
+       "to": 3486
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Shornhelm's Early History",
+     "valid": {
+      "from": null,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Shornhelm in the Post-Reman Era",
+     "valid": {
+      "from": 2921,
+      "to": 3486
+     }
+    },
+    {
+     "heading": "King Ranser's Fury and Wrath",
+     "valid": {
+      "from": 3486,
+      "to": 3502
+     }
+    },
+    {
+     "heading": "Montclair's War and Shornhelm Divided",
+     "valid": {
+      "from": 3502,
+      "to": 3816
+     }
+    },
+    {
+     "heading": "Shornhelm in the Third Empire",
+     "valid": {
+      "from": 3816,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "sinderion": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4215,
+     "to": 4307
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4215,
+     "to": 4307
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 4307
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "sinderion-s-field-journal": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4307,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4307,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "skaal": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "sky-haven-temple": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 2801,
+     "to": 4450
+    },
+    "periods": [
+     {
+      "heading": "Alduin's Wall",
+      "valid": {
+       "from": 2801,
+       "to": 4450
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "skyforge": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "skyrim": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "slaughterfish": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "snow-elf": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "snow-elf-empire": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 140
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": 140
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 140
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "snowhawk": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 4214
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "solitude": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Solitude's Early History",
+      "valid": {
+       "from": 143,
+       "to": 533
+      }
+     },
+     {
+      "heading": "The Latter First Era and the Birth of Western Skyrim",
+      "valid": {
+       "from": 3351,
+       "to": 3485
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Clan Mantiarco, the Wolf-Queen, and the Mad King",
+     "valid": {
+      "from": 3817,
+      "to": 4117
+     }
+    },
+    {
+     "heading": "The Late-Third and Fourth Era",
+     "valid": {
+      "from": 4117,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "solstheim": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Merethic and First Era",
+      "valid": {
+       "from": null,
+       "to": 700
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": null,
+       "to": 3502
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Merethic and First Era",
+     "valid": {
+      "from": null,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "solstheim-ashlands": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4254,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4254,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4254,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "solstice-island": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "stirk": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "stonehills": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": null,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "stormcloak-rebellion": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4450,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4450,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4450,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "stros-m-kai": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": 420,
+       "to": 700
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     },
+     {
+      "heading": "Tiber War",
+      "valid": {
+       "from": 3782,
+       "to": 3784
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4429,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3782
+     }
+    },
+    {
+     "heading": "Tiber War",
+     "valid": {
+      "from": 3782,
+      "to": 3784
+     }
+    },
+    {
+     "heading": "Stros M'Kai Uprising",
+     "valid": {
+      "from": 3784,
+      "to": 3785
+     }
+    },
+    {
+     "heading": "First Treaty of Stros M'Kai",
+     "valid": {
+      "from": 3785,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "summerset-isles": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "sundered-hills": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "svana": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "svargrim": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3481,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3481,
+     "to": 3502
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3481,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "svartr": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3351,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3351,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3351,
+    "to": 3387
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "systres": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": 330,
+       "to": 2704
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 2931,
+       "to": 3502
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "taleon-mythmaker": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3351,
+     "to": 3500
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 3817
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "talos": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "tamriel": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early Eras",
+     "valid": {
+      "from": null,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "thalmor": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3500,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Aldmeri Dominion",
+      "valid": {
+       "from": 3500,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Aldmeri Dominion",
+      "valid": {
+       "from": 3750,
+       "to": null
+      }
+     },
+     {
+      "heading": "Rise",
+      "valid": {
+       "from": 4249,
+       "to": null
+      }
+     },
+     {
+      "heading": "Great War",
+      "valid": {
+       "from": 4420,
+       "to": 4429
+      }
+     },
+     {
+      "heading": "Rivercrest",
+      "valid": {
+       "from": 4429,
+       "to": null
+      }
+     },
+     {
+      "heading": "Skyrim Civil War",
+      "valid": {
+       "from": 4425,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3500,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Aldmeri Dominion",
+      "valid": {
+       "from": 3500,
+       "to": null
+      }
+     },
+     {
+      "heading": "Second Aldmeri Dominion",
+      "valid": {
+       "from": 3750,
+       "to": null
+      }
+     },
+     {
+      "heading": "Rise",
+      "valid": {
+       "from": 4271,
+       "to": null
+      }
+     },
+     {
+      "heading": "Great War",
+      "valid": {
+       "from": 4420,
+       "to": 4429
+      }
+     },
+     {
+      "heading": "Rivercrest",
+      "valid": {
+       "from": 4429,
+       "to": null
+      }
+     },
+     {
+      "heading": "Skyrim Civil War",
+      "valid": {
+       "from": 4425,
+       "to": 4450
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4271,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Aldmeri Dominion",
+     "valid": {
+      "from": 3500,
+      "to": 3750
+     }
+    },
+    {
+     "heading": "Second Aldmeri Dominion",
+     "valid": {
+      "from": 3750,
+      "to": 3816
+     }
+    },
+    {
+     "heading": "Rise",
+     "valid": {
+      "from": 4249,
+      "to": 4420
+     }
+    },
+    {
+     "heading": "Great War",
+     "valid": {
+      "from": 4420,
+      "to": 4429
+     }
+    },
+    {
+     "heading": "Rivercrest",
+     "valid": {
+      "from": 4429,
+      "to": 4450
+     }
+    },
+    {
+     "heading": "Skyrim Civil War",
+     "valid": {
+      "from": 4450,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "the-bear-of-markarth": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4423,
+     "to": 4425
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4425,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "the-brothers-war": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3492,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3492,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3492,
+    "to": 3493
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "the-crown-of-freydis": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3351,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "the-improved-emperor-s-guide-to-tamriel-skyrim": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3502,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "the-last-king-of-the-ayleids": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 482,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "the-legendary-sancre-tor": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 3772
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 240,
+     "to": 3772
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "the-pale": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": null,
+      "to": 1
+     }
+    },
+    {
+     "heading": "The Pale in the First and Second Eras",
+     "valid": {
+      "from": 1,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "The Pale and the Third Empire",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "The Fourth Era and onward",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "the-reach": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "the-rift": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": null,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "The Rift in the Second Era and the Akaviri Invasion",
+     "valid": {
+      "from": 2921,
+      "to": 3502
+     }
+    },
+    {
+     "heading": "The Worm Cult and Sinmur's return",
+     "valid": {
+      "from": 3502,
+      "to": 3816
+     }
+    },
+    {
+     "heading": "The Rift in the Third Empire",
+     "valid": {
+      "from": 3816,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "The Fourth Era and onwards",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "the-wolf-queen-v8": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3943,
+     "to": 3953
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3943,
+     "to": 3953
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3943,
+    "to": 3953
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "third-empire": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 3774,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Septim Dynasty",
+     "valid": {
+      "from": 3774,
+      "to": 4271
+     }
+    },
+    {
+     "heading": "Mede Dynasty",
+     "valid": {
+      "from": 4271,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "third-era": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 3817,
+    "to": 4250
+   },
+   "periods": [
+    {
+     "heading": "First Century",
+     "valid": {
+      "from": 3817,
+      "to": 3917
+     }
+    },
+    {
+     "heading": "Second Century",
+     "valid": {
+      "from": 3917,
+      "to": 4017
+     }
+    },
+    {
+     "heading": "Third Century",
+     "valid": {
+      "from": 4017,
+      "to": 4117
+     }
+    },
+    {
+     "heading": "Fourth Century",
+     "valid": {
+      "from": 4117,
+      "to": 4217
+     }
+    },
+    {
+     "heading": "Fifth Century",
+     "valid": {
+      "from": 4217,
+      "to": 4250
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "thras": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": null,
+      "to": 2200
+     }
+    },
+    {
+     "heading": "Post-Sinking and Rise",
+     "valid": {
+      "from": 2200,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "three-banners-war": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3500,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3500,
+     "to": 3502
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3500,
+    "to": 3503
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "throat-of-the-world": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Ancient History",
+     "valid": {
+      "from": null,
+      "to": 3492
+     }
+    },
+    {
+     "heading": "The Interregnum and beyond",
+     "valid": {
+      "from": 3492,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "tiber-septim": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3774,
+     "to": 3854
+    },
+    "periods": [
+     {
+      "heading": "Early Life",
+      "valid": {
+       "from": 3748,
+       "to": null
+      }
+     },
+     {
+      "heading": "Tiber War",
+      "valid": {
+       "from": 3774,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3774,
+     "to": 3854
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3774,
+    "to": 3854
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "tiber-war": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3772,
+     "to": 3816
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3772,
+     "to": 3816
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3772,
+    "to": 3816
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "torygg": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 4450
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": 4449,
+    "to": 4450
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "tsaesci-place": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "ulfric-stormcloak": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4410,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Background and the Great War",
+      "valid": {
+       "from": 4410,
+       "to": 4424
+      }
+     },
+     {
+      "heading": "The Markarth Incident",
+      "valid": {
+       "from": 4423,
+       "to": 4425
+      }
+     },
+     {
+      "heading": "Jarl of Windhelm",
+      "valid": {
+       "from": 4432,
+       "to": null
+      }
+     },
+     {
+      "heading": "Torygg's Death",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     },
+     {
+      "heading": "Skyrim Civil War",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4432,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4410,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "The Markarth Incident",
+     "valid": {
+      "from": 4423,
+      "to": 4432
+     }
+    },
+    {
+     "heading": "Jarl of Windhelm",
+     "valid": {
+      "from": 4432,
+      "to": 4450
+     }
+    },
+    {
+     "heading": "Torygg's Death",
+     "valid": {
+      "from": 4450,
+      "to": null
+     }
+    },
+    {
+     "heading": "Skyrim Civil War",
+     "valid": {
+      "from": 4450,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "underking": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3816,
+     "to": 4233
+    },
+    "periods": [
+     {
+      "heading": "The Warp in the West",
+      "valid": {
+       "from": 4217,
+       "to": 4233
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 4233
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "valenwood": {
+  "judged": {
+   "gemma4:31b": null,
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Merethic Era",
+     "valid": {
+      "from": null,
+      "to": 1
+     }
+    },
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "varieties-of-faith": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "velothi-mountains": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "volenfell": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": null,
+       "to": 700
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3502,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 420,
+     "to": 3502
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": 420,
+       "to": 700
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": null,
+       "to": 3502
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "vrage": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 222,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 222,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 222,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "war-of-succession": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 369,
+     "to": 420
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 369,
+     "to": 420
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 369,
+    "to": 420
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "war-of-the-bend-r-mahk": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 4213,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 4213,
+     "to": 4214
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 4213,
+    "to": 4215
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "wayrest-kingdom": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 1100,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": 1100,
+       "to": 2305
+      }
+     },
+     {
+      "heading": "Wayrest in the Second Era",
+      "valid": {
+       "from": null,
+       "to": 3483
+      }
+     },
+     {
+      "heading": "High King Emeric and the Daggerfall Covenant",
+      "valid": {
+       "from": 3483,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 1100,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": 1100,
+       "to": 2305
+      }
+     },
+     {
+      "heading": "Wayrest in the Second Era",
+      "valid": {
+       "from": 3030,
+       "to": 3481
+      }
+     },
+     {
+      "heading": "High King Emeric and the Daggerfall Covenant",
+      "valid": {
+       "from": 3483,
+       "to": null
+      }
+     },
+     {
+      "heading": "Wayrest and the Third Empire",
+      "valid": {
+       "from": 4009,
+       "to": 4018
+      }
+     },
+     {
+      "heading": "The House of Wayrest in the late Third Era",
+      "valid": {
+       "from": 4205,
+       "to": 4219
+      }
+     },
+     {
+      "heading": "The Heirs of Wayrest and Political Conspiracy",
+      "valid": {
+       "from": 4221,
+       "to": null
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 1100,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": 1100,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Wayrest in the Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3483
+     }
+    },
+    {
+     "heading": "High King Emeric and the Daggerfall Covenant",
+     "valid": {
+      "from": 3483,
+      "to": 3816
+     }
+    },
+    {
+     "heading": "Wayrest and the Third Empire",
+     "valid": {
+      "from": 3816,
+      "to": 4205
+     }
+    },
+    {
+     "heading": "The House of Wayrest in the late Third Era",
+     "valid": {
+      "from": 4205,
+      "to": 4221
+     }
+    },
+    {
+     "heading": "The Heirs of Wayrest and Political Conspiracy",
+     "valid": {
+      "from": 4221,
+      "to": 4233
+     }
+    },
+    {
+     "heading": "The Miracle of Peace and Onward",
+     "valid": {
+      "from": 4233,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "western-reach": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "History",
+      "valid": {
+       "from": 355,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "western-skyrim": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 3351,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 3351,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 3351,
+    "to": 3772
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "whiterun": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": null,
+       "to": 420
+      }
+     },
+     {
+      "heading": "Whiterun in the Second and Third Eras",
+      "valid": {
+       "from": 3351,
+       "to": null
+      }
+     },
+     {
+      "heading": "Jarl Balgruuf's reign and Onward",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Tale of the Jorrvaskr",
+     "valid": {
+      "from": null,
+      "to": 1
+     }
+    },
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Whiterun in the Second and Third Eras",
+     "valid": {
+      "from": 2921,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Jarl Balgruuf's reign and Onward",
+     "valid": {
+      "from": 4450,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "whiterun-hold": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "windhelm": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": 143,
+       "to": 420
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3351,
+       "to": 3502
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Merethic Era",
+      "valid": {
+       "from": null,
+       "to": null
+      }
+     },
+     {
+      "heading": "First Era",
+      "valid": {
+       "from": 143,
+       "to": 420
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3351,
+       "to": null
+      }
+     },
+     {
+      "heading": "Third Era",
+      "valid": {
+       "from": null,
+       "to": 4249
+      }
+     },
+     {
+      "heading": "Fourth Era",
+      "valid": {
+       "from": 4450,
+       "to": null
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Merethic Era",
+     "valid": {
+      "from": null,
+      "to": 1
+     }
+    },
+    {
+     "heading": "First Era",
+     "valid": {
+      "from": 1,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Third Era",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "Fourth Era",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "winterhold-city": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": null,
+       "to": 2805
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3104,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Winterhold in the Third Empire",
+      "valid": {
+       "from": null,
+       "to": 4249
+      }
+     },
+     {
+      "heading": "The Fourth Era and the Great Collapse",
+      "valid": {
+       "from": null,
+       "to": 4450
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 68,
+     "to": 4450
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": 68,
+       "to": 2805
+      }
+     },
+     {
+      "heading": "Second Era",
+      "valid": {
+       "from": 3104,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Winterhold in the Third Empire",
+      "valid": {
+       "from": 4243,
+       "to": 4249
+      }
+     },
+     {
+      "heading": "The Fourth Era and the Great Collapse",
+      "valid": {
+       "from": 4265,
+       "to": 4450
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": null,
+      "to": 2921
+     }
+    },
+    {
+     "heading": "Second Era",
+     "valid": {
+      "from": 2921,
+      "to": 3817
+     }
+    },
+    {
+     "heading": "Winterhold in the Third Empire",
+     "valid": {
+      "from": 3817,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "The Fourth Era and the Great Collapse",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "winterhold-region": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "Early History",
+      "valid": {
+       "from": 369,
+       "to": 3502
+      }
+     },
+     {
+      "heading": "Winterhold in the Third Empire",
+      "valid": {
+       "from": 3784,
+       "to": 4254
+      }
+     },
+     {
+      "heading": "The Fourth Era and onward",
+      "valid": {
+       "from": 4254,
+       "to": null
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "heading": "Proto-Humans and the Migration",
+     "valid": {
+      "from": null,
+      "to": 1
+     }
+    },
+    {
+     "heading": "Early History",
+     "valid": {
+      "from": 1,
+      "to": 3774
+     }
+    },
+    {
+     "heading": "Winterhold in the Third Empire",
+     "valid": {
+      "from": 3774,
+      "to": 4250
+     }
+    },
+    {
+     "heading": "The Fourth Era and onward",
+     "valid": {
+      "from": 4250,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "wulfharth": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": 480,
+     "to": null
+    },
+    "periods": [
+     {
+      "heading": "High King of Skyrim",
+      "valid": {
+       "from": 480,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Ash-King at Red Mountain",
+      "valid": {
+       "from": 668,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Grey Wind",
+      "valid": {
+       "from": 3492,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Underking",
+      "valid": {
+       "from": null,
+       "to": 3816
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 480,
+     "to": 3816
+    },
+    "periods": [
+     {
+      "heading": "High King of Skyrim",
+      "valid": {
+       "from": 480,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Ash-King at Red Mountain",
+      "valid": {
+       "from": 668,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Grey Wind",
+      "valid": {
+       "from": 3492,
+       "to": null
+      }
+     },
+     {
+      "heading": "The Underking",
+      "valid": {
+       "from": null,
+       "to": 3816
+      }
+     }
+    ]
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": 480,
+    "to": 668
+   },
+   "periods": [
+    {
+     "heading": "High King of Skyrim",
+     "valid": {
+      "from": 480,
+      "to": 668
+     }
+    },
+    {
+     "heading": "The Ash-King at Red Mountain",
+     "valid": {
+      "from": 668,
+      "to": 3492
+     }
+    },
+    {
+     "heading": "The Grey Wind",
+     "valid": {
+      "from": 3492,
+      "to": 3774
+     }
+    },
+    {
+     "heading": "The Underking",
+     "valid": {
+      "from": 3774,
+      "to": null
+     }
+    }
+   ]
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "yokuda": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 792
+    },
+    "periods": [
+     {
+      "heading": "Rule of the Na-Totambu",
+      "valid": {
+       "from": null,
+       "to": 376
+      }
+     }
+    ]
+   },
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "yokudan-empire": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 792
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": 376,
+     "to": 792
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 792
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "ysgramor": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 369
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 1
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "ysgramor-dynasty": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": 369
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": null
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": 369
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ },
+ "ysmir": {
+  "judged": {
+   "gemma4:31b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   },
+   "qwen3.8:27b": {
+    "valid": {
+     "from": null,
+     "to": null
+    },
+    "periods": []
+   }
+  },
+  "decided": {
+   "valid": {
+    "from": null,
+    "to": null
+   },
+   "periods": []
+  },
+  "by": "claude-sonnet-5-5"
+ }
+}
