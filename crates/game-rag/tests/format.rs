@@ -7,7 +7,7 @@ mod common;
 use common::{id, meta, model};
 use game_rag::{
     ChunkInput, DEFAULT_TEMPLATE, Error, Estimate, Explanation, Format, Pack, PackWriter, Rag,
-    Retrieval, Scored, TokenCounter, Unreached,
+    Retrieval, Scored, TokenCounter, Unreached, Valid,
 };
 
 /// A runtime with documents 1–5 open, titled "doc n". Formatting reads
@@ -20,6 +20,7 @@ fn rag() -> Rag {
             vec![ChunkInput {
                 text: format!("text {n}"),
                 vector: vec![1.0, 0.0],
+                valid: Valid::default(),
             }],
         )
         .unwrap();
@@ -35,6 +36,7 @@ fn hit(n: u128, text: &'static str, score: f32) -> Scored<'static> {
         doc: id(n),
         chunk: 0,
         text,
+        valid: Valid::default(),
         score,
         explanation: Explanation::default(),
     }
@@ -203,4 +205,30 @@ fn the_estimate_is_a_token_per_three_bytes_rounded_up() {
     assert_eq!(Estimate.count("abcd").unwrap(), 2);
     // A CJK character is three bytes: about a token each.
     assert_eq!(Estimate.count("鍛冶屋").unwrap(), 3);
+}
+
+#[test]
+fn a_template_sees_when_a_hit_is_true_and_none_where_it_is_open() {
+    let rag = rag();
+    let mut ended = hit(1, "The old king.", 0.9);
+    ended.valid = Valid {
+        from: Some(10),
+        to: Some(100),
+    };
+    let mut current = hit(2, "The land.", 0.5);
+    current.valid = Valid {
+        from: None,
+        to: Some(7),
+    };
+    let r = Retrieval {
+        hits: vec![ended, current],
+        unreached: vec![],
+    };
+    let f = Format::new(
+        "{% for h in hits %}{{ h.valid_from }}-{{ h.valid_to }};{% endfor %}",
+        "",
+    )
+    .unwrap();
+    let p = f.render(&rag, &r, &[], 1000, &Estimate).unwrap();
+    assert_eq!(p.text, "10-100;None-7;");
 }

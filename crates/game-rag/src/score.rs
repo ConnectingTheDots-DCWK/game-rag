@@ -8,7 +8,7 @@
 
 use std::fmt;
 
-use crate::DocId;
+use crate::{DocId, Valid};
 
 /// Turns a candidate's terms into its score. Higher ranks first.
 pub trait Scorer: fmt::Debug {
@@ -52,6 +52,12 @@ pub struct Weights {
     /// The same for a link followed backwards: a hit pulls in a document
     /// that links to it. 0 follows links forwards only.
     pub backlink: f32,
+    /// Multiplies the score of a chunk whose interval has ended at the
+    /// query's `now`, so a current fact outranks an ended one as relevant
+    /// (ADR *what-has-not-happened-is-not-retrieved*). Below 1 sinks it; 1
+    /// leaves it as it is. A negative score sinks by the same share of its
+    /// size, rather than rising as a product would.
+    pub ended: f32,
     /// The least summary similarity at which an accessible but unloaded
     /// document is reported as unreached. Model-dependent: e5's cosines
     /// sit high, so its useful range is roughly 0.8–0.9.
@@ -72,18 +78,24 @@ impl Default for Weights {
             link: 0.75,
             backlink: 0.75,
             unreached_threshold: 0.8,
+            ended: 1.0,
         }
     }
 }
 
 impl Scorer for Weights {
     fn score(&self, t: &Explanation) -> f32 {
-        self.dense * t.dense_norm
+        let sum = self.dense * t.dense_norm
             + self.lexical * t.lexical_norm
             + self.importance * t.importance
             + self.story * t.story
             - self.novelty * t.novelty
-            + self.boost * t.boost
+            + self.boost * t.boost;
+        if t.ended {
+            sum - (1.0 - self.ended) * sum.abs()
+        } else {
+            sum
+        }
     }
 }
 
@@ -113,6 +125,9 @@ pub struct Explanation {
     pub novelty: f32,
     /// The host's boost for the document in this query; 0 if none.
     pub boost: f32,
+    /// Whether the chunk's interval ended at or before the query's `now`:
+    /// it is retrieved as past (see [`Weights::ended`]).
+    pub ended: bool,
     /// Set when the chunk joined through a link from this document's hit,
     /// rather than on its own score.
     pub linked_from: Option<DocId>,
@@ -127,7 +142,9 @@ pub struct Query<'a> {
     pub embedding: &'a [f32],
     /// How many chunks to return.
     pub k: usize,
-    /// The story's present, in the units the packs' story times use.
+    /// The story's present, in the units the packs' story times and
+    /// intervals use. A chunk that has not begun by then is not retrieved,
+    /// and one that has ended is retrieved as past; `None` filters nothing.
     pub now: Option<i64>,
     /// Per-document boosts for this query, scaled by [`Weights::boost`].
     pub boosts: &'a [(DocId, f32)],
@@ -149,6 +166,8 @@ pub struct Scored<'a> {
     pub chunk: u32,
     /// Its text.
     pub text: &'a str,
+    /// When it is true in the world.
+    pub valid: Valid,
     /// The scorer's verdict.
     pub score: f32,
     /// Why.

@@ -127,3 +127,114 @@ fn game_rag_answers_the_scoped_elsenmar_suite_without_a_leak() {
     let written: serde_json::Value = serde_json::from_slice(&std::fs::read(&run).unwrap()).unwrap();
     assert_eq!(written.as_object().unwrap().len(), 27);
 }
+
+#[test]
+fn compare_reports_what_b_gains_over_a_on_the_chosen_queries() {
+    let dir = std::env::temp_dir().join(format!("game-rag-compare-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let write = |name: &str, text: &str| {
+        let p = dir.join(name);
+        std::fs::write(&p, text).unwrap();
+        p.to_string_lossy().into_owned()
+    };
+    let suite = write(
+        "suite.json",
+        r#"{ "name": "t", "corpus": ".", "cutoffs": [1],
+             "queries": [ { "id": "now:a", "text": "", "relevant": { "x": 2 }, "now": 5, "future": ["y"] },
+                          { "id": "now:b", "text": "", "relevant": { "x": 2 }, "now": 5, "future": ["y"] },
+                          { "id": "now:cannot", "text": "", "relevant": {}, "accessible": [] },
+                          { "id": "past:c", "text": "", "relevant": { "z": 2 } } ] }"#,
+    );
+    let a = write(
+        "a.json",
+        r#"{ "now:a": ["y", "x"], "now:b": ["y", "x"], "past:c": [] }"#,
+    );
+    let b = write(
+        "b.json",
+        r#"{ "now:a": ["x"], "now:b": ["x"], "past:c": ["q"] }"#,
+    );
+    let out = Command::new(env!("CARGO_BIN_EXE_game-rag-testbed"))
+        .args(["compare", &suite, &a, &b, "--only", "now:"])
+        .output()
+        .unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(out.status.success());
+    let text = String::from_utf8_lossy(&out.stdout);
+    assert!(text.contains("3 queries, 2 answerable"), "{text}");
+    // From rank 2 to rank 1 on both, and from one anachronism in two to none.
+    assert!(text.contains("MRR              +0.500"), "{text}");
+    assert!(text.contains("AnachronismRate  -0.500"), "{text}");
+}
+
+#[test]
+fn a_report_names_its_anachronism_rate() {
+    let dir = std::env::temp_dir().join(format!("game-rag-anachronism-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let (suite, run) = (dir.join("suite.json"), dir.join("run.json"));
+    std::fs::write(
+        &suite,
+        r#"{ "name": "t", "corpus": ".", "cutoffs": [1],
+             "queries": [ { "id": "q", "text": "", "relevant": { "x": 2 }, "now": 5, "future": ["y"] } ] }"#,
+    )
+    .unwrap();
+    std::fs::write(&run, r#"{ "q": ["y", "x"] }"#).unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_game-rag-testbed"))
+        .args(["score", suite.to_str().unwrap(), run.to_str().unwrap()])
+        .output()
+        .unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+    // Research scripts read a report's lines by their first word.
+    let text = String::from_utf8_lossy(&out.stdout);
+    assert!(
+        text.lines().any(|l| l.trim() == "AnachronismRate 0.500"),
+        "{text}"
+    );
+}
+
+/// A suite's `now` reaches retrieval, and `--no-now` keeps it from it: with
+/// the story term made to dominate, the document set at `now` comes first
+/// only when the query is asked then.
+#[test]
+#[ignore = "needs the model: bash tool/fetch_model.sh"]
+fn a_query_is_asked_at_its_now_unless_told_not_to() {
+    let dir = std::env::temp_dir().join(format!("game-rag-testbed-now-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(
+        dir.join("manifest.json"),
+        r#"{ "locale": "en-US", "documents": [
+             { "id": "6f0a9f1e-0000-4000-8000-000000000001", "key": "later", "title": "The crown",
+               "text": "Who wears the crown of the north? Queen Asta wears it.", "story_time": 900 },
+             { "id": "6f0a9f1e-0000-4000-8000-000000000002", "key": "then", "title": "The old crown",
+               "text": "King Borg was crowned king of the northern hold.", "story_time": 400 } ] }"#,
+    )
+    .unwrap();
+    let suite = dir.join("suite.json");
+    std::fs::write(
+        &suite,
+        r#"{ "name": "t", "corpus": "manifest.json", "cutoffs": [1],
+             "queries": [ { "id": "q", "text": "Who wears the crown of the north?",
+                            "relevant": { "then": 2 }, "now": 500, "future": ["later"] } ] }"#,
+    )
+    .unwrap();
+    let mrr = |extra: &[&str]| {
+        let out = Command::new(env!("CARGO_BIN_EXE_game-rag-testbed"))
+            .args(["run", suite.to_str().unwrap(), "--json"])
+            .args(["--weights", "story=5,story_half_life=100000"])
+            .args(extra)
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+        report["mean"]["mrr"].as_f64().unwrap()
+    };
+    let (asked, unasked) = (mrr(&[]), mrr(&["--no-now"]));
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!((asked - 1.0).abs() < 1e-9, "{asked}");
+    // Asked at no moment, the closer match from the future is the one
+    // document the run lists.
+    assert!(unasked.abs() < 1e-9, "{unasked}");
+}

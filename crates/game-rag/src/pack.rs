@@ -7,7 +7,7 @@
 //! loaded, and its f32 vectors are never decoded wholesale — the search
 //! re-scores its few best candidates by reading them in place.
 //!
-//! # Format, version 0
+//! # Format, version 1
 //!
 //! Little-endian throughout; strings are a `u32` byte length then UTF-8.
 //!
@@ -21,16 +21,21 @@
 //!     title       str
 //!     importance  f32
 //!     story_time  u8 present, i64 value
+//!     begins      i64       the earliest `from` of its chunks
 //!     links       u32 count, 16 bytes each
 //!     body        u64 offset from the start of the pack, u64 length
 //! bodies, each:
 //!     chunks      u32 n
 //!     summary     f32 × dim       normalised mean of the chunk vectors
 //!     texts       n × str
+//!     valid       n × (i64 from, i64 to)
 //!     scales      f32 × n
 //!     codes       i8 × n·dim      per-vector symmetric quantisation
 //!     vectors     f32 × n·dim     unit length, for re-scoring
 //! ```
+//!
+//! An open end of an interval is written as `i64::MIN` (`from`) or
+//! `i64::MAX` (`to`).
 //!
 //! Until the first published release the format may change without its
 //! version moving; from then on, every change moves it.
@@ -45,7 +50,7 @@ use crate::{DocId, Error};
 const MAGIC: &[u8; 8] = b"GRAGPACK";
 
 /// The pack format this build writes and reads.
-pub const FORMAT_VERSION: u32 = 0;
+pub const FORMAT_VERSION: u32 = 1;
 
 /// The embedding model a pack's vectors came from. Two packs can be open
 /// together only if their models are equal: vectors from different models
@@ -85,13 +90,43 @@ pub struct DocumentMeta {
     pub links: Vec<DocId>,
 }
 
-/// One chunk handed to [`PackWriter`]: its text and its embedding.
+/// When a chunk is true in the world, in the story's own units (ADR
+/// *what-has-not-happened-is-not-retrieved*): from `from`, until `to`
+/// exclusive. A missing end is open: always has been, or still is. The
+/// default is valid at every time.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Valid {
+    /// When it begins to hold; `None` if it always has.
+    pub from: Option<i64>,
+    /// When it stops holding, exclusive; `None` if it still does.
+    pub to: Option<i64>,
+}
+
+impl Valid {
+    /// As the pack stores it: open ends as the extremes, so the filter
+    /// compares integers without branching on `None`.
+    pub(crate) fn encode(self) -> (i64, i64) {
+        (self.from.unwrap_or(i64::MIN), self.to.unwrap_or(i64::MAX))
+    }
+
+    pub(crate) fn decode((from, to): (i64, i64)) -> Self {
+        Self {
+            from: (from != i64::MIN).then_some(from),
+            to: (to != i64::MAX).then_some(to),
+        }
+    }
+}
+
+/// One chunk handed to [`PackWriter`]: its text, its embedding, and when it
+/// is true.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ChunkInput {
     /// The text a prompt would carry.
     pub text: String,
     /// Its embedding, `dim` long. Normalised by the writer.
     pub vector: Vec<f32>,
+    /// When it is true in the world.
+    pub valid: Valid,
 }
 
 /// Writes a pack. The bake step's last stage; also what tests build packs
@@ -117,7 +152,8 @@ impl PackWriter {
     }
 
     /// Adds a document. Refuses an empty one, a duplicate id, a vector of
-    /// the wrong length, and a vector that is not finite or is zero.
+    /// the wrong length, a vector that is not finite or is zero, and an
+    /// interval that does not begin before it ends.
     pub fn add(&mut self, meta: DocumentMeta, mut chunks: Vec<ChunkInput>) -> Result<(), Error> {
         if chunks.is_empty() {
             return Err(Error::EmptyDocument(meta.id));
@@ -135,6 +171,10 @@ impl PackWriter {
             }
             if !normalise(&mut c.vector) {
                 return Err(Error::InvalidVector(meta.id));
+            }
+            let (from, to) = c.valid.encode();
+            if from >= to {
+                return Err(Error::InvalidInterval(meta.id));
             }
         }
         self.seen.insert(meta.id);
@@ -160,6 +200,11 @@ impl PackWriter {
             w.f32s(&summary);
             for c in chunks {
                 w.str(&c.text);
+            }
+            for c in chunks {
+                let (from, to) = c.valid.encode();
+                w.i64(from);
+                w.i64(to);
             }
             let quantised: Vec<(Vec<i8>, f32)> =
                 chunks.iter().map(|c| quantise(&c.vector)).collect();
@@ -189,12 +234,14 @@ impl PackWriter {
         // it with placeholder offsets, then write it for real.
         let table = |offsets: &[u64]| {
             let mut t = Writer::default();
-            for ((meta, _), (&off, body)) in self.docs.iter().zip(offsets.iter().zip(&bodies)) {
+            for ((meta, chunks), (&off, body)) in self.docs.iter().zip(offsets.iter().zip(&bodies))
+            {
                 t.bytes(meta.id.as_bytes());
                 t.str(&meta.title);
                 t.f32(meta.importance);
                 t.u8(u8::from(meta.story_time.is_some()));
                 t.i64(meta.story_time.unwrap_or(0));
+                t.i64(begins(chunks));
                 t.u32(len_u32(meta.links.len()));
                 for l in &meta.links {
                     t.bytes(l.as_bytes());
@@ -223,6 +270,16 @@ impl PackWriter {
     }
 }
 
+/// A document's earliest start: it has begun once any chunk has, so an
+/// unreached search can leave out one that has not without loading it.
+fn begins(chunks: &[ChunkInput]) -> i64 {
+    chunks
+        .iter()
+        .map(|c| c.valid.encode().0)
+        .min()
+        .expect("a document has a chunk: `add` refuses an empty one")
+}
+
 /// Normalises in place; `false` if `v` is not finite or is zero.
 fn normalise(v: &mut [f32]) -> bool {
     let norm = v.iter().map(|x| x * x).sum::<f32>().sqrt();
@@ -238,6 +295,8 @@ fn normalise(v: &mut [f32]) -> bool {
 #[derive(Debug, Clone)]
 pub(crate) struct DocEntry {
     pub(crate) meta: DocumentMeta,
+    /// The earliest `from` of its chunks, `i64::MIN` if one is open.
+    pub(crate) begins: i64,
     body: std::ops::Range<usize>,
 }
 
@@ -255,6 +314,8 @@ pub struct Pack {
 #[derive(Debug)]
 pub(crate) struct Body {
     pub(crate) texts: Vec<String>,
+    /// Each chunk's interval, encoded.
+    pub(crate) valid: Vec<(i64, i64)>,
     pub(crate) scales: Vec<f32>,
     pub(crate) codes: Vec<i8>,
     /// Where the f32 vectors start in the pack's bytes.
@@ -300,6 +361,7 @@ impl Pack {
             let importance = r.f32()?;
             let has_time = r.u8()? != 0;
             let time = r.i64()?;
+            let begins = r.i64()?;
             let n_links = r.len()?;
             let links = (0..n_links)
                 .map(|_| uuid(&mut r))
@@ -324,6 +386,7 @@ impl Pack {
                     story_time: has_time.then_some(time),
                     links,
                 },
+                begins,
                 body: at..end,
             });
         }
@@ -369,6 +432,12 @@ impl Pack {
         let texts = (0..n)
             .map(|_| r.str().map(str::to_owned))
             .collect::<Result<_, _>>()?;
+        let valid = (0..n)
+            .map(|_| Ok((r.i64()?, r.i64()?)))
+            .collect::<Result<Vec<_>, Error>>()?;
+        if valid.iter().any(|(from, to)| from >= to) {
+            return Err(Error::Corrupt("an interval does not begin before it ends"));
+        }
         let scales = r.f32s(n)?;
         let codes = r.i8s(n.checked_mul(dim).ok_or(Error::Truncated)?)?;
         let vectors_at = r.pos();
@@ -378,6 +447,7 @@ impl Pack {
         }
         Ok(Body {
             texts,
+            valid,
             scales,
             codes,
             vectors_at,

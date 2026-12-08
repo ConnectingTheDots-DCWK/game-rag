@@ -2,18 +2,23 @@
 //!
 //! ```sh
 //! cargo run -p game-rag-testbed -- run testbed/suites/elsenmar.en.json
-//! cargo run -p game-rag-testbed -- run <suite> [--model <dir>] [--weights dense=0.5,...] [--out <run.json>] [--evidence <file>] [--json]
+//! cargo run -p game-rag-testbed -- run <suite> [--model <dir>] [--weights dense=0.5,...] [--out <run.json>] [--evidence <file>] [--no-now] [--json]
 //! cargo run -p game-rag-testbed -- bake testbed/corpora/sample/manifest.json [--model <dir>]
 //! cargo run -p game-rag-testbed -- score <suite> <run> [--json]
+//! cargo run -p game-rag-testbed -- compare <suite> <run a> <run b> [--only <id prefix>]
 //! cargo run -p game-rag-testbed -- manifests
 //! ```
 //!
 //! `run` bakes the suite's corpus (cached in `.cache/packs/`), answers every
 //! query through game-rag in a scope holding what its asker may know, and
 //! scores the answers; it fails if any answer leaks a document outside that
-//! scope. `bake` only bakes. `score` judges a run file someone else
+//! scope. `--no-now` asks every query at no moment of the story, as
+//! retrieval did before it knew time, while still scoring what it returns
+//! that has not happened yet. `bake` only bakes. `score` judges a run file someone else
 //! produced, so a baseline written in any language can be compared on the
-//! same suite. `manifests` regenerates the bake manifests of the committed
+//! same suite. `compare` tells two runs of one suite apart question by
+//! question: how much b gains over a, with a paired 95% interval, over the
+//! queries whose id starts with `--only`. `manifests` regenerates the bake manifests of the committed
 //! corpora (`testbed/corpora/*/manifest*.json`). `--evidence` writes, beside
 //! the run, the chunk that ranked each document, for `suites/review.py`; it
 //! holds corpus text, so it belongs in `.cache/`, like the corpora it
@@ -29,13 +34,14 @@ use game_rag_eval::{Report, Run, Scores, Suite};
 mod manifests;
 mod run;
 
-const USAGE: &str = "usage: game-rag-testbed run <suite.json> [--model <dir>] [--weights <name=value,...>] [--out <run.json>] [--evidence <file>] [--json]
+const USAGE: &str = "usage: game-rag-testbed run <suite.json> [--model <dir>] [--weights <name=value,...>] [--out <run.json>] [--evidence <file>] [--no-now] [--json]
        game-rag-testbed bake <manifest.json> [--model <dir>]
        game-rag-testbed score <suite.json> <run.json> [--json]
+       game-rag-testbed compare <suite.json> <a.json> <b.json> [--only <id prefix>]
        game-rag-testbed manifests";
 
 /// Options that take a value; everything else starting `--` is a flag.
-const VALUED: [&str; 4] = ["--model", "--weights", "--out", "--evidence"];
+const VALUED: [&str; 5] = ["--model", "--weights", "--out", "--evidence", "--only"];
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -66,12 +72,19 @@ fn main() -> ExitCode {
             print(&r, json, None);
             no_leaks(&r)
         }),
+        ["compare", suite, a, b] => compare(
+            Path::new(suite),
+            Path::new(a),
+            Path::new(b),
+            value("--only").unwrap_or(""),
+        ),
         ["run", suite] => run_suite(
             Path::new(suite),
             &model,
             value("--weights").unwrap_or(""),
             value("--out").map(Path::new),
             value("--evidence").map(Path::new),
+            flags.contains(&"--no-now"),
             json,
         ),
         _ => {
@@ -105,6 +118,57 @@ fn bake(manifest: &Path, model_dir: &Path) -> Result<bool, String> {
     Ok(true)
 }
 
+/// How run `b` differs from run `a` on the queries whose id starts with
+/// `only`: each metric's mean change, with its paired 95% interval.
+fn compare(suite: &Path, a: &Path, b: &Path, only: &str) -> Result<bool, String> {
+    let (ra, rb) = (score(suite, a)?, score(suite, b)?);
+    let suite = read_suite(suite)?;
+    let picked: Vec<usize> = suite
+        .queries
+        .iter()
+        .enumerate()
+        .filter(|(_, q)| q.id.starts_with(only))
+        .map(|(i, _)| i)
+        .collect();
+    let answerable: Vec<usize> = picked
+        .iter()
+        .copied()
+        .filter(|&i| suite.queries[i].relevant.relevant_count() > 0)
+        .collect();
+    println!(
+        "{} vs {}: {} queries, {} answerable{}",
+        b.display(),
+        a.display(),
+        picked.len(),
+        answerable.len(),
+        if only.is_empty() {
+            String::new()
+        } else {
+            format!(", ids `{only}…`")
+        }
+    );
+    let line = |name: &str, over: &[usize], f: &dyn Fn(&Scores) -> f64| {
+        let pick =
+            |r: &Report| -> Vec<f64> { over.iter().map(|&i| f(&r.per_query[i].1)).collect() };
+        let (d, iv) = game_rag_eval::metrics::paired(&pick(&ra), &pick(&rb));
+        println!(
+            "  {name:<16} {d:+.3}  (95% CI {:+.3} to {:+.3})",
+            iv.low, iv.high
+        );
+    };
+    line("MRR", &answerable, &|s| s.mrr);
+    for (i, &k) in suite.cutoffs.iter().enumerate() {
+        line(&format!("HitRate@{k}"), &answerable, &|s| s.hit_rate[i].1);
+    }
+    let dated: Vec<usize> = picked
+        .iter()
+        .copied()
+        .filter(|&i| suite.queries[i].now.is_some())
+        .collect();
+    line("AnachronismRate", &dated, &|s| s.anachronism_rate);
+    Ok(true)
+}
+
 /// Answers and scores a suite; `Ok(false)` if anything leaked.
 fn run_suite(
     suite_path: &Path,
@@ -112,13 +176,20 @@ fn run_suite(
     weights: &str,
     out: Option<&Path>,
     evidence: Option<&Path>,
+    no_now: bool,
     json: bool,
 ) -> Result<bool, String> {
     let suite = read_suite(suite_path)?;
+    let mut asked = suite.clone();
+    if no_now {
+        for q in &mut asked.queries {
+            q.now = None;
+        }
+    }
     let weights = run::parse_weights(weights)?;
     let mut model = run::load(model_dir)?;
     let depth = suite.cutoffs.iter().copied().max().unwrap_or(10);
-    let answered = run::answer(&suite, suite_path, &mut model, weights, depth)?;
+    let answered = run::answer(&asked, suite_path, &mut model, weights, depth)?;
     if let Some(out) = out {
         let text = serde_json::to_string_pretty(&answered.run).expect("a run serialises");
         std::fs::write(out, text + "\n").map_err(|e| format!("{}: {e}", out.display()))?;
@@ -221,4 +292,5 @@ fn print_scores(s: &Scores, mrr: Interval) {
     println!("  nDCG       {}", fmt(&s.ndcg));
     println!("  Recall     {}", fmt(&s.recall));
     println!("  LeakRate   {:.3}", s.leak_rate);
+    println!("  AnachronismRate {:.3}", s.anachronism_rate);
 }

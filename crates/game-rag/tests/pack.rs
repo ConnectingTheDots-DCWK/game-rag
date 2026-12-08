@@ -9,7 +9,7 @@
 mod common;
 
 use common::{id, meta, model, pack, vector};
-use game_rag::{ChunkInput, Error, FORMAT_VERSION, Pack, PackWriter, Rag};
+use game_rag::{ChunkInput, Error, FORMAT_VERSION, Pack, PackWriter, Rag, Valid};
 
 #[test]
 fn a_pack_keeps_its_model_locale_and_documents() {
@@ -24,6 +24,7 @@ fn a_pack_keeps_its_model_locale_and_documents() {
         vec![ChunkInput {
             text: "testo".into(),
             vector: vector(1, 8),
+            valid: Valid::default(),
         }],
     )
     .unwrap();
@@ -40,6 +41,7 @@ fn the_writer_refuses_what_could_not_be_retrieved() {
         vec![ChunkInput {
             text: "t".into(),
             vector: v,
+            valid: Valid::default(),
         }]
     };
     assert_eq!(w.add(meta(1), vec![]), Err(Error::EmptyDocument(id(1))));
@@ -117,6 +119,7 @@ fn packs_from_different_models_are_not_mixed() {
         vec![ChunkInput {
             text: "t".into(),
             vector: vector(2, 4),
+            valid: Valid::default(),
         }],
     )
     .unwrap();

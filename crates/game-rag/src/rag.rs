@@ -8,12 +8,13 @@
 //! simply what is loaded, held as a bitmask over the pool's slots and
 //! updated per document as the sets change.
 
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet, VecDeque};
 
 use crate::embed::{Embedder, Kind};
 use crate::kernels::{self, ScanInput, TopK};
 use crate::lexical;
-use crate::pack::{DocumentMeta, ModelInfo, Pack};
+use crate::pack::{DocumentMeta, ModelInfo, Pack, Valid};
 use crate::pool::Pool;
 use crate::score::{self, Explanation, Query, Retrieval, Scored, Scorer, Unreached, Weights};
 use crate::{DocId, Error};
@@ -137,6 +138,9 @@ pub struct Rag {
     summary_scales: Vec<f32>,
     /// Catalogue order → (pack, index in pack).
     entries: Vec<(usize, usize)>,
+    /// Catalogue order → the earliest `from` of the document's chunks: an
+    /// unreached search leaves out what has not begun without loading it.
+    begins: Vec<i64>,
     /// For each document, the open documents that link to it, so link
     /// expansion can follow a link backwards from where it points.
     backlinks: HashMap<DocId, Vec<DocId>>,
@@ -162,6 +166,7 @@ impl Rag {
             summary_codes: Vec::new(),
             summary_scales: Vec::new(),
             entries: Vec::new(),
+            begins: Vec::new(),
             backlinks: HashMap::new(),
             pool: Pool::new(DEFAULT_BUDGET),
             scopes: Vec::new(),
@@ -192,6 +197,7 @@ impl Rag {
             let g = u32::try_from(self.entries.len()).expect("under u32::MAX documents");
             self.catalogue.insert(d.id, (p, i, g));
             self.entries.push((p, i));
+            self.begins.push(pack.docs[i].begins);
             let (codes, scale) = kernels::quantise(&pack.summary(i));
             self.summary_codes.extend(codes);
             self.summary_scales.push(scale);
@@ -508,6 +514,29 @@ impl Rag {
         )
     }
 
+    /// `mask` with the bits cleared whose `begins` is after `now`: what a
+    /// query asked at `now` may see (ADR
+    /// *what-has-not-happened-is-not-retrieved*). Built once per query, one
+    /// comparison per set bit, so the scan's kernel stays as it is; borrowed
+    /// as it is when there is no `now`.
+    fn begun(mask: &[u64], now: Option<i64>, begins: impl Fn(usize) -> i64) -> Cow<'_, [u64]> {
+        let Some(now) = now else {
+            return Cow::Borrowed(mask);
+        };
+        let mut out = mask.to_vec();
+        for (w, word) in out.iter_mut().enumerate() {
+            let mut bits = *word;
+            while bits != 0 {
+                let b = bits.trailing_zeros() as usize;
+                bits &= bits - 1;
+                if begins(w * 64 + b) > now {
+                    *word &= !(1 << b);
+                }
+            }
+        }
+        Cow::Owned(out)
+    }
+
     /// The best `k` chunks the scope has loaded for a query, scored by every
     /// term of the scoring ADR and explained, plus the accessible documents
     /// it has not loaded that look relevant.
@@ -520,6 +549,12 @@ impl Rag {
     /// if the scope has that loaded too. Nothing outside the scope's loaded
     /// set is ever a hit, and nothing outside its accessible set is ever
     /// unreached.
+    ///
+    /// With a `now`, a chunk whose interval has not begun is none of these:
+    /// not a dense or BM25 candidate, not a link's chunk, and a document
+    /// none of whose chunks has begun is not unreached. A chunk that has
+    /// ended is still retrieved, marked [`Explanation::ended`] and scored
+    /// by [`Weights::ended`].
     pub fn retrieve(&self, scope: ScopeId, ask: &Query<'_>) -> Result<Retrieval<'_>, Error> {
         let s = self.scope(scope)?;
         if self.model.is_none() {
@@ -529,6 +564,8 @@ impl Rag {
         let weights = ask.weights.unwrap_or(&s.weights);
         let scorer: &dyn Scorer = ask.scorer.unwrap_or(weights);
         let mut out = Retrieval::default();
+        let visible = Self::begun(&s.mask, ask.now, |slot| self.pool.valid[slot].0);
+        let is_visible = |slot: u32| visible[slot as usize / 64] & (1 << (slot % 64)) != 0;
 
         // The terms that do not depend on the other candidates.
         let terms = |slot: u32| {
@@ -552,6 +589,12 @@ impl Rag {
                     .iter()
                     .filter(|(d, _)| *d == r.id)
                     .fold(0.0, |a, (_, b)| a + b),
+                // An open end is i64::MAX, which no `now` reaches.
+                ended: ask.now.is_some_and(|now| {
+                    Valid::decode(self.pool.valid[slot as usize])
+                        .to
+                        .is_some_and(|to| to <= now)
+                }),
                 ..Explanation::default()
             }
         };
@@ -562,7 +605,7 @@ impl Rag {
                 dim: self.pool.dim,
                 codes: &self.pool.codes,
                 scales: &self.pool.scales,
-                mask: &s.mask,
+                mask: &visible,
             };
             let mut slots: Vec<u32> = kernels::scan(&input, &query, n)
                 .into_iter()
@@ -592,6 +635,7 @@ impl Rag {
             if gate > 0.0 {
                 let mut lexical: Vec<(u32, f32)> = touched
                     .iter()
+                    .filter(|&&slot| is_visible(slot))
                     .map(|&slot| (slot, bm25[slot as usize]))
                     .collect();
                 lexical.sort_unstable_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
@@ -655,13 +699,17 @@ impl Rag {
                             .pool
                             .resident(link)
                             .expect("a loaded document is resident");
-                        let best = r
+                        // Its best chunk among those that have begun; one
+                        // with none is not followed.
+                        let Some((best, _)) = r
                             .slots
                             .clone()
+                            .filter(|&slot| is_visible(slot))
                             .map(|slot| (slot, self.exact(slot, &query)))
                             .max_by(|a, b| a.1.total_cmp(&b.1).then(b.0.cmp(&a.0)))
-                            .expect("a document has a chunk")
-                            .0;
+                        else {
+                            continue;
+                        };
                         let mut e = terms(best);
                         e.coverage = coverage;
                         e.linked_from = Some(from);
@@ -680,6 +728,7 @@ impl Rag {
                         doc: r.id,
                         chunk,
                         text: &r.texts[chunk as usize],
+                        valid: Valid::decode(self.pool.valid[slot as usize]),
                         score,
                         explanation,
                     }
@@ -688,11 +737,12 @@ impl Rag {
         }
 
         if ask.unreached > 0 {
+            let reach = Self::begun(&s.reach, ask.now, |doc| self.begins[doc]);
             let input = ScanInput {
                 dim: self.pool.dim,
                 codes: &self.summary_codes,
                 scales: &self.summary_scales,
-                mask: &s.reach,
+                mask: &reach,
             };
             let candidates =
                 kernels::scan(&input, &query, ask.unreached.saturating_mul(RESCORE_FACTOR));
@@ -719,7 +769,9 @@ impl Rag {
     }
 
     /// The `k` chunks most similar to `query` among those the scope has
-    /// loaded — and so may access — best first.
+    /// loaded — and so may access — best first. Plain vector search: it
+    /// takes no `now`, so it filters nothing by time; [`retrieve`](Self::retrieve)
+    /// does.
     ///
     /// `query` is an embedding from the packs' model; it is normalised
     /// here. Candidates are found over i8 codes and re-scored against the

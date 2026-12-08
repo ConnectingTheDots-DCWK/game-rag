@@ -9,8 +9,11 @@
 //! The templates see:
 //!
 //! - `hits`: the hits kept, best first, each with `doc` (the id as a
-//!   string), `title`, `chunk`, `text`, `score` and `linked` (true if it
-//!   joined through a link rather than on its own score);
+//!   string), `title`, `chunk`, `text`, `score`, `linked` (true if it
+//!   joined through a link rather than on its own score), and `valid_from`
+//!   and `valid_to`, when it is true in the story's units, `none` where the
+//!   interval is open, so a template can say "until 4E 201" in the game's
+//!   own calendar (`{% if hit.valid_to %}`);
 //! - `remembering`: the unreached documents kept, most similar first, each
 //!   with `doc`, `title` and `similarity`;
 //! - every variable the host passes to [`Format::render`], such as the
@@ -136,6 +139,8 @@ impl Format {
                         ("text", Value::from(h.text)),
                         ("score", Value::from(h.score)),
                         ("linked", Value::from(h.explanation.linked_from.is_some())),
+                        ("valid_from", Value::from(h.valid.from)),
+                        ("valid_to", Value::from(h.valid.to)),
                     ]),
                 ))
             })

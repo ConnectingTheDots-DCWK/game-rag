@@ -188,3 +188,59 @@ fn a_question_the_asker_cannot_answer_is_judged_on_leaks_alone() {
     assert!(close(report.mean.mrr, 1.0));
     assert!(close(report.mean.leak_rate, 0.25));
 }
+
+#[test]
+fn an_anachronism_is_a_returned_document_that_has_not_happened_yet() {
+    let future = HashSet::from(["mede", "great-war"]);
+    assert!(close(
+        metrics::anachronism_rate(&["septim", "mede", "mede", "reman"], &future),
+        1.0 / 3.0
+    ));
+    assert!(close(
+        metrics::anachronism_rate::<&str, _>(&[], &future),
+        0.0
+    ));
+}
+
+#[test]
+fn a_suite_scores_anachronisms_only_for_questions_asked_at_a_moment() {
+    let suite: Suite = serde_json::from_str(
+        r#"{ "name": "t", "corpus": ".", "cutoffs": [1],
+             "queries": [ { "id": "then", "text": "", "relevant": { "septim": 2 }, "now": 3900, "future": ["mede"] },
+                          { "id": "later", "text": "", "relevant": { "mede": 2 }, "now": 4300, "future": [] },
+                          { "id": "timeless", "text": "", "relevant": { "skyrim": 2 } } ] }"#,
+    )
+    .unwrap();
+    assert!(suite.validate().is_empty());
+    let both = vec!["septim".to_owned(), "mede".to_owned()];
+    let run = Run::from([
+        ("then".to_owned(), both.clone()),
+        ("later".to_owned(), both.clone()),
+        ("timeless".to_owned(), both),
+    ]);
+    let report = suite.score(&run);
+    assert!(close(report.per_query[0].1.anachronism_rate, 0.5));
+    assert!(close(report.per_query[2].1.anachronism_rate, 0.0));
+    // Averaged over the two dated questions, not all three.
+    assert!(close(report.mean.anachronism_rate, 0.25));
+}
+
+#[test]
+fn a_relevant_document_must_have_happened() {
+    let suite: Suite = serde_json::from_str(
+        r#"{ "name": "t", "corpus": ".",
+             "queries": [ { "id": "q", "text": "", "relevant": { "a": 2, "b": 1, "c": 0 }, "now": 1, "future": ["b", "c"] } ] }"#,
+    )
+    .unwrap();
+    // `b` is relevant and in the future; `c` is graded 0, so it may be.
+    assert_eq!(suite.validate().len(), 1);
+}
+
+#[test]
+fn a_paired_difference_is_the_mean_change_per_question() {
+    let (mean, iv) = metrics::paired(&[0.5, 0.0, 1.0, 0.25], &[1.0, 0.5, 1.0, 0.75]);
+    assert!(close(mean, 0.375));
+    assert!(iv.low > 0.0 && iv.high <= 0.5, "{iv:?}");
+    let (mean, iv) = metrics::paired(&[], &[]);
+    assert!(close(mean, 0.0) && iv == metrics::Interval::default());
+}

@@ -37,6 +37,9 @@ pub(crate) struct Pool {
     pub(crate) dim: usize,
     pub(crate) codes: Vec<i8>,
     pub(crate) scales: Vec<f32>,
+    /// Each slot's interval, encoded as the pack stores it: what a query
+    /// with a `now` filters on, beside the codes the scan reads.
+    pub(crate) valid: Vec<(i64, i64)>,
     /// Slot → index into `residents`, or `EMPTY`.
     owner: Vec<u32>,
     /// Free runs of slots, sorted and coalesced.
@@ -49,12 +52,12 @@ pub(crate) struct Pool {
     clock: u64,
 }
 
-/// What a document costs while resident: its codes, scales, slot owners
-/// and texts. Exact for what the pool allocates for it.
+/// What a document costs while resident: its codes, scales, intervals,
+/// slot owners and texts. Exact for what the pool allocates for it.
 fn cost(body: &Body) -> usize {
     let n = body.texts.len();
     body.codes.len()
-        + n * (size_of::<f32>() + size_of::<u32>() + size_of::<String>())
+        + n * (size_of::<f32>() + size_of::<(i64, i64)>() + size_of::<u32>() + size_of::<String>())
         + body.texts.iter().map(String::len).sum::<usize>()
 }
 
@@ -64,6 +67,7 @@ impl Pool {
             dim: 0,
             codes: Vec::new(),
             scales: Vec::new(),
+            valid: Vec::new(),
             owner: Vec::new(),
             free: Vec::new(),
             residents: Vec::new(),
@@ -138,6 +142,7 @@ impl Pool {
             let s = slot as usize;
             self.codes[s * dim..(s + 1) * dim].copy_from_slice(&body.codes[k * dim..(k + 1) * dim]);
             self.scales[s] = body.scales[k];
+            self.valid[s] = body.valid[k];
             self.owner[s] = u32::try_from(index).expect("under u32::MAX residents");
         }
         self.residents[index] = Some(Resident {
@@ -216,6 +221,7 @@ impl Pool {
         let end = start.checked_add(n).expect("under u32::MAX slots");
         self.owner.resize(end as usize, EMPTY);
         self.scales.resize(end as usize, 0.0);
+        self.valid.resize(end as usize, (i64::MIN, i64::MAX));
         self.codes.resize(end as usize * self.dim, 0);
         start..end
     }
@@ -237,5 +243,36 @@ impl Pool {
     /// diagnostics).
     pub(crate) fn residents(&self) -> impl Iterator<Item = &Resident> {
         self.residents.iter().flatten()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A resident document's bytes are what the pool allocated for it:
+    /// every per-slot array, its texts and its lexicon, so the budget means
+    /// what it says.
+    #[test]
+    fn a_documents_cost_is_what_the_pool_allocates_for_it() {
+        let mut pool = Pool::new(usize::MAX);
+        pool.dim = 4;
+        let texts = vec!["the mill".to_owned(), "the old king".to_owned()];
+        let body = Body {
+            texts: texts.clone(),
+            valid: vec![(0, 10), (i64::MIN, i64::MAX)],
+            scales: vec![1.0; 2],
+            codes: vec![1; 8],
+            vectors_at: 0,
+        };
+        pool.acquire(DocId::from_u128(1), 0, || Ok(body)).unwrap();
+        let allocated = pool.codes.len()
+            + size_of_val(pool.scales.as_slice())
+            + size_of_val(pool.valid.as_slice())
+            + size_of_val(pool.owner.as_slice())
+            + size_of_val(texts.as_slice())
+            + texts.iter().map(String::len).sum::<usize>()
+            + Lexicon::build(&texts).bytes();
+        assert_eq!(pool.used, allocated);
     }
 }

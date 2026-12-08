@@ -57,6 +57,15 @@ pub struct Query {
     /// against it, and every relevant document must be in it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub accessible: Option<Vec<String>>,
+    /// When in the story it is asked, in the story's own units. Absent: at
+    /// no particular time, and nothing is [future](Self::future).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub now: Option<i64>,
+    /// The documents that have not happened yet at [`now`](Self::now): a
+    /// run is scored for [anachronisms](crate::metrics::anachronism_rate)
+    /// against them, and none of them may be relevant.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub future: Option<Vec<String>>,
 }
 
 /// A named set of queries with judgements: the unit an accuracy benchmark is
@@ -101,6 +110,9 @@ pub struct Scores {
     /// The [Leak Rate](crate::metrics::leak_rate); 0 for a query with no
     /// `accessible` set, where nothing can leak.
     pub leak_rate: f64,
+    /// The [Anachronism Rate](crate::metrics::anachronism_rate); 0 for a
+    /// query with no `future`.
+    pub anachronism_rate: f64,
 }
 
 /// A run scored against a suite.
@@ -111,7 +123,8 @@ pub struct Report {
     /// Per query id, in suite order.
     pub per_query: Vec<(String, Scores)>,
     /// The means. Accuracy (Hit Rate, MRR, nDCG, Recall) is averaged over
-    /// the answerable queries; leak over every query. A query the run has
+    /// the answerable queries; leak over every query; anachronism over the
+    /// queries asked at a `now`. A query the run has
     /// no entry for scores zero and counts: missing an answer is a wrong
     /// answer.
     pub mean: Scores,
@@ -127,7 +140,8 @@ pub struct Report {
 impl Suite {
     /// Problems that make a suite's numbers meaningless: duplicate query
     /// ids, a query with nothing relevant that does not say who asks, a
-    /// relevant document the asker may not know, a cutoff of zero.
+    /// relevant document the asker may not know, a relevant document that
+    /// has not happened yet, a cutoff of zero.
     #[must_use]
     pub fn validate(&self) -> Vec<String> {
         let mut problems = Vec::new();
@@ -144,6 +158,16 @@ impl Suite {
                     if !accessible.iter().any(|a| a == id) {
                         problems.push(format!(
                             "query `{}` judges `{id}` relevant but it is not accessible",
+                            q.id
+                        ));
+                    }
+                }
+            }
+            if let Some(future) = &q.future {
+                for id in q.relevant.relevant_ids() {
+                    if future.iter().any(|f| f == id) {
+                        problems.push(format!(
+                            "query `{}` judges `{id}` relevant but it has not happened yet",
                             q.id
                         ));
                     }
@@ -173,7 +197,8 @@ impl Suite {
             .iter()
             .map(|q| q.relevant.relevant_count() > 0)
             .collect();
-        let mean = mean(&per_query, &answerable, &self.cutoffs);
+        let dated: Vec<bool> = self.queries.iter().map(|q| q.now.is_some()).collect();
+        let mean = mean(&per_query, &answerable, &dated, &self.cutoffs);
         let rr: Vec<f64> = per_query
             .iter()
             .zip(&answerable)
@@ -208,11 +233,22 @@ impl Suite {
                     &a.iter().map(String::as_str).collect::<HashSet<_>>(),
                 )
             }),
+            anachronism_rate: q.future.as_ref().map_or(0.0, |f| {
+                metrics::anachronism_rate(
+                    ranked,
+                    &f.iter().map(String::as_str).collect::<HashSet<_>>(),
+                )
+            }),
         }
     }
 }
 
-fn mean(per_query: &[(String, Scores)], answerable: &[bool], cutoffs: &[usize]) -> Scores {
+fn mean(
+    per_query: &[(String, Scores)],
+    answerable: &[bool],
+    dated: &[bool],
+    cutoffs: &[usize],
+) -> Scores {
     let scored: Vec<&Scores> = per_query
         .iter()
         .zip(answerable)
@@ -234,5 +270,12 @@ fn mean(per_query: &[(String, Scores)], answerable: &[bool], cutoffs: &[usize]) 
         ndcg: avg(|s| &s.ndcg),
         recall: avg(|s| &s.recall),
         leak_rate: per_query.iter().map(|(_, s)| s.leak_rate).sum::<f64>() / all,
+        // A query asked at no moment scores 0, so summing every query is
+        // summing the dated ones.
+        anachronism_rate: per_query
+            .iter()
+            .map(|(_, s)| s.anachronism_rate)
+            .sum::<f64>()
+            / dated.iter().filter(|d| **d).count().max(1) as f64,
     }
 }

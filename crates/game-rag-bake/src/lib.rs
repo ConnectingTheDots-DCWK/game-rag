@@ -2,7 +2,8 @@
 //! (ADR *content-is-baked-before-the-game-ships*).
 //!
 //! A [`Manifest`] lists the documents of one locale: their ids, titles,
-//! Markdown, importance, story time and links. [`bake`] turns each into a
+//! Markdown, importance, story time, links, and when they and their
+//! sections are true. [`bake`] turns each into a
 //! `DoclingDocument`, cuts it with docling's `HybridChunker` so no chunk
 //! overflows the model's window, embeds the chunks with their heading path
 //! as context, and writes the pack.
@@ -12,11 +13,11 @@
 
 use std::path::{Path, PathBuf};
 
-use docling::chunker::{ChunkTokenizer, HybridChunker, contextualize};
+use docling::chunker::{ChunkTokenizer, DocChunk, HybridChunker, contextualize};
 use docling::{DocumentConverter, InputFormat, SourceDocument};
 use game_rag::{
     ChunkInput, Converted, DocId, DocumentMeta, Embedder, Kind, ModelSpec, OnnxEmbedder,
-    PackWriter, convert_to_ort,
+    PackWriter, Valid, convert_to_ort,
 };
 use serde::Deserialize;
 
@@ -54,6 +55,47 @@ pub struct Document {
     /// Documents it refers to.
     #[serde(default)]
     pub links: Vec<DocId>,
+    /// When it is true in the world; valid at every time if absent (ADR
+    /// *what-has-not-happened-is-not-retrieved*).
+    #[serde(default)]
+    pub valid: Interval,
+    /// Sections true at other times than the document.
+    #[serde(default)]
+    pub periods: Vec<Period>,
+}
+
+/// From when, and until when, exclusive, in the story's own units. A
+/// missing end is open.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Interval {
+    /// When it begins to hold; absent if it always has.
+    #[serde(default)]
+    pub from: Option<i64>,
+    /// When it stops holding; absent if it still does.
+    #[serde(default)]
+    pub to: Option<i64>,
+}
+
+impl From<Interval> for Valid {
+    fn from(i: Interval) -> Self {
+        Self {
+            from: i.from,
+            to: i.to,
+        }
+    }
+}
+
+/// A section's own interval. It covers the section and every section
+/// nested in it, unless a deeper period names one of those.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Period {
+    /// The section's heading path as docling reads the document: from its
+    /// title down, each heading's text in the manifest's language.
+    pub heading: Vec<String>,
+    /// When the section is true.
+    pub valid: Interval,
 }
 
 /// Where a document's Markdown is.
@@ -78,6 +120,9 @@ pub enum BakeError {
     Convert(DocId, String),
     /// A document has no text to retrieve.
     Empty(DocId),
+    /// A period names a heading path no chunk of the document is under:
+    /// an author's typo, or a section with no text.
+    Period(DocId, Vec<String>),
     /// The runtime refused what was baked, or the model failed.
     Rag(game_rag::Error),
 }
@@ -89,6 +134,11 @@ impl std::fmt::Display for BakeError {
             Self::Json(p, e) => write!(f, "{} is not valid: {e}", p.display()),
             Self::Convert(id, e) => write!(f, "document {id} could not be converted: {e}"),
             Self::Empty(id) => write!(f, "document {id} has no text"),
+            Self::Period(id, heading) => write!(
+                f,
+                "document {id} has a period for \"{}\", which is not a section with text",
+                heading.join(" > ")
+            ),
             Self::Rag(e) => e.fmt(f),
         }
     }
@@ -270,6 +320,22 @@ impl<M: Model> ChunkTokenizer for Budget<'_, M> {
     }
 }
 
+/// A chunk's heading path, from the document's title down.
+fn path(c: &DocChunk) -> &[String] {
+    c.headings.as_deref().unwrap_or_default()
+}
+
+/// The interval of a chunk under `headings`: the deepest period whose
+/// path it falls in, else the document's.
+fn interval(doc: &Document, headings: &[String]) -> Valid {
+    doc.periods
+        .iter()
+        .filter(|p| headings.starts_with(&p.heading))
+        .max_by_key(|p| p.heading.len())
+        .map_or(doc.valid, |p| p.valid)
+        .into()
+}
+
 /// Bakes `manifest` into a pack. `base` is the directory its paths are
 /// relative to: the manifest's own.
 pub fn bake<M: Model>(
@@ -306,15 +372,28 @@ pub fn bake<M: Model>(
             model: &*model,
             max,
         });
-        let chunks: Vec<(String, String)> = chunker
+        let cut: Vec<_> = chunker
             .chunk(&docling)
-            .iter()
+            .into_iter()
             .filter(|c| !c.text.trim().is_empty())
-            .map(|c| (c.text.clone(), contextualize(c)))
             .collect();
-        if chunks.is_empty() {
+        if cut.is_empty() {
             return Err(BakeError::Empty(doc.id));
         }
+        // Checked against every chunk's path, not the periods the chunks
+        // took: a section whose text is all in subsections with periods of
+        // their own still names a section.
+        if let Some(p) = doc
+            .periods
+            .iter()
+            .find(|p| !cut.iter().any(|c| path(c).starts_with(&p.heading)))
+        {
+            return Err(BakeError::Period(doc.id, p.heading.clone()));
+        }
+        let chunks: Vec<(String, String, Valid)> = cut
+            .iter()
+            .map(|c| (c.text.clone(), contextualize(c), interval(doc, path(c))))
+            .collect();
         documents.push((doc, chunks));
     }
 
@@ -325,16 +404,17 @@ pub fn bake<M: Model>(
         for batch in chunks.chunks(options.batch.max(1)) {
             let texts: Vec<&str> = batch
                 .iter()
-                .map(|(_, embedded)| embedded.as_str())
+                .map(|(_, embedded, _)| embedded.as_str())
                 .collect();
             let vectors = model.embed(Kind::Passage, &texts)?;
             inputs.extend(
                 batch
                     .iter()
                     .zip(vectors)
-                    .map(|((text, _), vector)| ChunkInput {
+                    .map(|((text, _, valid), vector)| ChunkInput {
                         text: text.clone(),
                         vector,
+                        valid: *valid,
                     }),
             );
         }

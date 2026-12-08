@@ -37,7 +37,8 @@ pub(crate) struct Baked {
 
 /// Bakes `manifest_path` with `model`, or reads the pack an identical bake
 /// left: keyed by the manifest's bytes, every source file's, the model's
-/// digest and the bake options, so any change to any of them bakes again.
+/// digest, the pack format and the bake options, so any change to any of
+/// them bakes again.
 pub(crate) fn bake_cached(manifest_path: &Path, model: &mut OnnxModel) -> Result<Baked, String> {
     let manifest_path = &manifest_path
         .canonicalize()
@@ -55,6 +56,8 @@ pub(crate) fn bake_cached(manifest_path: &Path, model: &mut OnnxModel) -> Result
         }
     }
     key.update(model.model().digest.as_bytes());
+    // A pack of an older format would be refused, so it is baked again.
+    key.update(game_rag::FORMAT_VERSION.to_le_bytes());
     key.update(format!("{options:?}"));
     let hash = key
         .finalize()
@@ -190,6 +193,7 @@ pub(crate) fn answer(
                     text: &q.text,
                     embedding: &embedding,
                     k: depth * 4,
+                    now: q.now,
                     weights: Some(&weights),
                     ..Query::default()
                 },
@@ -241,9 +245,19 @@ pub(crate) fn parse_weights(spec: &str) -> Result<Weights, String> {
             "link" => &mut w.link,
             "backlink" => &mut w.backlink,
             "unreached_threshold" => &mut w.unreached_threshold,
+            "ended" => &mut w.ended,
             _ => return Err(format!("`{k}` is not a weight")),
         };
         *field = v;
     }
     Ok(w)
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn the_ended_factor_is_a_weight_a_run_can_set() {
+        let w = super::parse_weights("ended=0.5").unwrap();
+        assert!((w.ended - 0.5).abs() < f32::EPSILON);
+    }
 }

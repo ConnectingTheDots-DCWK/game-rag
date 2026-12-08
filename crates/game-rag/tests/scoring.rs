@@ -11,7 +11,7 @@ mod common;
 use common::{id, meta, model};
 use game_rag::{
     ChunkInput, DocId, DocumentMeta, Explanation, Pack, PackWriter, Query, Rag, ScopeId, Scorer,
-    Weights,
+    Valid, Weights,
 };
 
 const DIM: usize = 8;
@@ -54,6 +54,7 @@ fn setup(docs: Vec<Doc>, access: &[u128], load: &[u128]) -> (Rag, ScopeId) {
             vec![ChunkInput {
                 text: d.text,
                 vector: d.vector,
+                valid: Valid::default(),
             }],
         )
         .unwrap();

@@ -5,6 +5,9 @@ writes the suites.
     python3 -I testbed/suites/generate.py scp    # scp.en (needs corpora/scp/fetch.py first)
     python3 -I testbed/suites/generate.py uesp   # uesp.en, uesp.it-en (corpora/uesp/fetch.py)
 
+The temporal suite, uesp.time.en, is written by timeline.py, beside the
+intervals it is graded on.
+
 Needs Ollama with qwen3:4b, and qwen3.8:27b for UESP: lore questions and
 their Italian need more than the 4B model's translations gave SRD. UESP's
 single-page questions and their Italian were written by qwen3.6-27b, no

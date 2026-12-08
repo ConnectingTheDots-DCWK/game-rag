@@ -27,6 +27,7 @@ cargo run -p game-rag-testbed -- score testbed/suites/sample.json testbed/runs/s
 | `srd.{en,it,it-en}` | 318 D&D SRD 5.1 spells, English and Italian, committed (CC BY 4.0) | about 360, generated, some asked by a class that may or may not know the spell |
 | `scp.en` | 200 SCP wiki articles, downloaded by `corpora/scp/fetch.py` into `.cache/` (CC BY-SA, never committed) | about 300, generated: single-article, multi-hop across linked articles, and asked at a clearance level |
 | `uesp.{en,it-en}` | 309 pages of UESP's Lore namespace around Skyrim: places, people, factions, history, gods and in-world books. Downloaded by `corpora/uesp/fetch.py` into `.cache/` at pinned revisions (CC BY-SA, never committed) | 723, generated: single-page, 69 multi-hop (each written from a sentence quoted from each page, and found to need both), and asked by a scholar or a traveller; Italian questions over the English pages |
+| `uesp.time.en` | The same pages, as a manifest derived by `suites/timeline.py` with each reviewed page's interval | About 150, generated, each asked at a moment of the story (`now`): who or what holds a role then, and questions about what has ended |
 
 **What each suite is for.** game-rag's realistic use is lore and world
 knowledge. A catalogue of items that share a category and properties
@@ -56,6 +57,84 @@ Each question is judged against its source document only, so another
 document that also answers it is counted as a miss. Read these suites'
 numbers as a floor, and use them to compare configurations, until a
 person's review (below) has pooled the judgements.
+
+### The temporal suite
+
+`uesp.time.en` decides ADR
+[*what-has-not-happened-is-not-retrieved*](../docs/adrs/what-has-not-happened-is-not-retrieved.md).
+A query of it has a `now`, a year of the story counted across eras
+(`suites/eras.py`: 3E 433 is 4249), and a `future`, the pages that have not
+begun by then. A run is scored on those for **Anachronism Rate**, as it is
+on `accessible` for Leak Rate.
+
+Its intervals come from `suites/timeline.py`. Both judges read every page
+that writes a date and propose when its subject holds: a reign, a war, a
+dynasty's rule. Each date has to be written in a sentence the judge quotes
+from the page. Every page is then decided against the criteria below:
+the first ones by a person in `timeline.py review`, the rest by Claude
+Sonnet reading each page whole (`show`, `check`, `decide`), each decision
+marked with who made it. The decisions hold years and section headings only,
+in `reviews/uesp.time.json`. The questions come from the groups in
+`suites/groups/uesp.time.json`, pages that answer one question at
+different times, and from `uesp.en`'s questions about pages that have
+ended:
+
+```sh
+python3 -I testbed/suites/timeline.py annotate   # both judges, cached
+python3 -I testbed/suites/timeline.py review     # a person decides each page
+python3 -I testbed/suites/timeline.py decide batch.jsonl --by claude-sonnet-5-5
+python3 -I testbed/suites/timeline.py stats
+python3 -I testbed/suites/timeline.py manifest   # the derived manifest, in .cache/
+python3 -I testbed/suites/timeline.py suite      # writes uesp.time.en.json
+cargo run --release -p game-rag-testbed -- run testbed/suites/uesp.time.en.json --no-now --out a.json
+cargo run --release -p game-rag-testbed -- run testbed/suites/uesp.time.en.json --out b.json
+cargo run --release -p game-rag-testbed -- compare testbed/suites/uesp.time.en.json a.json b.json --only now:
+```
+
+`--no-now` asks each question at no moment, as retrieval did before it
+knew time. `compare` gives each metric's change, with a paired 95%
+interval, over the queries whose id starts with `--only`: `now:` for
+who holds a role, `past:` for what has ended.
+
+#### Deciding an interval
+
+A wrong year raises no error: it grades a question against the wrong page,
+or counts a page as an anachronism when it isn't one. So each part of a
+decision is held to what it decides:
+
+| Part | Decides | |
+| --- | --- | --- |
+| A group member's own interval | which page is grade 2 at each `now` | high stakes |
+| Any page's earliest start, its own or a period's | whether it is `future` at a `now` | high stakes |
+| Periods | which chunks the filter hides or marks as past, from run 3 | otherwise never grade |
+
+**The page's own interval** is when its subject holds: a reign or office
+from accession to death or deposition, not a lifetime; a war from its
+start to its end, open if it goes on at 4E 201; a state or organisation
+from founding to fall; a book written in the world from its writing. A
+date that only bounds the subject is an end: tales of a king "compiled
+before 2E 582" mean his reign had ended by then, not that it began. A
+subject in every era (a place, a region, a people, a god, a creature) is
+`... - ...`. If the start is uncertain, leave it open: a wrong start makes
+false anachronisms, an open one only loses precision.
+
+**A period** is for a section whose heading or opening says when it
+applies: a region's history by era, a reign, the events of one year
+(Alduin's *Return*, 4E 201 - ...). It runs from the start of its time to the
+start of the next section's, the last one open, even where its first
+written date comes later: a *First Era* section that opens in the "early
+First Era" begins at 1E 1. A section by topic (*Geography*, *Fauna*) gets
+none, whatever dates it holds, and a period left out hides nothing. A
+period with an earlier or open start makes the whole page begun earlier,
+as the ADR counts a document begun when any of its text is.
+
+A period is the finest the filter goes, so a section still spoils what
+happens later in its own time: at 1E 500, *First Era* tells of 1E 2811.
+
+**Timeless** (`x`) is a decision: the subject has no time. A page both
+judges failed on but that is dated is typed in (`e`), in the form
+`own; Heading = from - to; ...`, the page's own interval first, `...` for
+an open end and the title never a heading.
 
 ### Reviewing a generated suite
 

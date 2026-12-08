@@ -243,3 +243,87 @@ fn every_committed_manifest_bakes() {
         assert_eq!(baked.documents, m.documents.len());
     }
 }
+
+/// Each chunk's interval, by its text, as the runtime reads it back.
+fn intervals(m: &Manifest) -> Result<Vec<(String, game_rag::Valid)>, BakeError> {
+    let options = Options {
+        chunk_tokens: 8,
+        ..Options::default()
+    };
+    let baked = bake(m, Path::new("."), &mut Words::new(), options)?;
+    let mut rag = Rag::new();
+    rag.open_pack(Pack::from_bytes(baked.pack).unwrap())
+        .unwrap();
+    let s = rag.create_scope();
+    let ids: Vec<DocId> = m.documents.iter().map(|d| d.id).collect();
+    rag.grant(s, &ids).unwrap();
+    rag.load(s, &ids).unwrap();
+    let mut out: Vec<(String, game_rag::Valid)> = rag
+        .retrieve(
+            s,
+            &game_rag::Query {
+                embedding: &[1.0; DIM],
+                k: 100,
+                ..game_rag::Query::default()
+            },
+        )
+        .unwrap()
+        .hits
+        .iter()
+        .map(|h| (h.text.to_owned(), h.valid))
+        .collect();
+    out.sort_by(|a, b| a.0.cmp(&b.0));
+    Ok(out)
+}
+
+const KINGS: &str = "# Kings\n\nAn intro.\n\n## Reign\n\n### Early\n\nEarly days.\n\n### Late\n\nLate days.\n\n## Land\n\nThe land.";
+
+fn kings(periods: serde_json::Value) -> Manifest {
+    let mut d = doc(1, KINGS);
+    d["valid"] = serde_json::json!({ "from": 0 });
+    d["periods"] = periods;
+    manifest(&[d])
+}
+
+fn v(from: Option<i64>, to: Option<i64>) -> game_rag::Valid {
+    game_rag::Valid { from, to }
+}
+
+#[test]
+fn a_chunk_takes_the_deepest_period_it_falls_in_else_the_documents_interval() {
+    let m = kings(serde_json::json!([
+        { "heading": ["Kings", "Reign"], "valid": { "from": 10, "to": 20 } },
+        { "heading": ["Kings", "Reign", "Late"], "valid": { "from": 15 } },
+    ]));
+    assert_eq!(
+        intervals(&m).unwrap(),
+        vec![
+            ("An intro.".into(), v(Some(0), None)),
+            ("Early days.".into(), v(Some(10), Some(20))),
+            ("Late days.".into(), v(Some(15), None)),
+            ("The land.".into(), v(Some(0), None)),
+        ]
+    );
+}
+
+#[test]
+fn a_document_without_intervals_is_valid_at_every_time() {
+    let m = manifest(&[doc(1, KINGS)]);
+    assert!(
+        intervals(&m)
+            .unwrap()
+            .iter()
+            .all(|(_, valid)| *valid == v(None, None))
+    );
+}
+
+#[test]
+fn a_period_must_name_a_section_with_text_by_its_whole_path() {
+    for heading in [vec!["Kings", "Rain"], vec!["Reign"]] {
+        let m = kings(serde_json::json!([{ "heading": heading, "valid": { "from": 1 } }]));
+        assert!(
+            matches!(intervals(&m), Err(BakeError::Period(id, ref h)) if id == DocId::from_u128(1) && *h == heading),
+            "{heading:?}"
+        );
+    }
+}
