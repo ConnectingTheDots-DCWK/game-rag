@@ -190,6 +190,7 @@ pub(crate) fn answer(
                     text: &q.text,
                     embedding: &embedding,
                     k: depth * 4,
+                    now: q.now,
                     weights: Some(&weights),
                     ..Query::default()
                 },
