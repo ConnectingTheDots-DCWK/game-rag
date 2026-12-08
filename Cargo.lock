@@ -1003,7 +1003,7 @@ dependencies = [
  "proptest",
  "serde",
  "serde_json",
- "sha2 0.10.9",
+ "sha2 0.11.3",
  "tokenizers 0.23.2",
  "uuid",
  "yada",
@@ -1017,7 +1017,7 @@ dependencies = [
  "game-rag",
  "serde",
  "serde_json",
- "sha2 0.10.9",
+ "sha2 0.11.3",
  "uuid",
 ]
 
@@ -1038,7 +1038,7 @@ dependencies = [
  "game-rag-eval",
  "serde",
  "serde_json",
- "sha2 0.10.9",
+ "sha2 0.11.3",
  "uuid",
 ]
 
