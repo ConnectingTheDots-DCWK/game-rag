@@ -9,6 +9,23 @@ version may break the API.
 
 ### Added
 
+- `game-rag`: what has not happened at a query's `now` is not retrieved,
+  and what has ended is retrieved as past (ADR
+  *what-has-not-happened-is-not-retrieved*). `ChunkInput` gains `valid`, a
+  `Valid { from, to }` interval in the story's units, `to` exclusive, open
+  where `None`. With a `now`, `retrieve` leaves out every chunk that has
+  not begun, from dense and BM25 candidates, link expansion and
+  unreached documents; `search` filters nothing. An ended chunk is
+  marked `Explanation::ended`, `Scored` carries its `valid`, and templates
+  see `valid_from` and `valid_to`. `Weights::ended` scores an ended chunk
+  down, default 1: on the temporal suite every lower factor cost more
+  than it gained. `Error::InvalidInterval` refuses an interval that does
+  not begin before it ends. A loaded chunk costs 16 bytes more.
+- `game-rag-bake`: a manifest document gains `valid` and `periods`, each
+  naming a section by its heading path from the title down; a chunk takes
+  the deepest period it falls under. `BakeError::Period` refuses a period
+  that names no section with text.
+
 - `game-rag-eval`: a suite's query may carry `now`, the moment of the story
   it is asked at, and `future`, the documents that have not happened yet
   then; a relevant document listed in `future` is refused. Anachronism
@@ -24,6 +41,8 @@ version may break the API.
 
 ### Changed
 
+- `game-rag`: packs are format version 1, with each chunk's interval;
+  a version 0 pack is refused, to be baked again.
 - `game-rag`: `OnnxEmbedder::from_file` loads an ONNX model that ONNX
   Runtime reads itself, and `OnnxEmbedder::from_ort` an ORT-format model it
   reads in place, from `&'static` bytes a game keeps mapped;

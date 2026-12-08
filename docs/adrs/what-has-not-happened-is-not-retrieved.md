@@ -1,7 +1,7 @@
 # What has not happened yet is not retrieved, and what has ended is retrieved as past
 
-- **Status:** Proposed
-- **Date:** 2026-12-07
+- **Status:** Accepted, with decision 4 revised by the suite
+- **Date:** 2026-12-07; accepted 2026-12-08
 - **Issue:** —
 
 ## Context
@@ -36,14 +36,18 @@ true in the world. This decision is about valid time only.
    is open: always has been, or still is. It also gains
    `periods: [{ "heading": [..], "valid": {..} }]`. Each period names a
    section by its heading path in that manifest's language (manifests are
-   per locale) and gives that section its own interval, which applies to
+   per locale), as docling reads the document: from its title, the `#`
+   heading, down. It gives that section its own interval, which applies to
    the whole section, nested ones included, unless a deeper period
    overrides it. A chunk takes the interval of the deepest period its
-   heading path falls in, else the document's. A document with no `valid`
-   is valid at every time, as every document is today.
+   heading path falls in, else the document's. A period whose path no
+   chunk falls under is a bake error: an author's typo, or a section with
+   no text. A document with no `valid` is valid at every time, as every
+   document is today.
 2. **The pack stores the interval per chunk:** two i64s, 16 bytes a chunk,
-   in a new pack format version. A pack of the old format reads as valid
-   at every time.
+   in pack format version 1, and each document's earliest start in its
+   table. Nothing has been released, so a version 0 pack is refused, not
+   read: it is baked again.
 3. **A chunk that hasn't begun is not retrieved.** When a query has a
    `now`, a chunk with `from > now` is outside the search. That covers
    dense and BM25 candidates, link expansion, and `unreached` summaries,
@@ -53,11 +57,14 @@ true in the world. This decision is about valid time only.
    nothing.
 4. **A chunk that has ended is retrieved, as past.** A chunk with
    `to <= now` stays a candidate, because "who ruled before Torygg?" must
-   still find it. It is scored with a new `Weights::ended` factor, below 1
-   and tuned on the suite, so a current fact outranks an ended one of
-   equal relevance. Its `Explanation` says `ended`, and `Format`'s context
+   still find it. Its `Explanation` says `ended`, and `Format`'s context
    gives templates `valid_from` and `valid_to`, so the text a model reads
-   can say "until 4E 201" in the game's own calendar.
+   can say "until 4E 201" in the game's own calendar. **Revised:** it is
+   not scored down by default. `Weights::ended` multiplies an ended
+   chunk's score, but its default is 1: on the suite, every factor below 1
+   cost the questions about the past far more than it gained the ones
+   about the present (see *What the suite found*). A host that knows a
+   question is about the present may lower it for that query.
 5. **The story term stays** as it is: closeness to `now`, among what
    passes the filter.
 6. **game-rag reads no dates out of text.** The host gives `now`, as it
@@ -70,7 +77,7 @@ true in the world. This decision is about valid time only.
 | Manifest | Ripple world page |
 | --- | --- |
 | `documents[].valid` | `page.json` `valid` |
-| `documents[].periods[].heading` | the heading in that language whose anchor `page.json` `periods` names: `## Reign {#reign}`. The exporter strips the anchor from the prose. |
+| `documents[].periods[].heading` | the path, from the page's title down, to the heading in that language whose anchor `page.json` `periods` names: `## Reign {#reign}`. The exporter strips the anchor from the prose. A language that lacks the anchor gets no period for it, since the bake would refuse one naming no section, so that section is not filtered by time in that language. |
 | `documents[].periods[].valid` | `page.json` `periods.<anchor>` |
 | `documents[].story_time` (unchanged) | `page.json` `storyTime` |
 
@@ -121,6 +128,24 @@ reviewed like the others (`testbed/suites/generate.py`, `judge.py`,
   1's by more than that interval. `Weights::ended` is chosen on half the
   questions and reported on the other half.
 
+## What the suite found
+
+Run 3, this decision, against runs 1 and 2 on `uesp.time.en`
+(`docs/research/temporal/`), paired over the same questions with 95%
+intervals:
+
+- **Anachronism Rate 0**, from 0.130 (run 1) and 0.116 (run 2).
+- **Current-holder questions:** MRR +0.028 over run 2 (+0.006 to +0.053;
+  on the half held out from tuning, +0.016, +0.003 to +0.033).
+- **History questions:** no change against run 1; no question's page
+  moved.
+- **`Weights::ended`**, tuned on half the questions: 1 is best, and every
+  lower factor is worse (0.9: 0.539 against 0.574 for 1). On the history
+  half it is ruinous (MRR from 0.99 to 0.12 at 0.5), since those questions
+  ask about what has ended; on the current-holder half it gains at most
+  0.017. A single factor can't tell the two kinds of question apart, so
+  the default is 1.
+
 ## Consequences
 
 - A character can't name a ruler who hasn't been crowned, whatever the
@@ -129,15 +154,17 @@ reviewed like the others (`testbed/suites/generate.py`, `judge.py`,
 - Authors give intervals by hand, and a page whose facts change needs
   sections with anchors. A page without them behaves as today.
 - A pack costs 16 bytes more a chunk: 4% of an e5-small chunk's 388 bytes
-  of vector.
-- The pack format and the manifest change, with an old pack still read.
+  of vector; so does a loaded chunk in the pool.
+- A query with a `now` builds its mask once: about 2 µs at 10,000 chunks,
+  inside the benchmark's noise, and it scans less when less has begun.
+- The pack format and the manifest change; packs are baked again.
 - The suite format gains `now` and `future`, and the metrics Anachronism
   Rate: an ADR-level change to the metric conventions, made here.
 
-**Revisit if** the suite shows ended facts need more than a factor, such as
-a hard filter for "now" questions that the host would have to choose per
-query; or if authors need intervals finer than a section, which would mean
-marking sentences.
+**Revisit if** a suite shows ended facts need ranking down for some
+questions, such as a way for a host to say a question is about the present
+(the factor per query is already there); or if authors need intervals
+finer than a section, which would mean marking sentences.
 
 ## Options considered
 
