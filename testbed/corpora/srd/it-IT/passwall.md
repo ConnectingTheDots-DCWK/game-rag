@@ -1,0 +1,10 @@
+# Passapareti
+
+*Trasmutazione di 5° livello*
+
+**Tempo di lancio:** 1 azione
+**Gittata:** 9 metri
+**Componenti:** V, S, M (un pizzico di semi di sesamo)
+**Durata:** 1 ora
+
+L'incantatore sceglie un punto entro gittata e che è in grado di vedere su una superficie di legno, pietra o intonaco (come una parete, un soffitto o un pavimento), dove si apre un passaggio che permane per la durata dell'incantesimo. L'incantatore sceglie inoltre le dimensioni dell'apertura, che non possono superare una larghezza di 1,5 metri, un'altezza di 2,4 metri e una profondità di 6 metri. Il passaggio non crea alcuna instabilità nella struttura che lo circonda. Quando l'apertura scompare, qualsiasi creatura o oggetto all'interno del passaggio creato dall'incantesimo viene espulso senza subire danni nello spazio libero più vicino alla superficie su cui l'incantesimo è stato lanciato.

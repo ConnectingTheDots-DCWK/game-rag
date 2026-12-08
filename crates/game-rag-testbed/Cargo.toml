@@ -1,0 +1,26 @@
+[package]
+name = "game-rag-testbed"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+# A development tool over testbed/, never a dependency of anything.
+publish = false
+description = "The testbed: runs game-rag against the corpora and suites under testbed/ and reports accuracy."
+
+[[bin]]
+name = "game-rag-testbed"
+path = "src/main.rs"
+
+[dependencies]
+game-rag = { workspace = true }
+game-rag-eval = { workspace = true }
+game-rag-bake = { workspace = true }
+sha2 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true, features = ["serde", "v5"] }
+
+[lints]
+workspace = true

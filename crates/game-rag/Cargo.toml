@@ -1,0 +1,53 @@
+[package]
+name = "game-rag"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Retrieval-augmented generation tailored for games: lore, quests, dialogue and world state as retrievable context."
+readme = "../../README.md"
+
+[features]
+# The ONNX query embedder, the same one the bake uses. Opt-in rather than
+# default, because Cargo defaults cannot depend on the target and the core
+# must build for wasm32-unknown-unknown with no flags.
+onnx = ["dep:ort", "tokenizer", "dep:sha2", "dep:serde", "dep:serde_json", "dep:yada"]
+# Exact token counts for a prompt budget, from the generating model's own
+# tokenizer.json.
+tokenizer = ["dep:tokenizers"]
+# Retrieval as prompt text: minijinja templates under a token budget.
+templates = ["dep:minijinja"]
+
+[dependencies]
+uuid = { workspace = true }
+ort = { workspace = true, optional = true }
+tokenizers = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+minijinja = { workspace = true, optional = true }
+# Read a Unigram tokenizer.json into our compact model; `tokenizers` already
+# depends on both, so they add nothing to the build.
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+yada = { workspace = true, optional = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+proptest = { workspace = true }
+
+# Performance benchmarks: `cargo bench -p game-rag`. One file per concern as
+# they arrive (indexing, query latency, memory), each with harness = false
+# because criterion supplies its own main.
+[[bench]]
+name = "retrieval"
+harness = false
+
+# Needs the model: bash tool/fetch_model.sh.
+[[example]]
+name = "quickstart"
+required-features = ["onnx", "templates"]
+
+[lints]
+workspace = true

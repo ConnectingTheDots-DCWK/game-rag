@@ -1,0 +1,83 @@
+# game-rag: retrieval-augmented generation for games. One workspace, resolved
+# together, built into one target/. What each crate is for is in CLAUDE.md;
+# why a decision was made is in docs/adrs/.
+
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# The toolchain rust-toolchain.toml pins. Lowering this is a decision for the
+# first published release, made against what game engines' Rust bindings
+# actually build with, not a guess now.
+rust-version = "1.98"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ConnectingTheDots-DCWK/game-rag"
+keywords = ["rag", "retrieval", "gamedev", "llm", "search"]
+categories = ["game-development", "text-processing", "algorithms"]
+
+[workspace.dependencies]
+# One spelling of each shared dependency, so two crates cannot disagree.
+game-rag = { path = "crates/game-rag", version = "0.1.0" }
+game-rag-eval = { path = "crates/game-rag-eval", version = "0.1.0" }
+game-rag-bake = { path = "crates/game-rag-bake", version = "0.1.0" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Document ids. No default features beyond std: the library parses and
+# compares ids, it never generates them (the editor that wrote the content
+# did).
+uuid = "1"
+proptest = "1"
+# ONNX Runtime has no stable 2.0 yet: pinned exactly, so an rc bump is a
+# reviewed change. No default features: we pick the TLS for the binary
+# download (pure Rust) and need neither ndarray nor tracing.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "copy-dylibs", "tls-rustls"] }
+# The pure-Rust regex engine instead of Oniguruma: a game linking us should
+# not need a C toolchain for a tokenizer.
+tokenizers = { version = "0.23.2", default-features = false, features = ["fancy-regex"] }
+yada = "0.7.0"
+sha2 = "0.10"
+# Prompt templates. No default features: no serde (results become template
+# values directly) and no debug info in release builds of a game.
+minijinja = { version = "3.1.0", default-features = false, features = ["builtins", "macros", "multi_template", "std_collections"] }
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support", "plotters"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "warn"
+
+[workspace.lints.clippy]
+# Pedantic on, with the exceptions Ripple Effect's engine makes, so code moves
+# between the two without a lint fight.
+pedantic = { level = "warn", priority = -1 }
+cast_precision_loss = "allow"
+doc_markdown = "allow"
+match_same_arms = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+similar_names = "allow"
+too_many_lines = "allow"
+dbg_macro = "warn"
+use_self = "warn"
+redundant_clone = "warn"
+# A library a game links must not print or take the process down on its own.
+print_stdout = "warn"
+print_stderr = "warn"
+exit = "warn"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+
+# What `cargo bench` measures: release, plus symbols so a profiler run on a
+# bench (perf, samply) shows names rather than addresses.
+[profile.bench]
+debug = true

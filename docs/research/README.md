@@ -1,0 +1,21 @@
+# Research
+
+Investigations whose result informs a decision: the data, the script that
+reads it, and what we concluded. A decision taken on the strength of one is
+recorded as an ADR in `../adrs/` and links back here.
+
+Downloaded data is never committed: each script fetches what it reads into
+its own `.cache/` (git-ignored), so the repository holds only our code and
+our conclusions.
+
+| | |
+| --- | --- |
+| [`bootstrap-baseline/`](bootstrap-baseline/) | The first end-to-end numbers: Elsenmar, then the SRD (English, Italian, across) and SCP suites; f32 against int8; a dense/lexical weight sweep; multi-hop; scopes and leaks. |
+| [`embedding-model-size/`](embedding-model-size/) | multilingual-e5-small against e5-base and e5-large, all int8: accuracy on every suite against memory, latency and pack size. |
+| [`mask-size/`](mask-size/) | Accuracy against how much the asker may know: the whole corpus, a role, or the answer plus 10–100 random documents, for small and large. |
+| [`uesp-baseline/`](uesp-baseline/) | First numbers on lore (UESP, 309 pages): small equals large in English, large +0.04 across languages; multi-hop is the weak point. |
+| [`int8-without-vnni/`](int8-without-vnni/) | Whether the VNNI-quantised int8 model ranks as well on an AVX2-only CPU, under QEMU: it does. |
+| [`steam-hardware-survey/`](steam-hardware-survey/) | How much of Steam meets the hardware floor (16 GB RAM, 8 GB VRAM). |
+| [`memory/`](memory/) | Where the runtime's memory goes: the tokenizer (235 MB) and ONNX Runtime (180 MB) before any lore; in the pool, BM25's postings, not the vectors. A Rust crate with its own workspace. |
+| [`model-loading/`](model-loading/) | Loading the model from a file, or as an ORT-format model read in place: 113–535 MB less at the peak, and anonymous memory from 152 to 47 MB (e5-small), with bit-identical vectors and the same latency. A Rust crate with its own workspace. |
+| [`vector-search/`](vector-search/) | Exact scan against USearch, sqlite-vec and LanceDB for masked search over the loaded set. A Rust crate with its own workspace. |

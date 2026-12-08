@@ -1,0 +1,31 @@
+# The vector-search spike (README.md). Its own workspace, deliberately: the
+# backends it compares are heavy, and none of them may reach the library's
+# Cargo.lock or deny.toml by being measured.
+[workspace]
+
+[package]
+name = "vector-search-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[features]
+default = ["usearch", "sqlite", "lance"]
+usearch = ["dep:usearch"]
+sqlite = ["dep:rusqlite", "dep:sqlite-vec"]
+lance = ["dep:lancedb", "dep:tokio", "dep:futures", "dep:arrow-array", "dep:arrow-schema"]
+
+[dependencies]
+usearch = { version = "2.26", optional = true }
+rusqlite = { version = "0.43", features = ["bundled", "array"], optional = true }
+sqlite-vec = { version = "=0.1.9", optional = true }
+lancedb = { version = "0.42", default-features = false, optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"], optional = true }
+futures = { version = "0.3", optional = true }
+arrow-array = { version = "59", optional = true }
+arrow-schema = { version = "59", optional = true }
+
+[profile.release]
+debug = false
+codegen-units = 1
+lto = "thin"

@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "name": "guard",
+  "cover": "images/guard.jpg",
+  "attributes": [
+    {
+      "label": "HP",
+      "type": "int",
+      "value": 18
+    },
+    {
+      "label": "Attack bonus",
+      "type": "int",
+      "value": 4
+    },
+    {
+      "label": "Armour",
+      "type": "int",
+      "value": 13
+    }
+  ]
+}

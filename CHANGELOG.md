@@ -1,0 +1,135 @@
+# Changelog
+
+Every change a user of the crates would notice, newest first. The format is
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions
+follow [Semantic Versioning](https://semver.org/); before 1.0, a minor
+version may break the API.
+
+## Unreleased
+
+### Changed
+
+- `game-rag`: `OnnxEmbedder::from_file` loads an ONNX model that ONNX
+  Runtime reads itself, and `OnnxEmbedder::from_ort` an ORT-format model it
+  reads in place, from `&'static` bytes a game keeps mapped;
+  `convert_to_ort` converts once, at optimisation level 2, and returns the
+  `Converted` record to keep beside it (ADR
+  *a-game-ships-its-model-converted-and-reads-it-in-place*). With
+  e5-small, the same vectors and latency, the peak 213 MB instead of 367 MB
+  and the process's own memory 47 MB instead of 155 MB.
+- `game-rag-bake`: `load_model` reads the model through `from_file`;
+  `convert_model` and `game-rag-bake convert --model <dir>` write
+  `model.ort` and `model.ort.json`, keeping a conversion that still
+  matches; `read_spec` reads `model.json`.
+- `game-rag`: `OnnxEmbedder` holds a Unigram tokenizer's vocabulary
+  compactly, in a double-array trie (ADR
+  *a-unigram-vocabulary-is-held-compactly*): e5's tokenizer takes 12 MB
+  instead of 235 MB, and an e5-small runtime with all of UESP loaded
+  203 MB instead of 460 MB, with the same tokens, checked against
+  `tokenizers` on every corpus and suite, and slightly faster. Creating an
+  embedder takes about 0.35 s more. Other tokenizer types are read by
+  `tokenizers` as before.
+- `game-rag-eval`: a report shows Hit Rate@k, MRR with its 95% interval,
+  nDCG@k, Recall@k and Leak Rate (ADR
+  *retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks*).
+  `Scores` gains `hit_rate` and loses `precision`; `leak` is renamed
+  `leak_rate`; `Report` gains `mrr_interval`. New `metrics::hit_at` and
+  `metrics::interval`. `metrics::precision_at` stays.
+- `game-rag`: BM25 is left out of a query when few of its words occur in
+  the scope's loaded set (`Weights::lexical_coverage`, default 0.15, fading
+  in up to twice that), so a question in another language than the text is
+  ranked by its vectors; `Explanation::coverage` reports the share, and
+  `lexical_norm` is the gated value. Link expansion also follows links
+  backwards (`Weights::backlink`), and both directions now join at 0.75 of
+  the hit's score instead of 0.5.
+- The default embedding model is multilingual-e5-small's int8 export:
+  `tool/fetch_model.sh` fetches it unless given `f32`, and the testbed,
+  the bake CLI's example and the quickstart use it. A quarter the size of
+  f32, 0.66 GB at peak against 1.6 GB, and as accurate on the suites,
+  including on a CPU without AVX-512 VNNI.
+- `game-rag-bake`: `Options::batch` defaults to 1, so each chunk is embedded
+  alone, as a query is: under a quantised model a chunk's vector otherwise
+  depends on the chunks batched with it.
+- `tool/fetch_model.sh base-int8` and `large-int8` fetch multilingual-e5-base's
+  and e5-large's int8 exports, for comparison; the default stays small.
+
+### Added
+
+- `testbed/suites/review.py`: a person's review of a generated suite in the
+  terminal, stdlib Python only. `pool` grades the documents retrieval ranked
+  above a question's first judged one, worst-ranked questions first; `qa`
+  keeps, rejects or rewrites a fixed random sample; `stats` reports the
+  noise rate with its 95% Wilson interval. Decisions are committed in
+  `testbed/reviews/<corpus>.json`, and `generate.py` applies them when it
+  writes the suites. `game-rag-testbed run --evidence <file>` writes the
+  chunk that ranked each document, for `pool` to show.
+  `testbed/suites/judge.py` has local models (gemma4:31b and qwen3.8:27b,
+  through Ollama) judge first, each grade or answer backed by a quote
+  checked against the text. A person then sees only what the judges
+  dispute or flag, and a blind audit; the judges' pool grades are applied
+  only once the person has graded at least 20 audit documents and the
+  models' grades agree with theirs (weighted kappa of at least 0.6). A multi-hop question that both
+  judges, or the person, say one page answers alone keeps that page at
+  grade 2 and the other at 1, and no longer counts as multi-hop.
+  `judge.py settle` writes a stronger model's rulings on what the judges
+  dispute (multi-hop questions and pooled documents), each quote checked
+  against its page, marked as the model's. UESP's multi-hop questions are
+  written from a sentence the writer quotes from each page, checked
+  against the pages; a pair without one gets no question, and none is
+  answered yes or no.
+- The `uesp.en` and `uesp.it-en` suites: 309 lore pages of the Unofficial
+  Elder Scrolls Pages around Skyrim, fetched at pinned revisions into
+  `.cache/` by `testbed/corpora/uesp/fetch.py` (CC BY-SA, never committed),
+  with 682 generated questions. The main benchmark from now on: game-rag is
+  for lore, and SRD is a catalogue.
+- `game-rag`: packs (format 0) written by `PackWriter` and opened from bytes
+  the host supplies; `Rag`, with scopes whose searches see only the documents
+  they have loaded, which must be accessible to them; one shared pool with a
+  byte budget, exact accounting and least-recently-released eviction; exact
+  search over i8 vectors, re-scored in f32.
+- `game-rag`: the `Embedder` trait, and the opt-in `onnx` feature's
+  `OnnxEmbedder` (ONNX Runtime on the CPU, mean-pooled, model digest
+  recorded); `Rag::search_text`, which refuses an embedder whose model is
+  not the packs'.
+- `game-rag-bake`: manifests in, packs out — Markdown through docling's
+  `HybridChunker`, chunks cut to the model's window and embedded with their
+  heading path; the `game-rag-bake` CLI.
+- `game-rag`: `Rag::retrieve` (and `retrieve_text`): dense and BM25
+  candidates from the scope's loaded set, scored by relevance, importance,
+  story time, novelty and host boosts through a replaceable `Scorer`
+  (default `Weights`, per scope or per query), every hit with its
+  `Explanation`; link expansion within the loaded set; and the accessible
+  documents not loaded whose summaries match, as `unreached`.
+  `mark_used`/`reset_novelty` for the novelty term; `Memory::summaries`.
+- `game-rag`: the `TokenCounter` trait, with `Estimate` (a token per three
+  bytes, no tokenizer) and, under the `tokenizer` feature,
+  `TokenizerCounter` over the generating model's `tokenizer.json`; the
+  `templates` feature's `Format`, which renders a retrieval through
+  minijinja templates under a token budget — dropping the lowest-scored
+  hits first, then the least similar unreached documents — with a default
+  context template and a default "trying to remember" snippet, and returns
+  what it kept for `mark_used`. `examples/quickstart.rs` runs the whole
+  path: two characters, one question, two contexts.
+- `game-rag-eval`: a query may name who asks (`accessible`), and
+  `metrics::leak_rate` — the share of returned documents outside it — is
+  scored per query and on average.
+- `game-rag-testbed bake` (packs cached in `.cache/packs/` by manifest,
+  sources, model and options) and `run`, which answers a suite through
+  game-rag, one scope per query, with `--model`, `--weights` and `--out`,
+  and reports latency; `run` and `score` fail on any leak.
+  `tool/fetch_model.sh int8` fetches the int8 model variant.
+- The Elsenmar suites — English, Italian, and Italian questions over the
+  English pack — and the first numbers, in
+  `docs/research/bootstrap-baseline/`.
+- `game-rag-eval`: a query with no relevant document is allowed when it
+  says who asks; it is judged on leaks alone and left out of the accuracy
+  means, and `Report::answerable` counts the rest.
+- The SRD 5.1 corpus (318 spells, English and Italian, CC BY 4.0) with each
+  class's spell list, and the SCP corpus (200 articles, CC BY-SA, fetched
+  into `.cache/`, never committed); their suites, generated by a local
+  model, with scoped, unanswerable and multi-hop queries.
+- Bake manifests for the `sample` and `elsenmar` (English, Italian)
+  corpora, regenerated by `game-rag-testbed manifests`.
+- `game-rag-eval`: suites of graded relevance judgements, runs, and recall@k,
+  precision@k, MRR and nDCG@k over them.
+- `game-rag-testbed score`: scores any retriever's run file against a suite.

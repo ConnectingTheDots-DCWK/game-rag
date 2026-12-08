@@ -1,0 +1,22 @@
+{
+  "name": "sample",
+  "corpus": "../corpora/sample/manifest.json",
+  "cutoffs": [1, 3],
+  "queries": [
+    {
+      "id": "who-tempers-blades",
+      "text": "Who can temper my sword?",
+      "relevant": { "blacksmith-orsa": 2, "quest-starsilver": 1 }
+    },
+    {
+      "id": "mine-road-closed",
+      "text": "Why can't I take the road to the mine?",
+      "relevant": { "faction-lantern-guild": 2, "quest-starsilver": 1, "location-fenmoor": 1 }
+    },
+    {
+      "id": "other-way-into-mine",
+      "text": "Is there another way into the Hollow Mine?",
+      "relevant": { "quest-starsilver": 2 }
+    }
+  ]
+}

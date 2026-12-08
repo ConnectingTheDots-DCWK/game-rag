@@ -1,0 +1,428 @@
+//! The pack: what the bake step writes and the runtime opens.
+//!
+//! A pack is read from bytes the host owns (ADR
+//! *a-pack-is-read-from-bytes-the-host-owns*): opening one parses its
+//! header and document table, checks every document's body lies inside the
+//! bytes, and keeps them. A document's body is decoded only when it is
+//! loaded, and its f32 vectors are never decoded wholesale — the search
+//! re-scores its few best candidates by reading them in place.
+//!
+//! # Format, version 0
+//!
+//! Little-endian throughout; strings are a `u32` byte length then UTF-8.
+//!
+//! ```text
+//! magic           8 bytes   "GRAGPACK"
+//! version         u32       FORMAT_VERSION
+//! model           str id, str digest, u32 dim, str query_prefix, str passage_prefix
+//! locale          str
+//! documents       u32 count, then per document:
+//!     id          16 bytes  UUID
+//!     title       str
+//!     importance  f32
+//!     story_time  u8 present, i64 value
+//!     links       u32 count, 16 bytes each
+//!     body        u64 offset from the start of the pack, u64 length
+//! bodies, each:
+//!     chunks      u32 n
+//!     summary     f32 × dim       normalised mean of the chunk vectors
+//!     texts       n × str
+//!     scales      f32 × n
+//!     codes       i8 × n·dim      per-vector symmetric quantisation
+//!     vectors     f32 × n·dim     unit length, for re-scoring
+//! ```
+//!
+//! Until the first published release the format may change without its
+//! version moving; from then on, every change moves it.
+
+use std::collections::HashSet;
+use std::sync::Arc;
+
+use crate::codec::{Reader, Writer, len_u32};
+use crate::kernels::{dot_f32, quantise};
+use crate::{DocId, Error};
+
+const MAGIC: &[u8; 8] = b"GRAGPACK";
+
+/// The pack format this build writes and reads.
+pub const FORMAT_VERSION: u32 = 0;
+
+/// The embedding model a pack's vectors came from. Two packs can be open
+/// together only if their models are equal: vectors from different models
+/// are not comparable, and mixing them fails silently as bad retrieval.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ModelInfo {
+    /// A name for people, e.g. `intfloat/multilingual-e5-small`.
+    pub id: String,
+    /// A digest of the model file, so two builds of one name are told apart.
+    pub digest: String,
+    /// The vectors' dimension.
+    pub dim: u32,
+    /// Prepended to a query before embedding (e5's `"query: "`).
+    pub query_prefix: String,
+    /// Prepended to a chunk before embedding (e5's `"passage: "`).
+    pub passage_prefix: String,
+}
+
+impl ModelInfo {
+    pub(crate) fn label(&self) -> String {
+        format!("{} ({})", self.id, self.digest)
+    }
+}
+
+/// What the runtime knows about a document without loading it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DocumentMeta {
+    /// Its id, the only thing scopes are told about.
+    pub id: DocId,
+    /// A title, for formatting and for people reading explanations.
+    pub title: String,
+    /// The author's weight for it; 0 is neutral.
+    pub importance: f32,
+    /// Where it sits in story time, if the author placed it.
+    pub story_time: Option<i64>,
+    /// Documents it links to, for expanding a strong hit.
+    pub links: Vec<DocId>,
+}
+
+/// One chunk handed to [`PackWriter`]: its text and its embedding.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ChunkInput {
+    /// The text a prompt would carry.
+    pub text: String,
+    /// Its embedding, `dim` long. Normalised by the writer.
+    pub vector: Vec<f32>,
+}
+
+/// Writes a pack. The bake step's last stage; also what tests build packs
+/// with.
+#[derive(Debug)]
+pub struct PackWriter {
+    model: ModelInfo,
+    locale: String,
+    docs: Vec<(DocumentMeta, Vec<ChunkInput>)>,
+    seen: HashSet<DocId>,
+}
+
+impl PackWriter {
+    /// A pack for vectors from `model`, holding documents in `locale`.
+    #[must_use]
+    pub fn new(model: ModelInfo, locale: impl Into<String>) -> Self {
+        Self {
+            model,
+            locale: locale.into(),
+            docs: Vec::new(),
+            seen: HashSet::new(),
+        }
+    }
+
+    /// Adds a document. Refuses an empty one, a duplicate id, a vector of
+    /// the wrong length, and a vector that is not finite or is zero.
+    pub fn add(&mut self, meta: DocumentMeta, mut chunks: Vec<ChunkInput>) -> Result<(), Error> {
+        if chunks.is_empty() {
+            return Err(Error::EmptyDocument(meta.id));
+        }
+        if self.seen.contains(&meta.id) {
+            return Err(Error::DuplicateDocument(meta.id));
+        }
+        let dim = self.model.dim as usize;
+        for c in &mut chunks {
+            if c.vector.len() != dim {
+                return Err(Error::DimensionMismatch {
+                    expected: dim,
+                    found: c.vector.len(),
+                });
+            }
+            if !normalise(&mut c.vector) {
+                return Err(Error::InvalidVector(meta.id));
+            }
+        }
+        self.seen.insert(meta.id);
+        self.docs.push((meta, chunks));
+        Ok(())
+    }
+
+    /// The pack's bytes.
+    #[must_use]
+    pub fn finish(self) -> Vec<u8> {
+        let dim = self.model.dim as usize;
+        let mut bodies: Vec<Vec<u8>> = Vec::with_capacity(self.docs.len());
+        for (_, chunks) in &self.docs {
+            let mut w = Writer::default();
+            w.u32(len_u32(chunks.len()));
+            let mut summary = vec![0f32; dim];
+            for c in chunks {
+                for (s, v) in summary.iter_mut().zip(&c.vector) {
+                    *s += v;
+                }
+            }
+            normalise(&mut summary);
+            w.f32s(&summary);
+            for c in chunks {
+                w.str(&c.text);
+            }
+            let quantised: Vec<(Vec<i8>, f32)> =
+                chunks.iter().map(|c| quantise(&c.vector)).collect();
+            for (_, scale) in &quantised {
+                w.f32(*scale);
+            }
+            for (codes, _) in &quantised {
+                w.i8s(codes);
+            }
+            for c in chunks {
+                w.f32s(&c.vector);
+            }
+            bodies.push(w.buf);
+        }
+
+        let mut head = Writer::default();
+        head.bytes(MAGIC);
+        head.u32(FORMAT_VERSION);
+        head.str(&self.model.id);
+        head.str(&self.model.digest);
+        head.u32(self.model.dim);
+        head.str(&self.model.query_prefix);
+        head.str(&self.model.passage_prefix);
+        head.str(&self.locale);
+        head.u32(len_u32(self.docs.len()));
+        // The table's size does not depend on the offsets in it, so measure
+        // it with placeholder offsets, then write it for real.
+        let table = |offsets: &[u64]| {
+            let mut t = Writer::default();
+            for ((meta, _), (&off, body)) in self.docs.iter().zip(offsets.iter().zip(&bodies)) {
+                t.bytes(meta.id.as_bytes());
+                t.str(&meta.title);
+                t.f32(meta.importance);
+                t.u8(u8::from(meta.story_time.is_some()));
+                t.i64(meta.story_time.unwrap_or(0));
+                t.u32(len_u32(meta.links.len()));
+                for l in &meta.links {
+                    t.bytes(l.as_bytes());
+                }
+                t.u64(off);
+                t.u64(body.len() as u64);
+            }
+            t.buf
+        };
+        let table_len = table(&vec![0; self.docs.len()]).len();
+        let mut offset = (head.buf.len() + table_len) as u64;
+        let offsets: Vec<u64> = bodies
+            .iter()
+            .map(|b| {
+                let at = offset;
+                offset += b.len() as u64;
+                at
+            })
+            .collect();
+        let mut out = head.buf;
+        out.extend(table(&offsets));
+        for b in bodies {
+            out.extend(b);
+        }
+        out
+    }
+}
+
+/// Normalises in place; `false` if `v` is not finite or is zero.
+fn normalise(v: &mut [f32]) -> bool {
+    let norm = v.iter().map(|x| x * x).sum::<f32>().sqrt();
+    if !norm.is_finite() || norm == 0.0 {
+        return false;
+    }
+    for x in v.iter_mut() {
+        *x /= norm;
+    }
+    true
+}
+
+#[derive(Debug, Clone)]
+pub(crate) struct DocEntry {
+    pub(crate) meta: DocumentMeta,
+    body: std::ops::Range<usize>,
+}
+
+/// An open pack: its header and table, and the bytes its bodies are read
+/// from.
+#[derive(Debug, Clone)]
+pub struct Pack {
+    bytes: Arc<[u8]>,
+    model: ModelInfo,
+    locale: String,
+    pub(crate) docs: Vec<DocEntry>,
+}
+
+/// A document's body as loaded into the pool.
+#[derive(Debug)]
+pub(crate) struct Body {
+    pub(crate) texts: Vec<String>,
+    pub(crate) scales: Vec<f32>,
+    pub(crate) codes: Vec<i8>,
+    /// Where the f32 vectors start in the pack's bytes.
+    pub(crate) vectors_at: usize,
+}
+
+impl Pack {
+    /// Parses a pack's header and table and checks every body is inside the
+    /// bytes. Bodies are decoded when loaded.
+    pub fn from_bytes(bytes: impl Into<Arc<[u8]>>) -> Result<Self, Error> {
+        let bytes: Arc<[u8]> = bytes.into();
+        let mut r = Reader::new(&bytes);
+        if r.take(8).map_err(|_| Error::BadMagic)? != MAGIC {
+            return Err(Error::BadMagic);
+        }
+        let version = r.u32()?;
+        if version != FORMAT_VERSION {
+            return Err(Error::UnsupportedVersion {
+                found: version,
+                supported: FORMAT_VERSION,
+            });
+        }
+        let model = ModelInfo {
+            id: r.str()?.to_owned(),
+            digest: r.str()?.to_owned(),
+            dim: r.u32()?,
+            query_prefix: r.str()?.to_owned(),
+            passage_prefix: r.str()?.to_owned(),
+        };
+        if model.dim == 0 {
+            return Err(Error::Corrupt("the model's dimension is zero"));
+        }
+        let locale = r.str()?.to_owned();
+        let count = r.len()?;
+        let mut docs = Vec::with_capacity(count.min(bytes.len()));
+        let mut seen = HashSet::new();
+        for _ in 0..count {
+            let id = uuid(&mut r)?;
+            if !seen.insert(id) {
+                return Err(Error::DuplicateDocument(id));
+            }
+            let title = r.str()?.to_owned();
+            let importance = r.f32()?;
+            let has_time = r.u8()? != 0;
+            let time = r.i64()?;
+            let n_links = r.len()?;
+            let links = (0..n_links)
+                .map(|_| uuid(&mut r))
+                .collect::<Result<_, _>>()?;
+            let at = usize::try_from(r.u64()?).map_err(|_| Error::Truncated)?;
+            let len = usize::try_from(r.u64()?).map_err(|_| Error::Truncated)?;
+            let end = at.checked_add(len).ok_or(Error::Truncated)?;
+            if end > bytes.len() {
+                return Err(Error::Truncated);
+            }
+            // Every body starts with its chunk count and summary vector,
+            // which the unreached-document search reads in place without
+            // loading the document: so they are checked here, at open.
+            if end - at < 4 + model.dim as usize * 4 {
+                return Err(Error::Truncated);
+            }
+            docs.push(DocEntry {
+                meta: DocumentMeta {
+                    id,
+                    title,
+                    importance,
+                    story_time: has_time.then_some(time),
+                    links,
+                },
+                body: at..end,
+            });
+        }
+        Ok(Self {
+            bytes,
+            model,
+            locale,
+            docs,
+        })
+    }
+
+    /// The embedding model its vectors came from.
+    #[must_use]
+    pub fn model(&self) -> &ModelInfo {
+        &self.model
+    }
+
+    /// The locale its documents are written in.
+    #[must_use]
+    pub fn locale(&self) -> &str {
+        &self.locale
+    }
+
+    /// Every document it holds, without loading any.
+    pub fn documents(&self) -> impl Iterator<Item = &DocumentMeta> {
+        self.docs.iter().map(|d| &d.meta)
+    }
+
+    pub(crate) fn model_label(&self) -> String {
+        self.model.label()
+    }
+
+    pub(crate) fn body(&self, doc: usize) -> Result<Body, Error> {
+        let range = self.docs[doc].body.clone();
+        let dim = self.model.dim as usize;
+        let mut r = Reader::at(&self.bytes[..range.end], range.start);
+        let n = r.len()?;
+        if n == 0 {
+            return Err(Error::EmptyDocument(self.docs[doc].meta.id));
+        }
+        // The summary is read in place by `summary_dot`, never copied.
+        r.take(dim * 4)?;
+        let texts = (0..n)
+            .map(|_| r.str().map(str::to_owned))
+            .collect::<Result<_, _>>()?;
+        let scales = r.f32s(n)?;
+        let codes = r.i8s(n.checked_mul(dim).ok_or(Error::Truncated)?)?;
+        let vectors_at = r.pos();
+        r.take(n.checked_mul(dim * 4).ok_or(Error::Truncated)?)?;
+        if r.pos() != range.end {
+            return Err(Error::Corrupt("a document body has trailing bytes"));
+        }
+        Ok(Body {
+            texts,
+            scales,
+            codes,
+            vectors_at,
+        })
+    }
+
+    /// The dot product of `query` with the f32 vector of `chunk` in the body
+    /// whose vectors start at `vectors_at`, read in place.
+    /// A document's summary vector, decoded.
+    pub(crate) fn summary(&self, doc: usize) -> Vec<f32> {
+        let at = self.docs[doc].body.start + 4;
+        let dim = self.model.dim as usize;
+        self.bytes[at..at + dim * 4]
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|b| f32::from_le_bytes(*b))
+            .collect()
+    }
+
+    /// Cosine of a document's summary with a unit-length `query`, read in
+    /// place: what the scope knows about a document it has not loaded.
+    pub(crate) fn summary_dot(&self, doc: usize, query: &[f32]) -> f32 {
+        self.dot(self.docs[doc].body.start + 4, 0, query)
+    }
+
+    pub(crate) fn dot(&self, vectors_at: usize, chunk: usize, query: &[f32]) -> f32 {
+        let dim = query.len();
+        let start = vectors_at + chunk * dim * 4;
+        let bytes = &self.bytes[start..start + dim * 4];
+        let mut v = [0f32; 64];
+        let mut total = 0.0;
+        // Decode a block at a time on the stack: no allocation per
+        // candidate, and the block's dot product still vectorises.
+        for (qs, bs) in query.chunks(64).zip(bytes.chunks(256)) {
+            let block = &mut v[..qs.len()];
+            for (x, b) in block.iter_mut().zip(bs.as_chunks::<4>().0) {
+                *x = f32::from_le_bytes(*b);
+            }
+            total += dot_f32(block, qs);
+        }
+        total
+    }
+}
+
+fn uuid(r: &mut Reader<'_>) -> Result<DocId, Error> {
+    Ok(DocId::from_bytes(r.take(16)?.try_into().expect("took 16")))
+}

@@ -1,0 +1,33 @@
+# Cargo builds here. Cargo.lock is committed: the workspace has binaries
+# (the testbed) and benchmarks whose numbers are only comparable when the
+# dependencies under them are the same.
+/target/
+
+# Runs you are iterating on. Reference runs are force-added on purpose
+# (testbed/README.md).
+/testbed/runs/*
+!/testbed/runs/sample-oracle.json
+
+# Editors and OSes.
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+
+# Secrets never belong here; a .env is for local experiments with model
+# providers. .env.example, if one appears, is tracked.
+.env
+.env.*
+!.env.example
+
+# Downloaded research data: fetched by the script that reads it, never
+# committed (docs/research/steam-hardware-survey/README.md says why).
+docs/research/**/.cache/
+# The default embedding model, fetched by tool/fetch_model.sh.
+/.cache/
+# Research crates have their own workspaces and build here.
+docs/research/**/target/
+
+# Python bytecode from the testbed scripts.
+__pycache__/

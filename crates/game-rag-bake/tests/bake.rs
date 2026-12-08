@@ -1,0 +1,245 @@
+//! The bake pipeline: manifest in, pack out. A fake model stands in for the
+//! real one, so these run without the model download and test the bake, not
+//! the model: its tokens are words and its vectors hashed bags of words.
+
+use std::path::Path;
+
+use game_rag::{DocId, Embedder, Error, Kind, ModelInfo, Pack, Rag};
+use game_rag_bake::{BakeError, Manifest, Model, Options, Source, bake, read_manifest};
+
+const DIM: usize = 64;
+const DIM_U32: u32 = 64;
+
+struct Words {
+    info: ModelInfo,
+    /// Every text embedded, as passed: what the model actually saw.
+    seen: Vec<String>,
+    /// How many texts each call embedded.
+    calls: Vec<usize>,
+}
+
+impl Words {
+    fn new() -> Self {
+        Self {
+            info: ModelInfo {
+                id: "words".into(),
+                digest: "0".into(),
+                dim: DIM_U32,
+                query_prefix: "query: ".into(),
+                passage_prefix: "passage: ".into(),
+            },
+            seen: Vec::new(),
+            calls: Vec::new(),
+        }
+    }
+}
+
+fn hash(word: &str) -> usize {
+    word.bytes()
+        .fold(5381usize, |h, b| h.wrapping_mul(33) ^ usize::from(b))
+        % DIM
+}
+
+impl Embedder for Words {
+    fn model(&self) -> &ModelInfo {
+        &self.info
+    }
+    fn embed(&mut self, _: Kind, texts: &[&str]) -> Result<Vec<Vec<f32>>, Error> {
+        self.calls.push(texts.len());
+        Ok(texts
+            .iter()
+            .map(|t| {
+                self.seen.push((*t).to_owned());
+                let mut v = vec![0.0; DIM];
+                v[0] = 0.01; // never all zeros
+                for w in t
+                    .split(|c: char| !c.is_alphanumeric())
+                    .filter(|w| !w.is_empty())
+                {
+                    v[hash(&w.to_lowercase())] += 1.0;
+                }
+                v
+            })
+            .collect())
+    }
+}
+
+impl Model for Words {
+    fn count_tokens(&self, text: &str) -> usize {
+        text.split_whitespace().count()
+    }
+    fn max_tokens(&self) -> usize {
+        512
+    }
+}
+
+fn corpus(name: &str) -> std::path::PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../testbed/corpora")
+        .join(name)
+}
+
+fn doc(id: u128, markdown: &str) -> serde_json::Value {
+    serde_json::json!({ "id": DocId::from_u128(id), "title": format!("doc {id}"), "text": markdown })
+}
+
+fn manifest(docs: &[serde_json::Value]) -> Manifest {
+    serde_json::from_value(serde_json::json!({ "locale": "en-US", "documents": docs })).unwrap()
+}
+
+/// A quantised model's vector for a chunk depends on what it is batched
+/// with; by default each chunk is embedded alone, as a query is, so its
+/// vector depends on its own text only.
+#[test]
+fn by_default_every_chunk_is_embedded_alone() {
+    let text = "# A\n\nThe first part.\n\n# B\n\nThe second part.\n\n# C\n\nThe third.";
+    let opts = Options {
+        chunk_tokens: 4,
+        ..Options::default()
+    };
+    let mut model = Words::new();
+    let baked = bake(&manifest(&[doc(1, text)]), Path::new("."), &mut model, opts).unwrap();
+    assert!(baked.chunks > 1, "the document must have several chunks");
+    assert!(model.calls.iter().all(|&n| n == 1), "{:?}", model.calls);
+}
+
+#[test]
+fn the_sample_corpus_bakes_into_a_pack_the_runtime_searches() {
+    let path = corpus("sample").join("manifest.json");
+    let m = read_manifest(&path).unwrap();
+    let baked = bake(
+        &m,
+        path.parent().unwrap(),
+        &mut Words::new(),
+        Options::default(),
+    )
+    .unwrap();
+    assert_eq!(baked.documents, 4);
+
+    let pack = Pack::from_bytes(baked.pack).unwrap();
+    assert_eq!(pack.locale(), "en-US");
+    let ids: Vec<DocId> = m.documents.iter().map(|d| d.id).collect();
+    assert_eq!(pack.documents().map(|d| d.id).collect::<Vec<_>>(), ids);
+    assert_eq!(pack.documents().next().unwrap().title, m.documents[0].title);
+
+    let mut rag = Rag::new();
+    rag.open_pack(pack).unwrap();
+    let s = rag.create_scope();
+    rag.grant(s, &ids).unwrap();
+    rag.load(s, &ids).unwrap();
+    let hits = rag
+        .search_text(&mut Words::new(), s, "drainage tunnel under the mill", 1)
+        .unwrap();
+    let quest = m
+        .documents
+        .iter()
+        .find(|d| d.key.as_deref() == Some("quest-starsilver"))
+        .unwrap();
+    assert_eq!(hits[0].doc, quest.id);
+    assert!(hits[0].text.contains("drainage tunnel"), "{}", hits[0].text);
+}
+
+#[test]
+fn chunks_fit_the_budget_and_carry_their_headings() {
+    let long = format!(
+        "# Lore\n\n## The mill\n\n{}\n\n## The mine\n\n{}",
+        "The mill grinds grain by the western channel. ".repeat(12),
+        "Starsilver lies deep in the Hollow Mine. ".repeat(12)
+    );
+    let mut model = Words::new();
+    let options = Options {
+        chunk_tokens: 40,
+        ..Options::default()
+    };
+    let baked = bake(
+        &manifest(&[doc(1, &long)]),
+        Path::new("."),
+        &mut model,
+        options,
+    )
+    .unwrap();
+    assert!(baked.chunks > 2, "{} chunks", baked.chunks);
+    for embedded in &model.seen {
+        assert!(model.count_tokens(embedded) <= 40, "{embedded:?}");
+        assert!(
+            embedded.starts_with("Lore\nThe mill\n") || embedded.starts_with("Lore\nThe mine\n"),
+            "{embedded:?}"
+        );
+    }
+}
+
+#[test]
+fn the_budget_leaves_room_for_the_prefix_and_special_tokens() {
+    struct Tiny(Words);
+    impl Embedder for Tiny {
+        fn model(&self) -> &ModelInfo {
+            self.0.model()
+        }
+        fn embed(&mut self, k: Kind, t: &[&str]) -> Result<Vec<Vec<f32>>, Error> {
+            self.0.embed(k, t)
+        }
+    }
+    impl Model for Tiny {
+        fn count_tokens(&self, text: &str) -> usize {
+            self.0.count_tokens(text)
+        }
+        fn max_tokens(&self) -> usize {
+            12 // "passage:" is 1 word, plus 2 special: 9 left
+        }
+    }
+    let mut model = Tiny(Words::new());
+    bake(
+        &manifest(&[doc(1, &"word ".repeat(100))]),
+        Path::new("."),
+        &mut model,
+        Options::default(),
+    )
+    .unwrap();
+    assert!(model.0.seen.iter().all(|t| model.count_tokens(t) <= 9));
+}
+
+#[test]
+fn a_document_without_text_is_refused_by_id() {
+    let err = bake(
+        &manifest(&[doc(1, "# Lore\n\nText."), doc(7, "   \n")]),
+        Path::new("."),
+        &mut Words::new(),
+        Options::default(),
+    )
+    .unwrap_err();
+    assert!(
+        matches!(err, BakeError::Empty(id) if id == DocId::from_u128(7)),
+        "{err}"
+    );
+}
+
+#[test]
+fn a_manifest_names_its_source_once_and_nothing_unknown() {
+    let m =
+        manifest(&[serde_json::json!({ "id": DocId::from_u128(1), "title": "t", "path": "a.md" })]);
+    assert_eq!(m.documents[0].source, Source::Path("a.md".into()));
+    let typo = serde_json::json!({ "locale": "en-US", "documents": [
+        { "id": DocId::from_u128(1), "title": "t", "text": "x", "importnce": 2.0 }
+    ]});
+    assert!(serde_json::from_value::<Manifest>(typo).is_err());
+}
+
+#[test]
+fn every_committed_manifest_bakes() {
+    for (corpus_name, file) in [
+        ("sample", "manifest.json"),
+        ("elsenmar", "manifest.en-US.json"),
+        ("elsenmar", "manifest.it-IT.json"),
+    ] {
+        let path = corpus(corpus_name).join(file);
+        let m = read_manifest(&path).unwrap();
+        let baked = bake(
+            &m,
+            path.parent().unwrap(),
+            &mut Words::new(),
+            Options::default(),
+        )
+        .unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+        assert_eq!(baked.documents, m.documents.len());
+    }
+}

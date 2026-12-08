@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work as documented.
+labels: ["Type: Bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The smallest code, corpus or query that shows it. A failing test is best.
+      render: rust
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: game-rag version
+      placeholder: "0.1.0, or a commit"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and target
+      placeholder: "x86_64 Linux / wasm32 in Firefox / Windows ARM64 ..."
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or logs
+      render: text

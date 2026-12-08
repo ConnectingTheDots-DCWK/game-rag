@@ -1,0 +1,13 @@
+# LF everywhere, on every checkout. A new repository can afford the decision
+# Ripple Effect could not make late: normalise from the first commit, so a
+# Windows clone never turns a testbed file into CRLF and a hash or a byte
+# comparison over it into a false failure.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary
+*.bin binary
+*.onnx binary
+*.safetensors binary

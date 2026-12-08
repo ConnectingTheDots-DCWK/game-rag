@@ -1,0 +1,19 @@
+[package]
+name = "game-rag-eval"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Retrieval accuracy for game-rag: graded relevance judgements, ranked runs, and the standard IR metrics over them."
+
+[dependencies]
+serde = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true
