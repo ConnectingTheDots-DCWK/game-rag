@@ -7,6 +7,21 @@ version may break the API.
 
 ## Unreleased
 
+### Added
+
+- `game-rag-eval`: a suite's query may carry `now`, the moment of the story
+  it is asked at, and `future`, the documents that have not happened yet
+  then; a relevant document listed in `future` is refused. Anachronism
+  Rate (`metrics::anachronism_rate`, `Scores::anachronism_rate`) is the
+  share of returned documents in `future`, averaged over the queries with
+  a `now`. `metrics::paired` compares two runs over the same queries, with
+  a bootstrap interval on the differences.
+- `game-rag-testbed`: `run` asks each query at its `now` (`--no-now` asks
+  at none) and reports Anachronism Rate; `compare <suite> <a> <b>
+  [--only <id prefix>]` prints the paired differences between two runs.
+  The temporal suite `uesp.time.en` asks 117 questions at moments of the
+  Elder Scrolls' history.
+
 ### Changed
 
 - `game-rag`: `OnnxEmbedder::from_file` loads an ONNX model that ONNX
