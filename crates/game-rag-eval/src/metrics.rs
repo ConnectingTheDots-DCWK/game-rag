@@ -1,8 +1,10 @@
 //! The standard ranking metrics, over one query's ranked ids and judgements.
 //!
 //! A report shows Hit Rate, MRR, nDCG, Recall and Leak Rate (ADR
-//! *retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks*);
-//! [`precision_at`] stays for callers who want it.
+//! *retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks*), and for
+//! a question asked at a moment of the story, Anachronism Rate (ADR
+//! *what-has-not-happened-is-not-retrieved*); [`precision_at`] stays for
+//! callers who want it.
 //!
 //! Conventions, the same as `trec_eval`'s so numbers can be compared with
 //! published ones:
@@ -108,6 +110,46 @@ pub fn leak_rate<S: AsRef<str>, H: BuildHasher>(
     } else {
         leaked as f64 / returned as f64
     }
+}
+
+/// Fraction of the distinct returned ids that are in `future`: what a
+/// retriever handed to a character, asked at a moment of the story, that
+/// has not happened yet. Counted like [`leak_rate`], over the whole list,
+/// and `0.0` for an empty list; the decision it measures makes it 0.
+#[must_use]
+pub fn anachronism_rate<S: AsRef<str>, H: BuildHasher>(
+    ranked: &[S],
+    future: &HashSet<&str, H>,
+) -> f64 {
+    let (mut returned, mut early) = (0usize, 0usize);
+    for id in first_occurrences(ranked) {
+        returned += 1;
+        if future.contains(id) {
+            early += 1;
+        }
+    }
+    if returned == 0 {
+        0.0
+    } else {
+        early as f64 / returned as f64
+    }
+}
+
+/// How much `after` differs from `before`, query by query (both in the same
+/// order, one value per query): the mean of `after - before`, and its 95%
+/// [`interval`]. Pairing removes how hard each question is from the
+/// comparison, so it tells two runs apart on fewer questions than their
+/// separate intervals would. An interval that does not contain 0 is a
+/// difference. Values beyond the shorter of the two are ignored.
+#[must_use]
+pub fn paired(before: &[f64], after: &[f64]) -> (f64, Interval) {
+    let diffs: Vec<f64> = before.iter().zip(after).map(|(b, a)| a - b).collect();
+    let mean = if diffs.is_empty() {
+        0.0
+    } else {
+        diffs.iter().sum::<f64>() / diffs.len() as f64
+    };
+    (mean, interval(&diffs))
 }
 
 /// A 95% confidence interval on a mean, by bootstrap over the queries.
