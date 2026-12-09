@@ -252,7 +252,10 @@ mod onnx {
         ///
         /// `threads` caps the threads ONNX Runtime may use for one
         /// embedding; 0 lets it choose (all cores). A game embedding a
-        /// query between frames will want few; a bake, all of them.
+        /// query between frames will want one or two: measured on e5-small,
+        /// two take 3.6 ms a question against one's 4.5, four or eight
+        /// barely less (3.3), and none helps when the game keeps every core
+        /// busy. A bake wants all of them.
         pub fn new(
             model: &[u8],
             tokenizer: &[u8],
@@ -329,6 +332,14 @@ mod onnx {
             let builder = Session::builder(environment()?)
                 .map_err(failed)?
                 .with_intra_threads(threads)
+                .map_err(failed)?
+                // ONNX Runtime's pool spins about 20 ms on every thread
+                // after each run, waiting for more: a question a game asks
+                // at 4 threads did 7 ms of work and burnt 77 ms of CPU, taken
+                // from the game's own threads. Off, a question is 0.4-1.2 ms
+                // slower, and a bake no slower
+                // (docs/research/embedding-threads/).
+                .with_intra_op_spinning(false)
                 .map_err(failed)?;
             let session = commit(builder).map_err(failed)?;
             let mut tokenizer = Tokens::read(tokenizer)?;

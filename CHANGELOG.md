@@ -9,6 +9,12 @@ version may break the API.
 
 ### Changed
 
+- `game-rag`: `OnnxEmbedder` turns off ONNX Runtime's thread spinning. With
+  more than one thread, the pool spun about 20 ms on every thread after
+  each question, burning CPU a game's own threads wanted (77 ms for a
+  7 ms question at 4 threads). A question is now 0.4-1.2 ms slower on an
+  idle CPU, a bake no slower. A game should give the embedder one or two
+  threads.
 - `game-rag`: the vector scan multiplies its i8 codes with AVX2's 8-bit
   multiply-add where the CPU has it, with the same results: 3× faster
   (2.43 → 0.80 ms over 100k chunks of real vectors), and a question over
