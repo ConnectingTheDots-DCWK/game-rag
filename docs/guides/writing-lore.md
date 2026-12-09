@@ -130,9 +130,43 @@ says what it is about.** *By design, and partly measured.*
   it up by id. Lore *about* an item, such as its history, who made it and
   where it was lost, is what retrieval is for.
 
+**9. When pages resemble each other, make each say early what sets it
+apart.** *Measured, with an untested remedy.*
+- **What resemblance costs:** a character who knows the answer plus 24
+  pages that read most like it, instead of 24 random ones, is answered
+  worse on every suite: MRR 0.06 lower on UESP in English, 0.13 on SRD,
+  0.14 on SRD across languages. On UESP, ten look-alikes cost more than
+  fifty random pages ([corpus-shape](../research/corpus-shape/)).
+- **Where it comes from:** the holds of one province, the jarls of its
+  cities, the spells of one element. The right page is still near the
+  top, but below its look-alikes.
+- **The remedy, untested:** each chunk is matched on its own, so a page's
+  title and the first lines of each section should carry what is
+  particular to it: a name, a place, a time, what happened only there. A
+  section that opens with what every hold has in common reads like every
+  other hold.
+
+**10. Keep a survey page a survey: tell each part in full on its own
+page.** *Measured, with an untested remedy.*
+- **What long pages cost:** the longest quarter of UESP's pages takes five
+  times the top-10 places of the shortest, on questions they do not
+  answer. Cutting every page after its first 1,000 words, which keeps
+  every question's answer, raises MRR by 0.018, and by 0.043 on
+  questions that need two pages.
+- **Which pages:** the first places the cut frees were held by long
+  surveys, such as Tamriel, the Imperials, Tiber Septim and Morrowind
+  (3,900 to 7,700 words). Their later sections retell what each part's
+  own page says, and the retelling outranks it.
+- **A long page is not itself harder to find:** on UESP, pages of every
+  length are found as well (MRR 0.97 to 1.00).
+- **The remedy, untested:** keep a survey to what holds across its parts,
+  and link to the page that tells each part. Whether that gains what the
+  cut did is not measured ([corpus-shape](../research/corpus-shape/)).
+
+## Links
 ## Links
 
-**9. Link a page to the pages a reader needs next, where they need them.**
+**11. Link a page to the pages a reader needs next, where they need them.**
 *Measured.*
 - **What links are for:** a question that needs two pages is answered
   when a hit brings in the other one through a link. On SCP, links take
@@ -145,7 +179,7 @@ says what it is about.** *By design, and partly measured.*
   header or footer counts as much as one in its prose, but tells a reader
   nothing ([distractors](../research/distractors/)).
 
-**10. Don't play broad pages down for being broad.** *Measured.*
+**12. Don't play broad pages down for being broad.** *Measured.*
 - **What was tried:** pages that much of the world links to, such as a
   province, a people or an empire, look like distractors. On UESP, scoring
   them down by how many pages link to them lost accuracy at every
@@ -158,7 +192,7 @@ says what it is about.** *By design, and partly measured.*
 
 ## Time
 
-**11. Say when a page is true with `valid`, and when a section is with
+**13. Say when a page is true with `valid`, and when a section is with
 `periods`.** *Measured.*
 - **The problem:** asked at a moment of the story, retrieval without
   intervals listed pages that hadn't happened yet in 13% of what it
@@ -171,7 +205,7 @@ says what it is about.** *By design, and partly measured.*
   section, by its anchor (`## The reign of Torygg {#reign}`), so one page
   can say a reign ended or a city fell without being split.
 
-**12. Put facts that change at different times in different sections.**
+**14. Put facts that change at different times in different sections.**
 *By design.*
 - **Why:** a section is as fine as the dating goes. A section about an
   era that also tells what happens later in that era is visible from the
@@ -179,7 +213,7 @@ says what it is about.** *By design, and partly measured.*
 - **What to do:** when part of a section only becomes true later, give it
   a section and a period of its own.
 
-**13. Don't remove what has ended; it is marked as past.** *Measured.*
+**15. Don't remove what has ended; it is marked as past.** *Measured.*
 - **The game's side:** game-rag gives templates `valid_from` and
   `valid_to`, so the text a model reads can say "until 4E 201".
 - **What was tried:** scoring ended facts down cost the questions about
@@ -188,7 +222,7 @@ says what it is about.** *By design, and partly measured.*
 - **What to do:** a page about a dead king stays useful. Give it an end;
   don't delete it.
 
-**14. Name the role, not only its holder.** *Untested.*
+**16. Name the role, not only its holder.** *Untested.*
 - **Measured:** questions about who holds a role at a moment stay the
   hardest kind (MRR 0.30). When their first result is wrong, it is most
   often a broad page about a people or a realm, not an ended holder.
@@ -198,10 +232,11 @@ says what it is about.** *By design, and partly measured.*
 
 ## What no suite has measured yet
 
-- **Page length.** Long pages are cut into many chunks, and each competes
-  on its own. There is no measured best length.
-- **Importance and boosts.** No suite exercises them. They are the game's
-  levers for what matters now, not something an author can get wrong.
-- **Near-duplicate pages.** A character who knows many look-alike pages,
-  such as every weapon a blacksmith sells, may be harder to answer than
-  one who knows pages that differ. SRD's class lists did not show it.
+- **Importance and boosts.** They are the game's levers for what matters
+  at a moment. A suite for them needs questions whose right answer depends
+  on the game's state, which no suite has.
+- **The remedies above.** Openings that set look-alike pages apart (9),
+  and surveys that summarise and link instead of retelling (10), follow
+  from what was measured, but neither was written and measured.
+- **Splitting a long page.** Cutting tails helps; whether moving a long
+  page's sections to pages of their own does the same is open.
