@@ -27,6 +27,11 @@ queries, single-threaded, from 1k to 250k chunks.
 3. **Kernels compiled for the platform baseline and for wider SIMD**
    (AVX2 on x86-64, NEON on arm64, SIMD128 on wasm), chosen at run time
    where the platform allows. Plain Rust, no C/C++ dependency.
+   *2026-12-09:* the i8 dot product's AVX2 form is written with
+   `std::arch` intrinsics, because no portable formulation compiles to
+   `vpmaddubsw`: 3× faster with the same sums. A 1-bit prefilter was
+   measured and refused, because sign bits lose e5-small's neighbours
+   ([`docs/research/vector-scan/`](../research/vector-scan/)).
 4. **Loading is a copy.** Adding or dropping a document's chunks costs
    microseconds and never rebuilds anything.
 
