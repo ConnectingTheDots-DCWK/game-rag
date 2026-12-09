@@ -9,6 +9,10 @@ version may break the API.
 
 ### Changed
 
+- `game-rag`: the vector scan multiplies its i8 codes with AVX2's 8-bit
+  multiply-add where the CPU has it, with the same results: 3× faster
+  (2.43 → 0.80 ms over 100k chunks of real vectors), and a question over
+  100k chunks in the benchmark falls from 2.37 to 1.29 ms.
 - `game-rag`: link expansion brings one linked document per hit, the one
   whose best chunk is most similar to the query, where it brought every
   linked document at the same score. On a wiki-like corpus those tied and
