@@ -1,0 +1,19 @@
+# The embedding-threads measurement (README.md). Its own workspace, like the
+# other measurement crates; the same ONNX Runtime and tokenizers versions
+# as the library.
+[workspace]
+
+[package]
+name = "embedding-threads"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "copy-dylibs", "tls-rustls"] }
+tokenizers = { version = "0.23.2", default-features = false, features = ["fancy-regex"] }
+serde_json = "1"
+
+[profile.release]
+debug = false
+codegen-units = 1
