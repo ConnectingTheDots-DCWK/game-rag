@@ -26,8 +26,9 @@ the result's explanation ([*game-rag-never-calls-a-model*](game-rag-never-calls-
 | **novelty** | the scope | a penalty for chunks this scope was given recently, so a character does not repeat itself |
 | **boost** | the query | per-document weights the host attaches for this query, saying "this matters now" without the library knowing why |
 
-After scoring, a strong hit may pull in its linked documents' chunks
-(links kept in the pack at bake time), always inside the scope's mask.
+After scoring, a strong hit may pull in a linked document's chunk
+(links kept in the pack at bake time), always inside the scope's mask:
+of its links, the one most similar to the query.
 
 The host can change every weight per scope or per query, or replace the
 scorer outright.
@@ -70,6 +71,19 @@ scorer outright.
   too (`backlink`), and both directions join at 0.75 of the hit's score.
   On the multi-hop questions, both articles reach the top 10 in 70% of
   cases instead of 59%, and single-article questions do not move.
+- *On a wiki (2026-12-09,
+  [distractors](../research/distractors/)):* each hit brings one linked
+  document, the one whose best chunk is most similar to the query, not
+  all of them. Every link of a hit joined at the same score, so on UESP,
+  31 links a page, one hit filled the top 10 with its links in pack
+  order; the tuning above ran on SCP, 0.4 links a page, and never saw it.
+  With one link per hit both pages of a UESP hop question reach the top
+  10 in 65% of cases instead of 53% (paired 95% interval +7 to +17
+  points; 63% instead of 52% across languages), SCP's multi-hop questions
+  keep their gain from links (65% against 63%, where no links gives 52%),
+  and two or three links per hit are worse than one on every UESP suite.
+  Scoring hub pages down, by how many pages link to them, loses at every
+  strength: a third of the hop questions need a hub.
 
 ## Options considered
 

@@ -7,6 +7,16 @@ version may break the API.
 
 ## Unreleased
 
+### Changed
+
+- `game-rag`: link expansion brings one linked document per hit, the one
+  whose best chunk is most similar to the query, where it brought every
+  linked document at the same score. On a wiki-like corpus those tied and
+  filled the top k in pack order: on UESP, both pages of a two-page
+  question now reach the top 10 in 65% of cases instead of 53%, and
+  nothing is lost on SCP. A document linked from several hits is weighed
+  once a query.
+
 ### Added
 
 - `game-rag`: what has not happened at a query's `now` is not retrieved,

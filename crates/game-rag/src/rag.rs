@@ -677,6 +677,10 @@ impl Rag {
                     .map(|&(slot, ..)| self.pool.locate(slot).0.id)
                     .collect();
                 let mut linked = Vec::new();
+                // A page linked from several hits is weighed once a query:
+                // on a wiki the hits share most of their links, and scoring
+                // them again for each hit made retrieval 70% slower.
+                let mut weighed: HashMap<DocId, Option<(u32, f32)>> = HashMap::new();
                 for &(slot, _, parent) in &scored {
                     let from = self.pool.locate(slot).0.id;
                     let forward = self
@@ -691,25 +695,39 @@ impl Rag {
                         .into_iter()
                         .flatten()
                         .map(|l| (l, weights.backlink));
+                    // Only the link most similar to the query joins. Every
+                    // link of one hit would join at the same score, so a page
+                    // with dozens of links (a wiki's) filled the top k in pack
+                    // order: on UESP, 31 links a page, the hop questions found
+                    // both pages 53% of the time, and 65% with one link per
+                    // hit, while SCP's gain from links stayed whole
+                    // (docs/research/distractors).
+                    let mut chosen: Option<(u32, f32, f32)> = None;
                     for (link, fraction) in forward.chain(backward) {
-                        if fraction <= 0.0 || !s.loaded.contains(link) || !present.insert(*link) {
+                        if fraction <= 0.0 || !s.loaded.contains(link) || present.contains(link) {
                             continue;
                         }
-                        let r = self
-                            .pool
-                            .resident(link)
-                            .expect("a loaded document is resident");
                         // Its best chunk among those that have begun; one
                         // with none is not followed.
-                        let Some((best, _)) = r
-                            .slots
-                            .clone()
-                            .filter(|&slot| is_visible(slot))
-                            .map(|slot| (slot, self.exact(slot, &query)))
-                            .max_by(|a, b| a.1.total_cmp(&b.1).then(b.0.cmp(&a.0)))
-                        else {
+                        let Some((best, similarity)) = *weighed.entry(*link).or_insert_with(|| {
+                            self.pool
+                                .resident(link)
+                                .expect("a loaded document is resident")
+                                .slots
+                                .clone()
+                                .filter(|&slot| is_visible(slot))
+                                .map(|slot| (slot, self.exact(slot, &query)))
+                                .max_by(|a, b| a.1.total_cmp(&b.1).then(b.0.cmp(&a.0)))
+                        }) else {
                             continue;
                         };
+                        if chosen.is_none_or(|(_, top, _)| similarity > top) {
+                            chosen = Some((best, similarity, fraction));
+                        }
+                    }
+                    // The links not chosen stay free for a later hit to bring.
+                    if let Some((best, _, fraction)) = chosen {
+                        present.insert(self.pool.locate(best).0.id);
                         let mut e = terms(best);
                         e.coverage = coverage;
                         e.linked_from = Some(from);

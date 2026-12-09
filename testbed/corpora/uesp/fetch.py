@@ -20,7 +20,8 @@ extracts, because a book's text sits in a template that extracts drop.
 
 Selection (--select). The pages the Lore:Skyrim article links to, and
 Lore:Skyrim itself: one province, so the pages link to each other the way a
-game's lore does. Kept: not a redirect or disambiguation, 150-8,000 words.
+game's lore does. Kept: not a redirect or disambiguation, not the wiki's
+navigation, 150-8,000 words.
 Each page's kind (place, person, faction, history, god, book, ...) comes
 from its Lore categories, and decides which roles may know it. A link is
 kept when it points from one selected page to another.
@@ -44,6 +45,11 @@ API = "https://en.uesp.net/w/api.php"
 AGENT = "game-rag-testbed/0.1 (research corpus fetcher)"
 HUB = "Lore:Skyrim"
 WORDS = (150, 8000)
+# The wiki's navigation, not lore: Lore:Main Page is a list of sections,
+# linked from every page's header, so it was in nearly every page's links
+# and a distractor for questions it cannot answer
+# (docs/research/distractors).
+NAVIGATION = {"Lore:Main Page"}
 # A page's kind, from the first of its categories that names one.
 KINDS = (("Lore-Books", "book"), ("Lore-Gods", "god"), ("Lore-Daedra", "god"),
          ("Lore-People", "person"), ("Lore-Factions", "faction"), ("Lore-Places", "place"),
@@ -167,7 +173,7 @@ def select():
     chosen = {}
     for t in candidates:
         p = hub if t == HUB else parse(t)
-        if p["title"] != t or p["title"] in chosen:  # a redirect, or one already taken
+        if p["title"] != t or p["title"] in chosen or t in NAVIGATION:  # a redirect, or one already taken
             continue
         cats = [c["category"] for c in p.get("categories", [])]
         if any("Disambiguation" in c for c in cats):

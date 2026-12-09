@@ -47,7 +47,9 @@ pub struct Weights {
     /// Multiplies the host's per-query boosts.
     pub boost: f32,
     /// A linked document's best chunk joins the results at this fraction
-    /// of the linking hit's score; 0 turns link expansion off.
+    /// of the linking hit's score; 0 turns link expansion off. Each hit
+    /// brings one linked document, the one whose best chunk is most similar
+    /// to the query, among those not already in the results.
     pub link: f32,
     /// The same for a link followed backwards: a hit pulls in a document
     /// that links to it. 0 follows links forwards only.
