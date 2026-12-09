@@ -44,6 +44,10 @@ proptest = { workspace = true }
 name = "retrieval"
 harness = false
 
+[[bench]]
+name = "loading"
+harness = false
+
 # Needs the model: bash tool/fetch_model.sh.
 [[example]]
 name = "quickstart"
