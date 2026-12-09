@@ -156,6 +156,71 @@ fn bm25_brings_its_best_candidates_and_no_more() {
 }
 
 #[test]
+fn a_chunk_is_not_scored_for_the_words_of_the_one_evicted_from_its_slot() {
+    let docs = vec![
+        doc(1, "the starsilver ingot", axis(0)),
+        doc(2, "the old mill", axis(0)),
+    ];
+    let (mut rag, s) = setup(docs, &[1, 2], &[1]);
+    rag.unload(s, &[id(1)]).unwrap();
+    rag.set_budget(0); // evicts 1, freeing its slot
+    rag.set_budget(usize::MAX);
+    rag.load(s, &[id(2)]).unwrap(); // into that slot
+    let q = axis(0);
+    let lexical = only(|w| w.lexical = 1.0);
+    let ask = Query {
+        text: "starsilver mill",
+        embedding: &q,
+        k: 1,
+        weights: Some(&lexical),
+        ..Query::default()
+    };
+    let r = rag.retrieve(s, &ask).unwrap();
+    assert_eq!(r.hits[0].doc, id(2));
+    // One of the two words, "mill", is in what the scope has loaded.
+    assert_eq!(r.hits[0].explanation.coverage, 0.5);
+    let only_mill = Query {
+        text: "mill",
+        ..ask
+    };
+    let mill = rag.retrieve(s, &only_mill).unwrap().hits[0]
+        .explanation
+        .lexical;
+    assert_eq!(r.hits[0].explanation.lexical, mill);
+}
+
+#[test]
+fn a_chunk_keeps_its_words_when_its_neighbours_come_and_go() {
+    // 3 takes the slot 1 left, before 2's; evicting 2 then must take 2's
+    // words out of the index and leave 3's.
+    let docs = vec![
+        doc(1, "the ore", axis(0)),
+        doc(2, "the ore", axis(0)),
+        doc(3, "an ore", axis(0)),
+    ];
+    let (mut rag, s) = setup(docs, &[1, 2, 3], &[1, 2]);
+    rag.unload(s, &[id(1)]).unwrap();
+    rag.set_budget(0);
+    rag.set_budget(usize::MAX);
+    rag.load(s, &[id(3)]).unwrap();
+    rag.unload(s, &[id(2)]).unwrap();
+    rag.set_budget(0);
+    rag.set_budget(usize::MAX);
+    let q = axis(0);
+    let lexical = only(|w| w.lexical = 1.0);
+    let ask = Query {
+        text: "ore",
+        embedding: &q,
+        k: 1,
+        weights: Some(&lexical),
+        ..Query::default()
+    };
+    let r = rag.retrieve(s, &ask).unwrap();
+    assert_eq!(r.hits[0].doc, id(3));
+    assert!(r.hits[0].explanation.lexical > 0.0);
+}
+
+#[test]
 fn a_score_is_its_scorers_verdict_on_its_explanation() {
     #[derive(Debug)]
     struct ImportanceOnly;

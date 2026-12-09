@@ -13,7 +13,7 @@
 use std::collections::HashMap;
 use std::ops::Range;
 
-use crate::lexical::Lexicon;
+use crate::lexical::{Index, POSTING, Terms};
 use crate::pack::Body;
 use crate::{DocId, Error};
 
@@ -26,8 +26,10 @@ pub(crate) struct Resident {
     pub(crate) vectors_at: usize,
     pub(crate) slots: Range<u32>,
     pub(crate) texts: Vec<String>,
-    pub(crate) lexicon: Lexicon,
+    /// What it costs: its slots and texts (`base`), and its postings in
+    /// the shared index.
     pub(crate) bytes: usize,
+    base: usize,
     pub(crate) holders: u32,
     released_at: u64,
 }
@@ -40,6 +42,8 @@ pub(crate) struct Pool {
     /// Each slot's interval, encoded as the pack stores it: what a query
     /// with a `now` filters on, beside the codes the scan reads.
     pub(crate) valid: Vec<(i64, i64)>,
+    /// BM25's index over every resident chunk.
+    pub(crate) index: Index,
     /// Slot → index into `residents`, or `EMPTY`.
     owner: Vec<u32>,
     /// Free runs of slots, sorted and coalesced.
@@ -47,7 +51,8 @@ pub(crate) struct Pool {
     residents: Vec<Option<Resident>>,
     vacant: Vec<usize>,
     by_id: HashMap<DocId, usize>,
-    pub(crate) used: usize,
+    /// The residents' `base` bytes; the index counts its own.
+    docs: usize,
     pub(crate) budget: usize,
     clock: u64,
 }
@@ -68,15 +73,22 @@ impl Pool {
             codes: Vec::new(),
             scales: Vec::new(),
             valid: Vec::new(),
+            index: Index::default(),
             owner: Vec::new(),
             free: Vec::new(),
             residents: Vec::new(),
             vacant: Vec::new(),
             by_id: HashMap::new(),
-            used: 0,
+            docs: 0,
             budget,
             clock: 0,
         }
+    }
+
+    /// Bytes held against the budget: every resident document, and the
+    /// index they share.
+    pub(crate) fn used(&self) -> usize {
+        self.docs + self.index.bytes()
     }
 
     pub(crate) fn slot_count(&self) -> usize {
@@ -119,18 +131,25 @@ impl Pool {
             return Ok(r.slots.clone());
         }
         let body = body()?;
-        let lexicon = Lexicon::build(&body.texts);
-        let bytes = cost(&body) + lexicon.bytes();
-        let held = self.used - self.evictable();
-        if held + bytes > self.budget {
+        let terms = Terms::count(&body.texts);
+        let base = cost(&body);
+        let bytes = base + terms.postings() * POSTING;
+        let estimate = base + self.index.growth(&terms);
+        // Refused before evicting anything if the held documents alone
+        // leave no room: their share of the index's tables is unknown, so
+        // this is a lower bound, and the check after inserting is exact.
+        let held: usize = self
+            .residents()
+            .filter(|r| r.holders > 0)
+            .map(|r| r.bytes)
+            .sum();
+        if held + estimate > self.budget {
             return Err(Error::OverBudget {
-                needed: bytes,
-                available: self.budget.saturating_sub(held),
+                needed: estimate,
+                available: self.budget.saturating_sub(self.used() - self.evictable()),
             });
         }
-        while self.used + bytes > self.budget {
-            self.evict_one();
-        }
+        while self.used() + estimate > self.budget && self.evict_one() {}
         let n = u32::try_from(body.texts.len()).expect("a document under u32::MAX chunks");
         let slots = self.allocate(n);
         let index = self.vacant.pop().unwrap_or_else(|| {
@@ -145,19 +164,33 @@ impl Pool {
             self.valid[s] = body.valid[k];
             self.owner[s] = u32::try_from(index).expect("under u32::MAX residents");
         }
+        self.index.insert(slots.start, terms);
         self.residents[index] = Some(Resident {
             id,
             pack,
             vectors_at: body.vectors_at,
             slots: slots.clone(),
             texts: body.texts,
-            lexicon,
             bytes,
+            base,
             holders: 1,
             released_at: 0,
         });
         self.by_id.insert(id, index);
-        self.used += bytes;
+        self.docs += base;
+        // The estimate could not know how the index's tables would grow:
+        // make room for what they did, or take the document out again, so
+        // the budget holds exactly.
+        while self.used() > self.budget && self.evict_one() {}
+        let with = self.used();
+        if with > self.budget {
+            self.discard(index);
+            let without = self.used();
+            return Err(Error::OverBudget {
+                needed: with - without,
+                available: self.budget.saturating_sub(without),
+            });
+        }
         Ok(slots)
     }
 
@@ -177,7 +210,7 @@ impl Pool {
     /// released first, until within it or nothing more can go.
     pub(crate) fn set_budget(&mut self, budget: usize) {
         self.budget = budget;
-        while self.used > self.budget && self.evict_one() {}
+        while self.used() > self.budget && self.evict_one() {}
     }
 
     fn evict_one(&mut self) -> bool {
@@ -195,15 +228,23 @@ impl Pool {
         else {
             return false;
         };
-        let r = self.residents[i].take().expect("chosen resident exists");
+        self.discard(i);
+        true
+    }
+
+    /// Takes resident `i` out of the pool, its postings and slots with it.
+    fn discard(&mut self, i: usize) {
+        let r = self.residents[i]
+            .take()
+            .expect("a discarded resident exists");
         self.by_id.remove(&r.id);
-        self.used -= r.bytes;
+        self.docs -= r.base;
+        self.index.remove(&r.slots, &r.texts);
         for s in r.slots.clone() {
             self.owner[s as usize] = EMPTY;
         }
         self.release_slots(r.slots);
         self.vacant.push(i);
-        true
     }
 
     fn allocate(&mut self, n: u32) -> Range<u32> {
@@ -222,6 +263,7 @@ impl Pool {
         self.owner.resize(end as usize, EMPTY);
         self.scales.resize(end as usize, 0.0);
         self.valid.resize(end as usize, (i64::MIN, i64::MAX));
+        self.index.resize(end as usize);
         self.codes.resize(end as usize * self.dim, 0);
         start..end
     }
@@ -250,29 +292,125 @@ impl Pool {
 mod tests {
     use super::*;
 
-    /// A resident document's bytes are what the pool allocated for it:
-    /// every per-slot array, its texts and its lexicon, so the budget means
-    /// what it says.
+    fn body(texts: &[String]) -> Body {
+        Body {
+            texts: texts.to_vec(),
+            valid: vec![(i64::MIN, i64::MAX); texts.len()],
+            scales: vec![1.0; texts.len()],
+            codes: vec![1; 4 * texts.len()],
+            vectors_at: 0,
+        }
+    }
+
+    /// What the pool holds is what it allocated: every per-slot array, the
+    /// texts, and the index, so the budget means what it says.
     #[test]
     fn a_documents_cost_is_what_the_pool_allocates_for_it() {
         let mut pool = Pool::new(usize::MAX);
         pool.dim = 4;
         let texts = vec!["the mill".to_owned(), "the old king".to_owned()];
-        let body = Body {
-            texts: texts.clone(),
-            valid: vec![(0, 10), (i64::MIN, i64::MAX)],
-            scales: vec![1.0; 2],
-            codes: vec![1; 8],
-            vectors_at: 0,
-        };
-        pool.acquire(DocId::from_u128(1), 0, || Ok(body)).unwrap();
+        pool.acquire(DocId::from_u128(1), 0, || Ok(body(&texts)))
+            .unwrap();
         let allocated = pool.codes.len()
             + size_of_val(pool.scales.as_slice())
             + size_of_val(pool.valid.as_slice())
             + size_of_val(pool.owner.as_slice())
             + size_of_val(texts.as_slice())
             + texts.iter().map(String::len).sum::<usize>()
-            + Lexicon::build(&texts).bytes();
-        assert_eq!(pool.used, allocated);
+            + pool.index.bytes();
+        assert_eq!(pool.used(), allocated);
+        // Five postings: "the" twice, "mill", "old", "king".
+        let r = pool.resident(&DocId::from_u128(1)).unwrap();
+        assert_eq!(r.bytes - r.base, 5 * POSTING);
+    }
+
+    /// An evicted document leaves nothing in the index: not its words, nor
+    /// the bytes they held.
+    #[test]
+    fn eviction_takes_a_documents_words_out_of_the_index() {
+        let mut pool = Pool::new(usize::MAX);
+        pool.dim = 4;
+        let a = vec!["the mill".to_owned()];
+        let b = vec!["the old king".to_owned(), "the king".to_owned()];
+        pool.acquire(DocId::from_u128(1), 0, || Ok(body(&a)))
+            .unwrap();
+        let alone = pool.index.held();
+        pool.acquire(DocId::from_u128(2), 0, || Ok(body(&b)))
+            .unwrap();
+        pool.release(&DocId::from_u128(2));
+        pool.set_budget(pool.used() - 1);
+        assert!(pool.resident(&DocId::from_u128(2)).is_none());
+        assert_eq!(pool.index.held(), alone);
+        assert_eq!(pool.index.words(), 2);
+    }
+
+    fn doc(n: u128) -> DocId {
+        DocId::from_u128(n)
+    }
+
+    /// A load that needs room evicts first, so the new document takes the
+    /// evicted one's slots instead of growing every per-slot array.
+    #[test]
+    fn a_load_takes_the_slots_it_evicts() {
+        let mut pool = Pool::new(usize::MAX);
+        pool.dim = 4;
+        let a = vec!["the mill".to_owned()];
+        let b = vec!["the starsilverwrought gate".to_owned()];
+        pool.acquire(doc(1), 0, || Ok(body(&a))).unwrap();
+        pool.release(&doc(1));
+        // Room for b's slot, text and postings beside a, but not for the
+        // two words it adds: only an estimate counting them evicts a first.
+        let postings = 3 * POSTING;
+        let words = "starsilverwrought".len() + "gate".len();
+        pool.set_budget(pool.used() + cost(&body(&b)) + postings + words - 1);
+        pool.acquire(doc(2), 0, || Ok(body(&b))).unwrap();
+        assert!(pool.resident(&doc(1)).is_none());
+        assert_eq!(pool.slot_count(), 1);
+    }
+
+    /// A load that cannot fit beside what scopes hold is refused before it
+    /// evicts anything: the cache is not thrown away for nothing.
+    #[test]
+    fn a_load_that_cannot_fit_evicts_nothing() {
+        let mut pool = Pool::new(usize::MAX);
+        pool.dim = 4;
+        let small = vec!["the mill".to_owned()];
+        let big: Vec<String> = (0..8).map(|i| format!("the old king {i}")).collect();
+        pool.acquire(doc(1), 0, || Ok(body(&small))).unwrap();
+        pool.acquire(doc(2), 0, || Ok(body(&small))).unwrap();
+        pool.release(&doc(2));
+        pool.set_budget(pool.used());
+        assert!(matches!(
+            pool.acquire(doc(3), 0, || Ok(body(&big))),
+            Err(Error::OverBudget { .. })
+        ));
+        assert!(pool.resident(&doc(2)).is_some());
+    }
+
+    /// The index's tables grow by more than any estimate of a document
+    /// counts; a load evicts for that too, and succeeds.
+    #[test]
+    fn a_load_makes_room_for_what_the_index_grew_by() {
+        let mut pool = Pool::new(usize::MAX);
+        pool.dim = 4;
+        // Long texts of one word: much to evict, few words in the tables.
+        let a: Vec<String> = (0..50).map(|_| "a ".repeat(100)).collect();
+        let b = vec![
+            (0..40)
+                .map(|i| format!("w{i}"))
+                .collect::<Vec<_>>()
+                .join(" "),
+        ];
+        pool.acquire(doc(1), 0, || Ok(body(&a))).unwrap();
+        pool.release(&doc(1));
+        let words: usize = (0..40).map(|i| format!("w{i}").len()).sum();
+        let estimate = cost(&body(&b)) + 40 * POSTING + words;
+        pool.set_budget(pool.used() + estimate + 1);
+        pool.acquire(doc(2), 0, || Ok(body(&b))).unwrap();
+        assert!(
+            pool.resident(&doc(1)).is_none(),
+            "a was evicted after b went in"
+        );
+        assert!(pool.used() <= pool.budget);
     }
 }

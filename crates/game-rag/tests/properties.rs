@@ -5,8 +5,11 @@
 //!   access (loading requires access; revoking unloads);
 //! - every hit's score is the exact cosine, best first, and a search returns
 //!   as many hits as the scope has loaded chunks, up to `k`;
-//! - the pool's bytes are the sum of its resident documents', and eviction
-//!   never removes a document a scope holds.
+//! - the pool's bytes are the sum of its resident documents' and of the
+//!   word index they share, a load never leaves them over the budget, and
+//!   eviction never removes a document a scope holds;
+//! - BM25 scores every retrieved chunk as if computed afresh over what the
+//!   scope has loaded, however documents came and went before.
 
 // Test data is a handful of documents with ids under 2^16: none of its
 // casts can truncate.
@@ -56,6 +59,46 @@ fn op() -> impl Strategy<Value = Op> {
     ]
 }
 
+/// BM25 for every chunk of `loaded`, from the documents' texts alone, as
+/// game-rag's lexical module defines it: Lucene's IDF, k1 1.2, b 0.75.
+fn bm25(loaded: &HashSet<u128>, query: &str) -> HashMap<(u128, u32), f32> {
+    let texts: Vec<((u128, u32), Vec<String>)> = loaded
+        .iter()
+        .flat_map(|&d| {
+            (0..chunks(d) as u32).map(move |c| {
+                let words = format!("doc {d} chunk {c}")
+                    .split(' ')
+                    .map(str::to_owned)
+                    .collect();
+                ((d, c), words)
+            })
+        })
+        .collect();
+    let mut words: Vec<&str> = query.split(' ').collect();
+    words.sort_unstable();
+    words.dedup();
+    let n = texts.len() as f32;
+    let avg = texts.iter().map(|(_, w)| w.len()).sum::<usize>() as f32 / n;
+    texts
+        .iter()
+        .map(|(key, chunk)| {
+            let score = words
+                .iter()
+                .map(|w| {
+                    let df = texts
+                        .iter()
+                        .filter(|(_, t)| t.iter().any(|x| x == w))
+                        .count() as f32;
+                    let tf = chunk.iter().filter(|x| x == w).count() as f32;
+                    let idf = (1.0 + (n - df + 0.5) / (df + 0.5)).ln();
+                    idf * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * chunk.len() as f32 / avg))
+                })
+                .sum();
+            (*key, score)
+        })
+        .collect()
+}
+
 /// What the test believes each scope holds, checked against the library.
 #[derive(Default, Clone)]
 struct Model {
@@ -79,6 +122,7 @@ proptest! {
             rag.drop_scope(s).unwrap();
             b
         };
+        let mut budget = game_rag::DEFAULT_BUDGET;
         let mut scopes: Vec<ScopeId> = (0..SCOPES).map(|_| rag.create_scope()).collect();
         let mut model: Vec<Model> = vec![Model::default(); SCOPES];
 
@@ -97,8 +141,15 @@ proptest! {
                 }
                 Op::Load(s, d) => {
                     let ids: Vec<_> = d.iter().map(|&n| id(n)).collect();
+                    let before = rag.memory().used;
                     match rag.load(scopes[s], &ids) {
-                        Ok(()) => model[s].loaded.extend(d),
+                        Ok(()) => {
+                            // A load that made anything resident did so
+                            // within the budget, the index's growth included.
+                            let after = rag.memory().used;
+                            prop_assert!(after == before || after <= budget, "{after} over {budget}");
+                            model[s].loaded.extend(d);
+                        }
                         Err(Error::NotAccessible(x)) => {
                             prop_assert!(!model[s].accessible.contains(&x.as_u128()));
                         }
@@ -118,7 +169,10 @@ proptest! {
                     scopes[s] = rag.create_scope();
                     model[s] = Model::default();
                 }
-                Op::Budget(units) => rag.set_budget(units * unit),
+                Op::Budget(units) => {
+                    budget = units * unit;
+                    rag.set_budget(budget);
+                }
                 Op::Search(s, seed, k) => {
                     let q = vector(seed, DIM as usize);
                     let hits = rag.search(scopes[s], &q, k).unwrap();
@@ -141,8 +195,11 @@ proptest! {
                     let weights = Weights { unreached_threshold: -1.0, ..Weights::default() };
                     let r = rag.retrieve(scopes[s], &Query { weights: Some(&weights), ..ask }).unwrap();
                     prop_assert_eq!(r.hits.len(), k.min(loaded_chunks));
+                    let reference = bm25(&model[s].loaded, &text);
                     for h in &r.hits {
                         prop_assert!(model[s].loaded.contains(&h.doc.as_u128()), "retrieved unloaded {}", h.doc);
+                        let want = reference[&(h.doc.as_u128(), h.chunk)];
+                        prop_assert!((h.explanation.lexical - want).abs() < 1e-5, "BM25 {} for {want}", h.explanation.lexical);
                     }
                     let unreachable = model[s].accessible.difference(&model[s].loaded).count();
                     prop_assert_eq!(r.unreached.len(), unreachable.min(10));
@@ -169,7 +226,7 @@ proptest! {
                 }
             }
             let resident: usize = (1..=DOCS).filter_map(|n| rag.resident_bytes(id(n))).sum();
-            prop_assert_eq!(rag.memory().used, resident);
+            prop_assert_eq!(rag.memory().used, resident + rag.memory().shared);
             let mut held = 0;
             for &d in holders.keys() {
                 let bytes = rag.resident_bytes(id(d));

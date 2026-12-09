@@ -41,6 +41,10 @@ struct Scope {
     loaded: HashSet<DocId>,
     /// Bit per pool slot: set for every slot of every loaded document.
     mask: Vec<u64>,
+    /// The loaded chunks, and their length in terms: BM25's statistics,
+    /// kept as documents load and unload rather than summed per query.
+    chunks: usize,
+    length: u64,
     /// Bit per catalogued document: set for those accessible and not
     /// loaded, the ones an unreached search looks at.
     reach: Vec<u64>,
@@ -106,7 +110,8 @@ pub struct Hit<'a> {
 /// Memory the pool holds, against its budget.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Memory {
-    /// Bytes held by resident documents, held or cached.
+    /// Bytes held against the budget: resident documents, held or cached,
+    /// and the word index they share.
     pub used: usize,
     /// Bytes held by documents some scope has loaded; eviction cannot free
     /// these.
@@ -116,6 +121,9 @@ pub struct Memory {
     /// Bytes of the open packs' summary table, outside the budget: one
     /// i8 vector per document, fixed once the packs are open.
     pub summaries: usize,
+    /// Bytes of `used` no one document's bytes include: the word index's
+    /// vocabulary, its tables, and the room its lists keep to grow into.
+    pub shared: usize,
 }
 
 /// game-rag's runtime: open packs, a pool of loaded documents, scopes.
@@ -333,7 +341,10 @@ impl Rag {
             match self.pool.acquire(d, p, || pack.body(i)) {
                 Ok(slots) => {
                     let count = self.pool.slot_count();
+                    let length = self.pool.index.length(slots.clone());
                     let s = self.scope_mut(scope)?;
+                    s.chunks += slots.len();
+                    s.length += length;
                     s.loaded.insert(d);
                     s.set_bits(slots, true, count);
                     s.set_reach(g, false);
@@ -364,7 +375,10 @@ impl Rag {
                 .clone();
             let count = self.pool.slot_count();
             let g = self.catalogue[d].2;
+            let length = self.pool.index.length(slots.clone());
             let s = self.scope_mut(scope)?;
+            s.chunks -= slots.len();
+            s.length -= length;
             s.set_bits(slots, false, count);
             // Loaded implies accessible, so it is unreached again.
             s.set_reach(g, true);
@@ -396,7 +410,8 @@ impl Rag {
     pub fn memory(&self) -> Memory {
         Memory {
             summaries: self.summary_codes.len() + self.summary_scales.len() * size_of::<f32>(),
-            used: self.pool.used,
+            used: self.pool.used(),
+            shared: self.pool.index.shared(),
             held: self
                 .pool
                 .residents()
@@ -614,14 +629,13 @@ impl Rag {
             let mut words: Vec<String> = lexical::terms(ask.text).collect();
             words.sort_unstable();
             words.dedup();
-            let docs = s.loaded.iter().map(|d| {
-                let r = self
-                    .pool
-                    .resident(d)
-                    .expect("a loaded document is resident");
-                (&r.lexicon, r.slots.start)
-            });
-            let (bm25, touched, matched) = lexical::bm25(docs, &words, self.pool.slot_count());
+            let (bm25, touched, matched) = lexical::bm25(
+                &self.pool.index,
+                &s.mask,
+                &words,
+                (s.chunks, s.length),
+                self.pool.slot_count(),
+            );
             let coverage = if words.is_empty() {
                 0.0
             } else {

@@ -125,7 +125,7 @@ fn a_document_two_scopes_load_is_held_once() {
         rag.load(s, &[id(1)]).unwrap();
     }
     let one = rag.resident_bytes(id(1)).unwrap();
-    assert_eq!(rag.memory().used, one);
+    assert_eq!(rag.memory().used, one + rag.memory().shared);
     rag.unload(a, &[id(1)]).unwrap();
     assert_eq!(rag.memory().held, one, "b still holds it");
 }
@@ -135,32 +135,34 @@ fn over_budget_evicts_the_least_recently_released_and_never_a_held_one() {
     let mut rag = rag(4, 2);
     let s = rag.create_scope();
     rag.grant(s, &ids(1..=4)).unwrap();
-    // Costs differ a little between documents (their texts do): measure.
     rag.load(s, &ids(1..=4)).unwrap();
     let cost: Vec<usize> = ids(1..=4)
         .iter()
         .map(|&d| rag.resident_bytes(d).unwrap())
         .collect();
+    // 3 takes the room 2 leaves: their texts are as long.
+    assert_eq!(cost[1], cost[2]);
     rag.unload(s, &ids(1..=4)).unwrap();
     rag.set_budget(0); // evicts every cached document
-    let budget = cost[0] + cost[1].max(cost[2]);
-    rag.set_budget(budget);
+    rag.set_budget(usize::MAX);
 
+    // A budget that 1 and 2 fill, the word index they share included.
     rag.load(s, &[id(1)]).unwrap();
     rag.load(s, &[id(2)]).unwrap();
+    let budget = rag.memory().used;
+    rag.set_budget(budget);
     rag.unload(s, &[id(2)]).unwrap(); // cached
     rag.load(s, &[id(3)]).unwrap(); // evicts 2, not 1 (held)
     assert!(rag.resident_bytes(id(1)).is_some());
     assert!(rag.resident_bytes(id(2)).is_none());
 
     // 1 and 3 are held: nothing can make room for 4.
-    assert_eq!(
-        rag.load(s, &[id(4)]),
-        Err(Error::OverBudget {
-            needed: cost[3],
-            available: budget - cost[0] - cost[2]
-        })
-    );
+    let used = rag.memory().used;
+    let Err(Error::OverBudget { needed, available }) = rag.load(s, &[id(4)]) else {
+        panic!("4 loaded with 1 and 3 held");
+    };
+    assert!(needed >= cost[3], "{needed} for a document of {}", cost[3]);
+    assert_eq!(available, budget - used);
     assert!(rag.memory().used <= rag.memory().budget);
 }
 

@@ -19,6 +19,15 @@ version may break the API.
 - `game-rag`: `retrieve` selects BM25's candidates instead of sorting every
   chunk the query's words touch, with the same results: 0.8 ms less a
   query when a scope searches 100k chunks.
+- `game-rag`: the pool holds one BM25 index for every resident chunk, each
+  word once, instead of one per document (ADR
+  *the-pool-indexes-each-word-once*), with the same results. On real text
+  at 100k chunks the pool takes a quarter of the memory (UESP: 670 → 153
+  MB) and a question over all of it a sixth of the time (24 → 3.7 ms);
+  loading a document costs more (0.13 → 0.8 ms there, 0.3 ms at 10k). The
+  budget counts the index exactly: a load evicts for what it grew by, or
+  is undone and refused. `Memory::used` includes the index, and the new
+  `Memory::shared` gives the part no one document accounts for.
 
 ### Added
 
