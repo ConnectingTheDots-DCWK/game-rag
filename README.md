@@ -150,6 +150,7 @@ runs this whole path for two characters.
 | `crates/game-rag-testbed` | The harness that runs the two over `testbed/`. Not published. |
 | `testbed/` | Corpora, judged query suites and reference runs. See its README. |
 | `docs/adrs/` | Architecture decisions, and why. |
+| `docs/guides/` | For people writing a game's lore: [writing lore a character can be asked about](docs/guides/writing-lore.md), from what the suites measured. |
 
 ## Measuring it
 

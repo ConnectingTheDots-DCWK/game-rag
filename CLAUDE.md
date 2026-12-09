@@ -17,6 +17,7 @@ they decide.
 | `crates/game-rag-eval` | Accuracy metrics and the `Suite`/`Run` formats. Knows nothing about how retrieval works — it compares ids. Published, so users can evaluate on their own game data. Must build for wasm too. |
 | `crates/game-rag-testbed` | The harness binary over `testbed/`: `run` answers a suite through game-rag (baking its corpus into `.cache/packs/`), `score` judges any run file, `manifests` regenerates the corpora's bake manifests. `publish = false`. Only binaries print: this one and `game-rag-bake`'s CLI. |
 | `testbed/` | Corpora, suites (judged queries), reference runs. Its README defines the grades. |
+| `docs/guides/` | For the people writing a game's lore. `writing-lore.md` turns the research into guidelines, each marked measured, by design or untested: update it when a finding changes. |
 | `docs/research/` | Investigations behind decisions: a script per question plus its findings. Scripts download their data into a git-ignored `.cache/`; downloaded data is never committed. |
 | `tool/` | `check.sh` (everything CI runs), `fetch_model.sh` (the default embedding model, multilingual-e5-small quantised to int8, into `.cache/models/`, digest-checked; `f32` for the original), `hook.sh` (PATH for git hooks), `labels.sh` (applies `.github/labels.json`), `mise_pin.sh`, the secret scan. |
 
