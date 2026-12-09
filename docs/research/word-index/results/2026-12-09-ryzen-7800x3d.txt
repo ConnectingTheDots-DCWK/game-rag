@@ -1,0 +1,19 @@
+# UESP (uesp.en), before: per-document lexicons (8ff623b)
+corpus: 308 documents, 4086 chunks, 21.5 MB in the pool, 5250 bytes a chunk, loaded in 54.1 ms
+10000 chunks: 67.1 MB, 6713 bytes a chunk, loaded in 117 ms; retrieve mean 1.26 ms, p50 1.18, p95 2.03; a 5% scope mean 0.06 ms, p95 0.09; a load that evicts: p50 0.108 ms, p95 0.144 (200 of 200)
+100000 chunks: 670.4 MB, 6703 bytes a chunk, loaded in 1376 ms; retrieve mean 24.07 ms, p50 23.74, p95 34.80; a 5% scope mean 0.60 ms, p95 0.95; a load that evicts: p50 0.132 ms, p95 0.174 (200 of 200)
+
+# UESP (uesp.en), after: one index for the pool
+corpus: 308 documents, 4086 chunks, 8.5 MB in the pool, 2082 bytes a chunk, loaded in 56.9 ms
+10000 chunks: 17.4 MB, 1738 bytes a chunk, loaded in 162 ms; retrieve mean 0.41 ms, p50 0.38, p95 0.65; a 5% scope mean 0.08 ms, p95 0.13; a load that evicts: p50 0.291 ms, p95 0.412 (200 of 200)
+100000 chunks: 152.8 MB, 1527 bytes a chunk, loaded in 2153 ms; retrieve mean 3.69 ms, p50 3.47, p95 5.54; a 5% scope mean 0.66 ms, p95 1.07; a load that evicts: p50 0.821 ms, p95 1.342 (200 of 200)
+
+# SCP (scp.en), before
+corpus: 200 documents, 1624 chunks, 11.1 MB in the pool, 6807 bytes a chunk (745 of them text), loaded in 28.6 ms
+10000 chunks: 82.3 MB, 8226 bytes a chunk, loaded in 161 ms; retrieve mean 1.52 ms, p50 1.40, p95 2.56; a 5% scope mean 0.08 ms, p95 0.11; a load that evicts: p50 0.127 ms, p95 0.143 (200 of 200)
+100000 chunks: 823.2 MB, 8231 bytes a chunk, loaded in 1639 ms; retrieve mean 32.33 ms, p50 31.16, p95 47.95; a 5% scope mean 0.70 ms, p95 1.11; a load that evicts: p50 0.152 ms, p95 0.181 (200 of 200)
+
+# SCP (scp.en), after
+corpus: 200 documents, 1624 chunks, 4.3 MB in the pool, 2659 bytes a chunk (745 of them text), loaded in 33.9 ms
+10000 chunks: 18.6 MB, 1857 bytes a chunk, loaded in 198 ms; retrieve mean 0.45 ms, p50 0.42, p95 0.77; a 5% scope mean 0.10 ms, p95 0.14; a load that evicts: p50 0.346 ms, p95 0.498 (200 of 200)
+100000 chunks: 172.2 MB, 1722 bytes a chunk, loaded in 2476 ms; retrieve mean 4.17 ms, p50 3.90, p95 6.37; a 5% scope mean 0.84 ms, p95 1.33; a load that evicts: p50 0.949 ms, p95 1.513 (200 of 200)

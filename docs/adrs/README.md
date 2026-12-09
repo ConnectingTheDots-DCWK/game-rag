@@ -26,3 +26,4 @@ mark it **Superseded by** another; the reasoning at the time stays readable.
 | [A Unigram vocabulary is held compactly, by game-rag, and checked against `tokenizers`](a-unigram-vocabulary-is-held-compactly.md) | Accepted |
 | [A game ships its model converted to ONNX Runtime's format, and reads it in place](a-game-ships-its-model-converted-and-reads-it-in-place.md) | Accepted |
 | [What has not happened yet is not retrieved, and what has ended is retrieved as past](what-has-not-happened-is-not-retrieved.md) | Proposed |
+| [The pool indexes each word once, for every scope](the-pool-indexes-each-word-once.md) | Accepted |

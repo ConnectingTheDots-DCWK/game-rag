@@ -1,0 +1,17 @@
+# The word-index measurement (README.md). Its own workspace, so that it can
+# be built against an older game-rag, from a worktree, for the before side.
+[workspace]
+
+[package]
+name = "word-index"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+game-rag = { path = "../../../crates/game-rag" }
+serde_json = "1"
+
+[profile.release]
+debug = false
+codegen-units = 1
