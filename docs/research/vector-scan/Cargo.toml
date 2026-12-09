@@ -1,0 +1,20 @@
+# The vector-scan spike (README.md). Its own workspace, like the other
+# measurement crates: what it builds to measure never reaches the library's
+# Cargo.lock.
+[workspace]
+
+[package]
+name = "vector-scan"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+game-rag = { path = "../../../crates/game-rag", features = ["onnx"] }
+game-rag-bake = { path = "../../../crates/game-rag-bake" }
+serde_json = "1"
+
+[profile.release]
+debug = false
+codegen-units = 1
+lto = "thin"
