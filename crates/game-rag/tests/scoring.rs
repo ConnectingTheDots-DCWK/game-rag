@@ -125,6 +125,37 @@ fn a_rare_word_reaches_its_chunk_when_the_vectors_do_not() {
 }
 
 #[test]
+fn bm25_brings_its_best_candidates_and_no_more() {
+    // Forty documents fill the dense candidates without the query's word.
+    // Thirty-three others hold it once, in ever longer chunks, so BM25 ranks
+    // them in order: with k = 1 it brings 32, and the 33rd, important
+    // enough to win if it joined, must stay out.
+    let mut docs: Vec<Doc> = (1..=40)
+        .map(|n| doc(n, "the old mill road", mix(&axis(0), &axis(1), 0.1)))
+        .collect();
+    for i in 0..33 {
+        let filler = " x".repeat(i);
+        docs.push(doc(100 + i as u128, &format!("ore{filler}"), axis(2)));
+    }
+    docs.last_mut().unwrap().meta.importance = 5.0;
+    let all: Vec<u128> = (1..=40).chain(100..133).collect();
+    let (rag, s) = setup(docs, &all, &all);
+    let q = axis(0);
+    let weights = only(|w| {
+        w.importance = 1.0;
+        w.lexical = 0.1;
+    });
+    let ask = Query {
+        text: "ore",
+        embedding: &q,
+        k: 1,
+        weights: Some(&weights),
+        ..Query::default()
+    };
+    assert_eq!(docs_of(&rag, s, &ask), vec![id(100)]);
+}
+
+#[test]
 fn a_score_is_its_scorers_verdict_on_its_explanation() {
     #[derive(Debug)]
     struct ImportanceOnly;

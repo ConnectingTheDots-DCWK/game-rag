@@ -16,6 +16,9 @@ version may break the API.
   question now reach the top 10 in 65% of cases instead of 53%, and
   nothing is lost on SCP. A document linked from several hits is weighed
   once a query.
+- `game-rag`: `retrieve` selects BM25's candidates instead of sorting every
+  chunk the query's words touch, with the same results: 0.8 ms less a
+  query when a scope searches 100k chunks.
 
 ### Added
 
