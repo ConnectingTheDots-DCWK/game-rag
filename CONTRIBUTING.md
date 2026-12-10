@@ -41,7 +41,8 @@ compiling, cargo-deny. CI runs the same on every pull request.
 
 Every issue gets a **Type**, a **P1–P4** priority and one or more
 **Department**s at triage, then moves through **Status** labels. The
-taxonomy lives in `.github/labels.json`; `bash tool/labels.sh` applies it.
+taxonomy lives in `.github/labels.json`; the harness's `ctd-sync-labels`
+applies it.
 
 ## Licence
 
