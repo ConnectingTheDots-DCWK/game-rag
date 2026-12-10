@@ -226,6 +226,32 @@ and a search reads back only what it touches, as with the mapped model.
 Resident memory counts them until then, which is why the peak does not
 fall.
 
+## Chunk text read from the pack
+
+The second lever is also taken: the pool keeps where each chunk's text
+is in the pack, and reads a hit's text from there, as it reads the f32
+vectors. The same runs
+([raw](results/2026-12-10-ryzen-7800x3d-text-in-pack.md)):
+
+| SCP 1–5, 63k chunks | text in the pool | text read from the pack |
+| --- | ---: | ---: |
+| the pool's report | 112.3 MB | 67.1 MB |
+| … a chunk | 1,868 bytes | 1,117 bytes |
+| anonymous after the queries, pack read into memory | 342 MB | 298 MB |
+| anonymous after the queries, pack mapped | 173 MB | **129 MB** |
+| Rust heap peak, pack mapped | 143 MB | 98 MB |
+| a query | 6.2 ms | 6.1–6.2 ms |
+
+With UESP mapped, the pool reports 5.7 MB instead of 8.1 MB, and the
+process holds 55 MB of its own after the queries.
+
+A chunk now costs the pool its i8 vector (388 bytes), 36 bytes of
+bookkeeping, and its share of the word index (about 690). Criterion's
+`retrieve` is unchanged at 10k and 100k chunks. So is `loading`, once
+its budget keeps the same number of documents cached on both sides. Its
+old budget, worked out from documents' bytes, cached 62 of 400 instead
+of 117 once a document cost less, and so measured a different pool.
+
 ## Caveats
 
 - **Linux and glibc only.** Freed memory is not always returned to the
