@@ -1,26 +1,20 @@
-# Hooks, in Ripple Effect's shape.
+# Setup, once per clone:
+#   pre-commit install --hook-type pre-commit --hook-type pre-push --hook-type commit-msg
+# Pre-commit stays fast; builds and tests belong to the pre-push stage.
 #
-#   pre-commit install --hook-type pre-commit --hook-type pre-push   once, per clone
-#   pre-commit run --all-files                                       to sweep the tree
-#
-# Two stages, split by what each costs. A commit pays for what can be known in
-# seconds: whitespace, the secret scan, rustfmt, and — when Rust moved — clippy
-# and the tests. A push pays for everything CI runs (tool/check.sh): docs, the
-# wasm build, the benches compiling, cargo-deny. A hook that takes minutes on
-# every commit is a hook that gets `--no-verify`, and then it guards nothing.
-#
-# Every local entry goes through tool/hook.sh, which puts cargo and mise's
-# shims on PATH when git was started from a desktop editor.
-
+# A commit pays for what can be known in seconds: whitespace, the secret scan,
+# rustfmt, and, when Rust moved, clippy and the tests. A push pays for
+# everything CI runs (tool/check.sh): docs, the wasm build, the benches
+# compiling, cargo-deny. Every local entry goes through `bash tool/hook.sh`,
+# which finds cargo and mise's tools however git was started.
 default_stages: [pre-commit]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v5.0.0   # keep current with `pre-commit autoupdate`
     hooks:
-      # Markdown is out of the whitespace one: two trailing spaces are a hard
-      # break. The testbed corpora are content, kept as their authors wrote
-      # them.
+      # Markdown is excluded: two trailing spaces are a hard break. The testbed
+      # corpora are content, kept as their authors wrote them.
       - id: trailing-whitespace
         exclude: (\.md$|^testbed/corpora/)
       - id: end-of-file-fixer
@@ -33,20 +27,20 @@ repos:
       - id: mixed-line-ending
         args: ['--fix=lf']
       - id: check-added-large-files
-        # A corpus or a model bigger than this wants a decision (LFS, or a
-        # download step) rather than a commit.
-        args: ['--maxkb=1024']
+        args: ['--maxkb=1024']   # more than this is a decision: LFS or a download step
+
+  - repo: https://github.com/ConnectingTheDots-DCWK/ctd_harness
+    rev: v0.1.2   # keep current with `pre-commit autoupdate`
+    hooks:
+      - id: ctd-commit-msg
+      - id: ctd-branch-name
+      - id: ctd-scan-secrets   # pre-commit stage
+      - id: ctd-lint-claude-md
+      - id: ctd-check-changelog
+      - id: ctd-check-version
 
   - repo: local
     hooks:
-      # Secrets, first, on every commit whatever it touches.
-      - id: trufflehog
-        name: secret scan
-        entry: bash tool/hook.sh bash tool/trufflehog/scan.sh
-        language: system
-        pass_filenames: false
-        always_run: true
-
       # Checked, never applied: a hook that rewrites a file under you turns
       # one failed commit into two. `cargo fmt --all` fixes it.
       - id: rustfmt
@@ -63,9 +57,9 @@ repos:
         files: ^(crates/|testbed/|Cargo\.(toml|lock)$|rust-toolchain\.toml$)
         pass_filenames: false
 
-      # Everything CI would run, before anything leaves the machine.
+      # Everything CI runs, before anything leaves the machine.
       - id: check
-        name: tool/check.sh · full
+        name: tool/check.sh
         entry: bash tool/hook.sh bash tool/check.sh
         language: system
         stages: [pre-push]

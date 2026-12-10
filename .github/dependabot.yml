@@ -1,6 +1,9 @@
 # Version updates, weekly and grouped. Every entry names its labels so
 # Dependabot uses the repository's taxonomy (.github/labels.json) instead of
-# inventing `dependencies` and `rust`, as it did once in Ripple Effect.
+# inventing `dependencies` and `rust`, as it did once in Ripple Effect. The
+# prefix carries the whole commit convention head (it ends in an emoji, so
+# Dependabot adds no colon) and there is no `include: scope`, so bot commits
+# pass the commit-msg check: "chore(deps): ⬆️ Bump ...".
 version: 2
 updates:
   - package-ecosystem: cargo
@@ -13,13 +16,18 @@ updates:
     groups:
       cargo-minor:
         update-types: [minor, patch]
+    commit-message:
+      prefix: "chore(deps): ⬆️"
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
       day: monday
+    open-pull-requests-limit: 3
     labels: ["Department: Dependencies", "Department: CI/CD", "Type: Maintenance"]
     groups:
       actions:
         patterns: ["*"]
+    commit-message:
+      prefix: "ci(deps): ⬆️"
