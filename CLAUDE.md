@@ -4,9 +4,12 @@ Retrieval-augmented generation for games, in Rust. Part of Ripple Effect
 (`../ripple_effect`, whose conventions this repository follows) and published
 standalone, MIT OR Apache-2.0, at `ConnectingTheDots-DCWK/game-rag`.
 
-**Status:** scaffolded; requirements and architecture are being designed.
-Decisions land as ADRs in `docs/adrs/` — read them before changing what
-they decide.
+**Status:** pre-alpha, unpublished. The runtime works end to end (bake,
+scopes, scored retrieval with a story-time filter, a prompt within its
+token budget) and is measured for memory, latency and recall
+(`docs/research/`). Next is the interop with Ripple Effect. Decisions
+land as ADRs in `docs/adrs/` — read them before changing what they
+decide.
 
 ## Layout
 
