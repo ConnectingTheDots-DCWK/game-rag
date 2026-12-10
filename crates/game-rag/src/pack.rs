@@ -329,10 +329,51 @@ pub struct Pack {
     pub(crate) docs: Vec<DocEntry>,
 }
 
+/// A document's chunk texts, read in place from its pack's bytes. The pool
+/// keeps where each text is, not a copy of it: the copy was the largest
+/// part of what a chunk cost (745 of 1,868 bytes over SCP's 63k chunks).
+#[derive(Debug, Clone)]
+pub(crate) struct Texts {
+    bytes: Bytes,
+    at: Vec<std::ops::Range<usize>>,
+}
+
+impl Texts {
+    pub(crate) fn len(&self) -> usize {
+        self.at.len()
+    }
+
+    /// Chunk `k`'s text. It was checked as UTF-8 when its document was
+    /// loaded; were the host's bytes to change since, which `from_bytes`
+    /// forbids, it would be empty rather than a panic.
+    pub(crate) fn get(&self, k: usize) -> &str {
+        std::str::from_utf8(&self.bytes.get()[self.at[k].clone()]).unwrap_or_default()
+    }
+
+    pub(crate) fn iter(&self) -> impl Iterator<Item = &str> {
+        (0..self.len()).map(|k| self.get(k))
+    }
+
+    /// Texts over bytes of their own, for tests that build a body by hand.
+    #[cfg(test)]
+    pub(crate) fn of(texts: &[impl AsRef<str>]) -> Self {
+        let mut bytes = Vec::new();
+        let mut at = Vec::new();
+        for t in texts.iter().map(AsRef::as_ref) {
+            at.push(bytes.len()..bytes.len() + t.len());
+            bytes.extend_from_slice(t.as_bytes());
+        }
+        Self {
+            bytes: Bytes(Arc::new(bytes)),
+            at,
+        }
+    }
+}
+
 /// A document's body as loaded into the pool.
 #[derive(Debug)]
 pub(crate) struct Body {
-    pub(crate) texts: Vec<String>,
+    pub(crate) texts: Texts,
     /// Each chunk's interval, encoded.
     pub(crate) valid: Vec<(i64, i64)>,
     pub(crate) scales: Vec<f32>,
@@ -455,9 +496,16 @@ impl Pack {
         }
         // The summary is read in place by `summary_dot`, never copied.
         r.take(dim * 4)?;
-        let texts = (0..n)
-            .map(|_| r.str().map(str::to_owned))
-            .collect::<Result<_, _>>()?;
+        let at = (0..n)
+            .map(|_| {
+                let text = r.str()?;
+                Ok(r.pos() - text.len()..r.pos())
+            })
+            .collect::<Result<_, Error>>()?;
+        let texts = Texts {
+            bytes: self.bytes.clone(),
+            at,
+        };
         let valid = (0..n)
             .map(|_| Ok((r.i64()?, r.i64()?)))
             .collect::<Result<Vec<_>, Error>>()?;

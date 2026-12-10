@@ -32,6 +32,10 @@ must also build for `wasm32-unknown-unknown`, which has no filesystem.
    candidates a search re-scores are read from the pack's bytes in place, so
    full-precision vectors never count against the budget
    ([*the-loaded-set-is-searched-exactly*](the-loaded-set-is-searched-exactly.md)).
+   *2026-12-10:* so does chunk text. The pool keeps where each text is in
+   the pack, and a hit's text is read from there: 745 bytes a chunk on
+   SCP, 40% of what the pool held
+   ([memory](../research/memory/#chunk-text-read-from-the-pack)).
 5. **Malformed input is an error, never a panic or undefined behaviour.**
    Reading is bounds-checked, with no unsafe casts of bytes to numbers.
 

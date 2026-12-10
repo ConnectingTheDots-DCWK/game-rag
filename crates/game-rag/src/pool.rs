@@ -14,7 +14,7 @@ use std::collections::HashMap;
 use std::ops::Range;
 
 use crate::lexical::{Index, POSTING, Terms};
-use crate::pack::Body;
+use crate::pack::{Body, Texts};
 use crate::{DocId, Error};
 
 const EMPTY: u32 = u32::MAX;
@@ -25,9 +25,10 @@ pub(crate) struct Resident {
     pub(crate) pack: usize,
     pub(crate) vectors_at: usize,
     pub(crate) slots: Range<u32>,
-    pub(crate) texts: Vec<String>,
-    /// What it costs: its slots and texts (`base`), and its postings in
-    /// the shared index.
+    /// Its chunks' texts, read from the pack's bytes.
+    pub(crate) texts: Texts,
+    /// What it costs: its slots and where its texts are (`base`), and its
+    /// postings in the shared index.
     pub(crate) bytes: usize,
     base: usize,
     pub(crate) holders: u32,
@@ -58,12 +59,15 @@ pub(crate) struct Pool {
 }
 
 /// What a document costs while resident: its codes, scales, intervals,
-/// slot owners and texts. Exact for what the pool allocates for it.
+/// slot owners and where its texts are in the pack. Exact for what the
+/// pool allocates for it; the texts are the pack's, like its f32 vectors.
 fn cost(body: &Body) -> usize {
     let n = body.texts.len();
     body.codes.len()
-        + n * (size_of::<f32>() + size_of::<(i64, i64)>() + size_of::<u32>() + size_of::<String>())
-        + body.texts.iter().map(String::len).sum::<usize>()
+        + n * (size_of::<f32>()
+            + size_of::<(i64, i64)>()
+            + size_of::<u32>()
+            + size_of::<Range<usize>>())
 }
 
 impl Pool {
@@ -131,7 +135,7 @@ impl Pool {
             return Ok(r.slots.clone());
         }
         let body = body()?;
-        let terms = Terms::count(&body.texts);
+        let terms = Terms::count(body.texts.iter());
         let base = cost(&body);
         let bytes = base + terms.postings() * POSTING;
         let estimate = base + self.index.growth(&terms);
@@ -239,7 +243,7 @@ impl Pool {
             .expect("a discarded resident exists");
         self.by_id.remove(&r.id);
         self.docs -= r.base;
-        self.index.remove(&r.slots, &r.texts);
+        self.index.remove(&r.slots, r.texts.iter());
         for s in r.slots.clone() {
             self.owner[s as usize] = EMPTY;
         }
@@ -292,9 +296,9 @@ impl Pool {
 mod tests {
     use super::*;
 
-    fn body(texts: &[String]) -> Body {
+    fn body(texts: &[impl AsRef<str>]) -> Body {
         Body {
-            texts: texts.to_vec(),
+            texts: Texts::of(texts),
             valid: vec![(i64::MIN, i64::MAX); texts.len()],
             scales: vec![1.0; texts.len()],
             codes: vec![1; 4 * texts.len()],
@@ -302,21 +306,21 @@ mod tests {
         }
     }
 
-    /// What the pool holds is what it allocated: every per-slot array, the
-    /// texts, and the index, so the budget means what it says.
+    /// What the pool holds is what it allocated: every per-slot array,
+    /// where the texts are, and the index, so the budget means what it
+    /// says. The texts themselves are the pack's.
     #[test]
     fn a_documents_cost_is_what_the_pool_allocates_for_it() {
         let mut pool = Pool::new(usize::MAX);
         pool.dim = 4;
-        let texts = vec!["the mill".to_owned(), "the old king".to_owned()];
+        let texts = ["the mill", "the old king"];
         pool.acquire(DocId::from_u128(1), 0, || Ok(body(&texts)))
             .unwrap();
         let allocated = pool.codes.len()
             + size_of_val(pool.scales.as_slice())
             + size_of_val(pool.valid.as_slice())
             + size_of_val(pool.owner.as_slice())
-            + size_of_val(texts.as_slice())
-            + texts.iter().map(String::len).sum::<usize>()
+            + texts.len() * size_of::<Range<usize>>()
             + pool.index.bytes();
         assert_eq!(pool.used(), allocated);
         // Five postings: "the" twice, "mill", "old", "king".
@@ -393,8 +397,8 @@ mod tests {
     fn a_load_makes_room_for_what_the_index_grew_by() {
         let mut pool = Pool::new(usize::MAX);
         pool.dim = 4;
-        // Long texts of one word: much to evict, few words in the tables.
-        let a: Vec<String> = (0..50).map(|_| "a ".repeat(100)).collect();
+        // Many chunks of one word: much to evict, few words in the tables.
+        let a: Vec<String> = (0..500).map(|_| "a".to_owned()).collect();
         let b = vec![
             (0..40)
                 .map(|i| format!("w{i}"))

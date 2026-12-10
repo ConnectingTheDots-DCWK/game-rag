@@ -88,9 +88,9 @@ pub(crate) struct Terms {
 }
 
 impl Terms {
-    pub(crate) fn count(texts: &[String]) -> Self {
+    pub(crate) fn count<'a>(texts: impl IntoIterator<Item = &'a str>) -> Self {
         let mut found: Map<String, Vec<(u32, u16)>> = Map::default();
-        let mut lens = Vec::with_capacity(texts.len());
+        let mut lens = Vec::new();
         for (chunk, text) in (0u32..).zip(texts) {
             let mut counts: Map<String, u32> = Map::default();
             let mut len = 0u32;
@@ -231,7 +231,11 @@ impl Index {
     /// Removes the document whose chunks, `texts`, occupy `slots`, before
     /// the pool gives the slots to another: a posting left behind would
     /// score the newcomer for the old text.
-    pub(crate) fn remove(&mut self, slots: &Range<u32>, texts: &[String]) {
+    pub(crate) fn remove<'a>(
+        &mut self,
+        slots: &Range<u32>,
+        texts: impl IntoIterator<Item = &'a str>,
+    ) {
         let mut words: HashSet<String, BuildHasherDefault<Fnv>> = HashSet::default();
         for text in texts {
             words.extend(terms(text));
@@ -334,7 +338,7 @@ mod tests {
         let mut index = Index::default();
         index.resize(3);
         let texts = ["ore ore x", "ore y z w", "mill"].map(str::to_owned);
-        index.insert(0, Terms::count(&texts));
+        index.insert(0, Terms::count(texts.iter().map(String::as_str)));
         let mask = [0b111];
         let (scores, _, matched) = bm25(&index, &mask, &["ore".to_owned()], (3, 8), 3);
         let (n, df, avg) = (3.0f32, 2.0f32, 8.0f32 / 3.0);

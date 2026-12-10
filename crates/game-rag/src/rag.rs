@@ -768,7 +768,7 @@ impl Rag {
                     Scored {
                         doc: r.id,
                         chunk,
-                        text: &r.texts[chunk as usize],
+                        text: r.texts.get(chunk as usize),
                         valid: Valid::decode(self.pool.valid[slot as usize]),
                         score,
                         explanation,
@@ -847,7 +847,7 @@ impl Rag {
                     doc: r.id,
                     chunk,
                     score: c.score,
-                    text: &r.texts[chunk as usize],
+                    text: r.texts.get(chunk as usize),
                 }
             })
             .collect())

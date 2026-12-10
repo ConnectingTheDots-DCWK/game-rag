@@ -9,6 +9,11 @@ version may break the API.
 
 ### Changed
 
+- `game-rag`: the pool reads chunk text from the pack instead of holding
+  a copy, as it already did for the f32 vectors. A chunk costs the pool
+  1.1 KB instead of 1.9 KB: 67 MB instead of 112 MB for SCP's 63k
+  chunks. The budget no longer counts text, so the same budget holds
+  more documents. Retrieval and loading are as fast.
 - `game-rag`: `Pack::from_bytes` keeps the bytes it is given instead of
   copying them, and takes anything that gives a byte slice, a memory-mapped
   file included. A `Vec` is no longer copied on opening, which held a
