@@ -9,6 +9,17 @@ version may break the API.
 
 ### Changed
 
+- `game-rag`: the pool reads chunk text from the pack instead of holding
+  a copy, as it already did for the f32 vectors. A chunk costs the pool
+  1.1 KB instead of 1.9 KB: 67 MB instead of 112 MB for SCP's 63k
+  chunks. The budget no longer counts text, so the same budget holds
+  more documents. Retrieval and loading are as fast.
+- `game-rag`: `Pack::from_bytes` keeps the bytes it is given instead of
+  copying them, and takes anything that gives a byte slice, a memory-mapped
+  file included. A `Vec` is no longer copied on opening, which held a
+  pack twice: over 63k chunks, 169 MB of the heap's 351 MB peak. A mapped
+  pack is in file pages, not the process's own memory: 173 MB of it
+  instead of 342.
 - `game-rag`: `OnnxEmbedder` turns off ONNX Runtime's thread spinning. With
   more than one thread, the pool spun about 20 ms on every thread after
   each question, burning CPU a game's own threads wanted (77 ms for a

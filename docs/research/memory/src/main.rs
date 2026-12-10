@@ -4,7 +4,14 @@
 //!
 //! ```sh
 //! cargo run --release -- <model dir> <pack> <suite.json> [threads] [queries]
+//! LOAD=ort cargo run --release -- …   # model.ort, memory-mapped, as a game ships it
+//! PACK=map cargo run --release -- …   # the pack memory-mapped too
 //! ```
+//!
+//! `LOAD` is how the model is loaded: `bytes` (the default, read into
+//! memory and passed to `OnnxEmbedder::new`), `file` (`from_file`) or `ort`
+//! (`model.ort`, converted by `game-rag-bake convert`, mapped and read in
+//! place by `from_ort`).
 //!
 //! Resident memory (`VmRSS`, and its peak `VmHWM`) is Linux's, from
 //! `/proc/self/status`. The Rust heap is counted by a global allocator
@@ -15,7 +22,7 @@
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 
-use game_rag::{DocId, Embedder, Kind, ModelSpec, OnnxEmbedder, Pack, Rag};
+use game_rag::{Converted, DocId, Embedder, Kind, ModelSpec, OnnxEmbedder, Pack, Rag};
 
 struct Counting;
 
@@ -81,9 +88,14 @@ impl Report {
     fn step(&mut self, name: &str) {
         let rss = status("VmRSS:");
         let heap = mb(HEAP.load(Relaxed));
+        // Anonymous memory is the process's own; file-backed is pages of
+        // mapped files (code, a mapped model), which the system can drop
+        // and read again.
         println!(
-            "| {name} | {rss:.1} | {:+.1} | {heap:.1} | {:+.1} | {:.1} |",
+            "| {name} | {rss:.1} | {:+.1} | {:.1} | {:.1} | {heap:.1} | {:+.1} | {:.1} |",
             rss - self.last_rss,
+            status("RssAnon:"),
+            status("RssFile:"),
             heap - self.last_heap,
             status("VmHWM:"),
         );
@@ -103,8 +115,10 @@ fn main() {
     let dir = std::path::Path::new(model_dir);
 
     println!("threads {threads}, queries {n_queries}\n");
-    println!("| step | RSS MB | Δ | Rust heap MB | Δ | peak RSS MB |");
-    println!("| --- | ---: | ---: | ---: | ---: | ---: |");
+    let load = std::env::var("LOAD").unwrap_or_else(|_| "bytes".into());
+    println!("load {load}\n");
+    println!("| step | RSS MB | Δ | anon | file | Rust heap MB | Δ | peak RSS MB |");
+    println!("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |");
     let mut r = Report {
         last_rss: 0.0,
         last_heap: 0.0,
@@ -122,10 +136,16 @@ fn main() {
         query_prefix: spec["query_prefix"].as_str().expect("prefix").into(),
         passage_prefix: spec["passage_prefix"].as_str().expect("prefix").into(),
     };
-    let model = std::fs::read(dir.join("model.onnx")).expect("model.onnx");
+    // Only `bytes` holds the model in memory; the other loads read it
+    // from its file.
+    let model = if load == "bytes" {
+        std::fs::read(dir.join("model.onnx")).expect("model.onnx")
+    } else {
+        Vec::new()
+    };
     let tokenizer = std::fs::read(dir.join("tokenizer.json")).expect("tokenizer.json");
     println!(
-        "| (model.onnx {:.1} MB, tokenizer.json {:.1} MB, read into memory) | | | | | |",
+        "| (model.onnx {:.1} MB in memory, tokenizer.json {:.1} MB) | | | | | | | |",
         mb(model.len()),
         mb(tokenizer.len())
     );
@@ -159,7 +179,22 @@ fn main() {
         drop(unigram);
     }
     let built = std::time::Instant::now();
-    let mut embedder = OnnxEmbedder::new(&model, &tokenizer, spec, threads).expect("model loads");
+    let mut embedder = match load.as_str() {
+        "bytes" => OnnxEmbedder::new(&model, &tokenizer, spec, threads),
+        "file" => OnnxEmbedder::from_file(&dir.join("model.onnx"), &tokenizer, spec, threads),
+        "ort" => {
+            let record = std::fs::read(dir.join("model.ort.json")).expect("model.ort.json");
+            let converted = Converted::parse(&record).expect("a conversion record");
+            let file = std::fs::File::open(dir.join("model.ort")).expect("model.ort");
+            // SAFETY: nothing writes the file while this process maps it.
+            let map = unsafe { memmap2::Mmap::map(&file) }.expect("maps");
+            // Kept for the whole process, as a game keeps it.
+            let map: &'static memmap2::Mmap = Box::leak(Box::new(map));
+            OnnxEmbedder::from_ort(map, &converted, &tokenizer, spec, threads)
+        }
+        other => panic!("LOAD is bytes, file or ort, not {other}"),
+    }
+    .expect("model loads");
     let built = built.elapsed();
     if let Some(dir) = std::env::var_os("TOKEN_SPEED") {
         // Every Markdown file under `dir`, counted by the embedder's
@@ -214,16 +249,28 @@ fn main() {
     embedder.embed(Kind::Query, &[&queries[0]]).expect("embeds");
     r.step("first query embedded");
 
-    let bytes = std::fs::read(pack_path).expect("pack");
-    let pack_mb = mb(bytes.len());
-    let pack = Pack::from_bytes(bytes).expect("a pack");
+    // `PACK=map` maps the pack, as a game that keeps it in a file can;
+    // otherwise it is read into memory.
+    let mapped = std::env::var("PACK").is_ok_and(|p| p == "map");
+    let (pack, pack_mb) = if mapped {
+        let file = std::fs::File::open(pack_path).expect("pack");
+        // SAFETY: nothing writes the pack while this process maps it.
+        let map = unsafe { memmap2::Mmap::map(&file) }.expect("maps");
+        let len = map.len();
+        (Pack::from_bytes(map).expect("a pack"), mb(len))
+    } else {
+        let bytes = std::fs::read(pack_path).expect("pack");
+        let len = bytes.len();
+        (Pack::from_bytes(bytes).expect("a pack"), mb(len))
+    };
     let ids: Vec<DocId> = pack.documents().map(|d| d.id).collect();
     let mut rag = Rag::new();
     rag.set_budget(usize::MAX / 2);
     rag.open_pack(pack).expect("opens");
     println!(
-        "| (pack {pack_mb:.1} MB, {} documents, read into memory) | | | | | |",
-        ids.len()
+        "| (pack {pack_mb:.1} MB, {} documents, {}) | | | | | | | |",
+        ids.len(),
+        if mapped { "mapped" } else { "read into memory" }
     );
     r.step("pack opened");
 
@@ -232,7 +279,7 @@ fn main() {
     rag.load(scope, &ids).expect("load");
     let m = rag.memory();
     println!(
-        "| (the pool reports {:.1} MB used, {:.1} MB of summaries) | | | | | |",
+        "| (the pool reports {:.1} MB used, {:.1} MB of summaries) | | | | | | | |",
         mb(m.used),
         mb(m.summaries)
     );
@@ -242,7 +289,7 @@ fn main() {
         .expect("searches");
     let text: usize = all.iter().map(|h| h.text.len()).sum();
     println!(
-        "| ({} chunks, {:.1} MB of chunk text, {:.0} bytes each) | | | | | |",
+        "| ({} chunks, {:.1} MB of chunk text, {:.0} bytes each) | | | | | | | |",
         all.len(),
         mb(text),
         text as f64 / all.len() as f64

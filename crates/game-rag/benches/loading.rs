@@ -46,8 +46,8 @@ fn words(seed: u64, n: usize) -> String {
 }
 
 /// A pool of `chunks` chunks, all loaded by one scope but the first
-/// `SPARE` documents, which are cached; the budget leaves room for half of
-/// them. Answers the runtime, a second scope, and the cached documents.
+/// `SPARE` documents, which are cached; the budget leaves room for exactly
+/// half of them. Answers the runtime, a second scope, and the cached documents.
 fn setup(chunks: usize) -> (Rag, game_rag::ScopeId, Vec<DocId>) {
     let model = ModelInfo {
         id: "bench".into(),
@@ -85,8 +85,20 @@ fn setup(chunks: usize) -> (Rag, game_rag::ScopeId, Vec<DocId>) {
     rag.load(all, &ids).unwrap();
     let spare = &ids[..SPARE];
     rag.unload(all, spare).unwrap();
-    let cached: usize = spare.iter().filter_map(|&d| rag.resident_bytes(d)).sum();
-    rag.set_budget(rag.memory().used - cached / 2);
+    // Lowered a byte at a time, the budget evicts the least recently
+    // released document each step, until half the spare ones are left: a
+    // budget worked out from their bytes kept a different number whenever
+    // what a document costs changed, and so measured a different pool.
+    let cached = |rag: &Rag| {
+        spare
+            .iter()
+            .filter(|&&d| rag.resident_bytes(d).is_some())
+            .count()
+    };
+    while cached(&rag) > SPARE / 2 {
+        rag.set_budget(rag.memory().used - 1);
+    }
+    rag.set_budget(rag.memory().used);
     let other = rag.create_scope();
     rag.grant(other, spare).unwrap();
     (rag, other, spare.to_vec())
