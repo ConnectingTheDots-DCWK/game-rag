@@ -1,0 +1,30 @@
+# Secret scan and workflow lint, both from the org's reusable workflows.
+# Nothing here is copied logic: change the pinned inputs, not the steps.
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # A credential unverifiable today may verify later.
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    uses: ConnectingTheDots-DCWK/ctd_harness/.github/workflows/secrets.yml@v0
+    with:
+      full-history: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+      # The lockfiles' checksums look like keys; the commit hook skips them too.
+      exclude-paths: tool/trufflehog/exclude.txt
+
+  actions-lint:
+    uses: ConnectingTheDots-DCWK/ctd_harness/.github/workflows/actions-lint.yml@v0

@@ -1,13 +1,35 @@
-# LF everywhere, on every checkout. A new repository can afford the decision
-# Ripple Effect could not make late: normalise from the first commit, so a
-# Windows clone never turns a testbed file into CRLF and a hash or a byte
-# comparison over it into a false failure.
+# Line endings: LF everywhere, so checkouts on Windows match CI. Files whose
+# bytes another program compares or hashes are '-text' (never converted).
 * text=auto eol=lf
 
+# Scripts break on CRLF (the shebang) and must stay LF on Windows checkouts.
+*.sh text eol=lf
+*.bash text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Windows-native scripts need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets, listed explicitly so they are never converted or diffed as text.
 *.png binary
 *.jpg binary
+*.jpeg binary
 *.gif binary
+*.ico binary
 *.webp binary
+*.pdf binary
+*.zip binary
+*.woff2 binary
+# Model weights and baked packs: bytes a digest or a loader compares.
 *.bin binary
 *.onnx binary
 *.safetensors binary
+
+# Byte-compared files (fixtures, frozen legal documents): uncomment and adapt.
+# tests/fixtures/** -text
+# Generated files stay out of review diffs.
+# **/*.g.dart linguist-generated
+# LFS tracks media under specific paths only, never a bare '*.png'; say why here.
+# assets/video/**/*.mp4 filter=lfs diff=lfs merge=lfs -text

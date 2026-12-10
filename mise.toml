@@ -1,16 +1,16 @@
-# The tools this repository needs at a version, and the one place each
-# version is written. `mise trust && mise install` once per clone. Rust is
-# rustup's (rust-toolchain.toml), not mise's: cargo reads that file already
-# and a second pin would be a second thing to keep in step.
+# Tool pins, the one place each version is written; hooks and CI read this file.
+# `mise trust && mise install` once per clone. Rust is rustup's
+# (rust-toolchain.toml), not mise's: cargo reads that file already and a
+# second pin would be a second thing to keep in step.
 min_version = { soft = "2026.10.0" }
 
 [tools]
-# The secret scan every commit runs, at the version secrets.yml runs in CI
-# (that workflow reads this line).
-"aqua:trufflesecurity/trufflehog" = "3.99.0"
+# Secret scan run by the pre-commit hook and, through secrets.yml, in CI.
+"aqua:trufflesecurity/trufflehog" = "3.100.1"
 # Not published for Windows as a binary; there it is `pip install pre-commit`.
 "aqua:pre-commit/pre-commit" = { version = "4.7.0", os = ["unix"] }
-# Licences, advisories and sources (deny.toml), run by tool/check.sh.
+# Licences, advisories and sources (deny.toml), run by tool/check.sh locally
+# and in CI.
 "aqua:EmbarkStudios/cargo-deny" = "0.22.2"
 
 # mise.lock holds every tool's URL and checksum for these platforms, so an
