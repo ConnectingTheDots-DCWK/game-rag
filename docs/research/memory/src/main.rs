@@ -5,6 +5,7 @@
 //! ```sh
 //! cargo run --release -- <model dir> <pack> <suite.json> [threads] [queries]
 //! LOAD=ort cargo run --release -- …   # model.ort, memory-mapped, as a game ships it
+//! PACK=map cargo run --release -- …   # the pack memory-mapped too
 //! ```
 //!
 //! `LOAD` is how the model is loaded: `bytes` (the default, read into
@@ -248,16 +249,28 @@ fn main() {
     embedder.embed(Kind::Query, &[&queries[0]]).expect("embeds");
     r.step("first query embedded");
 
-    let bytes = std::fs::read(pack_path).expect("pack");
-    let pack_mb = mb(bytes.len());
-    let pack = Pack::from_bytes(bytes).expect("a pack");
+    // `PACK=map` maps the pack, as a game that keeps it in a file can;
+    // otherwise it is read into memory.
+    let mapped = std::env::var("PACK").is_ok_and(|p| p == "map");
+    let (pack, pack_mb) = if mapped {
+        let file = std::fs::File::open(pack_path).expect("pack");
+        // SAFETY: nothing writes the pack while this process maps it.
+        let map = unsafe { memmap2::Mmap::map(&file) }.expect("maps");
+        let len = map.len();
+        (Pack::from_bytes(map).expect("a pack"), mb(len))
+    } else {
+        let bytes = std::fs::read(pack_path).expect("pack");
+        let len = bytes.len();
+        (Pack::from_bytes(bytes).expect("a pack"), mb(len))
+    };
     let ids: Vec<DocId> = pack.documents().map(|d| d.id).collect();
     let mut rag = Rag::new();
     rag.set_budget(usize::MAX / 2);
     rag.open_pack(pack).expect("opens");
     println!(
-        "| (pack {pack_mb:.1} MB, {} documents, read into memory) | | | | | | | |",
-        ids.len()
+        "| (pack {pack_mb:.1} MB, {} documents, {}) | | | | | | | |",
+        ids.len(),
+        if mapped { "mapped" } else { "read into memory" }
     );
     r.step("pack opened");
 

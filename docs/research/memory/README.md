@@ -200,6 +200,32 @@ So the levers, in order:
 | Chunk text out of the pool, read from the pack like the f32 vectors | ≈ 745 bytes a chunk (45 MB at 63k) | Only cheap once the pack is read in place; a read per result |
 | Vocabulary trimming | most of the model's file pages | A model per language set |
 
+## The pack read in place
+
+The first lever is taken: `Pack::from_bytes` takes anything that gives a
+byte slice and keeps it, so a `Vec` is moved in and a mapped file stays
+mapped (`PACK=map` in the spike). The same SCP run, e5-small read in place
+([raw](results/2026-12-10-ryzen-7800x3d-pack-in-place.md)):
+
+| SCP 1–5, 63k chunks | copied (before) | read into memory | mapped |
+| --- | ---: | ---: | ---: |
+| Rust heap peak | 351 MB | 312 MB | 143 MB |
+| peak resident | 518 MB | 479 MB | 479 MB |
+| anonymous after the queries | 342 MB | 342 MB | **173 MB** |
+| file-backed after the queries | 137 MB | 137 MB | 306 MB |
+| a query | 6.2 ms | 6.2 ms | 6.3 ms |
+
+With UESP mapped, the process holds 57 MB of its own after the queries.
+
+**A mapped pack is all resident after opening, as clean file pages.**
+Opening reads each document's summary vector, at the start of its body,
+and Linux maps the pages around each fault that are already in the page
+cache: with one body every 35 KB on average, that is the whole file. The
+pages are the file's, so the system drops them when it needs the room,
+and a search reads back only what it touches, as with the mapped model.
+Resident memory counts them until then, which is why the peak does not
+fall.
+
 ## Caveats
 
 - **Linux and glibc only.** Freed memory is not always returned to the
