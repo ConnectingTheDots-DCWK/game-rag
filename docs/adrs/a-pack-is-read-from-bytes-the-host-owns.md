@@ -16,6 +16,11 @@ must also build for `wasm32-unknown-unknown`, which has no filesystem.
 1. **The host hands the runtime bytes** (`Pack::from_bytes`, anything that
    becomes an `Arc<[u8]>`). The library never opens a file. A host may read a
    file, memory-map one, or pull the bytes out of its own archive.
+   *2026-12-10:* `from_bytes` takes anything that gives a byte slice
+   (`AsRef<[u8]> + Send + Sync`) and keeps it as it is. As an `Arc<[u8]>`,
+   every pack was copied on opening and none could be mapped: over 63k
+   chunks the heap peaked at twice the pack's 169 MB, and the pack stayed
+   in the process's own memory ([memory](../research/memory/#the-pack-read-in-place)).
 2. **One format, our own, versioned.** Little-endian sections behind a
    magic number and a format version: header (the embedding model, the
    locale), a document table, then one body per document. A pack from

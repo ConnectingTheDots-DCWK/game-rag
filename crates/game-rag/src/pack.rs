@@ -300,11 +300,30 @@ pub(crate) struct DocEntry {
     body: std::ops::Range<usize>,
 }
 
+/// The bytes a pack is read from, kept as the host handed them: a `Vec` is
+/// moved in, a mapped file stays mapped. An `Arc<[u8]>` here copied every
+/// pack on opening, so a 169 MB pack was briefly held twice, and left a
+/// host no way to map one.
+#[derive(Clone)]
+struct Bytes(Arc<dyn AsRef<[u8]> + Send + Sync>);
+
+impl Bytes {
+    fn get(&self) -> &[u8] {
+        (*self.0).as_ref()
+    }
+}
+
+impl std::fmt::Debug for Bytes {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{} bytes", self.get().len())
+    }
+}
+
 /// An open pack: its header and table, and the bytes its bodies are read
 /// from.
 #[derive(Debug, Clone)]
 pub struct Pack {
-    bytes: Arc<[u8]>,
+    bytes: Bytes,
     model: ModelInfo,
     locale: String,
     pub(crate) docs: Vec<DocEntry>,
@@ -325,9 +344,16 @@ pub(crate) struct Body {
 impl Pack {
     /// Parses a pack's header and table and checks every body is inside the
     /// bytes. Bodies are decoded when loaded.
-    pub fn from_bytes(bytes: impl Into<Arc<[u8]>>) -> Result<Self, Error> {
-        let bytes: Arc<[u8]> = bytes.into();
-        let mut r = Reader::new(&bytes);
+    ///
+    /// The pack keeps `bytes` as they are, without copying them: a `Vec`
+    /// read from a file, a `&'static [u8]`, an `Arc<[u8]>` shared with
+    /// something else, or a memory-mapped file (`memmap2::Mmap`), which
+    /// costs only the pages a search reads. Whatever it is must give the
+    /// same bytes every time it is read; for a mapping, nothing may write
+    /// the file while it is mapped.
+    pub fn from_bytes(bytes: impl AsRef<[u8]> + Send + Sync + 'static) -> Result<Self, Error> {
+        let bytes = Bytes(Arc::new(bytes));
+        let mut r = Reader::new(bytes.get());
         if r.take(8).map_err(|_| Error::BadMagic)? != MAGIC {
             return Err(Error::BadMagic);
         }
@@ -350,7 +376,7 @@ impl Pack {
         }
         let locale = r.str()?.to_owned();
         let count = r.len()?;
-        let mut docs = Vec::with_capacity(count.min(bytes.len()));
+        let mut docs = Vec::with_capacity(count.min(bytes.get().len()));
         let mut seen = HashSet::new();
         for _ in 0..count {
             let id = uuid(&mut r)?;
@@ -369,7 +395,7 @@ impl Pack {
             let at = usize::try_from(r.u64()?).map_err(|_| Error::Truncated)?;
             let len = usize::try_from(r.u64()?).map_err(|_| Error::Truncated)?;
             let end = at.checked_add(len).ok_or(Error::Truncated)?;
-            if end > bytes.len() {
+            if end > bytes.get().len() {
                 return Err(Error::Truncated);
             }
             // Every body starts with its chunk count and summary vector,
@@ -422,7 +448,7 @@ impl Pack {
     pub(crate) fn body(&self, doc: usize) -> Result<Body, Error> {
         let range = self.docs[doc].body.clone();
         let dim = self.model.dim as usize;
-        let mut r = Reader::at(&self.bytes[..range.end], range.start);
+        let mut r = Reader::at(&self.bytes.get()[..range.end], range.start);
         let n = r.len()?;
         if n == 0 {
             return Err(Error::EmptyDocument(self.docs[doc].meta.id));
@@ -460,7 +486,7 @@ impl Pack {
     pub(crate) fn summary(&self, doc: usize) -> Vec<f32> {
         let at = self.docs[doc].body.start + 4;
         let dim = self.model.dim as usize;
-        self.bytes[at..at + dim * 4]
+        self.bytes.get()[at..at + dim * 4]
             .as_chunks::<4>()
             .0
             .iter()
@@ -477,7 +503,7 @@ impl Pack {
     pub(crate) fn dot(&self, vectors_at: usize, chunk: usize, query: &[f32]) -> f32 {
         let dim = query.len();
         let start = vectors_at + chunk * dim * 4;
-        let bytes = &self.bytes[start..start + dim * 4];
+        let bytes = &self.bytes.get()[start..start + dim * 4];
         let mut v = [0f32; 64];
         let mut total = 0.0;
         // Decode a block at a time on the stack: no allocation per
@@ -495,4 +521,24 @@ impl Pack {
 
 fn uuid(r: &mut Reader<'_>) -> Result<DocId, Error> {
     Ok(DocId::from_bytes(r.take(16)?.try_into().expect("took 16")))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_pack_reads_the_bytes_it_was_given_without_copying_them() {
+        let model = ModelInfo {
+            id: "m".into(),
+            digest: "d".into(),
+            dim: 2,
+            query_prefix: String::new(),
+            passage_prefix: String::new(),
+        };
+        let bytes = PackWriter::new(model, "en-US").finish();
+        let at = bytes.as_ptr();
+        let pack = Pack::from_bytes(bytes).unwrap();
+        assert_eq!(pack.bytes.get().as_ptr(), at);
+    }
 }
