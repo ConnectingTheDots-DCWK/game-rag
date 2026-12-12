@@ -55,6 +55,10 @@ pub struct Document {
     /// Documents it refers to.
     #[serde(default)]
     pub links: Vec<DocId>,
+    /// The other names it goes by, in any language (ADR
+    /// *labels-are-the-hosts-and-aliases-are-baked*).
+    #[serde(default)]
+    pub aliases: Vec<String>,
     /// When it is true in the world; valid at every time if absent (ADR
     /// *what-has-not-happened-is-not-retrieved*).
     #[serde(default)]
@@ -336,6 +340,23 @@ fn interval(doc: &Document, headings: &[String]) -> Valid {
         .into()
 }
 
+/// A document's other names as the pack keeps them: trimmed, each once,
+/// and without the title, which is always one of its names already. A
+/// name a player types is matched whatever its case, so case does not
+/// make two names.
+fn aliases(title: &str, aliases: &[String]) -> Vec<String> {
+    let mut seen = vec![title.trim().to_lowercase()];
+    let mut kept = Vec::new();
+    for a in aliases.iter().map(|a| a.trim()) {
+        let folded = a.to_lowercase();
+        if !a.is_empty() && !seen.contains(&folded) {
+            seen.push(folded);
+            kept.push(a.to_owned());
+        }
+    }
+    kept
+}
+
 /// Bakes `manifest` into a pack. `base` is the directory its paths are
 /// relative to: the manifest's own.
 pub fn bake<M: Model>(
@@ -425,6 +446,7 @@ pub fn bake<M: Model>(
             importance: doc.importance,
             story_time: doc.story_time,
             links: doc.links.clone(),
+            aliases: aliases(&doc.title, &doc.aliases),
         };
         writer.add(meta, inputs)?;
     }

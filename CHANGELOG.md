@@ -52,6 +52,13 @@ version may break the API.
 
 ### Added
 
+- `game-rag-bake`: a manifest's document takes `aliases`, the other names
+  it goes by in any language (ADR
+  *labels-are-the-hosts-and-aliases-are-baked*). The pack keeps each once,
+  trimmed and without the title, and `DocumentMeta::aliases` gives them
+  to the host. The runtime does not use them yet. The pack format is
+  version 2; packs of version 1 are refused and must be baked again.
+
 - `game-rag`: what has not happened at a query's `now` is not retrieved,
   and what has ended is retrieved as past (ADR
   *what-has-not-happened-is-not-retrieved*). `ChunkInput` gains `valid`, a

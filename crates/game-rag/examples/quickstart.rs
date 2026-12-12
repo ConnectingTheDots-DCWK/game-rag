@@ -112,6 +112,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             importance: 0.0,
             story_time: None,
             links: vec![],
+            aliases: vec![],
         };
         writer.add(meta, chunks)?;
     }

@@ -19,6 +19,7 @@ fn a_pack_keeps_its_model_locale_and_documents() {
     m.importance = 2.5;
     m.story_time = Some(-40);
     m.links = vec![id(3), id(9)];
+    m.aliases = vec!["Forgia".into(), "La fucina del nano".into()];
     w.add(
         m.clone(),
         vec![ChunkInput {

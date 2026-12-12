@@ -7,7 +7,7 @@
 //! loaded, and its f32 vectors are never decoded wholesale — the search
 //! re-scores its few best candidates by reading them in place.
 //!
-//! # Format, version 1
+//! # Format, version 2
 //!
 //! Little-endian throughout; strings are a `u32` byte length then UTF-8.
 //!
@@ -23,6 +23,7 @@
 //!     story_time  u8 present, i64 value
 //!     begins      i64       the earliest `from` of its chunks
 //!     links       u32 count, 16 bytes each
+//!     aliases     u32 count, str each
 //!     body        u64 offset from the start of the pack, u64 length
 //! bodies, each:
 //!     chunks      u32 n
@@ -50,7 +51,7 @@ use crate::{DocId, Error};
 const MAGIC: &[u8; 8] = b"GRAGPACK";
 
 /// The pack format this build writes and reads.
-pub const FORMAT_VERSION: u32 = 1;
+pub const FORMAT_VERSION: u32 = 2;
 
 /// The embedding model a pack's vectors came from. Two packs can be open
 /// together only if their models are equal: vectors from different models
@@ -88,6 +89,10 @@ pub struct DocumentMeta {
     pub story_time: Option<i64>,
     /// Documents it links to, for expanding a strong hit.
     pub links: Vec<DocId>,
+    /// The other names it goes by, in any language (ADR
+    /// *labels-are-the-hosts-and-aliases-are-baked*): the title is one of
+    /// its names too, so it is not repeated here.
+    pub aliases: Vec<String>,
 }
 
 /// When a chunk is true in the world, in the story's own units (ADR
@@ -245,6 +250,10 @@ impl PackWriter {
                 t.u32(len_u32(meta.links.len()));
                 for l in &meta.links {
                     t.bytes(l.as_bytes());
+                }
+                t.u32(len_u32(meta.aliases.len()));
+                for a in &meta.aliases {
+                    t.str(a);
                 }
                 t.u64(off);
                 t.u64(body.len() as u64);
@@ -433,6 +442,10 @@ impl Pack {
             let links = (0..n_links)
                 .map(|_| uuid(&mut r))
                 .collect::<Result<_, _>>()?;
+            let n_aliases = r.len()?;
+            let aliases = (0..n_aliases)
+                .map(|_| r.str().map(str::to_owned))
+                .collect::<Result<_, _>>()?;
             let at = usize::try_from(r.u64()?).map_err(|_| Error::Truncated)?;
             let len = usize::try_from(r.u64()?).map_err(|_| Error::Truncated)?;
             let end = at.checked_add(len).ok_or(Error::Truncated)?;
@@ -452,6 +465,7 @@ impl Pack {
                     importance,
                     story_time: has_time.then_some(time),
                     links,
+                    aliases,
                 },
                 begins,
                 body: at..end,

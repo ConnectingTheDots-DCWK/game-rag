@@ -198,6 +198,25 @@ fn the_budget_leaves_room_for_the_prefix_and_special_tokens() {
     assert!(model.0.seen.iter().all(|t| model.count_tokens(t) <= 9));
 }
 
+/// A name a player types matches whatever its case, so the pack keeps
+/// each name once, trimmed, and not the title, which is a name already.
+#[test]
+fn a_documents_other_names_are_baked_once_each_without_its_title() {
+    let mut d = doc(1, "# Lore\n\nText.");
+    d["aliases"] =
+        serde_json::json!([" Dragonsreach ", "dragonsreach", "Doc 1", "", "Jarl's keep"]);
+    let baked = bake(
+        &manifest(&[d]),
+        Path::new("."),
+        &mut Words::new(),
+        Options::default(),
+    )
+    .unwrap();
+    let pack = Pack::from_bytes(baked.pack).unwrap();
+    let meta = pack.documents().next().unwrap();
+    assert_eq!(meta.aliases, ["Dragonsreach", "Jarl's keep"]);
+}
+
 #[test]
 fn a_document_without_text_is_refused_by_id() {
     let err = bake(
