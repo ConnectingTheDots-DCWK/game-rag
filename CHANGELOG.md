@@ -9,6 +9,12 @@ version may break the API.
 
 ### Changed
 
+- `game-rag-bake`: a bake runs `check`'s checks first and refuses on the
+  first error as `BakeError::Invalid`, before embedding anything. That
+  replaces `BakeError::Convert`, `Empty` and `Period`, and a document's
+  unreadable source is now `Invalid` rather than `Io`. A backwards
+  interval or a duplicate id is caught here, not when the pack is read.
+
 - `game-rag`: the pool reads chunk text from the pack instead of holding
   a copy, as it already did for the f32 vectors. A chunk costs the pool
   1.1 KB instead of 1.9 KB: 67 MB instead of 112 MB for SCP's 63k
@@ -51,6 +57,21 @@ version may break the API.
   `Memory::shared` gives the part no one document accounts for.
 
 ### Added
+
+- `game-rag-bake`: `check` and `game-rag-bake check <manifest> [--json]`
+  report what would stop a manifest baking, and what would bake but is
+  likely a mistake, each with a stable code, without a model: an editor
+  or exporter can run them as an author writes. `docs/reference/manifest.md`
+  documents every field and diagnostic.
+
+- `game-rag-bake`: a manifest's document takes `aliases`, the other names
+  it goes by in any language (ADR
+  *labels-are-the-hosts-and-aliases-are-baked*). The pack keeps each once,
+  trimmed and without the title, and `DocumentMeta::aliases` gives them
+  to the host. Retrieval does not use them: neither as BM25 text nor
+  through a name index did they improve the UESP suites
+  (`docs/research/aliases/`). The pack format is
+  version 2; packs of version 1 are refused and must be baked again.
 
 - `game-rag`: what has not happened at a query's `now` is not retrieved,
   and what has ended is retrieved as past (ADR

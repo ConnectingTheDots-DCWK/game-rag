@@ -66,6 +66,7 @@ fn setup(chunks: usize) -> (Rag, game_rag::ScopeId, Vec<DocId>) {
             importance: 0.0,
             story_time: None,
             links: vec![],
+            aliases: vec![],
         };
         let cs = (0..CHUNKS_PER_DOC)
             .map(|c| ChunkInput {

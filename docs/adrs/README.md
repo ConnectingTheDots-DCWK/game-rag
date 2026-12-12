@@ -22,7 +22,7 @@ mark it **Superseded by** another; the reasoning at the time stays readable.
 | [Scoring is game-aware, transparent and the host's to weigh](scoring-is-game-aware.md) | Proposed |
 | [A question its asker cannot answer is judged on leaks, not accuracy](a-question-its-asker-cannot-answer-is-judged-on-leaks.md) | Accepted |
 | [Retrieval is reported as Hit Rate, MRR, nDCG, Recall and Leak Rate](retrieval-is-reported-as-hit-rate-mrr-ndcg-recall-and-leaks.md) | Accepted |
-| [Labels are the host's, and the names a document goes by are baked with it](labels-are-the-hosts-and-aliases-are-baked.md) | Proposed |
+| [Labels are the host's, and the names a document goes by are baked with it](labels-are-the-hosts-and-aliases-are-baked.md) | Accepted |
 | [A Unigram vocabulary is held compactly, by game-rag, and checked against `tokenizers`](a-unigram-vocabulary-is-held-compactly.md) | Accepted |
 | [A game ships its model converted to ONNX Runtime's format, and reads it in place](a-game-ships-its-model-converted-and-reads-it-in-place.md) | Accepted |
 | [What has not happened yet is not retrieved, and what has ended is retrieved as past](what-has-not-happened-is-not-retrieved.md) | Proposed |

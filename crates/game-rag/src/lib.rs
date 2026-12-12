@@ -23,7 +23,7 @@
 //! let mut writer = PackWriter::new(model, "en-US");
 //! for (id, title, v) in [(forge, "The forge", [1.0, 0.0, 0.0, 0.0]),
 //!                        (crypt, "The crypt", [0.0, 1.0, 0.0, 0.0])] {
-//!     let meta = DocumentMeta { id, title: title.into(), importance: 0.0, story_time: None, links: vec![] };
+//!     let meta = DocumentMeta { id, title: title.into(), importance: 0.0, story_time: None, links: vec![], aliases: vec![] };
 //!     writer.add(meta, vec![ChunkInput { text: title.into(), vector: v.to_vec(), valid: Valid::default() }])?;
 //! }
 //!

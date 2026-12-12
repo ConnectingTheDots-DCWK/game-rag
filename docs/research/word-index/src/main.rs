@@ -96,6 +96,7 @@ fn main() {
                 importance: 0.0,
                 story_time: None,
                 links: vec![],
+                aliases: vec![],
             };
             let cs = (0..8)
                 .map(|c| {

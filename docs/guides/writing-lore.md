@@ -3,6 +3,8 @@
 This guide is for anyone writing a game's world for retrieval, such as
 Ripple Effect's world pages. A character answers from the passages game-rag
 retrieves, and how the lore is written decides which passages those are.
+The fields a page's manifest carries, and what `game-rag-bake check`
+reports, are in [the manifest reference](../reference/manifest.md).
 Every guideline says which of three kinds of evidence it rests on:
 
 - **Measured:** a suite in `docs/research/` showed it, and the number is
@@ -74,16 +76,19 @@ it.** *Measured, and by design.*
 - **Why the title matters:** it is the top of every chunk's heading path,
   so it is embedded with every section of the page.
 
-**4. List the other names a subject goes by in `aliases`.** *Untested.*
-- **What to list:** nicknames, older names, and names in other languages
-  (*"Dragonsreach"*, *"the Jarl's keep"*).
-- **Why:** a name is the one part of a question that doesn't change with
-  its language. Italian questions over English pages trail English ones
-  by 0.12 MRR on UESP.
-- **Not used yet:** the bake doesn't read `aliases` yet. ADR
-  *labels-are-the-hosts-and-aliases-are-baked* plans an experiment on
-  whether a name index uses them better than plain keyword matching.
-  Pages written with them now will be ready.
+**4. Write the names players will use into the page; `aliases` are for
+the game.** *Measured.*
+- **What was measured:** on UESP, 245 redirects as aliases changed no
+  ranking. As keywords, MRR moved by −0.002. Through a name index, it
+  fell by 0.014–0.023, because questions name Skyrim or the Nords as
+  context far more often than as their subject
+  ([aliases](../research/aliases/)).
+- **So:** a name that matters belongs in the text, which is embedded and
+  indexed: a nickname in the first sentence (*"Dragonsreach, the Jarl's
+  keep, …"*). *Untested in itself.*
+- **What `aliases` still do:** the pack keeps them, and the game can read
+  them (`DocumentMeta::aliases`), for example to match a name a player
+  types to a page.
 
 ## Languages
 

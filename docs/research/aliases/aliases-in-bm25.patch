@@ -1,0 +1,70 @@
+diff --git a/crates/game-rag/src/pack.rs b/crates/game-rag/src/pack.rs
+index 0c4337a..3831086 100644
+--- a/crates/game-rag/src/pack.rs
++++ b/crates/game-rag/src/pack.rs
+@@ -383,6 +383,7 @@ impl Texts {
+ #[derive(Debug)]
+ pub(crate) struct Body {
+     pub(crate) texts: Texts,
++    pub(crate) extra: String,
+     /// Each chunk's interval, encoded.
+     pub(crate) valid: Vec<(i64, i64)>,
+     pub(crate) scales: Vec<f32>,
+@@ -533,7 +534,9 @@ impl Pack {
+         if r.pos() != range.end {
+             return Err(Error::Corrupt("a document body has trailing bytes"));
+         }
++        let extra = if std::env::var_os("ARM_B").is_some() { self.docs[doc].meta.aliases.join(" ") } else { String::new() };
+         Ok(Body {
++            extra,
+             texts,
+             valid,
+             scales,
+diff --git a/crates/game-rag/src/pool.rs b/crates/game-rag/src/pool.rs
+index 3780f08..a478978 100644
+--- a/crates/game-rag/src/pool.rs
++++ b/crates/game-rag/src/pool.rs
+@@ -27,6 +27,7 @@ pub(crate) struct Resident {
+     pub(crate) slots: Range<u32>,
+     /// Its chunks' texts, read from the pack's bytes.
+     pub(crate) texts: Texts,
++    pub(crate) extra: String,
+     /// What it costs: its slots and where its texts are (`base`), and its
+     /// postings in the shared index.
+     pub(crate) bytes: usize,
+@@ -135,7 +136,8 @@ impl Pool {
+             return Ok(r.slots.clone());
+         }
+         let body = body()?;
+-        let terms = Terms::count(body.texts.iter());
++        let first = format!("{} {}", body.texts.get(0), body.extra);
++        let terms = Terms::count(std::iter::once(first.as_str()).chain(body.texts.iter().skip(1)));
+         let base = cost(&body);
+         let bytes = base + terms.postings() * POSTING;
+         let estimate = base + self.index.growth(&terms);
+@@ -175,6 +177,7 @@ impl Pool {
+             vectors_at: body.vectors_at,
+             slots: slots.clone(),
+             texts: body.texts,
++            extra: body.extra,
+             bytes,
+             base,
+             holders: 1,
+@@ -243,7 +246,8 @@ impl Pool {
+             .expect("a discarded resident exists");
+         self.by_id.remove(&r.id);
+         self.docs -= r.base;
+-        self.index.remove(&r.slots, r.texts.iter());
++        let first = format!("{} {}", r.texts.get(0), r.extra);
++        self.index.remove(&r.slots, std::iter::once(first.as_str()).chain(r.texts.iter().skip(1)));
+         for s in r.slots.clone() {
+             self.owner[s as usize] = EMPTY;
+         }
+@@ -299,6 +303,7 @@ mod tests {
+     fn body(texts: &[impl AsRef<str>]) -> Body {
+         Body {
+             texts: Texts::of(texts),
++            extra: String::new(),
+             valid: vec![(i64::MIN, i64::MAX); texts.len()],
+             scales: vec![1.0; texts.len()],
+             codes: vec![1; 4 * texts.len()],

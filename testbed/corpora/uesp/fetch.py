@@ -6,6 +6,7 @@ pages and the revisions they were taken at, are.
 
     python3 -I testbed/corpora/uesp/fetch.py            # build from pages.json
     python3 -I testbed/corpora/uesp/fetch.py --select   # choose pages again
+    python3 -I testbed/corpora/uesp/fetch.py --aliases  # ask for their redirects again
 
 The Lore namespace documents the world's background, not game mechanics:
 places, people, factions, history, gods, and the books written inside the
@@ -22,6 +23,12 @@ Selection (--select). The pages the Lore:Skyrim article links to, and
 Lore:Skyrim itself: one province, so the pages link to each other the way a
 game's lore does. Kept: not a redirect or disambiguation, not the wiki's
 navigation, 150-8,000 words.
+Aliases (--aliases). The Lore pages that redirect to each page, as the
+other names it goes by (game-rag ADR
+*labels-are-the-hosts-and-aliases-are-baked*): a name a reader typed, or a
+section's name, which the wiki keeps so that it finds the page. They are
+titles, as the pages' own are, so pages.json pins them too.
+
 Each page's kind (place, person, faction, history, god, book, ...) comes
 from its Lore categories, and decides which roles may know it. A link is
 kept when it points from one selected page to another.
@@ -84,6 +91,27 @@ def parse(title=None, revision=None):
     RAW.mkdir(parents=True, exist_ok=True)
     (RAW / f"{p['revid']}.json").write_text(json.dumps(p), encoding="utf-8")
     return p
+
+
+def redirects(titles):
+    """The Lore pages that redirect to each of `titles`, without the
+    namespace: fifty titles a request, as the API allows."""
+    found = {t: [] for t in titles}
+    titles = sorted(titles)
+    for i in range(0, len(titles), 50):
+        params = {"action": "query", "prop": "redirects", "rdlimit": "max",
+                  "titles": "|".join(titles[i:i + 50])}
+        while True:
+            print(f"redirects {i}/{len(titles)}", file=sys.stderr)
+            r = api(**params)
+            for page in r["query"]["pages"]:
+                for rd in page.get("redirects", []):
+                    if rd["title"].startswith("Lore:"):
+                        found[page["title"]].append(rd["title"].removeprefix("Lore:"))
+            if "continue" not in r:
+                break
+            params.update(r["continue"])
+    return {t: sorted(set(a)) for t, a in found.items()}
 
 
 class Markdown(HTMLParser):
@@ -192,6 +220,10 @@ def main():
         pinned = {p["title"]: p for p in json.loads(pages_file.read_text(encoding="utf-8"))}
         fetched = {t: parse(t, p["revision"]) for t, p in pinned.items()}
     titles = sorted(fetched)
+    if "--aliases" in sys.argv or "--select" in sys.argv:
+        aliases = redirects(titles)
+    else:
+        aliases = {t: pinned[t].get("aliases", []) for t in titles}
     OUT.joinpath("en-US").mkdir(parents=True, exist_ok=True)
     for old in OUT.joinpath("en-US").glob("*.md"):
         old.unlink()
@@ -204,15 +236,17 @@ def main():
         k = pinned[t]["kind"] if t in pinned else kind(p.get("categories", []))
         (OUT / "en-US" / f"{key}.md").write_text(markdown(t, p["text"]), encoding="utf-8")
         pages.append({"title": t, "revision": p["revid"], "kind": k,
-                      "url": "https://en.uesp.net/wiki/" + urllib.parse.quote(t.replace(" ", "_"))})
+                      "url": "https://en.uesp.net/wiki/" + urllib.parse.quote(t.replace(" ", "_")),
+                      "aliases": aliases[t]})
         links = sorted((lore_links(p) & among) - {t})
         documents.append({"id": doc_id(t), "key": key, "title": t.removeprefix("Lore:"),
-                          "path": f"en-US/{key}.md", "links": [doc_id(l) for l in links]})
+                          "path": f"en-US/{key}.md", "links": [doc_id(l) for l in links],
+                          "aliases": aliases[t]})
         kinds[key] = k
     (OUT / "manifest.en-US.json").write_text(
         json.dumps({"locale": "en-US", "documents": documents}, indent=2) + "\n", encoding="utf-8")
     (OUT / "kinds.json").write_text(json.dumps(kinds, indent=2) + "\n", encoding="utf-8")
-    if "--select" in sys.argv:
+    if "--select" in sys.argv or "--aliases" in sys.argv:
         pages_file.write_text(json.dumps(pages, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     counts = {}
     for k in kinds.values():

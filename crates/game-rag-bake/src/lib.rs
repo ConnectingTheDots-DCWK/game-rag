@@ -10,6 +10,12 @@
 //!
 //! The model is a [`Model`]: in a real bake, [`OnnxModel`], the same
 //! [`OnnxEmbedder`] the game embeds its queries with at runtime.
+//!
+//! [`check`] finds what would stop a bake, and what would bake but is
+//! likely a mistake, without a model: an exporter or an editor can run it
+//! as an author writes. A bake runs the same checks and refuses on the
+//! first error. `docs/reference/manifest.md` lists every field and every
+//! diagnostic.
 
 use std::path::{Path, PathBuf};
 
@@ -19,7 +25,7 @@ use game_rag::{
     ChunkInput, Converted, DocId, DocumentMeta, Embedder, Kind, ModelSpec, OnnxEmbedder,
     PackWriter, Valid, convert_to_ort,
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// The documents of one pack.
 #[derive(Debug, Clone, PartialEq, Deserialize)]
@@ -55,6 +61,10 @@ pub struct Document {
     /// Documents it refers to.
     #[serde(default)]
     pub links: Vec<DocId>,
+    /// The other names it goes by, in any language (ADR
+    /// *labels-are-the-hosts-and-aliases-are-baked*).
+    #[serde(default)]
+    pub aliases: Vec<String>,
     /// When it is true in the world; valid at every time if absent (ADR
     /// *what-has-not-happened-is-not-retrieved*).
     #[serde(default)]
@@ -108,6 +118,68 @@ pub enum Source {
     Text(String),
 }
 
+/// How serious a [`Diagnostic`] is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Severity {
+    /// The manifest does not bake.
+    Error,
+    /// It bakes, but probably not as its author meant.
+    Warning,
+}
+
+/// One problem with a manifest, as [`check`] reports it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Diagnostic {
+    /// How serious it is.
+    pub severity: Severity,
+    /// What kind of problem, stable across versions, for a tool to act on:
+    /// `docs/reference/manifest.md` lists them.
+    pub code: &'static str,
+    /// The document it is about, if one.
+    pub document: Option<DocId>,
+    /// What is wrong, for a person.
+    pub message: String,
+}
+
+impl Diagnostic {
+    fn error(code: &'static str, document: Option<DocId>, message: String) -> Self {
+        Self {
+            severity: Severity::Error,
+            code,
+            document,
+            message,
+        }
+    }
+
+    fn warning(code: &'static str, document: Option<DocId>, message: String) -> Self {
+        Self {
+            severity: Severity::Warning,
+            ..Self::error(code, document, message)
+        }
+    }
+
+    /// Whether it stops a bake.
+    #[must_use]
+    pub fn is_error(&self) -> bool {
+        self.severity == Severity::Error
+    }
+}
+
+impl std::fmt::Display for Diagnostic {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let severity = match self.severity {
+            Severity::Error => "error",
+            Severity::Warning => "warning",
+        };
+        write!(f, "{severity}[{}]", self.code)?;
+        if let Some(id) = self.document {
+            write!(f, " document {id}")?;
+        }
+        write!(f, ": {}", self.message)
+    }
+}
+
 /// What a bake can fail on, naming the document when there is one.
 #[derive(Debug)]
 #[non_exhaustive]
@@ -116,13 +188,9 @@ pub enum BakeError {
     Io(PathBuf, std::io::Error),
     /// A manifest or model description is not valid JSON of its shape.
     Json(PathBuf, serde_json::Error),
-    /// A document could not be converted from Markdown.
-    Convert(DocId, String),
-    /// A document has no text to retrieve.
-    Empty(DocId),
-    /// A period names a heading path no chunk of the document is under:
-    /// an author's typo, or a section with no text.
-    Period(DocId, Vec<String>),
+    /// The manifest has a problem [`check`] reports as an error: the first
+    /// one found.
+    Invalid(Diagnostic),
     /// The runtime refused what was baked, or the model failed.
     Rag(game_rag::Error),
 }
@@ -132,13 +200,7 @@ impl std::fmt::Display for BakeError {
         match self {
             Self::Io(p, e) => write!(f, "cannot read {}: {e}", p.display()),
             Self::Json(p, e) => write!(f, "{} is not valid: {e}", p.display()),
-            Self::Convert(id, e) => write!(f, "document {id} could not be converted: {e}"),
-            Self::Empty(id) => write!(f, "document {id} has no text"),
-            Self::Period(id, heading) => write!(
-                f,
-                "document {id} has a period for \"{}\", which is not a section with text",
-                heading.join(" > ")
-            ),
+            Self::Invalid(d) => d.fmt(f),
             Self::Rag(e) => e.fmt(f),
         }
     }
@@ -336,6 +398,201 @@ fn interval(doc: &Document, headings: &[String]) -> Valid {
         .into()
 }
 
+/// The problems a manifest has as a whole, before any document is read:
+/// its locale, ids, titles, intervals, links and names.
+fn manifest_problems(manifest: &Manifest) -> Vec<Diagnostic> {
+    let mut out = Vec::new();
+    if manifest.locale.trim().is_empty() {
+        out.push(Diagnostic::error(
+            "locale",
+            None,
+            "the manifest has no locale".into(),
+        ));
+    }
+    let ids: std::collections::HashSet<DocId> = manifest.documents.iter().map(|d| d.id).collect();
+    let mut seen = std::collections::HashSet::new();
+    for doc in &manifest.documents {
+        let id = Some(doc.id);
+        if !seen.insert(doc.id) {
+            out.push(Diagnostic::error(
+                "duplicate-id",
+                id,
+                "another document has the same id".into(),
+            ));
+        }
+        if doc.title.trim().is_empty() {
+            out.push(Diagnostic::error("title", id, "it has no title".into()));
+        }
+        if let Some(text) = backwards(doc.valid) {
+            out.push(Diagnostic::error(
+                "interval",
+                id,
+                format!("its `valid` {text}"),
+            ));
+        }
+        for p in &doc.periods {
+            if let Some(text) = backwards(p.valid) {
+                out.push(Diagnostic::error(
+                    "interval",
+                    id,
+                    format!("its period for \"{}\" {text}", p.heading.join(" > ")),
+                ));
+            }
+        }
+        for link in &doc.links {
+            if *link == doc.id {
+                out.push(Diagnostic::warning(
+                    "link-self",
+                    id,
+                    "it links to itself".into(),
+                ));
+            } else if !ids.contains(link) {
+                out.push(Diagnostic::warning(
+                    "link-unknown",
+                    id,
+                    format!("it links to {link}, which this manifest does not hold: another pack must, or the link is never followed"),
+                ));
+            }
+        }
+        let kept = aliases(&doc.title, &doc.aliases);
+        if kept.len() < doc.aliases.len() {
+            out.push(Diagnostic::warning(
+                "alias-redundant",
+                id,
+                format!(
+                    "{} of its aliases repeat its title, another alias or nothing, and are dropped",
+                    doc.aliases.len() - kept.len()
+                ),
+            ));
+        }
+    }
+    out
+}
+
+/// What is wrong with an interval that does not begin before it ends.
+fn backwards(i: Interval) -> Option<String> {
+    match (i.from, i.to) {
+        (Some(from), Some(to)) if from >= to => Some(format!(
+            "begins at {from} and ends at {to}, which is not after it"
+        )),
+        _ => None,
+    }
+}
+
+/// A document's Markdown, converted and cut into its non-empty chunks.
+fn cut<T: ChunkTokenizer>(
+    doc: &Document,
+    base: &Path,
+    converter: &DocumentConverter,
+    chunker: &HybridChunker<T>,
+) -> Result<Vec<DocChunk>, Diagnostic> {
+    let markdown = match &doc.source {
+        Source::Text(t) => t.clone(),
+        Source::Path(p) => {
+            let p = base.join(p);
+            std::fs::read_to_string(&p).map_err(|e| {
+                Diagnostic::error(
+                    "source",
+                    Some(doc.id),
+                    format!("cannot read {}: {e}", p.display()),
+                )
+            })?
+        }
+    };
+    let source =
+        SourceDocument::from_bytes(doc.title.clone(), InputFormat::Md, markdown.into_bytes());
+    let docling = converter
+        .convert(source)
+        .map_err(|e| {
+            Diagnostic::error(
+                "convert",
+                Some(doc.id),
+                format!("its Markdown could not be converted: {e}"),
+            )
+        })?
+        .document;
+    Ok(chunker
+        .chunk(&docling)
+        .into_iter()
+        .filter(|c| !c.text.trim().is_empty())
+        .collect())
+}
+
+/// The problems a document has once cut: no text, or a period naming no
+/// section with text.
+fn document_problems(doc: &Document, cut: &[DocChunk]) -> Vec<Diagnostic> {
+    let id = Some(doc.id);
+    if cut.is_empty() {
+        return vec![Diagnostic::error("empty", id, "it has no text".into())];
+    }
+    // Checked against every chunk's path, not the periods the chunks took:
+    // a section whose text is all in subsections with periods of their own
+    // still names a section.
+    doc.periods
+        .iter()
+        .filter(|p| !cut.iter().any(|c| path(c).starts_with(&p.heading)))
+        .map(|p| {
+            Diagnostic::error(
+                "period-heading",
+                id,
+                format!(
+                    "its period for \"{}\" names no section with text: headings are matched as docling reads them, from the title down",
+                    p.heading.join(" > ")
+                ),
+            )
+        })
+        .collect()
+}
+
+/// A tokenizer that never splits: chunks merge only with peers under the
+/// same headings, so which heading paths a document has does not depend
+/// on the window, and [`check`] needs no model to find them.
+struct Unsplit;
+
+impl ChunkTokenizer for Unsplit {
+    fn count_tokens(&self, text: &str) -> usize {
+        text.split_whitespace().count()
+    }
+    fn max_tokens(&self) -> usize {
+        usize::MAX / 2
+    }
+}
+
+/// Every problem `manifest` has, errors and warnings, in document order.
+/// `base` is the directory its paths are relative to. No model is needed:
+/// it reads, converts and cuts each document as a bake does, but does not
+/// embed it.
+#[must_use]
+pub fn check(manifest: &Manifest, base: &Path) -> Vec<Diagnostic> {
+    let mut out = manifest_problems(manifest);
+    let converter = DocumentConverter::new();
+    let chunker = HybridChunker::new(Unsplit);
+    for doc in &manifest.documents {
+        match cut(doc, base, &converter, &chunker) {
+            Ok(chunks) => out.extend(document_problems(doc, &chunks)),
+            Err(d) => out.push(d),
+        }
+    }
+    out
+}
+
+/// A document's other names as the pack keeps them: trimmed, each once,
+/// and without the title, which is always one of its names already. A
+/// name a player types is matched whatever its case, so case does not
+/// make two names.
+fn aliases(title: &str, aliases: &[String]) -> Vec<String> {
+    let mut seen = vec![title.trim().to_lowercase()];
+    let mut kept = Vec::new();
+    for a in aliases.iter().map(|a| a.trim()) {
+        let folded = a.to_lowercase();
+        if !a.is_empty() && !seen.contains(&folded) {
+            seen.push(folded);
+            kept.push(a.to_owned());
+        }
+    }
+    kept
+}
+
 /// Bakes `manifest` into a pack. `base` is the directory its paths are
 /// relative to: the manifest's own.
 pub fn bake<M: Model>(
@@ -352,43 +609,27 @@ pub fn bake<M: Model>(
         .min(model.max_tokens().saturating_sub(prefix + 2))
         .max(1);
 
+    // The same checks as `check`, refused before any embedding: the bake
+    // and an editor running `check` cannot disagree on what bakes.
+    if let Some(d) = manifest_problems(manifest)
+        .into_iter()
+        .find(Diagnostic::is_error)
+    {
+        return Err(BakeError::Invalid(d));
+    }
     let converter = DocumentConverter::new();
     let mut documents = Vec::with_capacity(manifest.documents.len());
     for doc in &manifest.documents {
-        let markdown = match &doc.source {
-            Source::Text(t) => t.clone(),
-            Source::Path(p) => {
-                let p = base.join(p);
-                std::fs::read_to_string(&p).map_err(|e| BakeError::Io(p, e))?
-            }
-        };
-        let source =
-            SourceDocument::from_bytes(doc.title.clone(), InputFormat::Md, markdown.into_bytes());
-        let docling = converter
-            .convert(source)
-            .map_err(|e| BakeError::Convert(doc.id, e.to_string()))?
-            .document;
         let chunker = HybridChunker::new(Budget {
             model: &*model,
             max,
         });
-        let cut: Vec<_> = chunker
-            .chunk(&docling)
+        let cut = cut(doc, base, &converter, &chunker).map_err(BakeError::Invalid)?;
+        if let Some(d) = document_problems(doc, &cut)
             .into_iter()
-            .filter(|c| !c.text.trim().is_empty())
-            .collect();
-        if cut.is_empty() {
-            return Err(BakeError::Empty(doc.id));
-        }
-        // Checked against every chunk's path, not the periods the chunks
-        // took: a section whose text is all in subsections with periods of
-        // their own still names a section.
-        if let Some(p) = doc
-            .periods
-            .iter()
-            .find(|p| !cut.iter().any(|c| path(c).starts_with(&p.heading)))
+            .find(Diagnostic::is_error)
         {
-            return Err(BakeError::Period(doc.id, p.heading.clone()));
+            return Err(BakeError::Invalid(d));
         }
         let chunks: Vec<(String, String, Valid)> = cut
             .iter()
@@ -425,6 +666,7 @@ pub fn bake<M: Model>(
             importance: doc.importance,
             story_time: doc.story_time,
             links: doc.links.clone(),
+            aliases: aliases(&doc.title, &doc.aliases),
         };
         writer.add(meta, inputs)?;
     }

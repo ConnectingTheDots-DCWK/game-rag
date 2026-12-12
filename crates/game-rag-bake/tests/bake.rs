@@ -198,6 +198,25 @@ fn the_budget_leaves_room_for_the_prefix_and_special_tokens() {
     assert!(model.0.seen.iter().all(|t| model.count_tokens(t) <= 9));
 }
 
+/// A name a player types matches whatever its case, so the pack keeps
+/// each name once, trimmed, and not the title, which is a name already.
+#[test]
+fn a_documents_other_names_are_baked_once_each_without_its_title() {
+    let mut d = doc(1, "# Lore\n\nText.");
+    d["aliases"] =
+        serde_json::json!([" Dragonsreach ", "dragonsreach", "Doc 1", "", "Jarl's keep"]);
+    let baked = bake(
+        &manifest(&[d]),
+        Path::new("."),
+        &mut Words::new(),
+        Options::default(),
+    )
+    .unwrap();
+    let pack = Pack::from_bytes(baked.pack).unwrap();
+    let meta = pack.documents().next().unwrap();
+    assert_eq!(meta.aliases, ["Dragonsreach", "Jarl's keep"]);
+}
+
 #[test]
 fn a_document_without_text_is_refused_by_id() {
     let err = bake(
@@ -208,7 +227,7 @@ fn a_document_without_text_is_refused_by_id() {
     )
     .unwrap_err();
     assert!(
-        matches!(err, BakeError::Empty(id) if id == DocId::from_u128(7)),
+        matches!(&err, BakeError::Invalid(d) if d.code == "empty" && d.document == Some(DocId::from_u128(7))),
         "{err}"
     );
 }
@@ -322,7 +341,7 @@ fn a_period_must_name_a_section_with_text_by_its_whole_path() {
     for heading in [vec!["Kings", "Rain"], vec!["Reign"]] {
         let m = kings(serde_json::json!([{ "heading": heading, "valid": { "from": 1 } }]));
         assert!(
-            matches!(intervals(&m), Err(BakeError::Period(id, ref h)) if id == DocId::from_u128(1) && *h == heading),
+            matches!(intervals(&m), Err(BakeError::Invalid(ref d)) if d.code == "period-heading" && d.document == Some(DocId::from_u128(1)) && d.message.contains(&heading.join(" > "))),
             "{heading:?}"
         );
     }

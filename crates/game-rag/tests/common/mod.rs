@@ -26,6 +26,9 @@ pub fn meta(n: u128) -> DocumentMeta {
         importance: 0.0,
         story_time: None,
         links: vec![],
+        // A name for every document, so every pack the tests build has
+        // the table's last list in it, and every truncation cuts one.
+        aliases: vec![format!("d{n}")],
     }
 }
 

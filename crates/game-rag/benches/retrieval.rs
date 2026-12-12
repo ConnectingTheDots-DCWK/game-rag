@@ -84,6 +84,7 @@ fn setup(chunks: usize, linked: bool) -> (Rag, ScopeId, ScopeId) {
             } else {
                 vec![]
             },
+            aliases: vec![],
         };
         let valid = Valid {
             from: Some(i64::try_from(d % 100).unwrap()),
