@@ -1,0 +1,158 @@
+diff --git a/crates/game-rag-testbed/src/run.rs b/crates/game-rag-testbed/src/run.rs
+index b3db9eb..c002374 100644
+--- a/crates/game-rag-testbed/src/run.rs
++++ b/crates/game-rag-testbed/src/run.rs
+@@ -246,6 +246,7 @@ pub(crate) fn parse_weights(spec: &str) -> Result<Weights, String> {
+             "backlink" => &mut w.backlink,
+             "unreached_threshold" => &mut w.unreached_threshold,
+             "ended" => &mut w.ended,
++            "name" => &mut w.name,
+             _ => return Err(format!("`{k}` is not a weight")),
+         };
+         *field = v;
+diff --git a/crates/game-rag/src/rag.rs b/crates/game-rag/src/rag.rs
+index bc22170..55a7ee1 100644
+--- a/crates/game-rag/src/rag.rs
++++ b/crates/game-rag/src/rag.rs
+@@ -152,6 +152,11 @@ pub struct Rag {
+     /// For each document, the open documents that link to it, so link
+     /// expansion can follow a link backwards from where it points.
+     backlinks: HashMap<DocId, Vec<DocId>>,
++    /// Every open document's names, its title and aliases, as lists of
++    /// terms, under their first term: what a query is searched for names
++    /// with. Outside the budget, like the summaries: a few terms a
++    /// document, fixed once its pack is open.
++    names: HashMap<String, Vec<(Vec<String>, DocId)>>,
+     pool: Pool,
+     scopes: Vec<ScopeSlot>,
+     free_scopes: Vec<u32>,
+@@ -176,6 +181,7 @@ impl Rag {
+             entries: Vec::new(),
+             begins: Vec::new(),
+             backlinks: HashMap::new(),
++            names: HashMap::new(),
+             pool: Pool::new(DEFAULT_BUDGET),
+             scopes: Vec::new(),
+             free_scopes: Vec::new(),
+@@ -212,6 +218,15 @@ impl Rag {
+             for to in &d.links {
+                 self.backlinks.entry(*to).or_default().push(d.id);
+             }
++            for name in std::iter::once(&d.title).chain(&d.aliases) {
++                let terms: Vec<String> = lexical::terms(name).collect();
++                if let Some(first) = terms.first() {
++                    self.names
++                        .entry(first.clone())
++                        .or_default()
++                        .push((terms, d.id));
++                }
++            }
+         }
+         if self.model.is_none() {
+             self.pool.dim = pack.model().dim as usize;
+@@ -552,6 +567,21 @@ impl Rag {
+         Cow::Owned(out)
+     }
+
++    /// The loaded documents `text` names: a title or alias whose terms
++    /// occur in it consecutively, in order.
++    fn named(&self, text: &str, loaded: &HashSet<DocId>) -> HashSet<DocId> {
++        let words: Vec<String> = lexical::terms(text).collect();
++        let mut found = HashSet::new();
++        for (i, w) in words.iter().enumerate() {
++            for (terms, id) in self.names.get(w).into_iter().flatten() {
++                if loaded.contains(id) && words[i..].starts_with(terms) {
++                    found.insert(*id);
++                }
++            }
++        }
++        found
++    }
++
+     /// The best `k` chunks the scope has loaded for a query, scored by every
+     /// term of the scoring ADR and explained, plus the accessible documents
+     /// it has not loaded that look relevant.
+@@ -580,6 +610,11 @@ impl Rag {
+         let scorer: &dyn Scorer = ask.scorer.unwrap_or(weights);
+         let mut out = Retrieval::default();
+         let visible = Self::begun(&s.mask, ask.now, |slot| self.pool.valid[slot].0);
++        let named = if weights.name == 0.0 {
++            HashSet::new()
++        } else {
++            self.named(ask.text, &s.loaded)
++        };
+         let is_visible = |slot: u32| visible[slot as usize / 64] & (1 << (slot % 64)) != 0;
+
+         // The terms that do not depend on the other candidates.
+@@ -605,6 +640,7 @@ impl Rag {
+                     .filter(|(d, _)| *d == r.id)
+                     .fold(0.0, |a, (_, b)| a + b),
+                 // An open end is i64::MAX, which no `now` reaches.
++                name: if named.contains(&r.id) { 1.0 } else { 0.0 },
+                 ended: ask.now.is_some_and(|now| {
+                     Valid::decode(self.pool.valid[slot as usize])
+                         .to
+@@ -664,6 +700,20 @@ impl Rag {
+                 }
+                 slots.extend(lexical.iter().map(|&(slot, _)| slot));
+             }
++            // A named document's best chunk joins, whatever its similarity
++            // or its words' BM25: the name is the evidence.
++            for id in &named {
++                let best = self
++                    .pool
++                    .resident(id)
++                    .expect("a loaded document is resident")
++                    .slots
++                    .clone()
++                    .filter(|&slot| is_visible(slot))
++                    .map(|slot| (slot, self.exact(slot, &query)))
++                    .max_by(|a, b| a.1.total_cmp(&b.1).then(b.0.cmp(&a.0)));
++                slots.extend(best.map(|(slot, _)| slot));
++            }
+             slots.sort_unstable();
+             slots.dedup();
+
+diff --git a/crates/game-rag/src/score.rs b/crates/game-rag/src/score.rs
+index 2ff9e43..dab5856 100644
+--- a/crates/game-rag/src/score.rs
++++ b/crates/game-rag/src/score.rs
+@@ -54,6 +54,11 @@ pub struct Weights {
+     /// The same for a link followed backwards: a hit pulls in a document
+     /// that links to it. 0 follows links forwards only.
+     pub backlink: f32,
++    /// A document the query names, by its title or one of its aliases
++    /// (ADR *labels-are-the-hosts-and-aliases-are-baked*): its best chunk
++    /// joins the candidates, and every chunk of it gains this much. 0 looks
++    /// for no names.
++    pub name: f32,
+     /// Multiplies the score of a chunk whose interval has ended at the
+     /// query's `now`, so a current fact outranks an ended one as relevant
+     /// (ADR *what-has-not-happened-is-not-retrieved*). Below 1 sinks it; 1
+@@ -81,6 +86,7 @@ impl Default for Weights {
+             backlink: 0.75,
+             unreached_threshold: 0.8,
+             ended: 1.0,
++            name: 0.0,
+         }
+     }
+ }
+@@ -92,7 +98,8 @@ impl Scorer for Weights {
+             + self.importance * t.importance
+             + self.story * t.story
+             - self.novelty * t.novelty
+-            + self.boost * t.boost;
++            + self.boost * t.boost
++            + self.name * t.name;
+         if t.ended {
+             sum - (1.0 - self.ended) * sum.abs()
+         } else {
+@@ -127,6 +134,8 @@ pub struct Explanation {
+     pub novelty: f32,
+     /// The host's boost for the document in this query; 0 if none.
+     pub boost: f32,
++    /// 1 if the query names the document, by its title or an alias; else 0.
++    pub name: f32,
+     /// Whether the chunk's interval ended at or before the query's `now`:
+     /// it is retrieved as past (see [`Weights::ended`]).
+     pub ended: bool,

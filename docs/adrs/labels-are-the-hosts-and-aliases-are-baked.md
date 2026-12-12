@@ -1,8 +1,8 @@
 # Labels are the host's, and the names a document goes by are baked with it
 
-- **Status:** Proposed — the manifest field is agreed; what the runtime does
-  with aliases is settled on the UESP suites
-- **Date:** 2026-12-07
+- **Status:** Accepted — the runtime does not use aliases: neither BM25
+  nor a name index improved the UESP suites
+- **Date:** 2026-12-07; accepted 2026-12-12
 - **Issue:** —
 
 ## Context
@@ -78,6 +78,13 @@ How Ripple's page maps onto a manifest document:
   the corpus has realistic ones. If the index does not move the English,
   Italian or multi-hop numbers, aliases stay in the manifest as BM25 text
   and the index is not built.
+  **Settled 2026-12-12** ([aliases](../research/aliases/)): neither moved
+  them. As BM25 text, MRR changed by −0.002 in English and 0 in Italian.
+  The name index lowered English MRR by 0.014–0.023, because two thirds
+  of the pages a question names are context, not its subject. So
+  retrieval reads no aliases, not even as BM25 text, whose postings
+  bought nothing. The pack keeps them, and `DocumentMeta::aliases` gives
+  them to the host.
 - A host that wants labels at runtime keeps its own table of them; the
   library gains no label API.
 - Authoring guidance belongs with the exporter, not the library: one

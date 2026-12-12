@@ -56,7 +56,9 @@ version may break the API.
   it goes by in any language (ADR
   *labels-are-the-hosts-and-aliases-are-baked*). The pack keeps each once,
   trimmed and without the title, and `DocumentMeta::aliases` gives them
-  to the host. The runtime does not use them yet. The pack format is
+  to the host. Retrieval does not use them: neither as BM25 text nor
+  through a name index did they improve the UESP suites
+  (`docs/research/aliases/`). The pack format is
   version 2; packs of version 1 are refused and must be baked again.
 
 - `game-rag`: what has not happened at a query's `now` is not retrieved,
