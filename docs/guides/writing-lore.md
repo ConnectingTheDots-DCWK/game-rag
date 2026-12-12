@@ -3,6 +3,8 @@
 This guide is for anyone writing a game's world for retrieval, such as
 Ripple Effect's world pages. A character answers from the passages game-rag
 retrieves, and how the lore is written decides which passages those are.
+The fields a page's manifest carries, and what `game-rag-bake check`
+reports, are in [the manifest reference](../reference/manifest.md).
 Every guideline says which of three kinds of evidence it rests on:
 
 - **Measured:** a suite in `docs/research/` showed it, and the number is

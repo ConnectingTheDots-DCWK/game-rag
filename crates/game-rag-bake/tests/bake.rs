@@ -227,7 +227,7 @@ fn a_document_without_text_is_refused_by_id() {
     )
     .unwrap_err();
     assert!(
-        matches!(err, BakeError::Empty(id) if id == DocId::from_u128(7)),
+        matches!(&err, BakeError::Invalid(d) if d.code == "empty" && d.document == Some(DocId::from_u128(7))),
         "{err}"
     );
 }
@@ -341,7 +341,7 @@ fn a_period_must_name_a_section_with_text_by_its_whole_path() {
     for heading in [vec!["Kings", "Rain"], vec!["Reign"]] {
         let m = kings(serde_json::json!([{ "heading": heading, "valid": { "from": 1 } }]));
         assert!(
-            matches!(intervals(&m), Err(BakeError::Period(id, ref h)) if id == DocId::from_u128(1) && *h == heading),
+            matches!(intervals(&m), Err(BakeError::Invalid(ref d)) if d.code == "period-heading" && d.document == Some(DocId::from_u128(1)) && d.message.contains(&heading.join(" > "))),
             "{heading:?}"
         );
     }

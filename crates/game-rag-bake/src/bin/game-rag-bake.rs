@@ -9,6 +9,11 @@
 //! `convert --model <dir>` writes the model in ONNX Runtime's own format
 //! beside it, `model.ort` and `model.ort.json`, for a game to load in
 //! place (`OnnxEmbedder::from_ort`).
+//!
+//! `check <manifest.json> [--json]` reports what would stop the manifest
+//! baking, and what would bake but is likely a mistake, without a model.
+//! It exits 1 if there is an error, 0 if there are only warnings or
+//! nothing; `--json` prints the diagnostics as a JSON array, for a tool.
 // A command-line tool reports to its terminal and sets its exit status.
 #![allow(clippy::print_stdout, clippy::print_stderr)]
 
@@ -16,11 +21,12 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::Instant;
 
-use game_rag_bake::{Options, bake, convert_model, load_model, read_manifest};
+use game_rag_bake::{Options, bake, check, convert_model, load_model, read_manifest};
 
 const USAGE: &str = "usage: game-rag-bake <manifest.json> --model <dir> -o <out.pack> \
                      [--chunk-tokens N] [--threads N]\n       \
-                     game-rag-bake convert --model <dir>";
+                     game-rag-bake convert --model <dir>\n       \
+                     game-rag-bake check <manifest.json> [--json]";
 
 struct Args {
     manifest: PathBuf,
@@ -74,6 +80,18 @@ fn main() -> ExitCode {
             }
         };
     }
+    if let [command, manifest, rest @ ..] = args.as_slice()
+        && command == "check"
+    {
+        return match rest {
+            [] => run_check(Path::new(manifest), false),
+            [flag] if flag == "--json" => run_check(Path::new(manifest), true),
+            _ => {
+                eprintln!("{USAGE}");
+                ExitCode::from(2)
+            }
+        };
+    }
     let Some(args) = parse(&args) else {
         eprintln!("{USAGE}");
         return ExitCode::from(2);
@@ -105,4 +123,44 @@ fn run(args: &Args) -> Result<(), Box<dyn std::error::Error>> {
         started.elapsed().as_secs_f64()
     );
     Ok(())
+}
+
+fn run_check(path: &Path, json: bool) -> ExitCode {
+    let found = match read_manifest(path) {
+        Ok(manifest) => check(&manifest, path.parent().unwrap_or(Path::new("."))),
+        Err(e) => {
+            // A manifest that does not parse is reported like any other
+            // error, so a tool reading `--json` always gets diagnostics.
+            vec![game_rag_bake::Diagnostic {
+                severity: game_rag_bake::Severity::Error,
+                code: "manifest",
+                document: None,
+                message: e.to_string(),
+            }]
+        }
+    };
+    let errors = found.iter().filter(|d| d.is_error()).count();
+    if json {
+        match serde_json::to_string_pretty(&found) {
+            Ok(text) => println!("{text}"),
+            Err(e) => {
+                eprintln!("error: {e}");
+                return ExitCode::FAILURE;
+            }
+        }
+    } else {
+        for d in &found {
+            println!("{d}");
+        }
+        println!(
+            "{}: {errors} errors, {} warnings",
+            path.display(),
+            found.len() - errors
+        );
+    }
+    if errors > 0 {
+        ExitCode::FAILURE
+    } else {
+        ExitCode::SUCCESS
+    }
 }
