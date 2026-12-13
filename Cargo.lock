@@ -558,7 +558,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
 dependencies = [
  "quote",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -795,9 +795,9 @@ dependencies = [
 
 [[package]]
 name = "docling"
-version = "2.94.2"
+version = "2.100.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1aa85570d94033df24316e299c56c236530738db727f1dff261964fcb1c0360d"
+checksum = "f35bc599aa842bbff2b9d673e4e714134183ca0725e732649b54f8fc2eb0aaef"
 dependencies = [
  "aes",
  "base64 0.22.1",
@@ -831,9 +831,9 @@ dependencies = [
 
 [[package]]
 name = "docling-core"
-version = "2.94.2"
+version = "2.100.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2298ddc839d4dce4b3837632358a8a5033ad71a2ca0ad721df3659adaec29659"
+checksum = "caf4d5d61dc6336c7fc4f123f2ef1b11654936c56b92a81b360bf65a11cc9d1f"
 dependencies = [
  "libc",
  "png",
