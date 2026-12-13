@@ -7,7 +7,7 @@ Thank you for helping. This file is how the repository works; the
 
 ```sh
 mise trust && mise install        # trufflehog, pre-commit, cargo-deny at their pins (mise.toml)
-pre-commit install --hook-type pre-commit --hook-type pre-push
+pre-commit install --hook-type pre-commit --hook-type pre-push --hook-type commit-msg
 cargo test --workspace            # rustup installs the pinned toolchain on first run
 ```
 
@@ -24,24 +24,25 @@ compiling, cargo-deny. CI runs the same on every pull request.
 1. **Open or find an issue first** for anything bigger than a typo, so the
    approach is agreed before the code is written. Design questions are
    *Research* issues and end in an ADR (`docs/adrs/`).
-2. **Branch from `main`**, named for what it does: `fix/empty-query`,
-   `feat/npc-knowledge-filter`.
+2. **Branch from `main`**, named as the org convention says:
+   `bugfix/empty-query`, `feature/npc-knowledge-filter`.
 3. **A test that fails without your change.** Break the line it guards and
    watch it go red before trusting it.
 4. **Retrieval changes come with numbers.** Run the relevant suite before
    and after (`game-rag-testbed score`) and put both in the pull request. A
    hot-path change comes with a criterion comparison
    (`cargo bench -- --save-baseline before`, then `--baseline before`).
-5. **Commit messages say what is true afterwards**, as a sentence:
-   *A query with no hits returns an empty context* — not *fix bug* or
-   *update retriever.rs*. Reference the issue: `(#12)`.
+5. **Commit subjects and pull request titles follow the org convention**
+   ([ctd_harness `context/core.md`](https://github.com/ConnectingTheDots-DCWK/ctd_harness/blob/main/context/core.md));
+   the commit-msg hook checks it.
 6. **`CHANGELOG.md`**, under *Unreleased*, for anything a user would notice.
 
 ## Labels
 
 Every issue gets a **Type**, a **P1–P4** priority and one or more
 **Department**s at triage, then moves through **Status** labels. The
-taxonomy lives in `.github/labels.json`; `bash tool/labels.sh` applies it.
+taxonomy lives in `.github/labels.json`; the harness's `ctd-sync-labels`
+applies it.
 
 ## Licence
 

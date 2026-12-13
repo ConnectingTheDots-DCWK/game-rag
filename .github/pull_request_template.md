@@ -1,5 +1,5 @@
-<!-- Title: what is true after this change, as a sentence ("A query with no
-hits returns an empty context instead of an error"), not what was done. -->
+<!-- Title: the org commit convention (ctd_harness context/core.md), because
+a merge or squash commit takes it. -->
 
 ## Why
 

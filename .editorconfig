@@ -1,3 +1,4 @@
+# Baseline for every ConnectingTheDots repository; add per-language sections below.
 root = true
 
 [*]
@@ -8,9 +9,18 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 4
 
-[*.{yml,yaml,json,toml,md}]
+# Two trailing spaces are a hard break in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+# Nested lists here are indented by two.
 indent_size = 2
 
-[*.md]
-# Two trailing spaces are a hard break in Markdown.
-trim_trailing_whitespace = false
+[*.{yml,yaml,json,jsonc,toml,csproj,props,targets,dart,js,mjs,cjs,ts,tsx,css,html}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+# Windows scripts keep their native line endings.
+[*.{bat,cmd}]
+end_of_line = crlf
